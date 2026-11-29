@@ -19,6 +19,7 @@ env:
 
 jobs:
   build:
+    if: github.repository == 'ideaspot360/gear'
     name: Build
     runs-on: ubuntu-latest
     steps:
@@ -41,6 +42,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.repository == 'ideaspot360/gear'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
