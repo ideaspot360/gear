@@ -1,0 +1,86 @@
+---
+// src/components/CustomFooter.astro
+import Default from '@astrojs/starlight/components/Footer.astro';
+import type { Props } from '@astrojs/starlight/props';
+
+const starlightRoute = Astro.locals?.starlightRoute || (Astro.props as any);
+const locale = (Astro.props.locale || starlightRoute?.locale || 'en') as string;
+
+const legalContent: Record<string, { copy: string; notice: string; linkLabel: string; href: string }> = {
+  ko: {
+    copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
+    notice:
+      '본 사이트의 수식·수치·코드 및 기술 정보는 공학적 검증을 거쳐 작성되었으나, 규격 개정이나 편집 과정의 미세한 오차가 포함될 수 있으므로 실무 설계 적용 전 반드시 독립적인 교차 검증을 수행하시기 바랍니다.',
+    linkLabel: '법적 고지 및 데이터 이용 안내',
+    href: '/ko/legal/',
+  },
+  en: {
+    copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
+    notice:
+      'While all equations, numerical values, and code are carefully verified, minor discrepancies may arise from standard revisions or editorial updates; please perform independent engineering validation before production use.',
+    linkLabel: 'Legal Notice & Data Disclosures',
+    href: '/en/legal/',
+  },
+  de: {
+    copy: '© 2026 H-GEAR STUDIO. Alle Rechte vorbehalten.',
+    notice:
+      'Trotz sorgfältiger fachlicher Prüfung können Angaben, Zahlenwerte oder Normbezüge im Einzelfall Abweichungen enthalten; vor einer konstruktiven oder fertigungstechnischen Anwendung ist stets eine eigenverantwortliche Gegenprüfung erforderlich.',
+    linkLabel: 'Rechtliche Hinweise & Datennutzung',
+    href: '/de/legal/',
+  },
+  ja: {
+    copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
+    notice:
+      '掲載の数式・数値データ・コードは厳密な検証を経て作成していますが、規格改定や編集上の誤差が含まれる場合がありますので、実務設計・量産適用前に必ず独立した技術検証を行ってください。',
+    linkLabel: '法的表記およびデータ利用案内',
+    href: '/ja/legal/',
+  },
+};
+
+const current = legalContent[locale] || legalContent.en;
+---
+
+<Default {...Astro.props} />
+
+<div class="hgear-legal-footer" role="contentinfo" aria-label={current.linkLabel}>
+  <div class="hgear-legal-top">
+    <span class="hgear-legal-copy">{current.copy}</span>
+    <span class="hgear-legal-sep" aria-hidden="true">·</span>
+    <a class="hgear-legal-link" href={current.href}>{current.linkLabel}</a>
+  </div>
+  <p class="hgear-legal-notice">{current.notice}</p>
+</div>
+
+<style>
+  .hgear-legal-footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    font-size: var(--sl-text-xs);
+    line-height: 1.6;
+    color: var(--sl-color-gray-3);
+  }
+  .hgear-legal-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.35rem;
+  }
+  .hgear-legal-copy {
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+  }
+  .hgear-legal-link {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .hgear-legal-link:hover {
+    opacity: 0.85;
+  }
+  .hgear-legal-notice {
+    margin: 0;
+    color: var(--sl-color-gray-3);
+  }
+</style>

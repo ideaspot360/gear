@@ -44,6 +44,7 @@ export default defineConfig({
 			components: {
 				Head: './src/components/CustomHead.astro',
 				Header: './src/components/CustomHeader.astro',
+				Footer: './src/components/CustomFooter.astro',
 				Sidebar: './src/components/CustomSidebar.astro',
 				PageTitle: './src/components/CustomPageTitle.astro',
 				PageSidebar: './src/components/CustomPageSidebar.astro',
