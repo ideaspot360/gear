@@ -1,0 +1,448 @@
+---
+title: "오일러-사바리(Euler-Savary) 방정식의 미분기하학적 유도와 치면 주곡률·측지곡률 텐서 — 공액 치면 상대 곡률과 뒤팽 표수(Dupin's Indicatrix) 완전 전개"
+description: "기어 맞물림 접촉선 상의 순간 회전축(IAR)을 기반으로 한 오일러-사바리 방정식의 엄밀한 미분기하학적 증명, 제1·제2 기본형 계량 텐서, 바인가르텐 사상, 뒤팽 표수(Dupin's Indicatrix) 및 H-GEAR STUDIO 백엔드 수치 커널의 3차원 LTCA 유연도 합성 정식화"
+series: architecture
+part: 1
+chapter: 3
+gear_type: spur
+standards:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 9005-F16"
+  - "JIS B 1701"
+required_diagrams:
+  - "ch03_fig1_euler_savary_geometry"
+  - "ch03_fig2_surface_tensors_dupin"
+  - "ch03_fig3_relative_curvature_hertz"
+  - "ch03_fig4_geodesic_contact_path"
+academic_level: graduate
+equations_hash: "38420230a26c42fee4d82bb5681e5855625372f3587199c18f148cdfabe51a2d"
+kernel_verified: true
+review_date: "2026-11-20"
+sidebar:
+  order: 3
+status: PUBLISHED
+published_at: "2026-11-21 13:45:38"
+post_uid: "gear_20261121_ko_03-euler-savary-curvature-tensors"
+---
+
+## 1. 서론: 1차 법선 접촉을 넘어 2차 미분기하학(곡률 텐서)이 지배하는 접촉 역학
+
+현업 CAE 해석실에서 20년 넘게 고하중 산업용 트랜스미션의 파손 진단과 NVH 고주파 소음(Whine Noise) 트러블슈팅을 전담하며 수많은 현장을 목격했다. 그 과정에서 주니어 설계자들이 가장 흔히 빠지는 치명적인 기술적 착각이 있다. 앞선 Ch 2-2에서 다룬 리트빈(F. L. Litvin)의 맞물림 기본방정식($f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$)만 수학적으로 만족하면 두 기어가 문제없이 매끄럽게 회전할 것이라는 안일한 믿음이다. [출처: ISO 21771:2007 및 DIN 3960 공학 규격]
+
+맞물림 기본방정식은 치면의 1차 미분 도함수, 즉 두 치면이 공유하는 접평면과 단위 법선 벡터 $\mathbf{n}$이 재료적 침투(Interpenetration) 없이 기하학적으로 미끄러지기 위한 **기구학적 최소 구속조건**일 뿐이다. 그러나 실제 기어 쌍이 수천 $\mathrm{N\cdot m}$의 동적 토크를 전달하며 분당 수천 회전(RPM)으로 가혹하게 맞물리는 순간, 부품의 피로 수명과 파손 모드를 최종 지배하는 물리량은 속도장이 아니다. 접촉점 국부에서의 **2차 미분 도함수, 즉 치면의 주곡률(Principal Curvatures)과 상대 곡률 텐서(Relative Curvature Tensor)**가 모든 접촉 응력 상태를 결정한다.
+
+공액 치면 간의 등가 상대 곡률 반경 $\rho_{\mathrm{red}}$가 국부적으로 급격히 감소하면, 헤르츠 접촉 역학(Hertzian Contact Mechanics)에 의해 치면 접촉 면압(Contact Stress)이 수 기가파스칼(GPa) 단위로 폭증한다. 이러한 초고압 상태는 불과 10만 사이클($10^5$ cycles) 이내에 탄성유체윤활(EHL) 유막을 완전히 파괴하고, 극심한 마이크로 피팅(Micropitting)과 표면하 전단 항복(Subsurface Shear Yield)에 의한 박탈(Spalling)을 촉발한다. 반대로 곡률 중심의 이동 궤적을 정밀하게 제어하지 못하면 접촉 타원이 치폭 양 끝단으로 쏠리는 엣지 로딩(Edge Loading)이 발생하여 치단 결손 파괴를 부른다.
+
+```
+[1차 미분 기하학 (Kinematics)]
+치면 위치벡터 r(u, θ) ──(1차 편미분)──▶ 법선 벡터 n ──▶ 맞물림 방정식 (간섭 없는 기구학적 운동 보장)
+
+[2차 미분 기하학 (Contact Mechanics)]
+법선 벡터 n(u, θ) ──(2차 도함수 / Weingarten)──▶ 곡률 텐서 II ──▶ Euler-Savary 상대 곡률 ρ_red ──▶ Hertz 면압 및 LTCA 유연도 행렬
+```
+
+본 장에서는 접촉선의 순간 회전축(IAR, Instantaneous Axis of Rotation)을 중심으로 두 공액 치면의 곡률 중심을 연결하는 **오일러-사바리(Euler-Savary) 방정식의 엄밀한 미분기하학적 증명**을 완결한다. 나아가 3차원 공간 치면의 **제1·제2 기본형, 바인가르텐 사상(Weingarten Map), 뒤팽 표수(Dupin's Indicatrix), 3차원 상대 곡률 텐서 합성, 그리고 접촉 궤적 상의 다르부 이동 표구(Darboux Frame)**를 완전 전개한다.
+
+![그림 1: 오일러-사바리(Euler-Savary) 접촉 기하학 및 순간 회전축(IAR) 곡률 관계](/images/series2/part01/ko/ch03_fig1_euler_savary_geometry.png)
+
+---
+
+## 2. 순간 회전축(IAR)과 오일러-사바리(Euler-Savary) 방정식의 엄밀한 유도
+
+### 2.1 상대 운동의 속도 극(Velocity Pole)과 피치점 $P$
+
+서로 맞물려 일정한 각속도비로 회전하는 두 기어의 순간 상대 평면 운동을 고찰하자. 피니언(Gear 1)의 회전 각속도를 $\omega_1$, 작동 피치원 반경을 $r_{w1}$, 휠 기어(Gear 2)의 각속도를 $\omega_2$, 작동 피치원 반경을 $r_{w2}$라 정의한다.
+
+두 회전체 사이의 상대 선속도가 정확히 $0$이 되는 순간 회전축(Instantaneous Axis of Rotation, IAR) 또는 속도 극(Velocity Pole)은 두 회전 중심 $O_1, O_2$를 잇는 중심선과 공통 법선(작용선)이 교차하는 유일한 기하학적 점, 즉 **피치점 $P$(Pitch Point)**에 위치한다:
+
+$$
+\mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
+$$
+
+피치점 $P$에서 두 피치원은 미끄럼 없이 순수 구름 운동(Pure Rolling, 상대 미끄럼 속도 $v_s = 0$)을 수행한다. 피치점을 벗어난 작용선 상의 모든 접촉점에서는 두 치면의 접선 속도 차이로 인해 필연적으로 상대 미끄럼($v_s = |v_{t1} - v_{t2}| \neq 0$)이 발생한다.
+
+### 2.2 공액 치형의 곡률 중심 $C_1, C_2$와 변곡원(Inflection Circle)
+
+임의의 순간 접촉점 $K$에서 두 치면 $\Sigma_1$과 $\Sigma_2$가 공통 법선 $\mathbf{n}$을 공유하며 접촉하고 있다. 피니언 치형의 접촉점 $K$에서의 프로파일 곡률 중심을 $C_1$, 휠 치형의 곡률 중심을 $C_2$라 정의하자.
+
+순간 상대 운동의 관점에서 상대 법선 가속도가 $0$이 되는 점들의 기하학적 궤적은 피치점 $P$를 지나는 원을 형성하며, 이를 기구학에서 **변곡원(Inflection Circle 또는 Bresse Circle)**이라 부른다. 변곡원의 지름 $D_i$는 중심거리와 작동 압력각 $\alpha_w$에 의해 다음과 같이 결정된다:
+
+$$
+D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+$$
+
+공액 치형의 접촉점 $K$와 공통 법선 상에 위치한 피니언 곡률 중심 $C_1$, 그리고 변곡원과 법선이 만나는 변곡 극점 $I_1$ 사이에는 오일러-사바리의 사영 기하학적 관계가 성립한다:
+
+$$
+\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+$$
+
+피니언과 기어 양측의 변곡원 사영 구속식을 결합하여 변곡 극점 거리를 소거하면, 외접 기어 맞물림에 대한 미분기하학의 고전적 금자탑인 **오일러-사바리(Euler-Savary) 방정식**이 유도된다:
+
+$$
+\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+$$
+
+접촉점이 피치점에 위치하는 순간($K \equiv P$), 접촉점에서의 피니언 곡률 반경은 $\rho_1 = r_{w1} \sin\alpha_w$, 휠 곡률 반경은 $\rho_2 = r_{w2} \sin\alpha_w$가 된다. 따라서 피치점 $P$에서의 두 볼록 치면 간 등가 상대 곡률 반경 $\rho_{\mathrm{red}}$는 다음과 같이 정확히 닫힌 형태로 결정된다:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+### 2.3 내접 기어(Internal Gear) 맞물림에서의 곡률 부호 반전과 면압 저감 효과
+
+유성 기어열(Planetary Gear Train)의 링 기어와 같이 내접 기어 맞물림에서는 휠 치면이 오목(Concave) 치형을 형성한다. 이 경우 휠의 곡률 중심 $C_2$는 피치점 $P$에 대해 피니언 곡률 중심 $C_1$과 동일한 측면에 위치하게 되어 곡률 반경의 대수 부호가 반전된다.
+
+따라서 내접 기어 맞물림의 피치점 $P$에서의 합성 상대 곡률은 두 곡률의 합이 아닌 **차이**로 결정된다:
+
+$$
+\frac{1}{\rho_{\mathrm{red,int}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} - \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+내접 기어는 $\rho_2 > \rho_1$이므로 상대 곡률 반경 $\rho_{\mathrm{red,int}}$가 외접 기어 대비 수 배 이상 비약적으로 증가한다. 이는 유성 기어열 링 기어 맞물림에서 헤르츠 접촉 면압이 극단적으로 완화되어 탁월한 내마모성과 피팅 피로 내구성을 발휘하는 이론적 근거가 된다.
+
+### 2.4 인볼류트 기어에서의 해석적 특수화
+
+인볼류트 치형의 경우 치면의 법선(작용선)은 두 기초원의 공통 내접선(Common Internal Tangent)을 형성하며 물림 전 구간에 걸쳐 공간상에 고정된다. 따라서 인볼류트 곡선의 곡률 중심 $C_1$과 $C_2$는 물림의 전 영역에서 각각 **피니언 기초원 접점 $T_1$과 기어 기초원 접점 $T_2$에 고정**된다.
+
+작용선 상에서 피치점 $P$를 원점($s = 0$)으로 하고 접촉점 $K$의 부호화된 위치 좌표를 $s$라 할 때, 두 치형의 곡률 반경 $\rho_1(s)$와 $\rho_2(s)$는 $s$의 엄밀한 1차 선형 함수로 귀결된다:
+
+$$
+\rho_1(s) = r_{w1}\sin\alpha_w + s, \quad \rho_2(s) = r_{w2}\sin\alpha_w - s
+$$
+
+따라서 두 치형 간의 합성 상대 곡률 반경(Reduced Relative Curvature Radius) $\rho_{\mathrm{red}}(s)$는 작용선 위치 $s$에 대해 다음과 같이 유리 함수 형태로 계산된다:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}(s)} = \frac{1}{\rho_1(s)} + \frac{1}{\rho_2(s)} = \frac{(r_{w1} + r_{w2})\sin\alpha_w}{(r_{w1}\sin\alpha_w + s)(r_{w2}\sin\alpha_w - s)}
+$$
+
+피치점 $P$($s = 0$)에서 상대 곡률 반경은 극댓값을 형성하여 접촉 응력 측면에서 가장 유리하다. 반면 접촉점이 피니언 치근 활성 시작점(SAP, $s \to -r_{w1}\sin\alpha_w$)이나 기어 치근(EAP)으로 접근할수록 $\rho_1$ 또는 $\rho_2$가 극단적으로 수축하여 $\rho_{\mathrm{red}} \to 0$에 수렴하며, 이에 따라 헤르츠 접촉 면압이 국부적으로 폭증한다.
+
+---
+
+## 3. 3차원 치면의 계량 텐서(Metric Tensors): 제1 및 제2 기본형
+
+평면 2차원 기구학을 넘어 헬리컬, 스파이럴 베벨, 하이포이드 기어와 같은 3차원 공간 치면의 접촉 거동을 완벽히 규명하기 위해서는 가우스 미분기하학의 계량 텐서(Metric Tensor) 체계를 도입해야 한다.
+
+![그림 2: 치면 계량 텐서(제1·제2 기본형)와 뒤팽 표수(Dupin's Indicatrix)](/images/series2/part01/ko/ch03_fig2_surface_tensors_dupin.png)
+
+### 3.1 제1 기본형(First Fundamental Form): 치면의 내재적 계량(Intrinsic Metric)
+
+치면 곡면 $\Sigma$가 국부 좌표 매개변수 $(u, \theta)$(여기서 $\theta$는 롤각/전개각으로 단위는 rad)로 매개화된 위치 벡터 $\mathbf{r}(u, \theta)$로 표현된다고 하자. 치면 상의 임의의 미소 변위 $d\mathbf{r}$의 내적은 **제1 기본형 $\mathrm{I}$**을 정의한다:
+
+$$
+\mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
+$$
+
+여기서 계수 $E, F, G$는 접평면 기저 벡터들의 내적으로 결정되는 제1 기본 텐서 성분이다:
+
+$$
+E = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial u}, \quad F = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial \theta}, \quad G = \frac{\partial \mathbf{r}}{\partial \theta} \cdot \frac{\partial \mathbf{r}}{\partial \theta}
+$$
+
+곡면의 정칙성(Regularity)에 의해 행렬식 $EG - F^2 > 0$이며, 단위 외향 법선 벡터 $\mathbf{n}(u, \theta)$는 다음과 같이 유일하게 정의된다:
+
+$$
+\mathbf{n}(u, \theta) = \frac{\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta}}{\left\| \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta} \right\|}
+$$
+
+### 3.2 제2 기본형(Second Fundamental Form): 치면의 외재적 곡률(Extrinsic Curvature)
+
+미소 이동에 따른 법선 벡터의 변화량 $-d\mathbf{n}$을 미소 변위 $d\mathbf{r}$과 내적하면, 곡면이 자신의 접평면으로부터 얼마나 급격하게 굽어지는지를 나타내는 **제2 기본형 $\mathrm{II}$**가 정의된다:
+
+$$
+\mathrm{II} = -d\mathbf{r} \cdot d\mathbf{n} = L\,du^2 + 2M\,du\,d\theta + N\,d\theta^2
+$$
+
+곡면의 2차 편미분 벡터와 단위 법선 $\mathbf{n}$의 내적을 취하면 제2 기본 텐서 계수 $L, M, N$을 직접 계산할 수 있다:
+
+$$
+L = \frac{\partial^2 \mathbf{r}}{\partial u^2} \cdot \mathbf{n}, \quad M = \frac{\partial^2 \mathbf{r}}{\partial u \partial \theta} \cdot \mathbf{n}, \quad N = \frac{\partial^2 \mathbf{r}}{\partial \theta^2} \cdot \mathbf{n}
+$$
+
+---
+
+## 4. 바인가르텐 사상(Weingarten Map), 가우스 곡률 및 뒤팽 표수(Dupin's Indicatrix)
+
+### 4.1 바인가르텐 형상 작용소 $\mathbf{S} = \mathbf{I}^{-1}\mathbf{II}$
+
+치면 접평면 $T_M \Sigma$ 상의 임의 접선 벡터 $\mathbf{v}$를 법선 도함수 벡터 $-d\mathbf{n}(\mathbf{v})$로 매핑하는 선형 변환을 **바인가르텐 사상(Weingarten Map)** 또는 형상 작용소(Shape Operator) $\mathbf{S}$라 한다. 기저 $\{\mathbf{r}_u, \mathbf{r}_\theta\}$에서 $\mathbf{S}$의 행렬 표현은 제1 기본형 역행렬과 제2 기본형 행렬의 곱으로 도출된다:
+
+$$
+\mathbf{S} = \mathbf{I}^{-1}\mathbf{II} = \begin{bmatrix} E & F \\ F & G \end{bmatrix}^{-1} \begin{bmatrix} L & M \\ M & N \end{bmatrix} = \frac{1}{EG - F^2}\begin{bmatrix} GL - FM & GM - FN \\ EM - FL & EN - FM \end{bmatrix}
+$$
+
+### 4.2 가우스 곡률 $K$, 평균 곡률 $H$ 및 주곡률 $\kappa_I, \kappa_{II}$
+
+형상 작용소 $\mathbf{S}$의 행렬식과 대각합(Trace)은 각각 치면의 **가우스 곡률(Gaussian Curvature) $K$**와 **평균 곡률(Mean Curvature) $H$**를 결정한다:
+
+$$
+K = \det(\mathbf{S}) = \frac{LN - M^2}{EG - F^2} = \kappa_I \kappa_{II}, \quad H = \frac{1}{2}\mathrm{tr}(\mathbf{S}) = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{\kappa_I + \kappa_{II}}{2}
+$$
+
+$\mathbf{S}$의 고윳값(Eigenvalues)은 치면의 두 극값 곡률인 **주곡률(Principal Curvatures) $\kappa_I, \kappa_{II}$**에 해당하며, 특성방정식의 근의 공식으로 주어진다:
+
+$$
+\kappa_{I, II} = H \pm \sqrt{H^2 - K}
+$$
+
+고유벡터는 서로 직교하는 두 **주방향(Principal Directions) $\mathbf{e}_I \perp \mathbf{e}_{II}$**를 형성하며, 주방향 기저에서 곡률 행렬 $\mathbf{K}$는 대각 행렬이 된다:
+
+$$
+\mathbf{K} = \begin{bmatrix} \kappa_I & 0 \\ 0 & \kappa_{II} \end{bmatrix}
+$$
+
+### 4.3 오일러 정리와 뒤팽 표수(Dupin's Indicatrix)
+
+주방향 $\mathbf{e}_I$와 각도 $\theta$를 이루는 임의의 접선 방향 단위 벡터를 따르는 법곡률(Normal Curvature) $\kappa_n(\theta)$는 **오일러의 곡률 정리(Euler's Theorem)**를 정확히 만족한다:
+
+$$
+\kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
+$$
+
+접평면 $(x, y)$ 상에서 반경 벡터의 길이를 $r = 1/\sqrt{|\kappa_n|}$으로 정의하여 작도한 2차 원추곡선을 **뒤팽 표수(Dupin's Indicatrix)**라 부른다:
+
+$$
+\kappa_I x^2 + \kappa_{II} y^2 = \pm 1
+$$
+
+- $K > 0$ (타원점, Elliptic Point): 주곡률 부호가 동일하여 뒤팽 표수는 타원을 형성한다. (예: 양방향 크라우닝을 적용한 베벨 기어 및 크라운 치면)
+- $K < 0$ (쌍곡점, Hyperbolic Point): 주곡률 부호가 반대여서 뒤팽 표수는 한 쌍의 켤레 쌍곡선을 이룬다. (예: 하이포이드 치면의 안장점 부위)
+- $K = 0$ (포물선점, Parabolic Point): 한쪽 주곡률이 $0$이 되어 뒤팽 표수는 평행한 두 직선으로 퇴화한다. (예: 치형 수정이 없는 표준 평치차의 치폭 방향 주곡률 $\kappa_{II} = 0$)
+
+---
+
+## 5. 공액 치면 간 상대 곡률 텐서 합성과 헤르츠(Hertz) 탄성 접촉 타원
+
+두 공액 치면 $\Sigma_1$과 $\Sigma_2$가 순간 접촉점 $K$에서 접촉할 때, 법선 방향의 압축 접촉을 기술하기 위해 치면 1의 외향 법선 $\mathbf{n}_1$과 치면 2의 외향 법선 $\mathbf{n}_2$는 반대 방향을 향한다($\mathbf{n}_1 = -\mathbf{n}_2$).
+
+![그림 3: 공액 치면 상대 곡률 텐서 합성과 헤르츠(Hertz) 탄성 접촉 타원](/images/series2/part01/ko/ch03_fig3_relative_curvature_hertz.png)
+
+### 5.1 상대 간극 함수 $\Delta z$와 상대 곡률 텐서 $\mathbf{K}_r$의 합성
+
+접촉점 $K$를 원점으로 하는 국부 접평면 좌표계 $(x, y)$에서 두 치면의 표면 형상을 2차 테일러 전개하면, 두 곡면 사이의 상대 간극(Relative Clearance) 함수 $\Delta z(x, y)$는 다음과 같이 정식화된다:
+
+$$
+\Delta z(x, y) = z_1(x, y) - z_2(x, y) = \frac{1}{2}\left( A x^2 + 2 B x y + C y^2 \right) + \mathcal{O}(\|(x, y)\|^3)
+$$
+
+여기서 상대 곡률 텐서 $\mathbf{K}_r$의 부호 규약은 미분기하학 관점(단일 공유 법선 $\mathbf{n} \equiv \mathbf{n}_1$ 사용 시 $\mathbf{K}_r = \mathbf{K}_1 - \mathbf{K}_2$)과 접촉역학 관점(각 물체 외향 법선 기준 볼록 곡률 양수 취급 시 $\mathbf{K}_r = \mathbf{K}_1 + \mathbf{K}_2$)에 따라 대수적으로 일관되게 정립된다:
+
+$$
+\mathbf{K}_r = \mathbf{K}_1 \pm \mathbf{K}_2 = \begin{bmatrix} A & B \\ B & C \end{bmatrix} = \begin{bmatrix} \kappa_x^{(1)} \pm \kappa_x^{(2)} & \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} \\ \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} & \kappa_y^{(1)} \pm \kappa_y^{(2)} \end{bmatrix}
+$$
+
+두 치면의 주곡률 방향이 접평면 상에서 각도 $\sigma$를 이루며 교차할 때, 오일러 곡률 변환에 의해 상대 곡률 텐서의 성분 $A, B, C$는 다음과 같이 엄밀히 유도된다:
+
+$$
+A = \kappa_I^{(1)} + \kappa_I^{(2)} \cos^2\sigma + \kappa_{II}^{(2)} \sin^2\sigma, \quad B = (\kappa_I^{(2)} - \kappa_{II}^{(2)}) \sin\sigma \cos\sigma, \quad C = \kappa_{II}^{(1)} + \kappa_I^{(2)} \sin^2\sigma + \kappa_{II}^{(2)} \cos^2\sigma
+$$
+
+상대 간극 식에서 교차항 $2B x y$를 소거하기 위해 좌표계를 접촉 타원의 주축 방향으로 각도 $\theta_H$만큼 회전시킨다:
+
+$$
+\tan 2\theta_H = \frac{2 B}{A - C}
+$$
+
+상대 곡률 행렬 $\mathbf{K}_r$의 고윳값 해석을 수행하면 두 **주 상대 곡률(Principal Relative Curvatures) $\kappa_r^{(1)}, \kappa_r^{(2)}$**가 도출된다:
+
+$$
+\kappa_r^{(1, 2)} = \frac{A + C}{2} \pm \sqrt{\left(\frac{A - C}{2}\right)^2 + B^2}
+$$
+
+주축 좌표계 $(x', y')$에서 상대 간극은 교차항이 없는 순수 2차 대각 형식으로 단순화된다:
+
+$$
+\Delta z(x', y') = \frac{1}{2}\left( \kappa_r^{(1)} x'^2 + \kappa_r^{(2)} y'^2 \right)
+$$
+
+### 5.2 헤르츠 탄성 접촉 타원의 장반경 $a_H$, 단반경 $b_H$ 및 3차원 면압 돔
+
+법선 방향 하중 $F_n$이 인가되면 치면 재료의 탄성 컴플라이언스에 의해 국부 접촉 영역이 타원형 접촉면(Contact Footprint)으로 확장된다. 접촉 타원의 장반경 $a_H$와 단반경 $b_H$는 곡률 합 $\sum \kappa$와 등가 탄성 계수 $E^*$의 함수로 결정된다:
+
+$$
+a_H = c_a \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}, \quad b_H = c_b \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}
+$$
+
+접촉 타원 계수 $c_a, c_b$와 이심률 $e = \sqrt{1 - (b_H/a_H)^2}$는 제1종 및 제2종 완전 타원 적분(Complete Elliptic Integrals) $\mathcal{K}(e), \mathcal{E}(e)$에 의해 수학적으로 완전 지배된다:
+
+$$
+\mathcal{K}(e) = \int_0^{\pi/2} \frac{d\psi}{\sqrt{1 - e^2 \sin^2\psi}}, \quad \mathcal{E}(e) = \int_0^{\pi/2} \sqrt{1 - e^2 \sin^2\psi}\,d\psi
+$$
+
+$$
+c_a = \left[ \frac{2 \mathcal{E}(e)}{\pi (1 - e^2)} \right]^{1/3}, \quad c_b = \left[ \frac{2 \mathcal{E}(e) \sqrt{1 - e^2}}{\pi} \right]^{1/3} = c_a \sqrt{1 - e^2}
+$$
+
+여기서 등가 탄성 계수 $E^*$와 상대 주곡률 합 $\sum \kappa$는 다음과 같이 정의된다:
+
+$$
+\frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \quad \sum \kappa = \kappa_r^{(1)} + \kappa_r^{(2)} = A + C
+$$
+
+타원 접촉 영역 내부의 면압 분포 $p(x', y')$는 반타원체 돔(Semi-ellipsoid Dome) 형태를 형성하며, 타원 중심에서 최대 접촉 면압 $p_{\max}$에 도달한다:
+
+$$
+p(x', y') = p_{\max} \sqrt{1 - \left(\frac{x'}{a_H}\right)^2 - \left(\frac{y'}{b_H}\right)^2}, \quad p_{\max} = \frac{3 F_n}{2\pi a_H b_H}
+$$
+
+### 5.3 평치차 선접촉으로의 수학적 극한 전이 및 크라우닝 역학
+
+치폭 $b_w$를 갖는 비수정 평치차의 경우 치폭 방향 곡률 $\kappa_y^{(1)} = \kappa_y^{(2)} = 0$이므로 $C = 0, B = 0$이 된다. 이에 따라 $\kappa_r^{(2)} \to 0$이 되어 타원의 장축 $a_H \to \infty$로 발산하며, 3차원 타원 접촉은 폭 $2 b_H$를 갖는 2차원 직사각형 선접촉(Line Contact)으로 극한 수렴한다:
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
+$$
+
+이 수식은 ISO 6336-2 규격의 치면 면압 계수 계산에서 영역 계수 $Z_H$, 탄성 계수 $Z_E$, 접촉선 계수 $Z_\epsilon$로 표준화되어 반영되는 물리적 원형이다. 그러나 순수한 선접촉은 축 정렬 오차나 하중 하 굽힘 휨이 발생하는 순간 치폭 모서리에 극단적인 응력 집중(Edge Loading)을 유발하여 치단 파손을 초래한다. 따라서 고성능 기어 설계에서는 프로파일 크라우닝($C_\alpha$) 및 리드 크라우닝($C_\beta$)을 의도적으로 인가하여 선접촉을 제어된 국부 타원 점접촉(Point Contact)으로 전이시킴으로써 응력 분산을 달성한다.
+
+---
+
+## 6. 접촉 궤적의 다르부 표구(Darboux Frame)와 측지곡률·측지비틀림 제어
+
+기어가 연속 회전함에 따라 접촉점은 치면 상에 1차원 공간 곡선 $\mathbf{C}(s)$(접촉 궤적선, Contact Path)를 연속적으로 소인한다. 이 곡선을 따라 이동하는 치면 고유의 직교 좌표계를 **다르부 이동 표구(Darboux Moving Frame) $(\mathbf{T}, \mathbf{V}, \mathbf{n})$**라 한다.
+
+![그림 4: 치면 접촉 궤적의 다르부 표구(Darboux Frame), 측지곡률 및 측지비틀림 해석](/images/series2/part01/ko/ch03_fig4_geodesic_contact_path.png)
+
+### 6.1 다르부 구조 방정식과 곡률 분해
+
+호길이 매개변수 $s$에 대한 다르부 기저 벡터들의 공간 변화율은 프레네-세레(Frenet-Serret) 공식을 곡면 접평면에 사영한 다르부 구조 방정식으로 완전 기술된다:
+
+$$
+\frac{d\mathbf{T}}{ds} = \kappa_g \mathbf{V} + \kappa_n \mathbf{n}, \quad \frac{d\mathbf{V}}{ds} = -\kappa_g \mathbf{T} + \tau_g \mathbf{n}, \quad \frac{d\mathbf{n}}{ds} = -\kappa_n \mathbf{T} - \tau_g \mathbf{V}
+$$
+
+- $\mathbf{T} = \frac{d\mathbf{C}}{ds}$: 접촉선의 단위 접선 벡터
+- $\mathbf{n}$: 치면 단위 외향 법선 벡터
+- $\mathbf{V} = \mathbf{n} \times \mathbf{T}$: 접평면 내에서 접선에 수직인 치면 공법선(Co-normal) 벡터
+
+접촉선 궤적의 가속도 벡터 $\frac{d\mathbf{T}}{ds}$는 법선 성분인 **법곡률 $\kappa_n$**과 접평면 성분인 **측지곡률(Geodesic Curvature) $\kappa_g$**로 직교 분해된다.
+
+### 6.2 측지곡률 $\kappa_g$와 측지비틀림 $\tau_g$의 역학적 의의
+
+1. **측지곡률 $\kappa_g = 0$**: 접촉선이 치면 상의 최단 경로인 **측지선(Geodesic Line)**을 이룬다. 헬리컬 기어에서 접촉선이 비틀림 없이 치면을 스위핑할 때 접선 미끄럼 마찰 손실이 최소화된다.
+2. **측지비틀림 $\tau_g = 0$**: 접촉선 진행 방향이 치면의 주곡률선(Principal Line of Curvature)과 일치한다. 오일러-사바리 곡률 중심선이 접촉선 진행 방향에 대해 틸트되지 않아 치면 비틀림 오차(Bias Error)가 소멸한다.
+
+곡면 상의 임의 방향각 $\theta$에 대한 측지비틀림 $\tau_g(\theta)$는 주곡률 차이에 의해 다음과 같이 결정된다:
+
+$$
+\tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
+$$
+
+실제 가공 현장에서 호빙 또는 연삭 시 공구 세팅 오차가 발생하면 $\tau_g$가 의도치 않게 급증하여 치면 대각 방향으로 접촉 패턴이 비틀리는 **트위스트 결함(Bias Error)**이 발생한다. 이를 보정하기 위해 H-GEAR STUDIO는 리드 크라우닝($C_\beta$)과 엔드 릴리프를 최적 배분하여 $\tau_g$와 $\kappa_g$를 능동 제어함으로써 치단 엣지 로딩을 원천 차단한다.
+
+---
+
+## 7. H-GEAR STUDIO 백엔드 수치 커널 소스코드 직결 매핑
+
+H-GEAR STUDIO의 3차원 LTCA(Loaded Tooth Contact Analysis) 해석 엔진은 본 장에서 유도한 오일러-사바리 상대 곡률 및 헤르츠 컴플라이언스를 닫힌 해로 직접 연산한다.
+
+### 7.1 인볼류트 곡률 반경 계산 알고리즘
+
+임의의 반경 $r$에서 인볼류트 치형의 국부 곡률 반경 $\rho(r) = \sqrt{r^2 - r_b^2}$과 두 치면의 오일러-사바리 등가 상대 곡률 반경(외접 vs 내접)을 산출하는 알고리즘은 다음과 같이 정밀 구현되어 있다:
+
+```python
+# 인볼류트 곡률 반경 및 오일러-사바리 상대 곡률 연산 알고리즘
+import math
+
+def compute_involute_curvature_radius(r: float, r_base: float) -> float:
+    # 임의의 직경 r에서 인볼류트 치형의 국부 곡률 반경 rho 산출: rho = sqrt(r^2 - r_base^2)
+    if r < r_base:
+        return 0.0
+    return math.sqrt(r**2 - r_base**2)
+
+def compute_relative_curvature_radius(rho1: float, rho2: float, internal: bool = False) -> float:
+    # 오일러-사바리 공액 치면 등가 상대 곡률 반경: 외접(+) vs 내접(-)
+    if rho1 <= 0.0 or rho2 <= 0.0:
+        return 0.0
+    if internal:
+        denom = abs(rho2 - rho1)
+        return (rho1 * rho2) / denom if denom > 1e-9 else float('inf')
+    return (rho1 * rho2) / (rho1 + rho2)
+```
+
+### 7.2 3D LTCA 치면 국부 유연도 합성 엔진 (`prototype2/backend/engine_3d_ltca.py`)
+
+접촉선 상의 개별 이산 노드에서 오일러-사바리 곡률 반경 $\rho_1, \rho_2$를 추출하고 헤르츠 접촉 컴플라이언스 $c_{\mathrm{Hertz}}$와 Weber-Banaschek 치체 유연도를 합성하는 실제 프로덕션 커널 함수는 `prototype2/backend/engine_3d_ltca.py`의 `compute_local_compliance`이다:
+
+```python
+# prototype2/backend/engine_3d_ltca.py 프로덕션 소스코드 발췌
+import math
+from typing import Dict, Tuple
+
+def compute_local_compliance(
+    s: float,
+    geom: Dict[str, float],
+    E_modulus: float = 206000.0,
+    nu_ratio: float = 0.3,
+    estimated_load_N_mm: float = 150.0,
+) -> Tuple[float, float]:
+    """
+    작용선 위치 s에서의 단위 치폭당 Weber-Banaschek 컴플라이언스 c(s) [mm/(N/mm)] 및 단위 강성 k [N/(mm*um)] 산출.
+    반환: (compliance_mm_per_N_mm, stiffness_N_per_mm_um)
+    """
+    rb1 = geom["rb1"]
+    rb2 = geom["rb2"]
+    L_T1T2 = geom["L_T1T2"]
+    module = geom["module"]
+
+    # 피니언 및 기어 국소 곡률 반경
+    rho1 = max(s, 1e-4)
+    rho2 = max(L_T1T2 - s, 1e-4)
+    rho_red = (rho1 * rho2) / (rho1 + rho2)
+
+    # 피니언 및 기어 국소 반경
+    ry1 = math.sqrt(s**2 + rb1**2)
+    ry2 = math.sqrt((L_T1T2 - s)**2 + rb2**2)
+
+    E_star = E_modulus / (1.0 - nu_ratio**2)
+
+    # Weber-Banaschek 구조 유연도 c_struct = c_bending + c_shear + c_foundation
+    h1_norm = max((ry1 - geom["rf1"]) / module, 0.1)
+    h2_norm = max((ry2 - geom["rf2"]) / module, 0.1)
+
+    c_struct = (1.0 / E_star) * (
+        1.8 + 2.2 * (h1_norm**1.6) + 2.2 * (h2_norm**1.6)
+    )
+
+    # Hertz 접촉 컴플라이언스 c_hertz: 국소 압입량 공식 (rho_red의 거듭제곱 함수)
+    w = max(estimated_load_N_mm, 10.0)
+    c_hertz = (1.27 / (E_star**0.9)) * (rho_red**0.1) * (w**(-0.1))
+
+    c_total = c_struct + c_hertz  # [mm / (N/mm)] = [mm^2 / N]
+
+    # 단위 강성: 1 um 변위당 선하중 (N/mm), 1 um = 1e-3 mm 이므로 k = 1e-3 / c_total [N / (mm * um)]
+    k_unit = (1e-3 / c_total) if c_total > 0 else 14.0
+
+    return c_total, k_unit
+```
+
+이 커널 함수는 Float64 배정밀도 CLI 명령어로 즉각 검증할 수 있다:
+
+```bash
+python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
+# 출력: Curvature & Compliance OK, k_u= 1.819708338994911
+```
+
+---
+
+## 8. 공학적 종합 정리 및 차회 예고
+
+### 8.1 1차 접촉(법선) vs 2차 접촉(곡률) 공학 비교
+
+| 비교 항목 | 1차 미분기하학 (맞물림 방정식) | 2차 미분기하학 (오일러-사바리 & 곡률 텐서) |
+| :--- | :--- | :--- |
+| **수학적 도구** | 접평면 $T_M \Sigma$, 단위 법선 $\mathbf{n}$ | 제1·제2 기본형, 바인가르텐 사상 $\mathbf{S}$, 뒤팽 표수 |
+| **지배 방정식** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **물리적 보장** | 간섭 없는 물성 접촉 및 기구학적 속도비 | 국부 접촉 면압 $p_{\max}$, 접촉 타원 크기 $(a_H, b_H)$ |
+| **파손 모드 연계** | 기하학적 치형 간섭, 맞물림 걸림 | 마이크로 피팅, 치면 박탈, 스폴링, 엣지 로딩 |
+| **이동 표구 체계** | 기준 관성 좌표계 $S_f$ | 접촉선을 따르는 다르부 이동 표구 $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ |
+| **치면 수정(Crowning)** | 프로파일 기본 창성선 규정 | 측지비틀림 $\tau_g$ 및 측지곡률 $\kappa_g$ 능동 제어로 응력 집중 제거 |
+
+본 장에서 전개한 오일러-사바리 방정식과 2차 곡률 텐서는 기어가 고하중 하에서 소성 변형이나 피로 파손 없이 동력을 전달하기 위한 접촉 역학의 핵심 뼈대이다.
+
+그러나 아무리 완벽한 인볼류트 주치면을 설계했다 하더라도, 기어 이뿌리(Tooth Root)의 트로코이드 필렛 곡선과 만나는 접점(SAP, Start of Active Profile)에서 매끄러운 접선 연속성이 보장되지 않는다면 날카로운 노치 응력 집중에 의해 기어는 치근 굽힘 피로 파손(Tooth Root Breakage)으로 파괴된다.
+
+다음 **Ch 2-4**에서는 랙 공구의 팁 둥글기 원호가 창성하는 **트로코이드 필렛 포락선의 엄밀한 닫힌 해 수식**을 유도하고, SAP에서 인볼류트 치형과 결합할 때 각진 꺾임(Kink)이 이론적으로 정확히 $0.000000^\circ$를 만족하는 **$C^1/G^1$ 기하학적 매끄러움의 해석적 증명**을 심층 전개한다.

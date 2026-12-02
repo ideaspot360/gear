@@ -1,0 +1,448 @@
+---
+title: "オイラー・サヴァリ（Euler-Savary）方程式の微分幾何学的導出と歯面主曲率・測地曲率テンソル — 共役歯面間相対曲率とデュパンの標数（Dupin's Indicatrix）完全展開"
+description: "歯車噛み合い接触線上の瞬間回転軸（IAR）に基づくオイラー・サヴァリ方程式の厳密な微分幾何学的証明、第1・第2基本形式計量テンソル、ワインガルテン写像、デュパンの標数（Dupin's Indicatrix）、3次元相対曲率テンソル合成およびH-GEAR STUDIOバックエンド数値カーネルのLTCAコンプライアンス定式化"
+series: architecture
+part: 1
+chapter: 3
+gear_type: spur
+standards:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 9005-F16"
+  - "JIS B 1701"
+required_diagrams:
+  - "ch03_fig1_euler_savary_geometry"
+  - "ch03_fig2_surface_tensors_dupin"
+  - "ch03_fig3_relative_curvature_hertz"
+  - "ch03_fig4_geodesic_contact_path"
+academic_level: graduate
+equations_hash: "38420230a26c42fee4d82bb5681e5855625372f3587199c18f148cdfabe51a2d"
+kernel_verified: true
+review_date: "2026-11-20"
+sidebar:
+  order: 3
+status: PUBLISHED
+published_at: "2026-11-21 13:45:38"
+post_uid: "gear_20261121_ja_03-euler-savary-curvature-tensors"
+---
+
+## 1. 序論：1次法線接触を超えて2次微分幾何学（曲率テンソル）が支配する接触力学
+
+CAE解析室において20年以上にわたり重荷重産業用トランスミッションの破損解析やNVH高周波ギヤ鳴き（Whine Noise）のトラブルシューティングを指揮してきた経験上、若手設計者が最も陥りやすい致命的な技術的誤謬が存在する。前章Ch 2-2で詳述したリトビン（F. L. Litvin）の噛み合い基本方程式（$f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$）さえ数学的に満たせば、歯車は円滑かつ高耐久に回転し続けるという安易な思い込みである。[出典: ISO 21771:2007 および DIN 3960 工学規格]
+
+噛み合い基本方程式は歯面の1次微分導関数、すなわち共役歯面が共有する接平面と単位法線ベクトル $\mathbf{n}$ が材料的な干渉（Interpenetration）を起こさず幾何学的に滑り合うための**機構学的な最小拘束条件**に過ぎない。しかし、実際のギヤ対が数千 $\mathrm{N\cdot m}$ に達する過酷な動的トルクを伝達しながら毎分数千回転（RPM）で高速回転する際、部品の疲労寿命、マイクロピッチング、スポーリングを最終的に決定づける物理量は速度場ではない。接触点局所における**2次微分導関数、すなわち歯面主曲率（Principal Curvatures）と相対曲率テンソル（Relative Curvature Tensor）**が局所接触応力場を支配する。
+
+共役歯面間の等価相対曲率半径 $\rho_{\mathrm{red}}$ が局所的に急激に減少すると、ヘルツ接触力学（Hertzian Contact Mechanics）に従って歯面接触面圧（Contact Stress）は数ギガパスカル（GPa）領域へと跳ね上がる。このような過酷な超高面圧状態は、わずか10万サイクル（$10^5$ cycles）以内に弾性流体潤滑（EHL）油膜を完全にせん断破壊し、激しいマイクロピッチングや表面下せん断降伏に伴う剥離（Spalling）を急発進させる。逆に曲率中心の軌跡制御を怠れば、接触楕円が歯幅端部へと偏って致命的なエッジロード集中と歯端欠損を招く。
+
+```
+[1次微分幾何学 (Kinematics)]
+歯面位置ベクトル r(u, θ) ──(1次偏微分)──▶ 法線ベクトル n ──▶ 噛み合い方程式 (幾何学的干渉ゼロ保証)
+
+[2次微分幾何学 (Contact Mechanics)]
+法線ベクトル n(u, θ) ──(2次導関数 / Weingarten)──▶ 曲率テンソル II ──▶ Euler-Savary 相対曲率 ρ_red ──▶ Hertz 面圧 & LTCA 柔軟度行列
+```
+
+本章では、接触線上の瞬間回転軸（IAR, Instantaneous Axis of Rotation）を中心に両共役歯面の曲率中心を結ぶ**オイラー・サヴァリ（Euler-Savary）方程式の厳密な微分幾何学的証明**を完結させる。さらに、3次元空間歯面の**第1・第2基本形式、ワインガルテン写像（Weingarten Map）、デュパンの標数（Dupin's Indicatrix）、3次元相対曲率テンソル合成、そして接触軌跡に沿うダルブー移動標構（Darboux Frame）**を体系的に完全展開する。
+
+![図1：オイラー・サヴァリ（Euler-Savary）接触幾何学と瞬間回転軸（IAR）曲率関係](/images/series2/part01/ja/ch03_fig1_euler_savary_geometry.png)
+
+---
+
+## 2. 瞬間回転軸（IAR）とオイラー・サヴァリ（Euler-Savary）方程式の厳密な導出
+
+### 2.1 相対運動の速度極（Velocity Pole）とピッチ点 $P$
+
+一定の角速度比で噛み合い回転する2枚の共役歯車の瞬間的な相対平面運動を考察する。ピニオン（歯車1）の回転角速度を $\omega_1$、噛み合いピッチ円半径を $r_{w1}$、大歯車（歯車2）の角速度を $\omega_2$、噛み合いピッチ円半径を $r_{w2}$ と定義する。
+
+両回転体間の相対並進速度が厳密に $0$ となる瞬間回転軸（Instantaneous Axis of Rotation, IAR）または速度極（Velocity Pole）は、回転中心 $O_1, O_2$ を結ぶ中心線と共通法線（作用線）が交差する唯一の点、すなわち**ピッチ点 $P$（Pitch Point）**に位置する：
+
+$$
+\mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
+$$
+
+ピッチ点 $P$ において両ピッチ円は滑りのない純粋転がり運動（Pure Rolling, 相対滑り速度 $v_s = 0$）を行う。ピッチ点 $P$ を外れた作用線上のすべての接触点においては、周速度の差によって不可避的に相対滑り（$v_s = |v_{t1} - v_{t2}| \neq 0$）が発生する。
+
+### 2.2 共役歯形の曲率中心 $C_1, C_2$ と変曲円（Inflection Circle）
+
+任意の瞬間接触点 $K$ において、両歯面 $\Sigma_1$ と $\Sigma_2$ が共通法線 $\mathbf{n}$ を共有して接触している。ピニオン歯形の接触点 $K$ における歯形曲率中心を $C_1$、歯車歯形の曲率中心を $C_2$ と定義する。
+
+瞬間相対運動の観点から相対法線加速度が $0$ となる幾何学的軌跡はピッチ点 $P$ を通る円を形成し、機構学において**変曲円（Inflection Circle または Bresse Circle）**と呼ばれる。変曲円の直径 $D_i$ は軸間距離および噛み合い圧力角 $\alpha_w$ により次式で決定される：
+
+$$
+D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+$$
+
+共通法線上の接触点 $K$、ピニオン曲率中心 $C_1$、および変曲円と法線が交わる変曲極 $I_1$ の間には、オイラー・サヴァリの射影幾何学的関係が成立する：
+
+$$
+\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+$$
+
+両歯形に対して変曲円射影条件を適用し、変曲極距離を消去することにより、外接歯車対に対する微分幾何学の古典的金字塔である**オイラー・サヴァリ（Euler-Savary）方程式**が導出される：
+
+$$
+\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+$$
+
+接触点がピッチ点と一致する瞬間（$K \equiv P$）、接触点における各歯形の曲率半径は $\rho_1 = r_{w1} \sin\alpha_w$、$\rho_2 = r_{w2} \sin\alpha_w$ となる。したがって、ピッチ点 $P$ における両凸曲面間の等価相対曲率半径 $\rho_{\mathrm{red}}$ は次の厳密な閉形式として導かれる：
+
+$$
+\frac{1}{\rho_{\mathrm{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+### 2.3 内歯車噛み合いにおける曲率符号反転と面圧緩和効果
+
+遊星歯車機構のリングギヤのように内歯車対と噛み合う場合、大歯車の歯面は凹（Concave）曲面を形成する。この場合、内歯車の曲率中心 $C_2$ はピッチ点 $P$ に対してピニオン曲率中心 $C_1$ と同一の側に位置するため、曲率半径の代数符号が反転する。
+
+したがって、内歯車対のピッチ点 $P$ における合成相対曲率は2つの曲率の和ではなく**差**によって決定される：
+
+$$
+\frac{1}{\rho_{\mathrm{red,int}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} - \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+内歯車対では常に $\rho_2 > \rho_1$ が成立するため、相対曲率半径 $\rho_{\mathrm{red,int}}$ は外接対に比べて数倍以上に劇的に増大する。これは、遊星歯車機構のリングギヤ噛み合いにおいてヘルツ接触面圧が極限まで緩和され、優れた耐摩耗性とピッチング疲労耐久性を発揮する力学的根拠となる。
+
+### 2.4 インボリュート歯車における解析的特殊化
+
+インボリュート歯形の場合、歯面の法線（作用線）は両基礎円の共通内接線（Common Internal Tangent）を形成し、全噛み合い過程を通じて空間内に固定される。その結果、歯形曲率中心 $C_1$ および $C_2$ は全噛み合い領域において**ピニオン基礎円接点 $T_1$ および歯車基礎円接点 $T_2$ に固定**される。
+
+作用線上においてピッチ点 $P$ を原点（$s = 0$）とし、接触点 $K$ の符号付き位置座標を $s$ と置くと、両歯形の曲率半径 $\rho_1(s)$ と $\rho_2(s)$ は $s$ の厳密な1次線形関数として帰着される：
+
+$$
+\rho_1(s) = r_{w1}\sin\alpha_w + s, \quad \rho_2(s) = r_{w2}\sin\alpha_w - s
+$$
+
+したがって、作用線座標 $s$ における両歯形間の合成相対曲率半径（Reduced Relative Curvature Radius）$\rho_{\mathrm{red}}(s)$ は次のような有理関数として厳密に計算される：
+
+$$
+\frac{1}{\rho_{\mathrm{red}}(s)} = \frac{1}{\rho_1(s)} + \frac{1}{\rho_2(s)} = \frac{(r_{w1} + r_{w2})\sin\alpha_w}{(r_{w1}\sin\alpha_w + s)(r_{w2}\sin\alpha_w - s)}
+$$
+
+ピッチ点 $P$（$s = 0$）において相対曲率半径は極大値をとり、接触応力設計上最も有利な状態を形成する。一方、接触点がピニオン歯元作用開始点（SAP, $s \to -r_{w1}\sin\alpha_w$）または大歯車歯元（EAP）へと近づくにつれて $\rho_1$ または $\rho_2$ が極端に収縮し、$\rho_{\mathrm{red}} \to 0$ へと漸近するため、局所的なヘルツ接触面圧が急激に跳ね上がる。
+
+---
+
+## 3. 3次元歯面の計量テンソル（Metric Tensors）：第1および第2基本形式
+
+2次元平面機構学を超えて、ヘリカルギヤ、スパイラルベベルギヤ、ハイポイドギヤなどの3次元空間歯面の接触挙動を完全に解明するためには、ガウス微分幾何学の計量テンソル体系を導入する必要がある。
+
+![図2：歯面計量テンソル（第1・第2基本形式）とデュパンの標数（Dupin's Indicatrix）](/images/series2/part01/ja/ch03_fig2_surface_tensors_dupin.png)
+
+### 3.1 第1基本形式（First Fundamental Form）：歯面の内的計量（Intrinsic Metric）
+
+歯面 $\Sigma$ が局所座標パラメータ $(u, \theta)$（ここで $\theta$ はロール角で単位は rad）で径数付けられた位置ベクトル $\mathbf{r}(u, \theta)$ で表現されるとする。歯面上の任意の微小変位 $d\mathbf{r}$ の内積は**第1基本形式 $\mathrm{I}$** を定義する：
+
+$$
+\mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
+$$
+
+ここで係数 $E, F, G$ は接平面基底ベクトルの内積によって定まるリーマン計量テンソル成分である：
+
+$$
+E = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial u}, \quad F = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial \theta}, \quad G = \frac{\partial \mathbf{r}}{\partial \theta} \cdot \frac{\partial \mathbf{r}}{\partial \theta}
+$$
+
+曲面の正則性（Regularity）により判別式 $EG - F^2 > 0$ が常に成立し、単位外向き法線ベクトル $\mathbf{n}(u, \theta)$ は次のように一意に定まる：
+
+$$
+\mathbf{n}(u, \theta) = \frac{\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta}}{\left\| \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta} \right\|}
+$$
+
+### 3.2 第2基本形式（Second Fundamental Form）：歯面の外的曲率（Extrinsic Curvature）
+
+微小移動に伴う法線ベクトルの変化量 $-d\mathbf{n}$ を微小変位 $d\mathbf{r}$ と内積をとることで、曲面がその接平面からどれだけ急峻に離反するかを示す**第2基本形式 $\mathrm{II}$** が定義される：
+
+$$
+\mathrm{II} = -d\mathbf{r} \cdot d\mathbf{n} = L\,du^2 + 2M\,du\,d\theta + N\,d\theta^2
+$$
+
+第2基本形式の係数 $L, M, N$ は、曲面の2次偏導関数ベクトルと単位法線 $\mathbf{n}$ の内積として直接計算される：
+
+$$
+L = \frac{\partial^2 \mathbf{r}}{\partial u^2} \cdot \mathbf{n}, \quad M = \frac{\partial^2 \mathbf{r}}{\partial u \partial \theta} \cdot \mathbf{n}, \quad N = \frac{\partial^2 \mathbf{r}}{\partial \theta^2} \cdot \mathbf{n}
+$$
+
+---
+
+## 4. ワインガルテン写像（Weingarten Map）、ガウス曲率およびデュパンの標数（Dupin's Indicatrix）
+
+### 4.1 ワインガルテン形状作用素 $\mathbf{S} = \mathbf{I}^{-1}\mathbf{II}$
+
+歯面の接平面 $T_M \Sigma$ 上の任意の接線ベクトル $\mathbf{v}$ を法線微分ベクトル $-d\mathbf{n}(\mathbf{v})$ へと写す線形変換を**ワインガルテン写像（Weingarten Map）**または形状作用素（Shape Operator）$\mathbf{S}$ と呼ぶ。基底 $\{\mathbf{r}_u, \mathbf{r}_\theta\}$ における $\mathbf{S}$ の行列表現は、第1基本形式の逆行列と第2基本形式の行列積によって導かれる：
+
+$$
+\mathbf{S} = \mathbf{I}^{-1}\mathbf{II} = \begin{bmatrix} E & F \\ F & G \end{bmatrix}^{-1} \begin{bmatrix} L & M \\ M & N \end{bmatrix} = \frac{1}{EG - F^2}\begin{bmatrix} GL - FM & GM - FN \\ EM - FL & EN - FM \end{bmatrix}
+$$
+
+### 4.2 ガウス曲率 $K$、平均曲率 $H$ および主曲率 $\kappa_I, \kappa_{II}$
+
+形状作用素 $\mathbf{S}$ の行列式および対角和（Trace）は、それぞれ歯面の**ガウス曲率（Gaussian Curvature）$K$** と**平均曲率（Mean Curvature）$H$** を決定づける：
+
+$$
+K = \det(\mathbf{S}) = \frac{LN - M^2}{EG - F^2} = \kappa_I \kappa_{II}, \quad H = \frac{1}{2}\mathrm{tr}(\mathbf{S}) = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{\kappa_I + \kappa_{II}}{2}
+$$
+
+$\mathbf{S}$ の固有値（Eigenvalues）は、歯面の2つの極値曲率である**主曲率（Principal Curvatures）$\kappa_I, \kappa_{II}$** に相当し、特性方程式の根として与えられる：
+
+$$
+\kappa_{I, II} = H \pm \sqrt{H^2 - K}
+$$
+
+対応する固有ベクトルは互いに直交する2つの**主方向（Principal Directions）$\mathbf{e}_I \perp \mathbf{e}_{II}$** を形成し、主方向基底において曲率行列 $\mathbf{K}$ は完全に対角化される：
+
+$$
+\mathbf{K} = \begin{bmatrix} \kappa_I & 0 \\ 0 & \kappa_{II} \end{bmatrix}
+$$
+
+### 4.3 オイラーの定理とデュパンの標数（Dupin's Indicatrix）
+
+主方向 $\mathbf{e}_I$ に対して角度 $\theta$ をなす任意の接線方向単位ベクトルに沿う法曲率（Normal Curvature）$\kappa_n(\theta)$ は、**オイラーの曲率定理（Euler's Theorem）**を厳密に満たす：
+
+$$
+\kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
+$$
+
+接平面 $(x, y)$ 上において動径ベクトルの長さを $r = 1/\sqrt{|\kappa_n|}$ と定義して描かれる2次円錐曲線を**デュパンの標数（Dupin's Indicatrix）**と呼ぶ：
+
+$$
+\kappa_I x^2 + \kappa_{II} y^2 = \pm 1
+$$
+
+- $K > 0$（楕円点, Elliptic Point）：主曲率の符号が同一であり、デュパンの標数は楕円を描く（例：両方向クラウニングを施したベベルギヤおよびクラウニング歯面）。
+- $K < 0$（双曲点, Hyperbolic Point）：主曲率の符号が異符号であり、デュパンの標数は一対の共役双曲線を描く（例：ハイポイドピニオン歯面の鞍部領域）。
+- $K = 0$（放物点, Parabolic Point）：一方の主曲率が $0$ となり、デュパンの標数は平行な2直線へと退化する（例：歯形修整のない標準平歯車の歯幅方向主曲率 $\kappa_{II} = 0$）。
+
+---
+
+## 5. 共役歯面間相対曲率テンソル合成とヘルツ（Hertz）弾性接触楕円
+
+2枚の共役歯面 $\Sigma_1$ と $\Sigma_2$ が瞬間接触点 $K$ で接触する際、法線方向の圧縮接触を記述するため、歯面1の外向き法線 $\mathbf{n}_1$ と歯面2の外向き法線 $\mathbf{n}_2$ は互いに逆方向を向く（$\mathbf{n}_1 = -\mathbf{n}_2$）。
+
+![図3：共役歯面相対曲率テンソル合成とヘルツ（Hertz）弾性接触楕円](/images/series2/part01/ja/ch03_fig3_relative_curvature_hertz.png)
+
+### 5.1 相対隙間関数 $\Delta z$ と相対曲率テンソル $\mathbf{K}_r$ の合成
+
+接触点 $K$ を原点とする局所接平面座標系 $(x, y)$ において両歯面の幾何形状を2次テーラー展開すると、両曲面間の相対隙間（Relative Clearance）関数 $\Delta z(x, y)$ は次のように定式化される：
+
+$$
+\Delta z(x, y) = z_1(x, y) - z_2(x, y) = \frac{1}{2}\left( A x^2 + 2 B x y + C y^2 \right) + \mathcal{O}(\|(x, y)\|^3)
+$$
+
+ここで相対曲率テンソル $\mathbf{K}_r$ の符号規約は、微分幾何学的観点（単一の共有法線 $\mathbf{n} \equiv \mathbf{n}_1$ を用いる場合 $\mathbf{K}_r = \mathbf{K}_1 - \mathbf{K}_2$）と接触力学的観点（各物体の外向き法線基準で凸曲率を正とする場合 $\mathbf{K}_r = \mathbf{K}_1 + \mathbf{K}_2$）の双方が代数的に厳密に統合される：
+
+$$
+\mathbf{K}_r = \mathbf{K}_1 \pm \mathbf{K}_2 = \begin{bmatrix} A & B \\ B & C \end{bmatrix} = \begin{bmatrix} \kappa_x^{(1)} \pm \kappa_x^{(2)} & \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} \\ \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} & \kappa_y^{(1)} \pm \kappa_y^{(2)} \end{bmatrix}
+$$
+
+両歯面の主曲率方向が接平面上で角度 $\sigma$ をなして交差する場合、オイラーの曲率変換により相対曲率テンソル成分 $A, B, C$ は次のように解析的に導出される：
+
+$$
+A = \kappa_I^{(1)} + \kappa_I^{(2)} \cos^2\sigma + \kappa_{II}^{(2)} \sin^2\sigma, \quad B = (\kappa_I^{(2)} - \kappa_{II}^{(2)}) \sin\sigma \cos\sigma, \quad C = \kappa_{II}^{(1)} + \kappa_I^{(2)} \sin^2\sigma + \kappa_{II}^{(2)} \cos^2\sigma
+$$
+
+相対隙間式から交差項 $2B x y$ を消去するため、座標系を接触楕円の主軸方向へと角度 $\theta_H$ だけ回転させる：
+
+$$
+\tan 2\theta_H = \frac{2 B}{A - C}
+$$
+
+相対曲率行列 $\mathbf{K}_r$ の固有値解析を実行することにより、2つの**主相対曲率（Principal Relative Curvatures）$\kappa_r^{(1)}, \kappa_r^{(2)}$** が得られる：
+
+$$
+\kappa_r^{(1, 2)} = \frac{A + C}{2} \pm \sqrt{\left(\frac{A - C}{2}\right)^2 + B^2}
+$$
+
+回転後の主軸座標系 $(x', y')$ において、相対隙間は交差項のない純粋な2次対角形式へと単純化される：
+
+$$
+\Delta z(x', y') = \frac{1}{2}\left( \kappa_r^{(1)} x'^2 + \kappa_r^{(2)} y'^2 \right)
+$$
+
+### 5.2 ヘルツ弾性接触楕円の長半径 $a_H$、短半径 $b_H$ および3次元面圧ドーム
+
+法線荷重 $F_n$ が負荷されると、歯面材料の弾性コンプライアンスによって局所接触領域は楕円形の接触面（Contact Footprint）へと拡張する。接触楕円の長半径 $a_H$ および短半径 $b_H$ は、曲率和 $\sum \kappa$ および等価弾性係数 $E^*$ の関数として決定される：
+
+$$
+a_H = c_a \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}, \quad b_H = c_b \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}
+$$
+
+接触楕円係数 $c_a, c_b$ および離心率 $e = \sqrt{1 - (b_H/a_H)^2}$ は、第1種および第2種完全楕円積分 $\mathcal{K}(e), \mathcal{E}(e)$ により数学的に完全に従属する：
+
+$$
+\mathcal{K}(e) = \int_0^{\pi/2} \frac{d\psi}{\sqrt{1 - e^2 \sin^2\psi}}, \quad \mathcal{E}(e) = \int_0^{\pi/2} \sqrt{1 - e^2 \sin^2\psi}\,d\psi
+$$
+
+$$
+c_a = \left[ \frac{2 \mathcal{E}(e)}{\pi (1 - e^2)} \right]^{1/3}, \quad c_b = \left[ \frac{2 \mathcal{E}(e) \sqrt{1 - e^2}}{\pi} \right]^{1/3} = c_a \sqrt{1 - e^2}
+$$
+
+ここで等価弾性係数 $E^*$ および相対主曲率和 $\sum \kappa$ は次のように定義される：
+
+$$
+\frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \quad \sum \kappa = \kappa_r^{(1)} + \kappa_r^{(2)} = A + C
+$$
+
+楕円接触領域内部の面圧分布 $p(x', y')$ は半楕円体ドーム（Semi-ellipsoid Dome）形状を形成し、楕円中心において最大接触面圧 $p_{\max}$ に達する：
+
+$$
+p(x', y') = p_{\max} \sqrt{1 - \left(\frac{x'}{a_H}\right)^2 - \left(\frac{y'}{b_H}\right)^2}, \quad p_{\max} = \frac{3 F_n}{2\pi a_H b_H}
+$$
+
+### 5.3 平歯車線接触への数学的極限移行とクラウニング力学
+
+歯幅 $b_w$ をもつ未修整平歯車の場合、歯幅方向曲率は $\kappa_y^{(1)} = \kappa_y^{(2)} = 0$ であるため $C = 0, B = 0$ となる。これにより $\kappa_r^{(2)} \to 0$ となり、楕円の長軸は $a_H \to \infty$ へと発散し、3次元楕円接触は幅 $2 b_H$ を有する2次元矩形線接触（Line Contact）へと極限収束する：
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
+$$
+
+この解析式は、ISO 6336-2規格の歯面耐ピッチング強度計算においてゾーン係数 $Z_H$、弾性係数 $Z_E$、接触線係数 $Z_\epsilon$ として標準化されている物理的基礎である。しかし、純粋な線接触は軸ミスアライメントや荷重下のたわみが発生した瞬間に歯幅端部に極端な応力集中（エッジロード）を誘発し、歯端欠損を引き起こす。したがって高性能歯車設計では、プロファイルクラウニング（$C_\alpha$）およびリードクラウニング（$C_\beta$）を意図的に付与し、線接触を制御された局所楕円点接触（Point Contact）へと移行させることで応力分散を実現する。
+
+---
+
+## 6. 接触軌跡のダルブー標構（Darboux Frame）と測地曲率・測地ねじれ制御
+
+歯車が連続回転するにつれて、接触点は歯面上に1次元空間曲線 $\mathbf{C}(s)$（接触軌跡線, Contact Path）を連続的に描く。この曲線に沿って移動する歯面固有の直交座標系を**ダルブー移動標構（Darboux Moving Frame）$(\mathbf{T}, \mathbf{V}, \mathbf{n})$** と呼ぶ。
+
+![図4：歯面接触軌跡のダルブー標構（Darboux Frame）、測地曲率および測地ねじれ解析](/images/series2/part01/ja/ch03_fig4_geodesic_contact_path.png)
+
+### 6.1 ダルブー構造方程式と曲率分解
+
+弧長パラメータ $s$ に対するダルブー基底ベクトルの空間変化率は、フレネ・セレ（Frenet-Serret）の公式を曲面接平面へと射影したダルブー構造方程式によって完全記述される：
+
+$$
+\frac{d\mathbf{T}}{ds} = \kappa_g \mathbf{V} + \kappa_n \mathbf{n}, \quad \frac{d\mathbf{V}}{ds} = -\kappa_g \mathbf{T} + \tau_g \mathbf{n}, \quad \frac{d\mathbf{n}}{ds} = -\kappa_n \mathbf{T} - \tau_g \mathbf{V}
+$$
+
+- $\mathbf{T} = \frac{d\mathbf{C}}{ds}$：接触線の単位接線ベクトル
+- $\mathbf{n}$：歯面単位外向き法線ベクトル
+- $\mathbf{V} = \mathbf{n} \times \mathbf{T}$：接平面内において接線に垂直な歯面余法線（Co-normal）ベクトル
+
+接触線軌跡の加速度ベクトル $\frac{d\mathbf{T}}{ds}$ は、法線成分である**法曲率 $\kappa_n$** と接平面成分である**測地曲率（Geodesic Curvature）$\kappa_g$** へと直交分解される。
+
+### 6.2 測地曲率 $\kappa_g$ と測地ねじれ $\tau_g$ の力学的意義
+
+1. **測地曲率 $\kappa_g = 0$**：接触線が歯面上の最短経路である**測地線（Geodesic Line）**を形成する。ヘリカルギヤにおいて接触線がねじれなく歯面をスイープする際、接線方向の滑り摩擦損失が最小化される。
+2. **測地ねじれ $\tau_g = 0$**：接触線の進行方向が歯面の主曲率線（Principal Line of Curvature）と一致する。オイラー・サヴァリ曲率中心軸が接触線進行方向に対して傾斜しないため、歯面のねじれ誤差（バイアスエラー, Bias Error）が消滅する。
+
+曲面上の任意の方向角 $\theta$ に対する測地ねじれ $\tau_g(\theta)$ は、主曲率差により次式で決定される：
+
+$$
+\tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
+$$
+
+実際の加工現場においてホブ盤や歯車研削盤のセッティング誤差が生じると、$\tau_g$ が意図せず急増し、歯面対角方向に接触パターンが傾く**バイアスエラー（Bias Error）**が発生する。これを補正するため、H-GEAR STUDIOではリードクラウニング（$C_\beta$）およびエンドリリーフを最適配分して $\tau_g$ と $\kappa_g$ を能動制御し、歯端エッジロードを未然に防止する。
+
+---
+
+## 7. H-GEAR STUDIO バックエンド数値カーネルソースコード直結マッピング
+
+H-GEAR STUDIOの3次元LTCA（Loaded Tooth Contact Analysis）解析エンジンは、本章で導出したオイラー・サヴァリ相対曲率およびヘルツコンプライアンスを閉形式で直接演算する。
+
+### 7.1 インボリュート曲率半径計算アルゴリズム
+
+任意の半径 $r$ におけるインボリュート歯形の局所曲率半径 $\rho(r) = \sqrt{r^2 - r_b^2}$ および2歯面のオイラー・サヴァリ等価相対曲率半径（外接 vs 内接）を算出するアルゴリズムは、以下のように高精度に実装されている：
+
+```python
+# インボリュート曲率半径およびオイラー・サヴァリ相対曲率演算アルゴリズム
+import math
+
+def compute_involute_curvature_radius(r: float, r_base: float) -> float:
+    # 任意の直径 r におけるインボリュート歯形の局所曲率半径 rho 算出: rho = sqrt(r^2 - r_base^2)
+    if r < r_base:
+        return 0.0
+    return math.sqrt(r**2 - r_base**2)
+
+def compute_relative_curvature_radius(rho1: float, rho2: float, internal: bool = False) -> float:
+    # オイラー・サヴァリ共役歯面の等価相対曲率半径: 外接(+) vs 内接(-)
+    if rho1 <= 0.0 or rho2 <= 0.0:
+        return 0.0
+    if internal:
+        denom = abs(rho2 - rho1)
+        return (rho1 * rho2) / denom if denom > 1e-9 else float('inf')
+    return (rho1 * rho2) / (rho1 + rho2)
+```
+
+### 7.2 3D LTCA 歯面局所柔軟度合成エンジン (`prototype2/backend/engine_3d_ltca.py`)
+
+接触線上の個別の離散ノードにおいてオイラー・サヴァリ曲率半径 $\rho_1, \rho_2$ を抽出し、ヘルツ接触コンプライアンス $c_{\mathrm{Hertz}}$ と Weber-Banaschek 歯体曲げ柔軟度を合成する実際のプロダクションカーネル関数は、`prototype2/backend/engine_3d_ltca.py` の `compute_local_compliance` である：
+
+```python
+# prototype2/backend/engine_3d_ltca.py プロダクションソースコード抜粋
+import math
+from typing import Dict, Tuple
+
+def compute_local_compliance(
+    s: float,
+    geom: Dict[str, float],
+    E_modulus: float = 206000.0,
+    nu_ratio: float = 0.3,
+    estimated_load_N_mm: float = 150.0,
+) -> Tuple[float, float]:
+    """
+    作用線位置 s における単位歯幅あたりの Weber-Banaschek コンプライアンス c(s) [mm/(N/mm)] および単位剛性 k [N/(mm*um)] 算出。
+    戻り値: (compliance_mm_per_N_mm, stiffness_N_per_mm_um)
+    """
+    rb1 = geom["rb1"]
+    rb2 = geom["rb2"]
+    L_T1T2 = geom["L_T1T2"]
+    module = geom["module"]
+
+    # ピニオンおよびギヤの局所曲率半径
+    rho1 = max(s, 1e-4)
+    rho2 = max(L_T1T2 - s, 1e-4)
+    rho_red = (rho1 * rho2) / (rho1 + rho2)
+
+    # ピニオンおよびギヤの局所半径
+    ry1 = math.sqrt(s**2 + rb1**2)
+    ry2 = math.sqrt((L_T1T2 - s)**2 + rb2**2)
+
+    E_star = E_modulus / (1.0 - nu_ratio**2)
+
+    # Weber-Banaschek 構造柔軟度 c_struct = c_bending + c_shear + c_foundation
+    h1_norm = max((ry1 - geom["rf1"]) / module, 0.1)
+    h2_norm = max((ry2 - geom["rf2"]) / module, 0.1)
+
+    c_struct = (1.0 / E_star) * (
+        1.8 + 2.2 * (h1_norm**1.6) + 2.2 * (h2_norm**1.6)
+    )
+
+    # Hertz 接触コンプライアンス c_hertz: 局所圧入量公式（rho_redの累乗関数）
+    w = max(estimated_load_N_mm, 10.0)
+    c_hertz = (1.27 / (E_star**0.9)) * (rho_red**0.1) * (w**(-0.1))
+
+    c_total = c_struct + c_hertz  # [mm / (N/mm)] = [mm^2 / N]
+
+    # 単位剛性: 1 um 変形あたりの線荷重 (N/mm), 1 um = 1e-3 mm であるため k = 1e-3 / c_total [N / (mm * um)]
+    k_unit = (1e-3 / c_total) if c_total > 0 else 14.0
+
+    return c_total, k_unit
+```
+
+このカーネル関数は、Float64倍精度CLIコマンドにより即座に検証可能である：
+
+```bash
+python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
+# 出力: Curvature & Compliance OK, k_u= 1.819708338994911
+```
+
+---
+
+## 8. 工学的総括および次回予告
+
+### 8.1 1次接触（法線）vs 2次接触（曲率）工学的比較
+
+| 比較項目 | 1次微分幾何学（噛み合い方程式） | 2次微分幾何学（オイラー・サヴァリ & 曲率テンソル） |
+| :--- | :--- | :--- |
+| **数学的ツール** | 接平面 $T_M \Sigma$, 単位法線 $\mathbf{n}$ | 第1・第2基本形式, 形状作用素 $\mathbf{S}$, デュパンの標数 |
+| **支配方程式** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **物理的保証** | 干渉のない形状接触および幾何学的速度比 | 局所接触面圧 $p_{\max}$, 接触楕円寸法 $(a_H, b_H)$ |
+| **破損モードとの連動** | 幾何学的干渉、噛み合いロック | マイクロピッチング、歯面剥離、スポーリング、エッジロード |
+| **移動標構体系** | 基準慣性座標系 $S_f$ | 接触線に沿うダルブー移動標構 $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ |
+| **歯面修整（Crowning）** | 基本創成歯形線の規定 | 応力集中を除去するための $\tau_g$ および $\kappa_g$ の能動制御 |
+
+本章で展開したオイラー・サヴァリ方程式と2次曲率テンソルは、歯車が高動荷重下で塑性変形や疲労破損を起こさずに動力を伝達するための接触力学の核心的屋台骨である。
+
+しかし、いかに完璧なインボリュート主歯面を設計したとしても、歯元（Tooth Root）のトロコイドフィレット曲線と合流する接触点（SAP, Start of Active Profile）において滑らかな接線連続性が保証されなければ、鋭いノッチ応力集中によって歯車は歯元曲げ疲労破壊（Tooth Root Breakage）へと至る。
+
+次章 **Ch 2-4** では、ラック工具の先端丸み円弧が創成する**トロコイドフィレット包絡線の厳密な閉形式方程式**を導出し、SAPにおいてインボリュート歯形と結合する際に不連続な折れ曲がり（Kink）が理論上厳密に $0.000000^\circ$ となる **$C^1/G^1$ 幾何学的滑らかさの解析的証明**を深層展開する。

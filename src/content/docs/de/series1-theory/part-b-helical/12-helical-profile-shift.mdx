@@ -1,0 +1,448 @@
+---
+title: "Kapitel 12. Profilverschiebungsdesign und 3D-Schrägkontaktlinien-Kinematik bei Schrägzahnrädern: Normal- (xn) vs. Stirn-Profilverschiebungsfaktor (xt), Breitenlastverteilung und Gesamtüberdeckung (eps_gamma)"
+description: "Strenge mathematische Herleitung der Profilverschiebungstransformation zwischen Normal- (xn) und Stirnfaktor (xt = xn cos beta) aus spielfreien Zahndickenbedingungen, transzendente Betriebseingriffswinkel- (alpha_wt) und Betriebsachsabstands-Gleichungen (aw), 3D-Eingriffsebenen-Kinematik mit schrägen Berührungslinien unter Grundschrägungswinkel (beta_b), Profil- (eps_alpha), Sprung- (eps_beta) und Gesamtüberdeckung (eps_gamma), Breitenlastverteilung und Drehwegfehler-Minimierung (Kapitel 12)"
+series: theory
+part: 1
+chapter: 12
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_profile_shift_geometry"
+  - "fig2_oblique_contact_lines_action_plane"
+  - "fig3_total_contact_ratio_helical_matrix"
+academic_level: undergraduate
+equations_hash: "18674f19903c65dc9432dac8a4243e36c523817b16fc353ae73cafe2a23c475b"
+review_date: "2026-11-22"
+sidebar:
+  order: 12
+status: RESERVED
+post_uid: "gear_20261202_de_12-helical-profile-shift"
+category: "Zahnradtechnik-Theorie (Serie 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 12-helical-profile-shift
+reserved_at: "2026-12-02 19:17:19"
+---
+## 12.1 Physikalischer Hintergrund & Problemstellung: Grenzen des geradverzahnten Linienkontakts und die Notwendigkeit von 3D-Schrägkontaktlinien & Profilverschiebung
+
+Bei der Auslegung von Hochleistungsgetrieben für Elektrofahrzeuge (E-Achsen) sowie industriellen Turbogetrieben resultieren die schwerwiegendsten Schwingungs- und Geräuschprobleme (NVH) aus der periodischen Sprungänderung der Zahnfedersteifigkeit ($c_\gamma(t)$). Bei einer herkömmlichen Geradverzahnung verläuft die Berührungslinie in der Eingriffsebene streng achsparallel. Beim Übergang von der Einzeleingriffs- in die Doppel- oder Mehrfacheingriffszone trifft die Berührungslinie schlagartig über die gesamte Zahnbreite ($b$) aufeinander. Dieser abrupte Kraftstoß erzeugt steile Spitzen im Drehwegfehler (Transmission Error, TE) und strahlt hochfrequente, tonale Heultöne (Gear Whine) ab.
+
+Schrägzahnräder überwinden diese systemimmanente Stoßerregung, indem die Zähne entlang einer zylindrischen Schraubenlinie mit dem Schrägungswinkel $\beta$ gewunden sind. Dadurch transformieren sich die Berührungslinien in der Eingriffsebene in **räumlich geneigte 3D-Schrägkontaktlinien**, die unter dem Grundschrägungswinkel ($\beta_b$) verlaufen. Der Zahneingriff beginnt punktförmig an der vorderen Stirnkante, dehnt sich stetig diagonal über die Zahnbreite aus und läuft an der hinteren Stirnkante sanft punktförmig aus. Dieser stetige Lastübertragungsmechanismus dämpft Zahneingriffsstöße an der physikalischen Quelle.
+
+![Abb. 1: Normal- vs. Stirn-Profilverschiebung Geometrie](/images/part12/de/fig1_helical_profile_shift_geometry.png)
+
+Die praktische Umsetzung von Hochleistungs-Schrägverzahnungen in der Serienfertigung stellt den Getriebekonstrukteur jedoch vor geometrische Herausforderungen: die Vermeidung von Zahnfußunterschnitt bei ritzelseitig kleinen Zähnezahlen und die strikte Einhaltung vorgegebener Achsabstände im Gehäuse ($a_w$). Während bei Geradverzahnungen die Profilverschiebung ($x$) rein zweidimensional in der Stirnebene definiert wird, arbeitet das spanende Wälzwerkzeug (Wälzfräser) beim Schrägrad im Normalschnitt ($N-N$). Daher sind Werkzeuge über den **Normal-Profilverschiebungsfaktor ($x_n$)** genormt, während die Kraftübertragung und Kinematik in der **Stirnebene ($T-T$)** orthogonal zur Drehachse stattfinden.
+
+Um das Zahnradpaar bei festem Achsabstand spielfrei zu paaren, muss der effektive Profilverschiebungsfaktor exakt in die Stirnebene ($x_t$) transformiert und die transzendente Bestimmungsgleichung des Betriebseingriffswinkels ($\alpha_{wt}$) gelöst werden. Aus zwanzigjähriger Entwicklungs- und Schadensanalyseerfahrung bei hochbelasteten Antriebssträngen zeigt sich: Ungenaue Umrechnungen zwischen Normal- und Stirnwerten oder mangelhafte Sprungüberdeckungen ($\varepsilon_\beta$) führen zu erheblichen Schwankungen der Gesamtberührungslänge, die Gehäuseresonanzen entfachen. Dieses technische Weißbuch liefert die geschlossene Herleitung der Schrägrad-Profilverschiebung und der 3D-Berührungslinienkinematik nach DIN 3960 und ISO 21771.
+
+
+## 12.2 Strenge mathematische Herleitung: Normal- ($x_n$) vs. Stirn-Profilverschiebung ($x_t$), Betriebseingriffswinkel ($\alpha_{wt}$) und 3D-Eingriffsebenen-Kinematik
+
+### 12.2.1 Grundlegende Schrägungsgeometrie und Modul-Transformation
+Ausgangspunkt ist ein schrägverzahnter Zylinder mit dem Bezugsschrägungswinkel $\beta$. Stirnteilung $p_t$ und Normalteilung $p_n$ stehen über die Projektion im Verhältnis $p_n = p_t \cos\beta$. Gemäß der Moduldefinition $m = p / \pi$ gilt zwischen Stirnmodul $m_t$ und Normalmodul $m_n$:
+
+$$
+m_t = \frac{m_n}{\cos\beta}
+$$
+
+Mit der Zähnezahl $z_1$ des Ritzels und $z_2$ des Rades berechnet sich der Bezugsdurchmesser (Teilkreisdurchmesser) $d$ zu:
+
+$$
+d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}
+$$
+
+### 12.2.2 Geometrische Äquivalenz von Normal- ($x_n$) und Stirn-Profilverschiebungsfaktor ($x_t$)
+Das Bezugsprofil der Erzeugungswerkzeuge (DIN 867) ist im Normalschnitt definiert. Die radiale Verschiebung der Werkzeug-Bezugslinie gegenüber dem Teilzylinder des Werkstücks beträgt $x_n m_n$ (in Millimetern).
+In der Stirnebene entspricht dieselbe radiale Verschiebung dem Produkt aus Stirn-Profilverschiebungsfaktor $x_t$ und Stirnmodul $m_t$. Da beide Ausdrücke dieselbe physikalische Verschiebung beschreiben, gilt strenge Identität:
+
+$$
+x_t \cdot m_t = x_n \cdot m_n
+$$
+
+Setzt man Gl. (12.1) in Gl. (12.3) ein, folgt unmittelbar die Transformationsgleichung:
+
+$$
+x_t = x_n \frac{m_n}{m_t} = x_n \cos\beta
+$$
+
+Da $\cos\beta < 1$ für alle Schrägungswinkel $\beta > 0$, ist der in der Stirnebene wirksame Profilverschiebungsfaktor $x_t$ stets um den Faktor $\cos\beta$ kleiner als der Nennwert $x_n$.
+
+Ebenso verknüpft sich der Normaleingriffswinkel $\alpha_n$ mit dem Stirneingriffswinkel $\alpha_t$:
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}
+$$
+
+### 12.2.3 Involut-Kinematik und spielfreie Zahndicke am Wälzkreis
+Zur algebraischen Beschreibung der Evolventenflanken dient die Involutfunktion:
+
+$$
+\text{inv}\,\alpha = \tan\alpha - \alpha
+$$
+
+Der Grundkreisdurchmesser $d_b$ in der Stirnebene lautet:
+
+$$
+d_b = d \cos\alpha_t = z \cdot m_t \cos\alpha_t = \frac{z \cdot m_n \cos\alpha_t}{\cos\beta}
+$$
+
+Am Teilkreis beträgt die unverschobene Stirnzahndicke $s_{t0} = \pi m_t / 2$. Durch die Profilverschiebung $x_t m_t$ vergrößert sich die Zahndicke auf:
+
+$$
+s_{t0} = \frac{\pi m_t}{2} = \frac{\pi m_n}{2 \cos\beta}
+$$
+
+$$
+s_t = m_t \left(\frac{\pi}{2} + 2 x_t \tan\alpha_t\right) = \frac{m_n}{\cos\beta} \left(\frac{\pi}{2} + 2 x_n \tan\alpha_n\right)
+$$
+
+Wegen $x_t \tan\alpha_t = (x_n \cos\beta) (\tan\alpha_n / \cos\beta) = x_n \tan\alpha_n$ ist die Zahndickengleichung invariant gegenüber der Wahl von Stirn- oder Normalgrößen.
+
+Für ein spielfrei gepaartes Zahnradpaar mit dem Achsabstand $a_w$ muss die Summe der Stirnzahndicken auf den Wälzkreisen (Durchmesser $d_{w1}, d_{w2}$) exakt der Wälzkreisteilung $\pi m_{wt}$ entsprechen:
+
+$$
+s_{wt1} + s_{wt2} = \pi m_{wt} = \frac{2\pi a_w}{z_1 + z_2}
+$$
+
+### 12.2.4 Transzendente Bestimmungsgleichung des Betriebseingriffswinkels ($\alpha_{wt}$)
+Gemäß der Involuteigenschaft hängt die Wälzkreiszahndicke $s_{wt}$ mit der Teilkreiszahndicke $s_t$ über folgende Beziehung zusammen:
+
+$$
+s_{wt} = d_w \left( \frac{s_t}{d} + \text{inv}\,\alpha_t - \text{inv}\,\alpha_{wt} \right)
+$$
+
+Durch Addition für Ritzel und Rad, Einsetzen der Spielfreibedingung Gl. (12.10) und Nutzung von $d_{w1}/d_1 = d_{w2}/d_2 = a_w/a$ entsteht die transzendente Bestimmungsgleichung:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{t1} + x_{t2}}{z_1 + z_2}\tan\alpha_t
+$$
+
+Mit der Normalfaktor-Identität $x_{t1} \tan\alpha_t = x_{n1} \tan\alpha_n$ ergibt sich die DIN 3960 Standardformel:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{n1} + x_{n2}}{z_1 + z_2}\tan\alpha_n
+$$
+
+Die Lösung erfolgt numerisch mittels Newton-Raphson-Verfahren mit der Ableitung $\frac{d}{d\alpha}(\text{inv}\,\alpha) = \tan^2\alpha$:
+
+$$
+\alpha_{wt}^{(k+1)} = \alpha_{wt}^{(k)} - \frac{\tan\alpha_{wt}^{(k)} - \alpha_{wt}^{(k)} - \text{inv}\,\alpha_{wt}}{\tan^2 \alpha_{wt}^{(k)}}
+$$
+
+### 12.2.5 Geschlossene Lösungen für Betriebsachsabstand ($a_w$) und Betriebsschrägungswinkel ($\beta_w$)
+Nach Konvergenz von $\alpha_{wt}$ bestimmt sich der Betriebsachsabstand $a_w$ über die Grundkreis-Invarianz ($d_b = d \cos\alpha_t = d_w \cos\alpha_{wt}$):
+
+$$
+a = \frac{d_1 + d_2}{2} = \frac{m_n (z_1 + z_2)}{2 \cos\beta} = \frac{m_t (z_1 + z_2)}{2}
+$$
+
+$$
+a_w = a \frac{\cos\alpha_t}{\cos\alpha_{wt}} = \frac{m_n (z_1 + z_2)}{2 \cos\beta}\frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+Die Betriebswälzkreisdurchmesser $d_{w1}$ und $d_{w2}$ berechnen sich proportional:
+
+$$
+d_{w1} = \frac{2 a_w z_1}{z_1 + z_2} = d_1 \frac{\cos\alpha_t}{\cos\alpha_{wt}}, \quad d_{w2} = \frac{2 a_w z_2}{z_1 + z_2} = d_2 \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+Da die Steigung (Lead) $p_z$ der Flankenschraube zylinderunabhängig konstant bleibt, gilt:
+
+$$
+p_z = \frac{\pi d}{\tan\beta} = \frac{\pi d_w}{\tan\beta_w} = \frac{\pi d_b}{\tan\beta_b}
+$$
+
+Mit der Aufweitung des Wälzzylinders von $d$ auf $d_w$ verändert sich der wirksame **Betriebsschrägungswinkel ($\beta_w$)**:
+
+$$
+\tan\beta_w = \tan\beta \frac{d_w}{d} = \tan\beta \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+![Abb. 2: 3D-Eingriffsebene und Kinematik der schrägen Berührungslinien](/images/part12/de/fig2_oblique_contact_lines_action_plane.png)
+
+### 12.2.6 3D-Eingriffsebene und schräge Berührungslinien unter Grundschrägungswinkel ($\beta_b$)
+Die gemeinsame Tangentialebene an die beiden Grundzylinder spannt die **Eingriffsebene** auf. Abgewickelt bildet sie ein Rechteck der Breite $b$ (Zahnbreite, $Z$-Achse) und Höhe $g_\alpha$ (Stirneingriffsstrecke, $Y$-Achse): $[0, b] \times [0, g_\alpha]$.
+
+Die Berührungslinien verlaufen schräg unter dem **Grundschrägungswinkel ($\beta_b$)**. Aus der Abwicklung des Grundzylinders folgt:
+
+$$
+\tan\beta_b = \tan\beta \cos\alpha_t
+$$
+
+Durch Einsetzen von $\cos\alpha_t$ folgt die trigonometrische Identität:
+
+$$
+\sin\beta_b = \sin\beta \cos\alpha_n
+$$
+
+Die Grundteilung in Stirnebene $p_{bt}$ und Normalebene $p_{bn}$ lauten:
+
+$$
+p_{bt} = \pi m_t \cos\alpha_t = \frac{\pi m_n \cos\alpha_t}{\cos\beta}
+$$
+
+$$
+p_{bn} = p_{bt} \cos\beta_b = \pi m_n \cos\alpha_n
+$$
+
+Die Stirneingriffsstrecke $g_\alpha$ ergibt sich aus den Kopfkreisradien ($r_{a1}, r_{a2}$) und Grundkreisradien ($r_{b1}, r_{b2}$):
+
+$$
+g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}
+$$
+
+### 12.2.7 Überdeckungs-Synthese: Profil- ($\varepsilon_\alpha$), Sprung- ($\varepsilon_\beta$) und Gesamtüberdeckung ($\varepsilon_\gamma$)
+Die Eingriffskontinuität setzt sich aus Profil- und Breitenanteil zusammen.
+Die Profilüberdeckung $\varepsilon_\alpha$ beschreibt den Eingriff in der Stirnebene:
+
+$$
+\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}}{\pi m_t \cos\alpha_t}
+$$
+
+Die Sprungüberdeckung $\varepsilon_\beta$ erfasst den schraubenförmigen Überlappungsgrad über die Zahnbreite:
+
+$$
+\varepsilon_\beta = \frac{b \sin\beta}{\pi m_n} = \frac{b \tan\beta_b}{p_{bt}}
+$$
+
+Die **Gesamtüberdeckung ($\varepsilon_\gamma$)** summiert beide Komponenten:
+
+$$
+\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+### 12.2.8 Zeitlicher Verlauf der Berührungslinienlänge $L_{\text{total}}(t)$ und Auslöschung des Drehwegfehlers
+Die $j$-te Berührungslinie gehorcht in der Eingriffsebene der Geradengleichung:
+
+$$
+Y = (Z - Z_0) \tan\beta_b
+$$
+
+wobei $Z_0(t) = v_{mesh} t - j \cdot p_x$ mit der Axialteilung $p_x = p_{bt} / \tan\beta_b = \pi m_n / \sin\beta$.
+Die innerhalb des Rechtecks $[0, b] \times [0, g_\alpha]$ liegende Berührungslänge beträgt:
+
+$$
+L_j(t) = \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}
+$$
+
+Die momentane Gesamtberührungslänge $L_{\text{total}}(t)$ summiert alle aktiven Linien:
+
+$$
+L_{\text{total}}(t) = \sum_{j} L_j(t)
+$$
+
+Der zeitliche Mittelwert $\bar{L}_{\text{total}}$ lautet analytisch:
+
+$$
+\bar{L}_{\text{total}} = \frac{b \cdot g_\alpha}{p_{bn}} = \frac{b \cdot g_\alpha}{\pi m_n \cos\alpha_n} = \frac{\varepsilon_\alpha \cdot b}{\cos\beta_b}
+$$
+
+![Abb. 3: Gesamtüberdeckung und Entwurfsmatrix](/images/part12/de/fig3_total_contact_ratio_helical_matrix.png)
+
+Erreicht die Sprungüberdeckung einen ganzzahligen Wert ($\varepsilon_\beta = 1.0, 2.0, 3.0, \dots$), so kompensiert der stetige Längenzuwachs einer eintretenden Kontaktlinie exakt die Verkürzung einer austretenden Linie. Folglich gilt **$\Delta L_{\text{total}}(t) = 0$**. Die Schwankung der Zahnfedersteifigkeit verschwindet weitgehend, wodurch Anregungskräfte des Drehwegfehlers (TE) drastisch reduziert werden.
+
+
+## 12.3 Formelübersicht & Schrittweise numerische Berechnung: $m_n = 3.0\,\text{mm}, z_1 = 17, z_2 = 51, \beta = 20^\circ, x_{n1} = +0.25$
+
+Die abgeleiteten Gleichungen werden für ein repräsentatives Schrägzahnradpaar verifiziert:
+
+| Parameter | Symbol & Berechnungsformel | Numerischer Wert |
+| :--- | :--- | :--- |
+| **Stirnmodul** | $m_t = m_n / \cos\beta = 3.1925\,\text{mm}$ | Geometrischer Skalierungsfaktor in Stirnebene |
+| **Stirneingriffswinkel** | $\tan\alpha_t = \tan\alpha_n / \cos\beta \implies \alpha_t = 21.1728^\circ$ | Eingriffswinkel im Stirnschnitt |
+| **Stirn-Profilverschiebungsfaktor** | $x_t = x_n \cos\beta = +0.2349$ | Wirksamer Verschiebungsfaktor in Stirnebene |
+| **Betriebseingriffswinkel** | $\text{inv}\,\alpha_{wt} = 0.020470\,\text{rad} \implies \alpha_{wt} = 22.1449^\circ$ | Eingriffswinkel bei positiver Profilverschiebung |
+| **Betriebsachsabstand** | $a_w = a (\cos\alpha_t / \cos\alpha_{wt}) = 109.2799\,\text{mm}$ | Tatsächlicher Montageachsabstand ($+0.7338\,\text{mm}$) |
+| **Betriebsschrägungswinkel** | $\tan\beta_w = \tan\beta (\cos\alpha_t / \cos\alpha_{wt}) \implies \beta_w = 20.1244^\circ$ | Effektiver Schrägungswinkel am Wälzkreis |
+| **Grundschrägungswinkel** | $\tan\beta_b = \tan\beta \cos\alpha_t \implies \beta_b = 18.7472^\circ$ | Neigungswinkel der 3D-Berührungslinien |
+| **Profilüberdeckung** | $\varepsilon_\alpha = g_\alpha / p_{bt} = 1.4282$ | Stirnüberdeckung der Zahnflanken |
+| **Sprungüberdeckung** | $\varepsilon_\beta = b \sin\beta / (\pi m_n) = 1.6330$ | Breitenüberdeckung aus Schrägung |
+| **Gesamtüberdeckung** | $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta = 3.0612$ | 3D-Gesamtüberdeckungsgrad ($>3.0$, vibrationsarm) |
+
+### Numerische Berechnungsfolge
+- **Basisdaten**: $m_n = 3.0\,\text{mm}$, $\alpha_n = 20^\circ$, $\beta = 20^\circ$ (Ritzel rechts, Rad links), $z_1 = 17$, $z_2 = 51$, $b = 45.0\,\text{mm}$, $x_{n1} = +0.25$, $x_{n2} = 0.00$, Drehmoment $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+1. **Stirngeometrie**:
+   - $\cos(20^\circ) = 0.939693$, $\tan(20^\circ) = 0.363970$.
+   - $m_t = 3.0 / 0.939693 = 3.192533\,\text{mm}$.
+   - $d_1 = 17 \times 3.192533 = 54.2731\,\text{mm}$, $d_2 = 51 \times 3.192533 = 162.8192\,\text{mm}$.
+   - Bezugsachsabstand $a = (54.2731 + 162.8192) / 2 = 108.5461\,\text{mm}$.
+   - $\tan\alpha_t = 0.363970 / 0.939693 = 0.387329 \implies \alpha_t = 21.1728^\circ$.
+   - $\text{inv}\,\alpha_t = 0.017793\,\text{rad}$.
+
+2. **Profilverschiebungssumme & Betriebseingriffswinkel**:
+   - $\Sigma x_n = 0.25 + 0.00 = +0.25$, $\Sigma z = 68$.
+   - $\text{inv}\,\alpha_{wt} = 0.017793 + 2 \times [0.25 / 68] \times 0.363970 = 0.020470\,\text{rad}$.
+   - Newton-Raphson konvergiert zu: $\alpha_{wt} = 22.1449^\circ$.
+
+3. **Betriebsachsabstand & Wälzkreisdurchmesser**:
+   - $\cos\alpha_t = 0.932483$, $\cos\alpha_{wt} = 0.926227$.
+   - $a_w = 108.5461 \times (0.932483 / 0.926227) = 109.2799\,\text{mm}$.
+   - $d_{w1} = 54.6400\,\text{mm}$, $d_{w2} = 163.9199\,\text{mm}$.
+
+4. **Winkelgrößen**:
+   - $\beta_w = 20.1244^\circ$, $\beta_b = 18.7472^\circ$.
+
+5. **Teilungen und Eingriffsstrecke**:
+   - $p_{bt} = 9.3526\,\text{mm}$, $p_{bn} = 8.8564\,\text{mm}$.
+   - Achsabstandsänderungsfaktor $y = (109.2799 - 108.5461) / 3.0 = 0.2446$.
+   - Kopfkürzungsbeiwert $k = 0.25 - 0.2446 = 0.0054$.
+   - Kopfdurchmesser: $d_{a1} = 61.7407\,\text{mm}$, $d_{a2} = 168.7868\,\text{mm}$.
+   - Grundkreisdurchmesser: $d_{b1} = 50.6094\,\text{mm}$, $d_{b2} = 151.8281\,\text{mm}$.
+   - Stirneingriffsstrecke $g_\alpha = 13.3576\,\text{mm}$.
+
+6. **Überdeckungen**:
+   - $\varepsilon_\alpha = 13.3576 / 9.3526 = 1.4282$.
+   - $\varepsilon_\beta = 45.0 \times \sin(20^\circ) / (\pi \times 3.0) = 1.6330$.
+   - $\varepsilon_\gamma = 1.4282 + 1.6330 = 3.0612$.
+
+
+## 12.4 Präzisionsmesstechnik & Fertigungsprüfung: Kopfkreisrücknahme, Zahnweitenmessung ($W_k$) und Rollenmaß ($d_M$) profilverschobener Schrägräder
+
+Bei positiver Profilverschiebung zur Vergrößerung des Achsabstands ($a_w > a$) würde ein Beibehalten der Normalzahnhöhe ($h = 2.25 m_n$) das Kopfspiel ($c = 0.25 m_n$) unzulässig verändern. Daher fordert DIN 3960 eine **Kopfkreisrücknahme (Kopfkürzung)**.
+
+### 12.4.1 Kopfkreisrücknahme-Gleichungen
+Achsabstandsmodifikationsfaktor $y$ und Kopfkürzungsbeiwert $k$:
+
+$$
+d_{a1} = d_1 + 2 m_n (h_a^* + x_{n1} - k), \quad d_{a2} = d_2 + 2 m_n (h_a^* + x_{n2} - k)
+$$
+
+$$
+y = \frac{a_w - a}{m_n}, \quad k = (x_{n1} + x_{n2}) - y
+$$
+
+Der Fußkreisdurchmesser $d_f$ bleibt von der Kopfkreisrücknahme unberührt:
+
+$$
+d_{f1} = d_1 - 2 m_n (h_a^* + c^* - x_{n1}), \quad d_{f2} = d_2 - 2 m_n (h_a^* + c^* - x_{n2})
+$$
+
+### 12.4.2 Zahnweitenmessung ($W_k$)
+Die Zahnweite $W_k$ erfasst $k$ Zähne tangential zum Grundzylinder:
+
+$$
+k \approx \frac{z_v \cdot \alpha_n}{180^\circ} + 0.5 = \frac{z \cdot \alpha_n}{180^\circ \cos^3\beta} + 0.5
+$$
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z \cdot \text{inv}\,\alpha_t \right] + 2 x_n m_n \sin\alpha_n
+$$
+
+### 12.4.3 Rollen- / Kugelmaß ($d_M$)
+Das Zweikugel- oder Zweirollenmaß dient der hochpräzisen Fertigungsüberwachung der erzeugten Zahndicke.
+
+
+## 12.5 Zeichnungsangaben & Verzahnungsdatentabelle (DIN 3960 / ISO 21771): Dokumentation von Normal-, Stirn- und Betriebsparametern
+
+Um Fertigungsfehler auszuschließen, müssen Verzahnungsdatentabellen stets Normal-, Stirn- und Betriebsdaten simultan ausweisen:
+
+| Pos. | Verzahnungsparameter | Einheit | Nennwert / Spezifikation | Normreferenz |
+| :---: | :--- | :---: | :---: | :--- |
+| **01** | Zahnform | - | Evolventenverzahnung | ISO 53 Bezugszahnstange |
+| **02** | Bezugsschnitt | - | Normalschnitt | Werkzeugstandard |
+| **03** | Normalmodul ($m_n$) | mm | 3.0000 | DIN 780 Reihe 1 |
+| **04** | Stirnmodul ($m_t$) | mm | 3.1925 | $m_n / \cos\beta$ |
+| **05** | Normaleingriffswinkel ($\alpha_n$) | deg | 20.0000° | Bezugsprofilwinkel |
+| **06** | Stirneingriffswinkel ($\alpha_t$) | deg | 21.1728° | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| **07** | Zähnezahl ($z_1$) | - | 17 | Ritzelzähnezahl |
+| **08** | Schrägungswinkel & Richtung ($\beta$) | deg | 20.0000° rechtssteigend | Gegenrad 20° linkssteigend |
+| **09** | Normal-Profilverschiebungsfaktor ($x_{n1}$) | - | +0.2500 | Unterschnittvermeidung |
+| **10** | Stirn-Profilverschiebungsfaktor ($x_{t1}$) | - | +0.2349 | $x_t = x_n \cos\beta$ |
+| **11** | Teilkreisdurchmesser ($d_1$) | mm | 54.2731 | $z_1 \cdot m_t$ |
+| **12** | Wälzkreisdurchmesser ($d_{w1}$) | mm | 54.6400 | $2 a_w z_1 / (z_1 + z_2)$ |
+| **13** | Grundkreisdurchmesser ($d_{b1}$) | mm | 50.6094 | $d_1 \cos\alpha_t$ |
+| **14** | Kopfkreisdurchmesser ($d_{a1}$) | mm | 61.7407 | Kopfkürzung $k=0.0054$ |
+| **15** | Fußkreisdurchmesser ($d_{f1}$) | mm | 48.2731 | $d_1 - 2 m_n (1.25 - x_{n1})$ |
+| **16** | Zahnbreite ($b$) | mm | 45.0000 | Sprungüberdeckung $\varepsilon_\beta = 1.6330$ |
+| **17** | Zähnezahl Gegenrad ($z_2$) | - | 51 | Radzähnezahl |
+| **18** | Betriebsachsabstand ($a_w$) | mm | 109.2799 | Gehäuseachsabstand |
+| **19** | Betriebseingriffswinkel ($\alpha_{wt}$) | deg | 22.1449° | Betriebswert |
+| **20** | Betriebsschrägungswinkel ($\beta_w$) | deg | 20.1244° | Wälzkreiswert |
+| **21** | Zahnweitenmessung ($k / W_k$) | mm | 3 Zähne / 23.507 ± 0.015 | Bügelmessschraubenprüfung |
+
+
+## 12.6 Drei-Achsen-Kräftezerlegung & Lagerlastberechnung: Dynamischer Einfluss von Betriebs-Eingriffs- und Schrägungswinkel auf Wellenlager
+
+Bei FE-Getriebeanalysen müssen Zahnkräfte stets über die Betriebsparameter am Wälzzylinder berechnet werden.
+
+### 12.6.1 Kraftkomponenten am Wälzkreis
+1. **Umfangskraft ($F_t$)**:
+   Wirkt am Betriebswälzkreis $d_{w1}$:
+
+$$
+F_t = \frac{2000 \cdot T_1}{d_{w1}}
+$$
+
+   Mit $d_{w1} = 54.6400\,\text{mm}$ sinkt $F_t$ geringfügig auf $6588.58\,\text{N}$.
+
+2. **Radialkraft ($F_r$)**:
+   Trennt die Wellenmitten und hängt vom Betriebsstirneingriffswinkel $\alpha_{wt}$ ab:
+
+$$
+F_r = F_t \tan\alpha_{wt}
+$$
+
+   Durch den Anstieg von $\alpha_t = 21.1728^\circ$ auf $\alpha_{wt} = 22.1449^\circ$ steigt die Radialkraft gegenüber dem unverschobenen Referenzwert ($F_{r0} = 2569.20\,\text{N}$) um 4.37% auf $2681.36\,\text{N}$, was die Wellendurchbiegung erhöht.
+
+3. **Axialkraft ($F_a$)**:
+   Schubkraft entlang der Wellenachse:
+
+$$
+F_a = F_t \tan\beta_w
+$$
+
+   Mit $\beta_w = 20.1244^\circ$ beträgt die Axialkraft $2414.26\,\text{N}$.
+
+4. **Normalkraft ($F_n$)**:
+   Flankennormalkraft:
+
+$$
+F_n = \sqrt{F_t^2 + F_r^2 + F_a^2} = \frac{F_t}{\cos\beta_b \cos\alpha_{wt}}
+$$
+
+   Die Gesamtkraft $F_n = 7511.84\,\text{N}$ verteilt sich gleichmäßig auf die schrägen Kontaktlinien.
+
+### 12.6.2 Kippmoment und ISO 6336 Breitenlastfaktor ($K_{H\beta}$)
+Die Axialkraft erzeugt am Wälzradius $r_{w1} = 27.32\,\text{mm}$ ein Kippmoment $M_{\text{tilt}}$:
+
+$$
+M_{\text{tilt}} = F_a \cdot r_{w1}
+$$
+
+Dieses Moment verursacht Wellenschiefstellung und ungleichmäßige Breitenlastverteilung nach ISO 6336-1:
+
+$$
+K_{H\beta} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+$$
+
+Eine ausreichende Gehäusesteifigkeit und Flankenbreitenballigkeit (Lead Crowning) sind essenziell, um Kantenträger und Grübchenbildung zu verhindern.
+
+
+## 12.7 Internationaler Normenvergleich & Literaturverzeichnis: ISO 21771, DIN 3960, AGMA 911 und ISO 6336-1
+
+| Normenkennung | Vollständige Bezeichnung & Herausgeber | Kernaussagen zur Schrägrad-Profilverschiebung |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Cylindrical involute gears and gear pairs — Concepts and geometry | Internationaler Standard. Definiert Normalverschiebung ($x_n$) als Referenz, $x_t = x_n \cos\beta$, Kopfkürzung $k$ und Spielfreiformeln |
+| **DIN 3960 / 3962** | Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare | Deutsches Normwerk. Begründet die mathematische Nomenklatur ($x_n, \alpha_{wt}, \beta_b$) |
+| **AGMA 911-A94 / 2001-D04** | Fundamental Rating Factors and Calculation Methods for Involute Helical Teeth | US-Standard. Basiert auf 3D-Geometriefaktoren ($J, I$) und fordert $\varepsilon_\beta \ge 1.0$ für geräuscharme Auslegungen |
+| **ISO 6336-1:2019** | Tragfähigkeitsberechnung von Stirnrädern — Teil 1: Grundsätze | Standardisiert die Zahnfedersteifigkeits-Glättung über die Gesamtüberdeckung $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$ |
+| **KS B 0002 / 1405** | Technische Zeichnungen und Verzahnungsangaben | Koreanische Industrienorm. Voll harmonisiert mit ISO 21771 |
+
+### Literaturhinweise
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*, International Organization for Standardization, Geneva.
+2. DIN 3960:1987-03, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare mit Evolventenverzahnung*, Deutsches Institut für Normung, Berlin.
+3. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Geometrie der Schrägstirnräder und Profilverschiebung").
+4. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Publications, Chapter 8: "Contact on Helical Gears and Oblique Action Lines").
+5. Raymond J. Drago, *Fundamentals of Gear Design*, Butterworth-Heinemann, 1988 (Chapter 6: "Profile Shift and Contact Ratio Optimization in Helical Gearing").
+6. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*, International Organization for Standardization, Geneva.

@@ -1,0 +1,377 @@
+---
+title: "Kapitel 11. Mathematisch strenge Herleitung des Ersatzzahnrad-Modells: Ellipsenkrümmung (rho_n), Grenzen der Tredgold-Näherung und ISO 6336 Tragfähigkeit"
+description: "Differentialgeometrische Projektionsprinzipien für 3D-Helikoidflächen, Schnittellipsengleichungen des Wälzzylinders, strenge Herleitung des Nebenscheitel-Krümmungsradius rho_n = r / cos^2 beta, geschlossene Lösung des kubischen Kosinus-Gesetzes zv = z / cos^3 beta, Beseitigung des Ritzel-Unterschnitts, Grenzen der Tredgold-Ersatzkegel-Näherung und ISO 6336 Zahnfuß- (YF, YS) sowie Grübchentragfähigkeitsmodelle (ZH) Teil 11"
+series: theory
+part: 1
+chapter: 11
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_normal_cutting_ellipse_geometry"
+  - "fig2_virtual_spur_gear_mapping"
+  - "fig3_tredgold_iso6336_strength_model"
+academic_level: undergraduate
+equations_hash: "607a387854200614f34152cae0d1eb4e8da449323977cf0837e77d8e187bc1d1"
+review_date: "2026-11-21"
+sidebar:
+  order: 11
+status: PUBLISHED
+published_at: "2026-11-30 21:24:22"
+post_uid: "gear_20261130_de_11-virtual-spur-theory"
+category: "Zahnradtechnik-Theorie (Serie 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 11-virtual-spur-theory
+---
+## 11.1 Physikalische Motivation & Ingenieurtechnisches Dilemma: 2D-Ersatzmodellierung räumlicher Schrägverzahnungen
+
+In Hochleistungs-Windkraftgetrieben, mehrgängigen Elektrofahrzeug-Achsantrieben (E-Achsen) und schweren Industrie-Planetengetrieben stellen Schrägstirnräder das unangefochtene Optimum hinsichtlich Geräuschminimierung und hoher Drehmomentübertragung dar. Allerdings bürden die als kontinuierliche räumliche Evolventen-Schraubenflächen (Involute Helicoids) ausgebildeten Zahnflanken dem Berechnungsingenieur und Konstrukteur eine immense mathematische Komplexität auf.
+
+In über zwanzig Jahren praktischer Getriebeentwicklung und NVH-Schadensanalyse im Prüffeld zeigte sich immer wieder das gleiche fundamentale Problem: Versucht man, die aktive Zahndicke, Zahnfuß-Spannungskonzentrationen oder Werkzeugkollisionen beim Wälzfräsen direkt über dreidimensionale partielle Differentialgleichungen zu lösen, führen numerische Instabilitäten und gigantische Gitterauflösungen regelmäßig zu massiven Projektverzögerungen. Auch in der Fertigungspraxis – sei es bei der Auswahl der Wälzfräser-Modulnummer oder bei der optischen Zahnflankenprüfung – ist eine vollständige räumliche Echtzeit-Abtastung der gesamten Schraubenlinie wirtschaftlich und fertigungstechnisch kaum vertretbar.
+
+Hierin liegt die historische Genialität der klassischen Getriebemechanik: "Lässt sich das hochkomplexe räumliche Eingriffsverhalten eines Schrägzahnrads nicht streng analytisch auf ein **ebenes Ersatzzahnrad (Virtual Spur Gear)** abbilden, welches im Normalschnitt exakt die gleiche lokale Krümmung wie die Schrägfläche aufweist?"
+
+Zahnfuß-Biegetragfähigkeit und Werkzeugerzeugung werden nämlich nicht im Stirnschnitt (senkrecht zur Getriebeachse) gesteuert, sondern in der **Normalebene** (senkrecht zur Flankenschraubenlinie), in der die Schnittkräfte wirken und die Werkzeugschneiden eingreifen. Gelingt es, auf Basis des Schmiegkreises im Normalschnitt ein differentialgeometrisch exaktes Ersatzzahnrad zu definieren, können 150 Jahre bewährte Evolventenmechanik, die Lewis-Biegeformeln, das 30°-Tangentenverfahren und das gesamte Regelwerk der ISO 6336 ohne Genauigkeitsverlust direkt auf Schrägräder übertragen werden.
+
+Dieses Whitepaper leitet das Ersatzzahnradmodell ausgehend von der Differentialgeometrie der Schnittellipse her. Wir beweisen den Nebenscheitel-Krümmungsradius $\rho_n = r / \cos^2\beta$, leiten das geschlossene **kubische Kosinus-Gesetz ($z_v = z / \cos^3\beta$)** her, analysieren die Grenzen historischer Tredgold-Näherungen und demonstrieren die exakte Einbindung in die ISO 6336 Tragfähigkeitsberechnung ($Y_F, Y_S, Z_H, \rho_{red}$).
+
+![Abbildung 1. Differentialgeometrie des Normalschnitt-Ellipsenprofils und Krümmungskreis im Nebenscheitel (ρn = r / cos²β)](/images/part11/de/fig1_normal_cutting_ellipse_geometry.png)
+
+## 11.2 Klassische mathematische und differentialgeometrische Herleitung
+
+Die geometrische Basis eines Schrägstirnrads bildet der Referenz-Wälzzylinder mit Durchmesser $d$ und Schrägungswinkel $\beta$. Die Schraubensteigung $p_z$, Normalteilung $p_n$, Stirnteilung $p_t$ und der Stirnmodul $m_t$ gehorchen folgenden Beziehungen:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+$$p_n = p_t \cdot \cos\beta$$
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+### 11.2.1 Schnittellipse des Wälzzylinders mit der Normalebene
+
+In einem kartesischen Koordinatensystem $(X, Y, Z)$ falle die $Z$-Achse mit der Zahnradachse zusammen. Der Querschnitt des Wälzzylinders mit Radius $r = d/2$ lautet:
+
+$$x^2 + y^2 = r^2$$
+
+Durch einen beliebigen Wälzpunkt $P(0, r, 0)$ auf dem Zylindermantel—wo die Umfangstangente parallel zur $X$-Achse liegt—legen wir die Normalebene $\Pi_n$ senkrecht zur Schraubenlinie. Da die Schraubenlinie gegenüber der Stirnebene um $\beta$ geneigt ist, kippt diese Ebene um die $Y$-Achse unter dem Neigungswinkel $\beta$:
+
+$$z = x \tan\beta$$
+
+Wir führen auf der Schnittebene $\Pi_n$ ein Koordinatensystem $(\xi, \eta)$ ein, wobei die $\eta$-Achse mit der $Y$-Achse übereinstimmt ($\eta = y$) und die $\xi$-Achse entlang der geneigten $XZ$-Spur verläuft. Die Raumkoordinaten $(x, z)$ transformieren sich über $x = \xi \cos\beta$ und $z = \xi \sin\beta$:
+
+$$\xi = \frac{x}{\cos\beta}, \quad \eta = y$$
+
+Einsetzen in die Zylindergleichung $x^2 + y^2 = r^2$ liefert die kanonische Gleichung der Schnittkurve auf der Ebene $\Pi_n$:
+
+$$\frac{\xi^2}{a^2} + \frac{\eta^2}{b^2} = 1$$
+
+wobei die große Halbachse $a$ und die kleine Halbachse $b$ exakt bestimmt sind:
+
+$$a = \frac{r}{\cos\beta}, \quad b = r$$
+
+Die Schnittkurve ist eine mathematisch perfekte Ellipse. Die kleine Halbachse in Querrichtung behält unverändert den Zylinderradius $r$ bei, während die große Halbachse entlang der Schnittneigung um den Faktor $1/\cos\beta$ gestreckt wird.
+
+### 11.2.2 Krümmungsradius $\rho_n$ im Nebenscheitel (Wälzpunkt P)
+
+Wo befindet sich der aktive Eingriffspunkt $P$ auf dieser Schnittellipse? Da $P$ auf dem Scheitel des Wälzzylinders liegt ($\xi = 0, \eta = b = r$), befindet er sich exakt im **Nebenscheitel der Ellipse**.
+
+Wir beschreiben die Ellipse in Parameterform über den Winkelparameter $\theta$:
+
+$$\xi(\theta) = a \sin\theta, \quad \eta(\theta) = b \cos\theta$$
+
+In der Differentialgeometrie ist die lokale Krümmung $\kappa$ einer ebenen Kurve definiert als:
+
+$$\kappa = \frac{|\xi' \eta'' - \xi'' \eta'|}{(\xi'^2 + \eta'^2)^{3/2}}$$
+
+Die Ableitungen nach dem Parameter $\theta$ lauten:
+
+$$\xi' = a \cos\theta, \quad \eta' = -b \sin\theta$$
+
+$$\xi'' = -a \sin\theta, \quad \eta'' = -b \cos\theta$$
+
+Im Nebenscheitel $P$ ($\theta = 0$) ergeben sich $\xi'(0) = a$, $\eta'(0) = 0$, $\xi''(0) = 0$ und $\eta''(0) = -b$. Einsetzen liefert die Scheitelkrümmung $\kappa_0$:
+
+$$\kappa_0 = \frac{|a(-b) - 0|}{(a^2 + 0)^{3/2}} = \frac{a \cdot b}{a^3} = \frac{b}{a^2}$$
+
+Der Krümmungsradius $\rho_n$ ist der Kehrwert der Krümmung ($\rho_n = 1/\kappa_0$). Mit $a = r/\cos\beta$ und $b = r$ folgt:
+
+$$\rho_n = \frac{1}{\kappa_0} = \frac{a^2}{b} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+Dies beweist das kinematische Grundtheorem: Im aktiven Wälzpunkt des Normalschnitts ist der lokale Krümmungsradius um genau $1/\cos^2\beta$ größer als der physische Wälzkreisradius $r$.
+
+### 11.2.3 Ersatzzahnrad-Teilkreis ($d_v$) und das kubische Kosinus-Gesetz ($z_v = z / \cos^3\beta$)
+
+Das Ersatzzahnrad ist definiert als fiktives Geradstirnrad, dessen Wälzkreisradius dem Krümmungsradius $\rho_n$ des Schmiegkreises entspricht und dessen Verzahnung mit dem Normalmodul $m_n$ ausgelegt ist.
+
+Folglich beträgt der Teilkreisdurchmesser $d_v$ des Ersatzzahnrads:
+
+$$d_v = 2 \rho_n = \frac{2r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+Die Ersatzzähnezahl $z_v$ (in DIN-Normen häufig $z_n$) ist das Verhältnis aus Ersatzdurchmesser $d_v$ und Normalmodul $m_n$. Mit $d = z \cdot m_t$ und $m_t = m_n / \cos\beta$:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d / \cos^2\beta}{m_n} = \frac{z \cdot m_t}{m_n \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+Damit ist das berühmte **kubische Kosinus-Gesetz ($z_v = z / \cos^3\beta$)** vollständig bewiesen. Die dritte Potenz im Nenner setzt sich aus zwei unabhängigen Effekten zusammen:
+1. Ein **quadratischer Faktor ($\cos^2\beta$)** durch die Krümmungserweiterung der Schnittellipse im Nebenscheitel.
+2. Ein **linearer Faktor ($\cos\beta$)** durch die Teilungstransformation vom Stirnmodul zum Normalmodul.
+
+Auf dem Grundzylinder, auf dem die eigentliche Evolventenfläche abrollt, lautet der Grundschrägungswinkel $\beta_b$:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+Die Grund-Ersatzzähnezahl $z_{vb}$, die für die Zahnfuß- und Eingriffslinienberechnung maßgeblich ist, beträgt:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+### 11.2.4 Unterschnitt-Vermeidungsmechanismus und Fußverstärkung
+
+Für Standard-Geradstirnräder ($h_a^* = 1,0, \alpha = 20^\circ$) lautet die Grenzzähnezahl zur Vermeidung von Werkzeugunterschnitt:
+
+$$z \ge \frac{2 h_a^*}{\sin^2\alpha}$$
+
+Mit $\alpha = 20^\circ$ ergibt sich $z_{\min} = 17,097 \approx 17$ Zähne. Ritzel mit weniger als 17 Zähnen erleiden beim Geradstirnrad starken Unterschnitt und massive Einbußen der Dauerfestigkeit.
+
+Beim Schrägstirnrad hingegen arbeitet das Wälzfräswerkzeug in der Normalebene; daher ist für den Unterschnitt die **Ersatzzähnezahl $z_v$** entscheidend:
+
+$$z_v \ge \frac{2 h_a^*}{\sin^2\alpha_n} \implies z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$$
+
+Für ein Schrägritzel mit $\alpha_n = 20^\circ, h_a^* = 1,0$ und $\beta = 25^\circ$:
+
+$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744432}{0.116978} = 12.728 \approx 13$$
+
+Die Grenzzähnezahl sinkt von 17 auf **13 Zähne**. Ein Schrägritzel mit $z = 14$ Zähnen besitzt eine Ersatzzähnezahl von $z_v = 14 / 0,744432 = 18,81$, liegt damit sicher über der Schwelle von 17 und bleibt vollkommen frei von Unterschnitt.
+
+![Abbildung 2. Reale Schrägstirnrad-Flanke vs. Ersatzzahnrad (dv = d/cos²β, zv = z/cos³β) und Unterschnitt-Vermeidungsmechanismus](/images/part11/de/fig2_virtual_spur_gear_mapping.png)
+
+### 11.2.5 Grenzen der Tredgold-Approximation und moderne Fehlerkompensation
+
+Thomas Tredgold (1788–1829) führte die Ersatzkegel-Näherung für Kegelräder ein. Frühe Berechnungsverfahren übertrugen diese Vereinfachung auch auf Schrägräder.
+
+Differentialgeometrisch ist der Zylinderschnitt jedoch eine Ellipse und kein Kreisbogen; die Krümmung stimmt nur im Nebenscheitel exakt mit $\rho_n$ überein. Die relative geometrische Abweichung $\varepsilon$ zwischen der historischen Ersatzkegel-Näherung ($z_{v,\text{approx}} = z/\cos^2\beta$) und dem strengen kubischen Kosinus-Gesetz ($z_v = z/\cos^3\beta$) berechnet sich zu:
+
+$$\varepsilon = \left| \frac{z_{v,\text{approx}} - z_v}{z_v} \right| = 1 - \cos\beta$$
+
+Dieser relative Fehler bleibt nur für sehr kleine Schrägungswinkel ($\beta \le 8^\circ$) unter 1,0 %; im praxisrelevanten Antriebsbereich von $\beta = 20^\circ \sim 30^\circ$ steigt die Diskrepanz rapide auf $6{,}0\,\% \sim 13{,}4\,\%$ an und übersteigt bei $\beta \ge 35^\circ$ bereits 18 %, was zu gravierenden Fehleinschätzungen der Zahnfuß- und Flankentragfähigkeit führt. Moderne Normen (ISO 21771 / DIN 3960 / ISO 6336) verzichten auf Kegelannäherungen und integrieren räumliche Eingriffslinien direkt über Evolventen-Helikoide, um Flankenmodifikationen ($f_{f\alpha}, f_{H\beta}$) mikrometergenau auszulegen.
+
+### 11.2.6 ISO 6336 Tragfähigkeitsberechnung über das Ersatzzahnradmodell
+
+Die internationale Norm **ISO 6336:2019** nutzt das Ersatzzahnradmodell als feste Berechnungsgrundlage:
+
+#### (1) ISO 6336-3 Zahnfußtragfähigkeit
+Die Nenn-Zahnfußspannung $\sigma_F$ berechnet sich nach:
+
+$$\sigma_F = \frac{F_t}{b \cdot m_n} \cdot Y_F \cdot Y_S \cdot Y_\beta \cdot Y_B \cdot Y_{DT} \le \sigma_{FP}$$
+
+Der entscheidende **Zahnformfaktor ($Y_F$)** und **Spannungskorrekturfaktor ($Y_S$)** werden anhand der Ersatzzähnezahl $z_n = z_{vb} = z / \cos^3\beta_b$ über das standardisierte 30°-Tangentenverfahren ermittelt:
+
+$$Y_F = f(z_n, x_n, \alpha_n), \quad Y_S = f(z_n, s_{Fn}, h_{Fe})$$
+
+Da $z_n \gg z$, fällt der Formfaktor $Y_F$ wesentlich günstiger aus als beim Geradstirnrad gleicher Zähnezahl.
+
+#### (2) ISO 6336-2 Flankentragfähigkeit (Grübchensicherheit)
+Die Hertzsche Pressung $\sigma_H$ lautet:
+
+$$\sigma_H = Z_B \cdot Z_H \cdot Z_E \cdot Z_\epsilon \cdot Z_\beta \sqrt{\frac{F_t}{d_1 \cdot b} \frac{u+1}{u}} \le \sigma_{HP}$$
+
+Der **Zonenfaktor ($Z_H$)** berücksichtigt die Krümmung im Wälzpunkt:
+
+$$Z_H = \sqrt{\frac{2 \cos\beta_b}{\cos^2\alpha_t \cdot \tan\alpha_{tw}}}$$
+
+Die 3D-Flankennormalkrümmungsradien im Wälzpunkt lauten $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$ und $\rho_{Cn2} = \frac{d_2 \sin\alpha_t}{2 \cos\beta_b}$, sodass der reduzierte Krümmungsradius $\rho_{red}$ deren harmonischem Mittel entspricht:
+
+$$\rho_{red} = \frac{\rho_{Cn1} \cdot \rho_{Cn2}}{\rho_{Cn1} + \rho_{Cn2}} = \frac{d_1 \cdot d_2 \sin\alpha_t}{2(d_1 + d_2) \cos\beta_b}$$
+
+![Abbildung 3. Tredgold-Approximation vs. exakte Geometrie und ISO 6336 Tragfähigkeits-Parametermatrix](/images/part11/de/fig3_tredgold_iso6336_strength_model.png)
+
+## 11.3 Formelübersicht und schrittweises Berechnungsbeispiel
+
+Die Kernformeln des Ersatzzahnradmodells sind in folgender Tabelle zusammengefasst:
+
+| Parameter | Formel | Bedeutung & Funktion |
+| :--- | :--- | :--- |
+| **Große Halbachse der Ellipse** | $a = r / \cos\beta$ | Gestreckte Halbachse in Schnittrichtung |
+| **Kleine Halbachse der Ellipse** | $b = r$ | Unveränderter Zylinderradius |
+| **Krümmungsradius im Nebenscheitel**| $\rho_n = r / \cos^2\beta$ | Schmiegkreisradius im Wälzpunkt $P$ |
+| **Ersatz-Teilkreisdurchmesser** | $d_v = d / \cos^2\beta$ | Wälzkreis des äquivalenten Geradstirnrads |
+| **Ersatzzähnezahl** | $z_v = z / \cos^3\beta$ | Bestimmungsgröße für Werkzeugwahl & Unterschnitt |
+| **Grund-Ersatzzähnezahl** | $z_{vb} = z / \cos^3\beta_b$ | Basis für ISO 6336 Zahnformfaktoren ($Y_F, Y_S$) |
+| **Grenzzähnezahl** | $z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$ | Unterschnittschwelle skaliert mit $\cos^3\beta$ |
+
+### 11.3.1 Schrittweises Rechenbeispiel (E-Achsen-Getriebestufe)
+
+Gegeben seien folgende Auslegungsdaten:
+- $z_1 = 14$, $z_2 = 42$, $m_n = 2,5\,\text{mm}$, $\alpha_n = 20,0^\circ$, $\beta = 25,0^\circ$, $b = 35,0\,\text{mm}$, Drehmoment $T_1 = 180,0\,\text{N}\cdot\text{m}$.
+
+**[Schritt 1] Winkelfunktionen**:
+- $\cos(25^\circ) = 0,906308$, $\cos^2(25^\circ) = 0,821394$, $\cos^3(25^\circ) = 0,744432$
+
+**[Schritt 2] Stirnmodul und Teilkreisdurchmesser**:
+- Stirnmodul: $m_t = 2,5 / 0,906308 = 2,75844\,\text{mm}$
+- Ritzel-Teilkreis: $d_1 = 14 \times 2,75844 = 38,618\,\text{mm}$ ($r_1 = 19,309\,\text{mm}$)
+- Rad-Teilkreis: $d_2 = 42 \times 2,75844 = 115,855\,\text{mm}$ ($r_2 = 57,927\,\text{mm}$)
+
+**[Schritt 3] Ersatzzähnezahlen und Ersatz-Durchmesser**:
+- Ritzel-Ersatzzähnezahl:
+$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744432} = 18.806 \approx 19$$
+- Rad-Ersatzzähnezahl:
+$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744432} = 56.419 \approx 56$$
+- Ritzel-Ersatzdurchmesser:
+$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.618}{(0.906308)^2} = \frac{38.618}{0.821394} = 47.015\,\text{mm}$$
+
+**[Schritt 4] Stirneingriffswinkel und Grundschrägungswinkel**:
+$$ \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta} = \frac{\tan(20^\circ)}{\cos(25^\circ)} = \frac{0.363970}{0.906308} = 0.401597 \implies \alpha_t = 21.880^\circ$$
+$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927964} = 0.917765 \implies \beta_b = 23.399^\circ$$
+
+**[Schritt 5] Grund-Ersatzzähnezahl**:
+$$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.773010} = 18.111$$
+
+**[Schritt 6] Unterschnittprüfung**:
+- Grenzzähnezahl: $z_{\min} = 17,097 \times 0,744432 = 12,728$ Zähne.
+- Reale Zähnezahl $z_1 = 14 \ge 12,728$: Vollständige Unterschnittfreiheit analytisch bewiesen!
+
+### 11.3.2 Automatisierte Python-Berechnung
+
+```python
+# H-GEAR STUDIO Schrägstirnrad Ersatzzahnrad-Berechnungsskript
+# ISO 21771 / DIN 3960 / ISO 6336 konforme Auslegung und Tragfähigkeitsfaktoren
+import math
+
+def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0):
+    beta = math.radians(beta_deg)
+    alpha_n = math.radians(alpha_n_deg)
+
+    # 1. Transverse module and reference pitch diameter
+    cos_b = math.cos(beta)
+    mt = mn / cos_b
+    d = z * mt
+    r = d / 2.0
+
+    # 2. Transverse pressure angle and base helix angle
+    tan_at = math.tan(alpha_n) / cos_b
+    alpha_t = math.atan(tan_at)
+    tan_bb = math.tan(beta) * math.cos(alpha_t)
+    beta_b = math.atan(tan_bb)
+    cos_bb = math.cos(beta_b)
+
+    # 3. Virtual spur gear parameters (Differential geometry)
+    rho_n = r / (cos_b ** 2)
+    dv = 2.0 * rho_n
+    zv = z / (cos_b ** 3)
+    zv_base = z / (cos_bb ** 3)
+
+    # 4. Undercut threshold tooth count (ha* = 1.0)
+    z_min = 2.0 * 1.0 * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
+
+    # 5. Tredgold approximation error rate
+    zv_tredgold = z / (cos_b ** 2)
+    tredgold_error = abs(zv_tredgold - zv) / zv * 100.0
+
+    return {
+        "mn": mn, "z": z, "beta_deg": beta_deg, "mt": mt, "d": d,
+        "alpha_t_deg": math.degrees(alpha_t), "beta_b_deg": math.degrees(beta_b),
+        "rho_n": rho_n, "dv": dv, "zv": zv, "zv_base": zv_base,
+        "z_min": z_min, "tredgold_error_pct": tredgold_error
+    }
+
+# Calculation Example: z=14, mn=2.5 mm, beta=25.0 deg, alpha_n=20.0 deg
+res = calculate_virtual_spur_gear(mn=2.5, z=14, beta_deg=25.0, alpha_n_deg=20.0)
+print(f"Ref Pitch Diameter d = {res['d']:.4f} mm")
+print(f"Virtual Pitch Diameter dv = {res['dv']:.4f} mm")
+print(f"Virtual Teeth zv = {res['zv']:.4f} (Actual: {res['z']})")
+print(f"Base Virtual Teeth zv_base = {res['zv_base']:.4f}")
+print(f"Undercut Limit z_min = {res['z_min']:.4f} (Undercut SAFE: {res['z'] >= res['z_min']})")
+print(f"Tredgold Approx Error = {res['tredgold_error_pct']:.3f} %")
+```
+
+## 11.4 Fertigungsmesstechnik & Prüftechnik
+
+### 11.4.1 Werkzeugauswahl beim Wälzfräsen über die Ersatzzähnezahl
+
+Beim Wälzfräsen von Schrägstirnrädern bestimmt sich der Werkzeugsatz (Modulfräser-Nummer) zwingend nach der **Ersatzzähnezahl $z_v$**:
+
+| Fräsernummer | Zähnezahlbereich Ersatzzahnrad ($z_v$) | Zuordnung Beispiel ($z_1=14, z_{v1}=18,8$) |
+| :---: | :---: | :---: |
+| **Nr. 1** | 135 bis Zahnstange | – |
+| **Nr. 2** | 55 bis 134 | **Rad ($z_{v2} = 56,4$) zugeordnet!** |
+| **Nr. 3** | 35 bis 54 | – |
+| **Nr. 4** | 26 bis 34 | – |
+| **Nr. 5** | 21 bis 25 | – |
+| **Nr. 6** | 17 bis 20 | **Ritzel ($z_{v1} = 18,8$) zugeordnet!** |
+| **Nr. 7** | 14 bis 16 | (Fehlgriff bei Wahl nach $z=14$!) |
+| **Nr. 8** | 12 bis 13 | – |
+
+Eine fehlerhafte Fräserauswahl nach der realen Zähnezahl $z_1 = 14$ (Nr. 7) erzeugt einen verfälschten Fußausrundungsradius und schwächt den Zahnfuß dramatisch.
+
+### 11.4.2 Grenzen der 2D-Zahnweiten- und Kugelmessung im Raum
+
+Das Kugelmaß ($M_dK$) dient der Prüfung der Zahndicke. Während das ebene Ersatzzahnradmodell für Vorabschätzungen genügt, führt die Vernachlässigung des räumlichen Schrägungswinkels bei Qualitätsprüfungen nach ISO 1328 zu Messfehlern von 5 bis 15 $\mu\text{m}$, da die Messkugel die Flanken räumlich schräg berührt.
+
+## 11.5 DIN 3960 / KS B 0002 Zeichnungsdatentabelle
+
+Für Fertigungszeichnungen nach DIN 3960 und ISO-Vorgaben gilt folgende standardisierte Verzahnungsdatentabelle:
+
+| Parameter | Auslegungswert | Norm / Bemerkung |
+| :--- | :--- | :--- |
+| **Zahnradtyp** | Evolventen-Schrägstirnrad | Außenverzahnung |
+| **Bezugsprofil** | DIN 867 / ISO 53 Normalprofil | Vollzahn ($h_a^* = 1,0, c^* = 0,25$) |
+| **Normalmodul ($m_n$)** | $2,500\,\text{mm}$ | Werkzeug-Bezugsmodul |
+| **Stirnmodul ($m_t$)** | $2,758\,\text{mm}$ | $m_t = m_n / \cos\beta$ |
+| **Normaleingriffswinkel ($\alpha_n$)** | $20,000^\circ$ ($20^\circ 00' 00"$) | Werkzeugwinkel |
+| **Stirneingriffswinkel ($\alpha_t$)** | $21,880^\circ$ ($21^\circ 52' 48"$) | Betriebseingriffswinkel |
+| **Schrägungswinkel ($\beta$)** | $25,000^\circ$ rechtssteigend (RH) | Auf Teilzylinder |
+| **Zähnezahl ($z$)** | $14$ | Reale Zähnezahl |
+| **Ersatzzähnezahl ($z_v$)** | $18,806$ ($\approx 19$) | Werkzeug- & Tragfähigkeitsbasis |
+| **Teilkreisdurchmesser ($d$)** | $38,618\,\text{mm}$ | $d = z \cdot m_t$ |
+| **Ersatz-Teilkreis ($d_v$)** | $47,015\,\text{mm}$ | $d_v = d / \cos^2\beta$ |
+| **Grundkreisdurchmesser ($d_b$)** | $35,836\,\text{mm}$ | $d_b = d \cdot \cos\alpha_t$ |
+| **Kopfkreisdurchmesser ($d_a$)** | $43,618\,\text{mm}$ | $d_a = d + 2 m_n$ |
+| **Fußkreisdurchmesser ($d_f$)** | $32,368\,\text{mm}$ | $d_f = d - 2,5 m_n$ |
+| **Zahnbreite ($b$)** | $35,000\,\text{mm}$ | Volle Nutzbreite |
+| **Verzahnungsqualität** | ISO 1328-1 Genauigkeitsklasse 6 | Einsatzgehärtet & geschliffen |
+
+## 11.6 Räumliche 3-Achsen-Kräftezerlegung und Lagerreaktionen
+
+Die Zahnnormalkraft zerlegt sich räumlich in drei orthogonale Kraftkomponenten:
+
+$$F_t = \frac{2 \times 10^3 \cdot T}{d}$$
+
+$$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta}$$
+
+$$F_a = F_t \cdot \tan\beta$$
+
+Für unsere Auslegungsstufe ($T_1 = 180\,\text{N}\cdot\text{m}, d_1 = 38,618\,\text{mm}$):
+1. **Tangentialkraft ($F_t$)**:
+   $$F_t = \frac{2000 \times 180}{38.618} = 9,322.08\,\text{N} \approx 9.32\,\text{kN}$$
+2. **Radialkraft ($F_r$)**:
+   $$F_r = 9322.08 \times \tan(21.880^\circ) = 9322.08 \times 0.401597 = 3,743.72\,\text{N} \approx 3.74\,\text{kN}$$
+3. **Axialkraft ($F_a$)**:
+   $$F_a = 9322.08 \times \tan(25.0^\circ) = 9322.08 \times 0.466308 = 4,346.96\,\text{N} \approx 4.35\,\text{kN}$$
+
+Die erhebliche Axialkraft von 4,35 kN erfordert den zwingenden Einsatz von **Kegelrollenlagern** oder gepaarten **Schrägkugellagern** in O- oder X-Anordnung.
+
+## 11.7 Normenvergleich und Fachliteratur
+
+| Norm | Titel der Norm | Spezifika zum Ersatzzahnrad |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Zylinderräder und Zylinderradpaare mit Evolventenverzahnung | Exakte Definition der Normalschnitt-Ellipse $\rho_n = r/\cos^2\beta$ |
+| **ISO 6336:2019** | Berechnung der Tragfähigkeit von Stirnrädern (Teile 1, 2, 3) | Verbindliche Festlegung von $z_n = z/\cos^3\beta_b$ für $Y_F$ und $Y_S$ |
+| **DIN 3960** | Begriffsbestimmungen und Bestimmungsgrößen für Stirnräder | Deutsche Ursprungsnorm der Ersatzzahnrad-Geometrie |
+| **KS B 0002 / 1405** | Zeichnungsvorschriften und Schrägverzahnungsnormen | Koreanische Industrienorm für Zeichnungsangaben |
+| **AGMA 911-A94** | Guidelines for Carburized and Ground Gears | US-Norm mit direkter Zuordnung von $J$-Faktoren im Normalschnitt |
+
+### Literaturhinweise
+1. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Reprint, Kapitel 7).
+2. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21).
+3. Richard G. Budynas & J. Keith Nisbett, *Shigley's Mechanical Engineering Design*, 11th Edition, McGraw-Hill, 2020 (Kapitel 13, Abschnitt 13-6).
+4. Darle W. Dudley, *Handbook of Practical Gear Design*, CRC Press, 1994 (Kapitel 3).
+5. ISO 6336-3:2019, *Calculation of load capacity of spur and helical gears — Part 3: Calculation of tooth bending strength*, ISO, Genf.

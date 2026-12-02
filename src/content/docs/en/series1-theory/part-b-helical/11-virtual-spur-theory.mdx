@@ -1,0 +1,379 @@
+---
+title: "Chapter 11. Rigorous Mathematical Derivation of Virtual Spur Gear Theory: Elliptic Curvature (rho_n), Tredgold Limits, and ISO 6336 Rating Models"
+description: "Differential geometry projection principles for 3D spatial helicoids, pitch cylinder normal cutting ellipse formulations, rigorous proof of minor vertex curvature radius rho_n = r / cos^2 beta, cubic cosine law zv = z / cos^3 beta closed-form derivation, complete elimination of pinion undercutting, Tredgold back-cone approximation error boundaries, and ISO 6336 bending (YF, YS) and contact (ZH) strength rating equivalent models Part 11"
+series: theory
+part: 1
+chapter: 11
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_normal_cutting_ellipse_geometry"
+  - "fig2_virtual_spur_gear_mapping"
+  - "fig3_tredgold_iso6336_strength_model"
+academic_level: undergraduate
+equations_hash: "607a387854200614f34152cae0d1eb4e8da449323977cf0837e77d8e187bc1d1"
+review_date: "2026-11-21"
+sidebar:
+  order: 11
+status: PUBLISHED
+published_at: "2026-11-30 21:24:22"
+post_uid: "gear_20261130_en_11-virtual-spur-theory"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 11-virtual-spur-theory
+---
+## 11.1 Physical Motivation & Engineering Dilemma: 2D Equivalent Reduction of 3D Helical Gear Kinematics
+
+In high-power wind turbine planetary stages, electric vehicle (EV) multi-speed e-axles, and heavy industrial gearboxes, helical gears represent the indisputable gold standard for noise attenuation and high load-carrying capacity. However, tooth surfaces configured as continuous three-dimensional spatial involute helicoids impose an immense computational burden on gear designers and CAE analysts alike.
+
+Over two decades of troubleshooting drivetrain vibration and gearbox failures in advanced powertrain laboratories, the most agonizing engineering bottlenecks repeatedly traced back to solving partial differential elastic contact equations directly on 3D twisted tooth geometries. Determining active tooth thickness, root stress concentrations, and tool interference during hobbing via raw 3D CAD meshes frequently resulted in numerical divergence and severe production delays. Furthermore, when selecting standard tooling (hob rack cutters) on the shop floor or verifying tooth profile deviations on 2D optical projection checkers, real-time spatial scanning of the entire lead helix remains prohibitively costly.
+
+This dilemma spurred a brilliant analytical breakthrough by classical gear mechanicians: "Can the complex 3D meshing kinematics of a spatial helical gear be rigorously mapped onto an **equivalent planar virtual spur gear (Ersatzzahnrad)** possessing identical local curvature on the normal section plane?"
+
+Tooth root bending strength and active tooth thickness are strictly governed not on the transverse plane perpendicular to the shaft, but on the **normal plane** perpendicular to the tooth helix trace where cutting tools operate and normal contact forces are exerted. By constructing a mathematically rigorous virtual spur gear model based on the osculating circle of the normal cutting plane, 150 years of planar involute mechanics, Lewis beam bending models, 30-degree tangent root form factors, and the comprehensive ISO 6336 rating framework can be directly transferred to helical gears without compromising analytical rigor.
+
+This whitepaper develops the complete analytical derivation starting from the differential geometry of the cutting ellipse formed by slicing the reference pitch cylinder along the normal plane. We prove the minor vertex curvature radius $\rho_n = r / \cos^2\beta$, derive the closed-form **Cubic Cosine Law ($z_v = z / \cos^3\beta$)**, evaluate the limitations of legacy Tredgold approximations, and demonstrate how modern ISO 6336 standards utilize virtual spur gear parameters ($Y_F, Y_S, Z_H, \rho_{red}$) to achieve exact, robust powertrain sizing.
+
+![Figure 1. Helical Gear Normal Cutting Ellipse Differential Geometry & Minor Vertex Curvature Circle (ρn = r / cos²β)](/images/part11/en/fig1_normal_cutting_ellipse_geometry.png)
+
+## 11.2 Classical Mathematical & Differential Geometry Derivation
+
+The baseline geometry of a helical gear is established on the reference pitch cylinder of diameter $d$ and helix angle $\beta$. The lead $p_z$, normal pitch $p_n$, transverse pitch $p_t$, and transverse module $m_t$ are governed by:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+$$p_n = p_t \cdot \cos\beta$$
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+### 11.2.1 Pitch Cylinder & Normal Cutting Plane Ellipse Equations
+
+Consider a 3D Cartesian frame $(X, Y, Z)$ where the $Z$-axis aligns with the rotational shaft of the gear. The cross-section of the reference pitch cylinder with radius $r = d/2$ is defined by:
+
+$$x^2 + y^2 = r^2$$
+
+Through an arbitrary pitch point $P(0, r, 0)$ on the cylinder surface—where the circumferential tangent aligns with the $X$-axis—construct a normal cutting plane $\Pi_n$ perpendicular to the helix trace. Because the helix curve is inclined by angle $\beta$ relative to the transverse plane, the cutting plane tilts by $\beta$ about the $Y$-axis. The analytical equation of this cutting plane is:
+
+$$z = x \tan\beta$$
+
+Introduce an intrinsic orthogonal coordinate system $(\xi, \eta)$ on plane $\Pi_n$, where the $\eta$-axis aligns with the $Y$-axis ($\eta = y$) and the $\xi$-axis extends along the inclined $XZ$ trace. The spatial coordinates $(x, z)$ relate to $\xi$ via $x = \xi \cos\beta$ and $z = \xi \sin\beta$:
+
+$$\xi = \frac{x}{\cos\beta}, \quad \eta = y$$
+
+Substituting these relationships into the cylinder equation $x^2 + y^2 = r^2$ yields the canonical quadratic form of the intersection curve on plane $\Pi_n$:
+
+$$\frac{\xi^2}{a^2} + \frac{\eta^2}{b^2} = 1$$
+
+where the semi-major axis $a$ and semi-minor axis $b$ are uniquely determined:
+
+$$a = \frac{r}{\cos\beta}, \quad b = r$$
+
+The resulting intersection profile is a perfect ellipse. The semi-minor axis along the transverse direction preserves the exact cylinder radius $r$, whereas the semi-major axis along the cutting incline is dilated by the geometric factor $1/\cos\beta$.
+
+### 11.2.2 Differential Curvature Radius $\rho_n$ at Minor Vertex (Pitch Point P)
+
+Where does the active meshing point $P$ reside on this cutting ellipse? Since $P$ lies on the cylinder apex where $\xi = 0$ and $\eta = b = r$, it is positioned precisely at the **vertex of the minor axis (Minor Vertex)**.
+
+We express the ellipse parametrically using angle parameter $\theta$:
+
+$$\xi(\theta) = a \sin\theta, \quad \eta(\theta) = b \cos\theta$$
+
+In classical differential geometry, the local curvature $\kappa$ of a planar parametric curve is rigorously given by:
+
+$$\kappa = \frac{|\xi' \eta'' - \xi'' \eta'|}{(\xi'^2 + \eta'^2)^{3/2}}$$
+
+Evaluating the first and second derivatives with respect to $\theta$:
+
+$$\xi' = a \cos\theta, \quad \eta' = -b \sin\theta$$
+
+$$\xi'' = -a \sin\theta, \quad \eta'' = -b \cos\theta$$
+
+At the minor vertex $P$, corresponding to $\theta = 0$, the derivatives evaluate to $\xi'(0) = a$, $\eta'(0) = 0$, $\xi''(0) = 0$, and $\eta''(0) = -b$. Substituting into the curvature equation yields the vertex curvature $\kappa_0$:
+
+$$\kappa_0 = \frac{|a(-b) - 0|}{(a^2 + 0)^{3/2}} = \frac{a \cdot b}{a^3} = \frac{b}{a^2}$$
+
+The local radius of curvature $\rho_n$ is the reciprocal of curvature ($\rho_n = 1/\kappa_0$). Substituting $a = r/\cos\beta$ and $b = r$:
+
+$$\rho_n = \frac{1}{\kappa_0} = \frac{a^2}{b} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+This proves the foundational kinematic theorem of helical gears: at the active pitch point on the normal section, the local radius of curvature is enlarged by exactly $1/\cos^2\beta$ relative to the physical pitch radius $r$.
+
+### 11.2.3 Virtual Pitch Diameter ($d_v$) and the Cubic Cosine Law ($z_v = z / \cos^3\beta$)
+
+The virtual spur gear is formally defined as an equivalent 2D spur gear whose pitch radius equals the osculating circle radius $\rho_n$ and whose tooth profile is generated with the standard normal module $m_n$.
+
+Consequently, the virtual pitch diameter $d_v$ equals twice the curvature radius:
+
+$$d_v = 2 \rho_n = \frac{2r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+The virtual tooth count $z_v$ (often designated $z_n$) represents the ratio of virtual pitch diameter $d_v$ to normal module $m_n$. Utilizing $d = z \cdot m_t$ and $m_t = m_n / \cos\beta$:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d / \cos^2\beta}{m_n} = \frac{z \cdot m_t}{m_n \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+This establishes the closed-form derivation of the celebrated **Cubic Cosine Law ($z_v = z / \cos^3\beta$)**. Crucially, the third power of $\cos\beta$ stems from two distinct geometric phenomena:
+1. A **quadratic factor ($\cos^2\beta$)** resulting from the differential osculating curvature expansion of the normal cutting ellipse.
+2. A **linear factor ($\cos\beta$)** resulting from the pitch conversion between transverse module $m_t$ and normal module $m_n$.
+
+Furthermore, on the base cylinder where the true involute helicoid originates, the base helix angle $\beta_b$ is defined by:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+The base virtual tooth count $z_{vb}$, which governs base circle curvature and line-of-action contact calculations, is expressed as:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+### 11.2.4 Undercut Elimination Mechanism & Root Thickening
+
+For standard spur gears ($h_a^* = 1.0, \alpha = 20^\circ$), the minimum tooth count to avoid manufacturing undercutting by a generating rack cutter is:
+
+$$z \ge \frac{2 h_a^*}{\sin^2\alpha}$$
+
+Substituting $\alpha = 20^\circ$ yields $z_{\min} = 2 / \sin^2(20^\circ) = 17.097 \approx 17$ teeth. Any spur pinion with fewer than 17 teeth suffers severe root undercutting, necking of the critical fillet cross-section, and drastic loss of bending fatigue life.
+
+In helical gears, because the generating hob feeds along the normal tooth plane, undercutting is governed strictly by the **virtual tooth count $z_v$**:
+
+$$z_v \ge \frac{2 h_a^*}{\sin^2\alpha_n} \implies z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$$
+
+For a high-torque helical pinion with $\alpha_n = 20^\circ, h_a^* = 1.0$, and helix angle $\beta = 25^\circ$:
+
+$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744432}{0.116978} = 12.728 \approx 13$$
+
+The threshold tooth count drops dramatically from 17 down to **13 teeth**. A 14-tooth helical pinion possesses a virtual tooth count of $z_v = 14 / 0.744432 = 18.81$, comfortably clearing the 17-tooth threshold with positive margin. This structural advantage permits ultra-compact pinion sizing without root weakness or mandatory profile shift.
+
+![Figure 2. Actual Helical Flank vs Virtual Spur Gear (dv = d/cos²β, zv = z/cos³β) & Undercut Prevention Mechanism](/images/part11/en/fig2_virtual_spur_gear_mapping.png)
+
+### 11.2.5 Limitations of Tredgold's Approximation & Modern Error Compensation
+
+Thomas Tredgold (1788–1829) originally developed the back-cone approximation to analyze spherical bevel gear profiles on a planar projection. Early twentieth-century literature frequently extended this concept to helical gears by substituting equivalent conical surfaces.
+
+However, differential geometry reveals intrinsic limitations in Tredgold's formulation. The normal cut of a cylinder is strictly an ellipse, whose curvature equals $\rho_n = r/\cos^2\beta$ only at the pitch point. Away from the pitch point toward tip and root, the elliptical curvature diverges from a constant circle. The relative geometric deviation $\varepsilon$ between the classical cone approximation ($z_{v,\text{approx}} = z/\cos^2\beta$) and the rigorous cubic law ($z_v = z/\cos^3\beta$) is formulated as:
+
+$$\varepsilon = \left| \frac{z_{v,\text{approx}} - z_v}{z_v} \right| = 1 - \cos\beta$$
+
+This error remains below 1.0% only for very low helix angles ($\beta \le 8^\circ$). In standard automotive and industrial designs ($\beta = 20^\circ \sim 30^\circ$), the deviation rapidly escalates to $6.0\% \sim 13.4\%$, and surpasses 18% for high helix angles ($\beta \ge 35^\circ$), introducing severe inaccuracies into strength calculations. Modern standards (ISO 21771 / DIN 3960 / ISO 6336) mandate the rigorous $\cos^3\beta$ cubic law alongside 3D spatial contact line integration to compensate profile form deviations ($f_{f\alpha}$) and lead modifications down to the sub-micrometer level.
+
+### 11.2.6 ISO 6336 Rating Models via Equivalent Tooth Count
+
+The international gear rating standard **ISO 6336:2019** firmly embeds virtual spur gear parameters as foundational inputs:
+
+#### (1) ISO 6336-3 Tooth Bending Strength
+Nominal root bending stress $\sigma_F$ is formulated as:
+
+$$\sigma_F = \frac{F_t}{b \cdot m_n} \cdot Y_F \cdot Y_S \cdot Y_\beta \cdot Y_B \cdot Y_{DT} \le \sigma_{FP}$$
+
+The pivotal **Tooth Form Factor ($Y_F$)** and **Stress Correction Factor ($Y_S$)** are evaluated on the virtual tooth count $z_n = z_{vb} = z / \cos^3\beta_b$ via the standard 30° tangent method:
+
+$$Y_F = f(z_n, x_n, \alpha_n), \quad Y_S = f(z_n, s_{Fn}, h_{Fe})$$
+
+Because $z_n \gg z$, $Y_F$ is significantly reduced compared to an equivalent spur gear, mathematically explaining the superior bending fatigue resilience of helical gears.
+
+#### (2) ISO 6336-2 Surface Contact Stress (Pitting Resistance)
+Contact stress $\sigma_H$ is governed by:
+
+$$\sigma_H = Z_B \cdot Z_H \cdot Z_E \cdot Z_\epsilon \cdot Z_\beta \sqrt{\frac{F_t}{d_1 \cdot b} \frac{u+1}{u}} \le \sigma_{HP}$$
+
+The **Zone Factor ($Z_H$)** normalizes pitch point tooth flank curvature:
+
+$$Z_H = \sqrt{\frac{2 \cos\beta_b}{\cos^2\alpha_t \cdot \tan\alpha_{tw}}}$$
+
+Meanwhile, the 3D normal tooth-flank curvature radii at the pitch point are $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$ and $\rho_{Cn2} = \frac{d_2 \sin\alpha_t}{2 \cos\beta_b}$, so the reduced equivalent radius of curvature $\rho_{red}$ equals their harmonic mean:
+
+$$\rho_{red} = \frac{\rho_{Cn1} \cdot \rho_{Cn2}}{\rho_{Cn1} + \rho_{Cn2}} = \frac{d_1 \cdot d_2 \sin\alpha_t}{2(d_1 + d_2) \cos\beta_b}$$
+
+![Figure 3. Tredgold Approximation vs Exact Geometry Error Benchmark & ISO 6336 Strength Parameter Mapping](/images/part11/en/fig3_tredgold_iso6336_strength_model.png)
+
+## 11.3 Governing Formulation Summary & Step-by-Step Numerical Benchmark
+
+The foundational formulations for virtual spur gear theory are summarized below:
+
+| Parameter Description | Formulation | Physical Role & Significance |
+| :--- | :--- | :--- |
+| **Ellipse Semi-major Axis** | $a = r / \cos\beta$ | Dilated radius along normal cutting incline |
+| **Ellipse Semi-minor Axis** | $b = r$ | Invariant cylinder radius along transverse axis |
+| **Minor Vertex Curvature** | $\rho_n = r / \cos^2\beta$ | Local osculating radius at active pitch point $P$ |
+| **Virtual Pitch Diameter** | $d_v = d / \cos^2\beta$ | Reference diameter of equivalent planar spur gear |
+| **Virtual Tooth Count** | $z_v = z / \cos^3\beta$ | Governs generating tool selection & undercutting |
+| **Base Virtual Tooth Count** | $z_{vb} = z / \cos^3\beta_b$ | ISO 6336 root form factor ($Y_F, Y_S$) calculation base |
+| **Minimum Tooth Limit** | $z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$ | Undercut threshold scaled by $\cos^3\beta$ |
+
+### 11.3.1 Concrete Numerical Calculation Benchmark
+
+We evaluate an actual production EV speed reducer stage:
+- **Design Specifications**: Pinion $z_1 = 14$, Gear Wheel $z_2 = 42$, Normal module $m_n = 2.5\,\text{mm}$, Normal pressure angle $\alpha_n = 20.0^\circ$, Helix angle $\beta = 25.0^\circ$, Face width $b = 35.0\,\text{mm}$, Input torque $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+**[Step 1] Trigonometric Constants**:
+- $\cos(25^\circ) = 0.906308$
+- $\cos^2(25^\circ) = 0.821394$
+- $\cos^3(25^\circ) = 0.744432$
+
+**[Step 2] Transverse Module and Reference Diameters**:
+- Transverse module: $m_t = 2.5 / 0.906308 = 2.75844\,\text{mm}$
+- Pinion pitch diameter: $d_1 = 14 \times 2.75844 = 38.618\,\text{mm}$ ($r_1 = 19.309\,\text{mm}$)
+- Wheel pitch diameter: $d_2 = 42 \times 2.75844 = 115.855\,\text{mm}$ ($r_2 = 57.927\,\text{mm}$)
+
+**[Step 3] Virtual Spur Gear Tooth Counts & Diameters**:
+- Pinion virtual tooth count:
+$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744432} = 18.806 \approx 19$$
+- Wheel virtual tooth count:
+$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744432} = 56.419 \approx 56$$
+- Pinion virtual pitch diameter:
+$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.618}{(0.906308)^2} = \frac{38.618}{0.821394} = 47.015\,\text{mm}$$
+
+**[Step 4] Transverse Pressure Angle & Base Helix Angle**:
+$$ \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta} = \frac{\tan(20^\circ)}{\cos(25^\circ)} = \frac{0.363970}{0.906308} = 0.401597 \implies \alpha_t = 21.880^\circ$$
+$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927964} = 0.917765 \implies \beta_b = 23.399^\circ$$
+
+**[Step 5] Base Virtual Tooth Count**:
+$$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.773010} = 18.111$$
+
+**[Step 6] Undercut Verification**:
+- Undercut threshold: $z_{\min} = 17.097 \times 0.744432 = 12.728$ teeth.
+- Actual pinion tooth count $z_1 = 14 \ge 12.728$: Zero undercutting rigorously confirmed!
+
+### 11.3.2 Automated Python Calculation Harness
+
+```python
+# H-GEAR STUDIO Helical Gear Virtual Spur Gear Calculation Harness
+# ISO 21771 / DIN 3960 / ISO 6336 Compliant Geometry and Rating Factors
+import math
+
+def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0):
+    beta = math.radians(beta_deg)
+    alpha_n = math.radians(alpha_n_deg)
+
+    # 1. Transverse module and reference pitch diameter
+    cos_b = math.cos(beta)
+    mt = mn / cos_b
+    d = z * mt
+    r = d / 2.0
+
+    # 2. Transverse pressure angle and base helix angle
+    tan_at = math.tan(alpha_n) / cos_b
+    alpha_t = math.atan(tan_at)
+    tan_bb = math.tan(beta) * math.cos(alpha_t)
+    beta_b = math.atan(tan_bb)
+    cos_bb = math.cos(beta_b)
+
+    # 3. Virtual spur gear parameters (Differential geometry)
+    rho_n = r / (cos_b ** 2)
+    dv = 2.0 * rho_n
+    zv = z / (cos_b ** 3)
+    zv_base = z / (cos_bb ** 3)
+
+    # 4. Undercut threshold tooth count (ha* = 1.0)
+    z_min = 2.0 * 1.0 * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
+
+    # 5. Tredgold approximation error rate
+    zv_tredgold = z / (cos_b ** 2)
+    tredgold_error = abs(zv_tredgold - zv) / zv * 100.0
+
+    return {
+        "mn": mn, "z": z, "beta_deg": beta_deg, "mt": mt, "d": d,
+        "alpha_t_deg": math.degrees(alpha_t), "beta_b_deg": math.degrees(beta_b),
+        "rho_n": rho_n, "dv": dv, "zv": zv, "zv_base": zv_base,
+        "z_min": z_min, "tredgold_error_pct": tredgold_error
+    }
+
+# Calculation Example: z=14, mn=2.5 mm, beta=25.0 deg, alpha_n=20.0 deg
+res = calculate_virtual_spur_gear(mn=2.5, z=14, beta_deg=25.0, alpha_n_deg=20.0)
+print(f"Ref Pitch Diameter d = {res['d']:.4f} mm")
+print(f"Virtual Pitch Diameter dv = {res['dv']:.4f} mm")
+print(f"Virtual Teeth zv = {res['zv']:.4f} (Actual: {res['z']})")
+print(f"Base Virtual Teeth zv_base = {res['zv_base']:.4f}")
+print(f"Undercut Limit z_min = {res['z_min']:.4f} (Undercut SAFE: {res['z'] >= res['z_min']})")
+print(f"Tredgold Approx Error = {res['tredgold_error_pct']:.3f} %")
+```
+
+## 11.4 Manufacturing Metrology & Inspection Engineering
+
+### 11.4.1 Generating Cutter & Hob Selection via Virtual Tooth Count
+
+When generating helical gears via standard hobbing or shaping machines, cutter profiles are indexed not by physical tooth count $z$, but strictly by **virtual tooth count $z_v$**:
+
+| Cutter Number | Target Virtual Tooth Range ($z_v$) | Benchmark Pinion ($z_1=14, z_{v1}=18.8$) |
+| :---: | :---: | :---: |
+| **#1** | 135 to Rack | N/A |
+| **#2** | 55 to 134 | **Wheel ($z_{v2} = 56.4$) Selected!** |
+| **#3** | 35 to 54 | N/A |
+| **#4** | 26 to 34 | N/A |
+| **#5** | 21 to 25 | N/A |
+| **#6** | 17 to 20 | **Pinion ($z_{v1} = 18.8$) Selected!** |
+| **#7** | 14 to 16 | (Severe error if selected via $z=14$!) |
+| **#8** | 12 to 13 | N/A |
+
+Selecting cutter #7 based erroneously on physical teeth $z=14$ produces incorrect root fillet radii, leading to excessive thinning and premature tooth fracture under dynamic torque reversals. Equipping **cutter #6** matching $z_v = 18.8$ ensures true involute profile conformity.
+
+### 11.4.2 Limitations of 2D Over-Pin Sizing in 3D Space
+
+Measurement Over Pins/Balls ($d_M$) is the standard metric for active tooth thickness. While planar virtual spur formulas provide rapid initial estimates, precision EV gearing (ISO 1328 Grade 5) exhibits systematic measurement errors of 5 to 15 $\mu\text{m}$ if 3D helicoid contact is neglected. The physical ball contacts the tooth flank along a spatial skew line; hence, quality assurance inspection fixtures must apply rigorous 3D spatial ball projection algorithms.
+
+## 11.5 KS B 0002 / KS B 1405 Blueprint Data Table Engineering
+
+Production blueprints require comprehensive gear data blocks conforming to international drafting standards:
+
+| Engineering Parameter | Specification Value | Technical Reference |
+| :--- | :--- | :--- |
+| **Gear Type** | Involute Helical Gear | External, Parallel Shaft |
+| **Basic Rack Tooth Profile** | KS B 1405 / ISO 53 Standard Rack | Full Depth ($h_a^* = 1.0, c^* = 0.25$) |
+| **Normal Module ($m_n$)** | $2.500\,\text{mm}$ | Tooling Reference Module |
+| **Transverse Module ($m_t$)** | $2.758\,\text{mm}$ | $m_t = m_n / \cos\beta$ |
+| **Normal Pressure Angle ($\alpha_n$)** | $20.000^\circ$ ($20^\circ 00' 00"$) | Tooling Pressure Angle |
+| **Transverse Pressure Angle ($\alpha_t$)** | $21.880^\circ$ ($21^\circ 52' 48"$) | Working Operating Angle |
+| **Helix Angle & Hand ($\beta$)** | $25.000^\circ$ Right Hand (RH) | Measured on Pitch Cylinder |
+| **Physical Number of Teeth ($z$)** | $14$ | Physical Kinematic Count |
+| **Virtual Number of Teeth ($z_v$)** | $18.806$ ($\approx 19$) | Tool Selection & ISO Rating |
+| **Reference Pitch Diameter ($d$)** | $38.618\,\text{mm}$ | $d = z \cdot m_t$ |
+| **Virtual Pitch Diameter ($d_v$)** | $47.015\,\text{mm}$ | $d_v = d / \cos^2\beta$ |
+| **Base Circle Diameter ($d_b$)** | $35.836\,\text{mm}$ | $d_b = d \cdot \cos\alpha_t$ |
+| **Tip Circle Diameter ($d_a$)** | $43.618\,\text{mm}$ | $d_a = d + 2 m_n$ |
+| **Root Circle Diameter ($d_f$)** | $32.368\,\text{mm}$ | $d_f = d - 2.5 m_n$ |
+| **Active Face Width ($b$)** | $35.000\,\text{mm}$ | Full Facewidth |
+| **Accuracy Grade** | ISO 1328-1 Grade 6 | Case Carburized & Ground |
+
+## 11.6 Spatial 3-Axis Load Decomposition & Bearing Reactions
+
+When transmitting torque $T$, helical normal contact forces resolve into three orthogonal vector components:
+
+$$F_t = \frac{2 \times 10^3 \cdot T}{d}$$
+
+$$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta}$$
+
+$$F_a = F_t \cdot \tan\beta$$
+
+For our benchmark drive ($T_1 = 180\,\text{N}\cdot\text{m}, d_1 = 38.618\,\text{mm}$):
+1. **Tangential Force ($F_t$)**:
+   $$F_t = \frac{2000 \times 180}{38.618} = 9,322.08\,\text{N} \approx 9.32\,\text{kN}$$
+2. **Radial Force ($F_r$)**:
+   $$F_r = 9322.08 \times \tan(21.880^\circ) = 9322.08 \times 0.401597 = 3,743.72\,\text{N} \approx 3.74\,\text{kN}$$
+3. **Axial Thrust Force ($F_a$)**:
+   $$F_a = 9322.08 \times \tan(25.0^\circ) = 9322.08 \times 0.466308 = 4,346.96\,\text{N} \approx 4.35\,\text{kN}$$
+
+The substantial axial thrust of 4.35 kN (46.6% of tangential load) necessitates robust preloaded **tapered roller bearings** or **angular contact ball bearings** in back-to-back configurations to prevent housing deflection and misalignment under load.
+
+## 11.7 International Standards Comparison & Technical References
+
+| Standard Code | Full Standard Title | Core Specifics on Virtual Spur Geometry |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Gears - Cylindrical involute gears and gear pairs - Concepts and geometry | Defines pitch cylinder coordinate transformations and $\rho_n = r/\cos^2\beta$ |
+| **ISO 6336:2019** | Calculation of load capacity of spur and helical gears (Parts 1, 2, 3) | Designates $z_n = z/\cos^3\beta_b$ as authoritative base for form factor $Y_F$ |
+| **DIN 3960** | Begriffsbestimmungen und Bestimmungsgrößen für Stirnräder und Stirnradpaare | Origin of the German Ersatzzahnrad theory and normal plane conventions |
+| **KS B 0002 / 1405** | Technical drawings for gears and helical tooth standards | Korean Industrial Standards for drawing data tables and normal modules |
+| **AGMA 911-A94** | Guidelines for Carburized and Ground Gears | US standard mapping load sharing directly via normal section $J$-factor |
+
+### Technical References
+1. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover reprint, Chapter 7: "Helical Gears and Equivalent Tooth Numbers").
+2. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Schrägstirnräder und Ersatzzahnrad-Geometrie").
+3. Richard G. Budynas & J. Keith Nisbett, *Shigley's Mechanical Engineering Design*, 11th Edition, McGraw-Hill, 2020 (Chapter 13: "Gears - General, Section 13-6: Parallel Helical Gears").
+4. Darle W. Dudley, *Handbook of Practical Gear Design*, CRC Press, 1994 (Chapter 3: "Gear Geometry and Virtual Numbers of Teeth").
+5. ISO 6336-3:2019, *Calculation of load capacity of spur and helical gears — Part 3: Calculation of tooth bending strength*, ISO, Geneva.

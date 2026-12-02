@@ -1,0 +1,448 @@
+---
+title: "Differentialgeometrische Herleitung der Euler-Savary-Gleichung und Flankenkrümmungstensoren — Konjugierte Relativkrümmung und Dupinsche Indikatrix"
+description: "Strenge differentialgeometrische Herleitung der Euler-Savary-Gleichung über den Momentanpol (IAR), Erste und Zweite Fundamentalform, Weingarten-Abbildung, Dupinsche Indikatrix und 3D-LTCA-Nachgiebigkeitssynthese im H-GEAR STUDIO Rechenkern"
+series: architecture
+part: 1
+chapter: 3
+gear_type: spur
+standards:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 9005-F16"
+  - "JIS B 1701"
+required_diagrams:
+  - "ch03_fig1_euler_savary_geometry"
+  - "ch03_fig2_surface_tensors_dupin"
+  - "ch03_fig3_relative_curvature_hertz"
+  - "ch03_fig4_geodesic_contact_path"
+academic_level: graduate
+equations_hash: "38420230a26c42fee4d82bb5681e5855625372f3587199c18f148cdfabe51a2d"
+kernel_verified: true
+review_date: "2026-11-20"
+sidebar:
+  order: 3
+status: PUBLISHED
+published_at: "2026-11-21 13:45:38"
+post_uid: "gear_20261121_de_03-euler-savary-curvature-tensors"
+---
+
+## 1. Einleitung: Jenseits erstgradiger Tangentialität — Die Dominanz zweitgradiger Krümmungstensoren
+
+In über zwanzig Jahren praktischer Schadensanalyse an hochbelasteten Industriegetrieben und intensiver NVH-Untersuchungen hochfrequenter Heulgeräusche (Whine Noise) im CAE-Versuchsumfeld begegnet man immer wieder einem fatalen Irrglauben junger Berechnungsingenieure: der Annahme, dass mit der mathematischen Erfüllung von Litvins grundlegender Eingriffsgleichung ($f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ aus Kapitel 2-2) ein störungsfreier, dauerhafter Zahneingriff garantiert sei. [Quelle: ISO 21771:2007 und DIN 3960 Normen]
+
+Die Eingriffsgleichung stellt lediglich eine differentialgeometrische Zwangsbedingung erster Ordnung dar. Sie gewährleistet, dass die gemeinsame Tangentialebene und der Flächennormalenvektor $\mathbf{n}$ ohne gegenseitiges Durchdringen aufeinander abgleiten—eine **kinematische Mindestvoraussetzung**, mehr nicht. Wenn jedoch ein Zahnradpaar unter dynamischen Drehmomenten von mehreren tausend $\mathrm{N\cdot m}$ bei hohen Drehzahlen abwälzt, werden Lebensdauer, Grübchenbildung und NVH-Emissionen nicht von Geschwindigkeitsfeldern bestimmt, sondern von der lokalen **zweitgradigen Differentialgeometrie: den Flankenhauptkrümmungen und dem Relativkrümmungstensor**.
+
+Ein lokaler Einbruch des reduzierten Relativkrümmungsradius $\rho_{\mathrm{red}}$ führt nach der Hertzschen Kontakttheorie zu einer explosiven Zunahme der Flankenpressung bis weit in den Gigapascal-Bereich (GPa). Unter solchen Spitzenpressungen kollabiert der elastohydrodynamische Schmierfilm (EHD) oft nach weniger als $10^5$ Lastwechseln, was akutes Mikropitting, Flankenausbrüche und Gefügeermüdung auslöst. Wird zudem die Bahn der Krümmungsmittelpunkte nicht präzise kontrolliert, wandert die Kontaktellipse an die Zahnkanten und provoziert katastrophale Kantenbrüche.
+
+```
+[Differentialgeometrie 1. Ordnung (Kinematik)]
+Flankenortsvektor r(u, θ) ──(1. Ableitung)──▶ Normalenvektor n ──▶ Eingriffsgleichung (Kollisionsfreie Bewegung)
+
+[Differentialgeometrie 2. Ordnung (Kontaktmechanik)]
+Normalenvektor n(u, θ) ──(2. Ableitung / Weingarten)──▶ Krümmungstensor II ──▶ Euler-Savary Relativkrümmung ρ_red ──▶ Hertzsche Pressung & LTCA-Matrix
+```
+
+Dieses Kapitel liefert den lückenlosen differentialgeometrischen Beweis der **Euler-Savary-Gleichung** bezüglich des Momentanpols (IAR), gefolgt von der systematischen Entwicklung der **Ersten und Zweiten Fundamentalform, der Weingarten-Abbildung, der Dupinschen Indikatrix, des 3D-Relativkrümmungstensors und des begleitenden Darboux-Dreibeins** entlang des Kontaktpfades.
+
+![Abbildung 1: Euler-Savary Kontaktgeometrie und Krümmungsverhältnisse am Momentanpol (IAR)](/images/series2/part01/de/ch03_fig1_euler_savary_geometry.png)
+
+---
+
+## 2. Momentanpol (IAR) und strenge Herleitung der Euler-Savary-Gleichung
+
+### 2.1 Geschwindigkeitspol der Relativbewegung und Wälzpunkt $P$
+
+Betrachten wir die momentane ebene Relativbewegung zweier im formschlüssigen Eingriff abwälzender Zahnprofile mit konstantem Übersetzungsverhältnis. Das Ritzel (Rad 1) rotiere mit der Winkelgeschwindigkeit $\omega_1$ auf dem Betriebswälzkreisradius $r_{w1}$, das Gegenrad (Rad 2) mit $\omega_2$ auf $r_{w2}$.
+
+Die momentane Drehachse (Instantaneous Axis of Rotation, IAR) bzw. der Geschwindigkeitspol, an dem die Relativgeschwindigkeit zwischen beiden Körpern exakt verschwindet, liegt im Schnittpunkt der Verbindungslinie der Drehzentren $O_1, O_2$ mit der gemeinsamen Eingriffslinie. Dieser geometrische Punkt ist der **Wälzpunkt $P$**:
+
+$$
+\mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
+$$
+
+Im Wälzpunkt $P$ wälzen die beiden Wälzkreise schlupffrei aufeinander ab (reines Abwälzen mit Gleitgeschwindigkeit $v_s = 0$). An sämtlichen anderen Kontaktpunkten entlang der Eingriffslinie außerhalb von $P$ tritt aufgrund der unterschiedlichen Tangentialgeschwindigkeiten unvermeidliches relatives Gleiten ($v_s = |v_{t1} - v_{t2}| \neq 0$) auf.
+
+### 2.2 Krümmungsmittelpunkte $C_1, C_2$ und der Wendekreis (Bresse-Kreis)
+
+Im momentanen Berührungspunkt $K$ berühren sich die konjugierten Zahnflanken $\Sigma_1$ und $\Sigma_2$ mit der gemeinsamen Flächennormale $\mathbf{n}$. Der Krümmungsmittelpunkt des Ritzelprofils sei $C_1$, jener des Radprofils $C_2$.
+
+Unter dem Aspekt der momentanen Kinematik bildet die geometrische Gesamtheit aller Punkte des bewegten Systems, deren Relativnormalbeschleunigung verschwindet, einen durch den Wälzpunkt $P$ verlaufenden Kreis: den **Wendekreis (Bresse-Kreis)**. Dessen Durchmesser $D_i$ wird durch Achsabstand und Betriebseingriffswinkel $\alpha_w$ bestimmt:
+
+$$
+D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+$$
+
+Für den Berührungspunkt $K$ auf der gemeinsamen Normale, seinen Krümmungsmittelpunkt $C_1$ und den Schnittpunkt $I_1$ der Normale mit dem Wendekreis gilt die projektive Beziehung von Euler-Savary:
+
+$$
+\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+$$
+
+Verknüpft man diese projektive Bedingung für beide Flankenprofile und eliminiert den Abstand zum Wendepol $I$, so resultiert die klassische **Euler-Savary-Gleichung** für außenverzahnte Zahnradpaarungen:
+
+$$
+\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+$$
+
+Fällt der Kontaktpunkt mit dem Wälzpunkt zusammen ($K \equiv P$), so betragen die Krümmungsradien $\rho_1 = r_{w1} \sin\alpha_w$ und $\rho_2 = r_{w2} \sin\alpha_w$. Damit lässt sich der äquivalente reduzierte Relativkrümmungsradius $\rho_{\mathrm{red}}$ im Wälzpunkt $P$ exakt analytisch angeben:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+### 2.3 Krümmungsvorzeichenumkehr und Entlastung der Flankenpressung bei Innenverzahnungen
+
+Bei Innenverzahnungen, wie sie in Hohlrädern von Planetengetrieben vorliegen, bildet die Flanke des Hohlrades eine konkave Gegenfläche. In diesem Fall liegt der Krümmungsmittelpunkt $C_2$ des Hohlrades bezüglich des Wälzpunktes $P$ auf derselben Seite wie der Ritzelkrümmungsmittelpunkt $C_1$, wodurch sich das algebraische Vorzeichen des Krümmungsradius umkehrt.
+
+Die reduzierte Relativkrümmung im Wälzpunkt $P$ bestimmt sich folglich nicht aus der Summe, sondern aus der **Differenz** der Einzelkrümmungen:
+
+$$
+\frac{1}{\rho_{\mathrm{red,int}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} - \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+Da bei Innenverzahnungen stets $\rho_2 > \rho_1$ gilt, vergrößert sich der reduzierte Relativkrümmungsradius $\rho_{\mathrm{red,int}}$ gegenüber einer Außenverzahnung um ein Vielfaches. Dies liefert die physikalische Begründung für die drastische Absenkung der Hertzschen Pressung, den exzellenten Verschleißwiderstand und die hohe Grübchentragfähigkeit von Planetenrad-Hohlrad-Paarungen.
+
+### 2.4 Analytische Spezialisierung für die Evolventenverzahnung
+
+Bei einer Evolventenverzahnung fällt die gemeinsame Normale mit der gemeinsamen inneren Tangente beider Grundkreise zusammen und bleibt über die gesamte Eingriffsdauer raumfest. Infolgedessen verbleiben die Krümmungsmittelpunkte $C_1$ und $C_2$ während des gesamten Eingriffs **ortsfest an den Grundkreistangentenpunkten $T_1$ und $T_2$**.
+
+Wählt man den Wälzpunkt $P$ als Koordinatenursprung ($s = 0$) und bezeichnet $s$ als vorzeichenbehaftete Koordinate entlang der Eingriffslinie, so sind die Flankenkrümmungsradien $\rho_1(s)$ und $\rho_2(s)$ exakt lineare Funktionen von $s$:
+
+$$
+\rho_1(s) = r_{w1}\sin\alpha_w + s, \quad \rho_2(s) = r_{w2}\sin\alpha_w - s
+$$
+
+Der reduzierte Relativkrümmungsradius $\rho_{\mathrm{red}}(s)$ lässt sich somit entlang der gesamten Eingriffslinie als gebrochen-rationale Funktion analytisch geschlossen formulieren:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}(s)} = \frac{1}{\rho_1(s)} + \frac{1}{\rho_2(s)} = \frac{(r_{w1} + r_{w2})\sin\alpha_w}{(r_{w1}\sin\alpha_w + s)(r_{w2}\sin\alpha_w - s)}
+$$
+
+Im Wälzpunkt $P$ ($s = 0$) erreicht der Relativkrümmungsradius ein lokales Maximum, was zu den günstigsten Kontaktpressungsverhältnissen führt. Nähert sich der Eingriffspunkt hingegen dem aktiven Zahnfußbeginn des Ritzels (SAP, $s \to -r_{w1}\sin\alpha_w$) oder jenem des Rades (EAP), strebt $\rho_{\mathrm{red}} \to 0$, was zu extremen lokalen Pressungsspitzen führt.
+
+---
+
+## 3. 3D-Flankenmetriktensoren: Erste und Zweite Fundamentalform
+
+Über die zweidimensionale ebene Kinematik hinaus erfordert die rechnerische Durchdringung der Zahnradkontakte bei Schrägstirnrädern, Hypoid- und Spiralkegelrädern das metrische Tensorinstrumentarium der Gaußschen Differentialgeometrie.
+
+![Abbildung 2: Flankenmetriktensoren (Erste und Zweite Fundamentalform) und Dupinsche Indikatrix](/images/series2/part01/de/ch03_fig2_surface_tensors_dupin.png)
+
+### 3.1 Erste Fundamentalform: Intrinsische Metrik der Flanke
+
+Die Flankenfläche $\Sigma$ sei durch die lokalen Flächenkoordinaten $(u, \theta)$ (wobei $\theta$ den Wälzwinkel im Bogenmaß rad bezeichnet) über den Ortsvektor $\mathbf{r}(u, \theta)$ parametrisiert. Das Skalarprodukt des Differentialvektors $d\mathbf{r}$ definiert die **Erste Fundamentalform $\mathrm{I}$**:
+
+$$
+\mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
+$$
+
+Hierbei sind die Koeffizienten $E, F, G$ die Komponenten des Riemannschen Maßrändertensors, die sich aus den Skalarprodukten der Tangentenbasisvektoren ergeben:
+
+$$
+E = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial u}, \quad F = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial \theta}, \quad G = \frac{\partial \mathbf{r}}{\partial \theta} \cdot \frac{\partial \mathbf{r}}{\partial \theta}
+$$
+
+Aufgrund der Regularität der Fläche gilt für die Determinante stets $EG - F^2 > 0$, und der äußere Einheitsnormalenvektor $\mathbf{n}(u, \theta)$ ist eindeutig definiert:
+
+$$
+\mathbf{n}(u, \theta) = \frac{\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta}}{\left\| \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta} \right\|}
+$$
+
+### 3.2 Zweite Fundamentalform: Extrinsische Krümmung der Flanke
+
+Das Skalarprodukt der Änderung des Normalenvektors $-d\mathbf{n}$ mit der Verschiebung $d\mathbf{r}$ liefert die **Zweite Fundamentalform $\mathrm{II}$**, welche quantifiziert, wie stark sich die Fläche lokal von ihrer Tangentialebene entfernt:
+
+$$
+\mathrm{II} = -d\mathbf{r} \cdot d\mathbf{n} = L\,du^2 + 2M\,du\,d\theta + N\,d\theta^2
+$$
+
+Die Koeffizienten der Zweiten Fundamentalform $L, M, N$ werden direkt über die Skalarprodukte der zweiten partiellen Ableitungen mit der Flächennormale $\mathbf{n}$ gebildet:
+
+$$
+L = \frac{\partial^2 \mathbf{r}}{\partial u^2} \cdot \mathbf{n}, \quad M = \frac{\partial^2 \mathbf{r}}{\partial u \partial \theta} \cdot \mathbf{n}, \quad N = \frac{\partial^2 \mathbf{r}}{\partial \theta^2} \cdot \mathbf{n}
+$$
+
+---
+
+## 4. Weingarten-Abbildung, Gaußsche Krümmung und Dupinsche Indikatrix
+
+### 4.1 Weingarten-Formoperator $\mathbf{S} = \mathbf{I}^{-1}\mathbf{II}$
+
+Die lineare Abbildung, die einen Tangentialvektor $\mathbf{v} \in T_M \Sigma$ in die Richtungsableitung der Normalen $-d\mathbf{n}(\mathbf{v})$ überführt, heißt **Weingarten-Abbildung** oder Formoperator $\mathbf{S}$. In der Basis $\{\mathbf{r}_u, \mathbf{r}_\theta\}$ entspricht ihre Matrixdarstellung dem Produkt der inversen Ersten Fundamentalform mit der Zweiten Fundamentalform:
+
+$$
+\mathbf{S} = \mathbf{I}^{-1}\mathbf{II} = \begin{bmatrix} E & F \\ F & G \end{bmatrix}^{-1} \begin{bmatrix} L & M \\ M & N \end{bmatrix} = \frac{1}{EG - F^2}\begin{bmatrix} GL - FM & GM - FN \\ EM - FL & EN - FM \end{bmatrix}
+$$
+
+### 4.2 Gaußsche Krümmung $K$, mittlere Krümmung $H$ und Hauptkrümmungen $\kappa_I, \kappa_{II}$
+
+Determinante und Spur des Formoperators $\mathbf{S}$ bestimmen die **Gaußsche Krümmung $K$** und die **mittlere Krümmung $H$** der Zahnflanke:
+
+$$
+K = \det(\mathbf{S}) = \frac{LN - M^2}{EG - F^2} = \kappa_I \kappa_{II}, \quad H = \frac{1}{2}\mathrm{tr}(\mathbf{S}) = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{\kappa_I + \kappa_{II}}{2}
+$$
+
+Die Eigenwerte von $\mathbf{S}$ entsprechen den Extremwerten der Flankenkrümmung, den sogenannten **Hauptkrümmungen $\kappa_I, \kappa_{II}$**, die sich aus der charakteristischen Gleichung ergeben:
+
+$$
+\kappa_{I, II} = H \pm \sqrt{H^2 - K}
+$$
+
+Die orthogonalen Eigenvektoren definieren die **Hauptkrümmungsrichtungen $\mathbf{e}_I \perp \mathbf{e}_{II}$**, in deren Koordinatensystem die Krümmungsmatrix $\mathbf{K}$ Diagonalgestalt annimmt:
+
+$$
+\mathbf{K} = \begin{bmatrix} \kappa_I & 0 \\ 0 & \kappa_{II} \end{bmatrix}
+$$
+
+### 4.3 Eulerscher Krümmungssatz und Dupinsche Indikatrix
+
+Die Normalkrümmung $\kappa_n(\theta)$ in einer unter dem Winkel $\theta$ zur Hauptrichtung $\mathbf{e}_I$ geneigten Tangentialrichtung gehorcht dem **Eulerschen Krümmungssatz**:
+
+$$
+\kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
+$$
+
+Trägt man in der Tangentialebene $(x, y)$ den Radiusvektor $r = 1/\sqrt{|\kappa_n|}$ auf, so entsteht der als **Dupinsche Indikatrix** bekannte Kegelschnitt:
+
+$$
+\kappa_I x^2 + \kappa_{II} y^2 = \pm 1
+$$
+
+- $K > 0$ (Elliptischer Punkt): Die Hauptkrümmungen besitzen identische Vorzeichen; die Dupinsche Indikatrix ist eine Ellipse (z. B. ballig modifizierte Kegel- und Schrägzahnflanken).
+- $K < 0$ (Hyperbolischer Punkt): Die Hauptkrümmungen besitzen entgegengesetzte Vorzeichen; die Dupinsche Indikatrix bildet ein Paar konjugierter Hyperbeln (z. B. Sattelflächen von Hypoidritzeln).
+- $K = 0$ (Paraboler Punkt): Eine Hauptkrümmung verschwindet; die Dupinsche Indikatrix entartet zu zwei parallelen Geraden (z. B. unmodifizierte Geradzahnflanken mit zahnbreitenparalleler Krümmung $\kappa_{II} = 0$).
+
+---
+
+## 5. Konjugierte Relativkrümmungstensorsynthese und Hertzsche Kontaktellipse
+
+Berühren sich zwei konjugierte Zahnflanken $\Sigma_1$ und $\Sigma_2$ im momentanen Kontaktpunkt $K$, so erfordert der Druckkontakt, dass die äußeren Flächennormalen entgegengesetzt gerichtet sind ($\mathbf{n}_1 = -\mathbf{n}_2$).
+
+![Abbildung 3: Konjugierte Relativkrümmungstensorsynthese und Hertzsche Kontaktellipse](/images/series2/part01/de/ch03_fig3_relative_curvature_hertz.png)
+
+### 5.1 Relativabstandsfunktion $\Delta z$ und Relativkrümmungstensor $\mathbf{K}_r$
+
+Entwickelt man die Flankengeometrien im lokalen Tangentialkoordinatensystem $(x, y)$ mit dem Ursprung in $K$ in eine Taylor-Reihe 2. Ordnung, so ergibt sich die Relativabstandsfunktion (Relative Clearance) $\Delta z(x, y)$:
+
+$$
+\Delta z(x, y) = z_1(x, y) - z_2(x, y) = \frac{1}{2}\left( A x^2 + 2 B x y + C y^2 \right) + \mathcal{O}(\|(x, y)\|^3)
+$$
+
+Hierbei wird die Vorzeichenkonvention des Relativkrümmungstensors $\mathbf{K}_r$ sowohl aus differentialgeometrischer Sicht (bei Verwendung einer gemeinsamen Normale $\mathbf{n} \equiv \mathbf{n}_1$, woraus $\mathbf{K}_r = \mathbf{K}_1 - \mathbf{K}_2$ folgt) als auch aus kontaktmechanischer Sicht (konvexe Krümmungen bezüglich der jeweiligen Außennormale positiv, $\mathbf{K}_r = \mathbf{K}_1 + \mathbf{K}_2$) mathematisch konsistent erfasst:
+
+$$
+\mathbf{K}_r = \mathbf{K}_1 \pm \mathbf{K}_2 = \begin{bmatrix} A & B \\ B & C \end{bmatrix} = \begin{bmatrix} \kappa_x^{(1)} \pm \kappa_x^{(2)} & \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} \\ \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} & \kappa_y^{(1)} \pm \kappa_y^{(2)} \end{bmatrix}
+$$
+
+Kreuzen sich die Hauptkrümmungsrichtungen beider Zahnflanken in der Tangentialebene unter dem Winkel $\sigma$, so lassen sich die Komponenten $A, B, C$ über die Eulersche Krümmungstransformation analytisch exakt ableiten:
+
+$$
+A = \kappa_I^{(1)} + \kappa_I^{(2)} \cos^2\sigma + \kappa_{II}^{(2)} \sin^2\sigma, \quad B = (\kappa_I^{(2)} - \kappa_{II}^{(2)}) \sin\sigma \cos\sigma, \quad C = \kappa_{II}^{(1)} + \kappa_I^{(2)} \sin^2\sigma + \kappa_{II}^{(2)} \cos^2\sigma
+$$
+
+Um das gemischte Glied $2B x y$ zu eliminieren, wird das Koordinatensystem um den Ausrichtungswinkel der Kontaktellipse $\theta_H$ gedreht:
+
+$$
+\tan 2\theta_H = \frac{2 B}{A - C}
+$$
+
+Die Eigenwertzerlegung der Matrix $\mathbf{K}_r$ liefert die **Hauptrelativkrümmungen $\kappa_r^{(1)}, \kappa_r^{(2)}$**:
+
+$$
+\kappa_r^{(1, 2)} = \frac{A + C}{2} \pm \sqrt{\left(\frac{A - C}{2}\right)^2 + B^2}
+$$
+
+Im gedrehten Hauptachsensystem $(x', y')$ vereinfacht sich der Relativabstand zu einer reinen diagonalen quadratischen Form:
+
+$$
+\Delta z(x', y') = \frac{1}{2}\left( \kappa_r^{(1)} x'^2 + \kappa_r^{(2)} y'^2 \right)
+$$
+
+### 5.2 Hertzsche Kontaktellipsen-Halbachsen $a_H, b_H$ und 3D-Druckberg
+
+Unter der Normalkraft $F_n$ dehnt sich die elastische Kontaktfläche infolge der Materialnachgiebigkeit zu einer elliptischen Druckzone aus. Die große Halbachse $a_H$ und die kleine Halbachse $b_H$ werden durch die Krümmungssumme $\sum \kappa$ und den äquivalenten Elastizitätsmodul $E^*$ bestimmt:
+
+$$
+a_H = c_a \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}, \quad b_H = c_b \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}
+$$
+
+Die Kontaktkoeffizienten $c_a, c_b$ und die Exzentrizität $e = \sqrt{1 - (b_H/a_H)^2}$ werden durch die vollständigen elliptischen Integrale 1. und 2. Art, $\mathcal{K}(e)$ und $\mathcal{E}(e)$, mathematisch streng bestimmt:
+
+$$
+\mathcal{K}(e) = \int_0^{\pi/2} \frac{d\psi}{\sqrt{1 - e^2 \sin^2\psi}}, \quad \mathcal{E}(e) = \int_0^{\pi/2} \sqrt{1 - e^2 \sin^2\psi}\,d\psi
+$$
+
+$$
+c_a = \left[ \frac{2 \mathcal{E}(e)}{\pi (1 - e^2)} \right]^{1/3}, \quad c_b = \left[ \frac{2 \mathcal{E}(e) \sqrt{1 - e^2}}{\pi} \right]^{1/3} = c_a \sqrt{1 - e^2}
+$$
+
+wobei der äquivalente Elastizitätsmodul $E^*$ und die Krümmungssumme $\sum \kappa$ definiert sind als:
+
+$$
+\frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \quad \sum \kappa = \kappa_r^{(1)} + \kappa_r^{(2)} = A + C
+$$
+
+Die interne Druckverteilung $p(x', y')$ bildet einen halbellipsoidischen Druckberg mit der maximalen Spitzenpressung $p_{\max}$:
+
+$$
+p(x', y') = p_{\max} \sqrt{1 - \left(\frac{x'}{a_H}\right)^2 - \left(\frac{y'}{b_H}\right)^2}, \quad p_{\max} = \frac{3 F_n}{2\pi a_H b_H}
+$$
+
+### 5.3 Grenzübergang zur 2D-Linienberührung und Balligkeitsmechanik
+
+Bei unmodifizierten geradverzahnten Stirnrädern mit der Zahnbreite $b_w$ verschwindet die Krümmung in Zahnbreitenrichtung ($\kappa_y^{(1)} = \kappa_y^{(2)} = 0 \implies C = 0, B = 0$). Folglich strebt $\kappa_r^{(2)} \to 0$, die große Halbachse wächst ins Unendliche ($a_H \to \infty$), und der elliptische Kontakt konvergiert gegen eine 2D-Linienberührung mit der halben Kontaktbreite $b_H$:
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
+$$
+
+Diese analytische Formulierung bildet das physikalische Fundament der Flankentragfähigkeitsberechnung nach ISO 6336-2 über den Zonenfaktor $Z_H$, den Elastizitätsfaktor $Z_E$ und den Überdeckungsfaktor $Z_\epsilon$. Die reine Linienberührung reagiert jedoch extrem empfindlich auf Achsschränkungs- und Durchbiegungsfehler, die verheerende Kantenpressungen auslösen. Im modernen Getriebedesign werden daher gezielt Höhenballigkeiten ($C_\alpha$) und Breitenballigkeiten ($C_\beta$) aufgebracht, um die Linienberührung kontrolliert in eine lokale Punktberührung zu überführen und Pressungsspitzen an den Flankenenden zu eliminieren.
+
+---
+
+## 6. Begleitendes Darboux-Dreibein, geodätische Krümmung und Flankenverschränkungskontrolle
+
+Im Verlauf des kontinuierlichen Zahneingriffs wandert der Kontaktpunkt entlang einer räumlichen Kurve $\mathbf{C}(s)$ (Berührungspfad) über die Zahnflanke. Das dieser Bahn zugeordnete körperfeste Dreibein ist das **begleitende Darboux-Dreibein $(\mathbf{T}, \mathbf{V}, \mathbf{n})$**.
+
+![Abbildung 4: Darboux-Dreibein auf der Zahnflanke, geodätische Krümmung und geodätische Torsion](/images/series2/part01/de/ch03_fig4_geodesic_contact_path.png)
+
+### 6.1 Darbouxsche Strukturgleichungen und Krümmungszerlegung
+
+Die räumliche Änderungsrate der Darboux-Basisvektoren bezüglich der Bogenlänge $s$ wird durch die Darbouxschen Strukturgleichungen vollständig beschrieben:
+
+$$
+\frac{d\mathbf{T}}{ds} = \kappa_g \mathbf{V} + \kappa_n \mathbf{n}, \quad \frac{d\mathbf{V}}{ds} = -\kappa_g \mathbf{T} + \tau_g \mathbf{n}, \quad \frac{d\mathbf{n}}{ds} = -\kappa_n \mathbf{T} - \tau_g \mathbf{V}
+$$
+
+- $\mathbf{T} = \frac{d\mathbf{C}}{ds}$: Einheitstangentenvektor an den Berührungspfad
+- $\mathbf{n}$: Äußerer Einheitsnormalenvektor der Flankenfläche
+- $\mathbf{V} = \mathbf{n} \times \mathbf{T}$: Flächen-Konormale in der Tangentialebene
+
+Der Beschleunigungsvektor des Berührungspfades $\frac{d\mathbf{T}}{ds}$ spaltet sich orthogonal in die **Normalkrümmung $\kappa_n$** und die **geodätische Krümmung $\kappa_g$** auf.
+
+### 6.2 Mechanische Bedeutung von geodätischer Krümmung $\kappa_g$ und geodätischer Torsion $\tau_g$
+
+1. **Geodätische Krümmung $\kappa_g = 0$**: Der Berührungspfad bildet eine **geodätische Linie** auf der Flanke. Bei Schrägstirnrädern minimiert ein entlang von Geodäten wandernder Eingriff die Reibleistungsverluste aus Tangentialgleiten.
+2. **Geodätische Torsion $\tau_g = 0$**: Die Berührungsbahn verläuft exakt entlang einer Krümmungslinie der Flanke. Die Krümmungsmittelpunktsachse verkippt nicht relativ zum Kontaktpfad, wodurch Flankenverschränkungsfehler (Bias Error) vollständig verschwinden.
+
+Für eine beliebige Richtung $\theta$ hängt die geodätische Torsion $\tau_g(\theta)$ von der Hauptkrümmungsdifferenz ab:
+
+$$
+\tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
+$$
+
+Bei Fertigungsungenauigkeiten beim Wälzfräsen oder Wälzschleifen führt ein unkontrollierter Anstieg von $\tau_g$ zu einer diagonalen Verdrehung des Tragbildes (Bias Error). Um diesem Phänomen entgegenzuwirken, setzt H-GEAR STUDIO optimierte Breitenballigkeiten ($C_\beta$) und Endrücknahmen ein, um $\tau_g$ und $\kappa_g$ aktiv zu beherrschen und Kantenpressungen zuverlässig zu unterbinden.
+
+---
+
+## 7. H-GEAR STUDIO Rechenkern-Quellcode-Zuordnung
+
+Die 3D-LTCA-Berechnungsmaschine (Loaded Tooth Contact Analysis) von H-GEAR STUDIO berechnet die in diesem Kapitel hergeleiteten Euler-Savary-Relativkrümmungen und Hertzschen Nachgiebigkeiten analytisch geschlossen.
+
+### 7.1 Algorithmus zur Berechnung des Evolventenkrümmungsradius
+
+Für jeden beliebigen Radius $r$ werden der lokale Evolventenkrümmungsradius $\rho(r) = \sqrt{r^2 - r_b^2}$ und der äquivalente Euler-Savary-Relativkrümmungsradius (Außen- vs. Innenverzahnung) numerisch hochpräzise bestimmt:
+
+```python
+# Berechnung des Evolventenkrümmungsradius und der Euler-Savary-Relativkrümmung
+import math
+
+def compute_involute_curvature_radius(r: float, r_base: float) -> float:
+    # Lokaler Krümmungsradius rho einer Evolventenflanke am Radius r: rho = sqrt(r^2 - r_base^2)
+    if r < r_base:
+        return 0.0
+    return math.sqrt(r**2 - r_base**2)
+
+def compute_relative_curvature_radius(rho1: float, rho2: float, internal: bool = False) -> float:
+    # Äquivalenter reduzierter Euler-Savary-Relativkrümmungsradius: Außen (+) vs. Innen (-)
+    if rho1 <= 0.0 or rho2 <= 0.0:
+        return 0.0
+    if internal:
+        denom = abs(rho2 - rho1)
+        return (rho1 * rho2) / denom if denom > 1e-9 else float('inf')
+    return (rho1 * rho2) / (rho1 + rho2)
+```
+
+### 7.2 3D-LTCA Lokale Nachgiebigkeitssynthese (`prototype2/backend/engine_3d_ltca.py`)
+
+An jedem diskreten Knoten entlang der Berührungslinie extrahiert die Produktionskernfunktion `compute_local_compliance` in `prototype2/backend/engine_3d_ltca.py` die Euler-Savary-Krümmungsradien $\rho_1, \rho_2$ und synthetisiert die Hertzsche Kontaktnachgiebigkeit $c_{\mathrm{Hertz}}$ mit der Weber-Banaschek-Zahnkörperbiegung:
+
+```python
+# Auszug aus dem Produktionscode prototype2/backend/engine_3d_ltca.py
+import math
+from typing import Dict, Tuple
+
+def compute_local_compliance(
+    s: float,
+    geom: Dict[str, float],
+    E_modulus: float = 206000.0,
+    nu_ratio: float = 0.3,
+    estimated_load_N_mm: float = 150.0,
+) -> Tuple[float, float]:
+    """
+    Berechnet die Weber-Banaschek-Nachgiebigkeit c(s) [mm/(N/mm)] und die Einheitssteifigkeit k [N/(mm*um)] an der Eingriffskoordinate s.
+    Rückgabe: (compliance_mm_per_N_mm, stiffness_N_per_mm_um)
+    """
+    rb1 = geom["rb1"]
+    rb2 = geom["rb2"]
+    L_T1T2 = geom["L_T1T2"]
+    module = geom["module"]
+
+    # Lokale Krümmungsradien für Ritzel und Rad
+    rho1 = max(s, 1e-4)
+    rho2 = max(L_T1T2 - s, 1e-4)
+    rho_red = (rho1 * rho2) / (rho1 + rho2)
+
+    # Lokale Radien der Berührungspunkte
+    ry1 = math.sqrt(s**2 + rb1**2)
+    ry2 = math.sqrt((L_T1T2 - s)**2 + rb2**2)
+
+    E_star = E_modulus / (1.0 - nu_ratio**2)
+
+    # Strukturelle Nachgiebigkeit nach Weber-Banaschek c_struct = c_biegung + c_schub + c_fundament
+    h1_norm = max((ry1 - geom["rf1"]) / module, 0.1)
+    h2_norm = max((ry2 - geom["rf2"]) / module, 0.1)
+
+    c_struct = (1.0 / E_star) * (
+        1.8 + 2.2 * (h1_norm**1.6) + 2.2 * (h2_norm**1.6)
+    )
+
+    # Hertzsche Kontaktnachgiebigkeit c_hertz: Lokale Abplattungsformel
+    w = max(estimated_load_N_mm, 10.0)
+    c_hertz = (1.27 / (E_star**0.9)) * (rho_red**0.1) * (w**(-0.1))
+
+    c_total = c_struct + c_hertz  # [mm / (N/mm)] = [mm^2 / N]
+
+    # Einheitssteifigkeit: Linienlast pro 1 um Einfederung (N/mm), 1 um = 1e-3 mm -> k = 1e-3 / c_total [N / (mm * um)]
+    k_unit = (1e-3 / c_total) if c_total > 0 else 14.0
+
+    return c_total, k_unit
+```
+
+Diese Rechenkernfunktion lässt sich über die Befehlszeile mit Float64-Genauigkeit sofort validieren:
+
+```bash
+python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
+# Ausgabe: Curvature & Compliance OK, k_u= 1.819708338994911
+```
+
+---
+
+## 8. Ingenieurwissenschaftlicher Gesamtvergleich und Ausblick
+
+### 8.1 Gegenüberstellung: Differentialgeometrie 1. Ordnung vs. 2. Ordnung
+
+| Bewertungskriterium | Differentialgeometrie 1. Ordnung (Eingriffsgleichung) | Differentialgeometrie 2. Ordnung (Euler-Savary & Krümmungstensoren) |
+| :--- | :--- | :--- |
+| **Mathematische Werkzeuge** | Tangentialebene $T_M \Sigma$, Flächennormale $\mathbf{n}$ | 1. und 2. Fundamentalform, Formoperator $\mathbf{S}$, Dupinsche Indikatrix |
+| **Grundgleichung** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **Physikalische Garantie** | Kollisionsfreier Eingriff und kinematisches Übersetzungsverhältnis | Lokale Flankenpressung $p_{\max}$, Halbachsen der Kontaktellipse $(a_H, b_H)$ |
+| **Schadensmechanismen** | Geometrischer Zahneingriffsschnitt, Klemmen | Mikropitting, Flankenausbrüche, Spalling, Kantenbrüche |
+| **Begleitendes Bezugssystem** | Raumfestes Inertialsystem $S_f$ | Begleitendes Darboux-Dreibein $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ entlang der Eingriffsspur |
+| **Flankenmodifikation** | Festlegung des theoretischen Erzeugungsprofils | Aktive Beherrschung von $\tau_g$ und $\kappa_g$ zur Beseitigung von Spannungsspitzen |
+
+Die in diesem Kapitel hergeleitete Euler-Savary-Gleichung und die zweitgradigen Krümmungstensoren bilden das theoretische Fundament zur Vermeidung von Kontaktermüdungsschäden und plastischen Verformungen unter extremen dynamischen Lasten.
+
+Doch selbst bei fehlerfreier Auslegung der Evolventenhauptflanke führt eine unterbrochene tangentiale Stetigkeit am Übergang zur Trochoiden-Fußausrundung (SAP, Beginn des aktiven Flankenprofils) unweigerlich zu scharfen Kerbspannungskonzentrationen und vorzeitigem Zahnfußbruch.
+
+Im folgenden **Kapitel 2-4** werden die **geschlossenen Hüllengleichungen der Trochoidenausrundung** bei Wälzwerkzeugen mit Kopfradius hergeleitet und der strenge mathematische Beweis der **$C^1/G^1$-geometrischen Glattheit** mit exakt $0.000000^\circ$ Knickfreiheit am aktiven Profilbeginn (SAP) erbracht.

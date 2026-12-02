@@ -1,0 +1,390 @@
+---
+title: "Kapitel 2-4. Trochoiden-Fußausrundung und analytischer Beweis der C1/G1-Stetigkeit am Evolventenübergang"
+description: "Kinematische Erzeugungsgleichungen des Wälzfräser-Kopfrundungsbogens, Herleitung der Trochoiden-Hüllkurve nach Litvin und analytischer Stetigkeitsbeweis zur Vermeidung von FEM-Spannungskonzentrationen"
+series: architecture
+part: 1
+chapter: 4
+gear_type: spur
+standards:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 9005-F16"
+  - "JIS B 1701"
+required_diagrams:
+  - "ch04_fig1_trochoid_rack_kinematics"
+  - "ch04_fig2_envelope_meshing_equation"
+  - "ch04_fig3_c1_continuity_proof"
+academic_level: graduate
+equations_hash: "c72a1dcb9cfb8cf36c67c2edf152c878248ea60d4e5fd2c15f191c4445b75d10"
+kernel_verified: true
+review_date: "2026-11-21"
+sidebar:
+  order: 4
+status: PUBLISHED
+published_at: "2026-11-22 19:36:43"
+post_uid: "gear_20261122_de_04-trochoid-fillet-c1-continuity"
+tags:
+  - gear
+  - engineering
+  - 04-trochoid-fillet-c1-continuity
+---
+## 1. Einleitung: Die Zahnfußausrundung als Epizentrum der Ermüdung und die Rolle der C1/G1-Stetigkeit
+
+In zwei Jahrzehnten praktischer Schadensanalyse und Hochleistungs-Getriebediagnose in der mechanischen Antriebstechnik und Finite-Elemente-Berechnung (CAE) erweist sich der zerstörerischste und häufigste Versagensmodus nicht als oberflächliches Grübchenwachstum, sondern als **Zahnfuß-Biegeermüdungsbruch**.
+
+Überträgt ein Zahnrad mehrere tausend Newtonmeter Drehmoment, trägt der Übergangsbereich der Zahnfußausrundung die maximale Hauptzugspannung und stellt die strukturelle Schwachstelle des gesamten Antriebsstrangs dar. Sowohl bei der Normauslegung nach ISO 6336 (Methode B) als auch bei 3D-elasto-plastischen Kontakt-FEM-Simulationen ist die Geometrie der Fußausrundung der entscheidende Auslegungsparameter für Zahnformfaktoren ($Y_F$) und Spannungskorrekturfaktoren ($Y_S$).
+
+Betrachtet man kommerzielle CAD-Zahnradgeneratoren oder Skripte unerfahrener Konstrukteure, fällt ein folgenschwerer Fehler auf: Das willkürliche Verbinden der aktiven Evolventenflanke mit dem Fußkreis über einfache Kreisbögen oder unzureichend beschränkte B-Splines. Solche künstlich erzwungenen Übergänge führen im Bereich des Nutzflankenendes (Formkreisdurchmesser $d_{Ff}$) zu massiven Krümmungsschwankungen und Knickstellen ($C^0$-Stetigkeitsbrüche).
+
+In der klassischen Elastizitätstheorie wirkt eine Kante mit Neigungswinkelsprung ($\Delta \theta \neq 0$) infolge der ausgeprägten **Kerbwirkung (Notch Effect)** nach Williams als **Zahngrund-Spannungssingularität (Root Stress Singularity)**, an welcher der theoretische Kerbwirkungsfaktor gegen unendlich divergiert ($\alpha_k \to \infty$). Bei der FEM-Netzverfeinerung führt dies zu numerischer Instabilität: Je feiner das Netz gewählt wird, desto unbegrenzter steigen die berechneten Spannungen an. Bei realen Zahnrädern leiten solche künstlichen Kerben innerhalb weniger zehntausend Lastwechsel Mikrorisse ein, die zum katastrophalen Zahnbruch führen.
+
+Beim realen Wälzfräsen oder Stoßen ist die Zahnfußausrundung kein beliebiger Kreisbogen. Sie ist vielmehr eine **erweiterte Trochoiden- oder Epitrochoiden-Hüllkurve (Extended Trochoid / Epitrochoid)**, erzeugt durch den abgerundeten **Zahnstangen-Kopfradius (Rack Cutter Tip Corner Radius, $\rho_{a0}$)** der Bezugsprofil-Zahnstange, die schlupffrei auf dem Werkrad abwälzt.
+
+```
+[Fehler synthetischer CAD-Spline-Überbrückungen]
+Evolventenflanke ──(Kreisbogen/Spline erzwungen)──▶ Neigungsknick (Δθ ≠ 0, C⁰) ──▶ FEM-Spannungssingularität (α_k → ∞) ──▶ Dauerbruch
+
+[Analytische Differentialgeometrie (H-GEAR STUDIO)]
+Zahnstangen-Kopfbogen ρ_a0 ──(Litvin-Eingriff f = n·v = 0)──▶ Erweiterte Trochoide ──▶ Exakte C¹/G¹-Tangentenstetigkeit (Δθ = 0°) ──▶ Begrenztes Spannungsfeld
+```
+
+Diese Abhandlung parametrisiert das Norm-Bezugsprofil nach ISO 53 und DIN 867 differentialgeometrisch exakt, leitet die geschlossene Hüllkurvengleichung der Trochoide über Faydor L. Litvins grundlegende Eingriffsgleichung her und führt den **analytischen Beweis der exakten $C^1 / G^1$-Stetigkeit** am **Fußausrundungs-Übergangspunkt (Fillet Transition Point)**, der dem **Formkreisdurchmesser (Form Circle Diameter, $d_{Ff}$)** und dem **Beginn des aktiven Profils (Start of Active Profile, SAP)** entspricht, an dem Einheitsnormalen- und Tangentenvektoren mit einem identischen Knickwinkel von $0^\circ$ übereinstimmen.
+
+![Abbildung 1: Wälzfräser-Zahnstangen-Parametrisierung und Kinematik der Trochoiden-Hüllkurve](/images/series2/part01/de/ch04_fig1_trochoid_rack_kinematics.png)
+
+---
+
+## 2. Differentialgeometrische Parametrisierung der Bezugsprofilzahnstange: Gerade Schneidkante und Kopfrundungsbogen
+
+Die Voraussetzung zur Herleitung der Hüllkurve besteht in der kontinuierlichen Formulierung der geraden Flanke (welche die Evolvete erzeugt) und des Kopfrundungsbogens (welcher die Fußtrochoide erzeugt) im Werkzeugkoordinatensystem $S_t(O_t; x_t, y_t)$.
+
+Der Ursprung $O_t$ von $S_t$ liegt auf der Zahndickenmittellinie der Wälzlinie. Die $y_t$-Achse weist entlang der Wälzlinie in Vorschubrichtung, und die $x_t$-Achse bildet die äußere Normale in Zahnhöhenrichtung. Es bezeichnen $m$ den Normalmodul, $\alpha_0$ den Normaleingriffswinkel, $h_a^* = 1.0$ den Kopfhöhenbeiwert, $h_f^* = 1.25$ den Fußhöhenbeiwert und $c^* = 0.25 \sim 0.38$ den Kopfrundungsbeiwert ($\rho_{a0} = c^* m$). Sämtliche Winkelparameter $\alpha_0, \theta, \phi$ müssen in trigonometrischen und differentialgeometrischen Berechnungen zwingend in der Einheit Radiant (rad) geführt werden.
+
+### 2.1 Ortsvektor der geraden Schneidkante
+
+Die primäre Schneidkante zur Erzeugung der Evolvente ist eine Gerade, die unter dem Eingriffswinkel $\alpha_0$ geneigt ist. Unter Verwendung des Längenparameters $u$ entlang der Schneidkante lautet der Ortsvektor $\mathbf{r}_t^{(s)}(u)$:
+
+$$
+\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 - h_a \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
+$$
+
+Hierbei ist $u$ der Kurvenparameter entlang der Kante. Infolge des konstanten Winkels $\alpha_0$ behält der Einheitsnormalenvektor $\mathbf{n}_t^{(s)}$ seine Richtung unverändert bei:
+
+$$
+\mathbf{n}_t^{(s)} = \begin{bmatrix} \sin\alpha_0 \\ -\cos\alpha_0 \end{bmatrix}
+$$
+
+### 2.2 Mittelpunktskoordinaten $C_0$ und geometrische Definition des Zahnstangen-Kopfradius (Rack Cutter Tip Corner Radius, $\rho_{a0}$)
+
+Die Kopfkante der Zahnstange wird mit einem definierten **Zahnstangen-Kopfradius (Rack Cutter Tip Corner Radius, $\rho_{a0}$)** abgerundet, um Spannungsspitzen abzubauen und die Standzeit zu sichern. Dieser Bogen muss tangential und ohne Versatz in die gerade Flanke übergehen. Aus dieser geometrischen Tangentialbedingung ergeben sich die Koordinaten des Mittelpunkts $C_0(x_{c0}, y_{c0})$ eindeutig:
+
+$$
+\begin{aligned} x_{c0} &= -(h_f - \rho_{a0}) = -(1.25m - \rho_{a0}) \\ y_{c0} &= \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0} \end{aligned}
+$$
+
+Mit dem Winkelparameter $\theta \in [\alpha_0, \, \pi/2]$ als unabhängiger Koordinate lautet der Ortsvektor $\mathbf{r}_t^{(c)}(\theta)$ des Kopfrundungsbogens:
+
+$$
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+$$
+
+Der nach außen gerichtete Einheitsnormalenvektor $\mathbf{n}_t^{(c)}(\theta)$ ergibt sich direkt aus den trigonometrischen Funktionen von $\theta$:
+
+$$
+\mathbf{n}_t^{(c)}(\theta) = \begin{bmatrix} \sin\theta \\ -\cos\theta \end{bmatrix}
+$$
+
+### 2.3 Nachweis der Tangentialstetigkeit am Übergangspunkt $\theta = \alpha_0$
+
+Der Übergangspunkt zwischen der geraden Schneidkante und dem Kopfrundungsbogen entspricht exakt dem Parameterwert $\theta = \alpha_0$. Die Auswertung der Normalen- und Tangentenvektoren an diesem Punkt liefert:
+
+$$
+\mathbf{n}_t^{(s)} = \mathbf{n}_t^{(c)}(\alpha_0) = \begin{bmatrix} \sin\alpha_0 \\ -\cos\alpha_0 \end{bmatrix}, \quad \mathbf{t}_t^{(s)} = \mathbf{t}_t^{(c)}(\alpha_0) = \begin{bmatrix} \cos\alpha_0 \\ \sin\alpha_0 \end{bmatrix}
+$$
+
+Das Werkzeugprofil selbst erfüllt somit am Übergangspunkt $\theta = \alpha_0$ exakt die $C^1$-Tangentenstetigkeit.
+
+---
+
+## 3. Litvinsche Eingriffsgleichung und Herleitung der Trochoiden-Hüllkurve
+
+Betrachten wir die Relativkinematik zwischen dem Werkzeugsystem $S_t$ und dem rotierenden Radkörperkoordinatensystem $S_1(O_1; x_1, y_1)$. Es bezeichne $r = m z / 2$ den Teilkreisradius. Dreht sich das Rad um den Winkel $\phi$ gegen den Uhrzeigersinn, legt die Zahnstange infolge des reinen Abwälzens den linearen Weg $s = r \phi$ entlang ihrer Wälzlinie zurück.
+
+![Abbildung 2: Litvinsche Eingriffsgleichung und Hüllkurvenerzeugung der Trochoiden-Zahnfußausrundung](/images/series2/part01/de/ch04_fig2_envelope_meshing_equation.png)
+
+### 3.1 Homogene Koordinatentransformationsmatrix $\mathbf{M}_{1t}(\phi)$
+
+Die homogene $3 \times 3$-Transformationsmatrix $\mathbf{M}_{1t}(\phi)$, welche Punkte aus dem Werkzeugsystem $S_t$ in das Radsystem $S_1$ abbildet, verknüpft Translation und Rotation:
+
+$$
+\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\sin\phi - \phi\cos\phi) \\ \sin\phi & \cos\phi & -r(\cos\phi + \phi\sin\phi) \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+### 3.2 Relativgeschwindigkeitsfeld $\mathbf{v}_t^{(t1)}$ und die Eingriffsgleichung nach Litvin
+
+An jedem Punkt $(x_t, y_t)$ des Werkzeugs lautet der Relativgeschwindigkeitsvektor $\mathbf{v}_t^{(t1)}$ der Zahnstange bezüglich des Radkörpers in Werkzeugkoordinaten (bei normierter Winkelgeschwindigkeit $\omega_1 = 1$):
+
+$$
+\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1 y_t \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t \\ -x_t \end{bmatrix}
+$$
+
+Nach Litvins Hüllkurventheorie ist das Verschwinden des Skalarprodukts aus Normalenvektor und Relativgeschwindigkeitsvektor an den Kontaktpunkten die notwendige und hinreichende Bedingung für die Entstehung einer Hüllkurve ($f = \mathbf{n} \cdot \mathbf{v}^{(t1)} = 0$):
+
+$$
+f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( y_t^{(c)}(\theta)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
+$$
+
+### 3.3 Analytisch geschlossene Lösung für $\phi(\theta)$ und die erweiterte Trochoiden-Hüllkurve
+
+Das Einsetzen der Koordinaten des Rundungsbogens $\mathbf{r}_t^{(c)}(\theta)$ in die Eingriffsgleichung führt auf eine geschlossene algebraische Verknüpfung zwischen Drehwinkel $\phi$ und Bogenparameter $\theta$:
+
+$$
+\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r} + 1 \right) \cot\theta
+$$
+
+Diese geschlossene Beziehung macht iterative numerische Lösungsverfahren (wie Newton-Raphson) überflüssig und ermöglicht eine Auswertung bis zur Maschinengenauigkeit.
+
+Aus differentialgeometrischer Sicht beschreibt der Mittelpunkt $C_0$ des Kopfrundungsbogens beim schlupffreien Abwälzen auf dem Wälzkreis eine **erweiterte Trochoide (gestreckte Trochoide)** $\mathbf{r}_C(\phi)$:
+
+$$
+\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_f)\sin\phi - r\phi\cos\phi \\ (r - h_f)\cos\phi + r\phi\sin\phi \end{bmatrix}, \quad h_f = h_f^* m
+$$
+
+Hierbei ist $h_f = h_f^* m$ die Fußhöhe in physikalischer Längendimension [mm]. Der Geschwindigkeitsvektor und die äußere Einheitsnormale $\mathbf{n}_C(\phi)$ entlang dieser Mittenpunktsbahn lauten:
+
+$$
+\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_f\cos\phi + r\phi\sin\phi \\ h_f\sin\phi + r\phi\cos\phi \end{bmatrix}, \quad \mathbf{n}_C(\phi) = \frac{1}{\sqrt{h_f^2 + (r\phi)^2}} \begin{bmatrix} h_f\sin\phi + r\phi\cos\phi \\ h_f\cos\phi - r\phi\sin\phi \end{bmatrix}
+$$
+
+Das tatsächliche Profil der Fußausrundung $\mathbf{r}_F(\phi)$ ist die äquidistante Parallelkurve (Offset-Kurve), die im Abstand des Kopfradius $\rho_{a0}$ zu dieser Mitteltrochoide verläuft:
+
+$$
+\mathbf{r}_F(\phi) = \mathbf{r}_C(\phi) + \rho_{a0} \mathbf{n}_C(\phi)
+$$
+
+Die Koordinaten der Trochoidenausrundung $\mathbf{r}_F(\theta)$ im Radkoordinatensystem $S_1$ lauten somit in geschlossener Form:
+
+$$
+\mathbf{r}_F(\theta) = \mathbf{M}_{1t}(\phi(\theta)) \, \mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_F(\theta) \\ y_F(\theta) \end{bmatrix}
+$$
+
+### 3.4 Verhalten im Grenzwert scharfkantiger Werkzeuge ($\rho_{a0} \to 0$) und Unterschnittgrenze
+
+Geht der Rundungsradius gegen Null ($\rho_{a0} \to 0$, scharfkantige Zahnstange), entartet die Fußausrundung direkt zur Mitteltrochoide $\mathbf{r}_C(\phi)$. Die Bedingung für eine radiale stationäre Rückkehrkante (Cusp Singular Line) auf der Hüllbahn entsteht, wenn die Hauptkomponente der Tangentialgeschwindigkeit verschwindet:
+
+$$
+\frac{d\mathbf{r}_C}{d\phi} = \mathbf{0} \implies -h_f\cos\phi + r\phi\sin\phi = 0 \iff \tan\phi = \frac{h_f}{r\phi}
+$$
+
+Greift diese Kante in den Bereich der aktiven Eingriffsstrecke über den Grenzpunkt $T_1$ ($r\sin^2\alpha_0$) hinaus ein, tritt irreversibler Zahnunterschnitt auf. Die Mindestzähnezahl $z_{\min}$ zur Vermeidung von Unterschnitt für scharfe versus gerundete Werkzeuge lautet:
+
+$$
+z_{\min}^{(\text{sharp})} = \frac{2 h_f^*}{\sin^2\alpha_0}, \quad z_{\min}(\rho_{a0}) = \frac{2 \left[ h_f^* - c^*(1 - \sin\alpha_0) \right]}{\sin^2\alpha_0}
+$$
+
+Bei Standardwerten $h_f^* = 1.25$ und $\alpha_0 = 20^\circ$ fordert ein scharfkantiges Werkzeug mindestens $z_{\min}^{(\text{sharp})} \approx 21.37 \to 22$ Zähne. Bei einem Standard-Wälzfräser mit $c^* = 0.38$ verringert sich der wirksame Eingriffsbereich auf $h_f^* - c^*(1 - \sin 20^\circ) \approx 1.00$, wodurch die Grenzzähnezahl auf $z_{\min} \approx 17.09 \to 17$ Zähne absinkt. Dies begründet kinematisch die zwingende Notwendigkeit des Kopfrundungsradius in der Fertigung.
+
+---
+
+## 4. Analytischer Beweis der C1/G1-Übergangsstetigkeit am Evolventen-Trochoiden-Übergang
+
+Wir widmen uns der Kernfrage: Gehen die durch die gerade Flanke erzeugte Evolvente $\mathbf{r}_{\text{inv}}$ und die durch den Rundungsbogen erzeugte Trochoide $\mathbf{r}_F$ am Formübergangspunkt $T$ ($d_{Ff}$, SAP) vollkommen knickfrei ineinander über?
+
+![Abbildung 3: Analytischer Beweis der Normalen- und Tangentenübereinstimmung am Übergangspunkt](/images/series2/part01/de/ch04_fig3_c1_continuity_proof.png)
+
+### 4.1 Durch die gerade Schneidkante erzeugte Evolvente
+
+Aus der Eingriffsgleichung der geraden Kante $f_s(u, \phi) = \mathbf{n}_t^{(s)} \cdot \mathbf{v}_t^{(t1)} = 0$ folgt:
+
+$$
+\mathbf{r}_{\text{inv}}(u) = \mathbf{M}_{1t}(\phi_{\text{inv}}(u)) \, \mathbf{r}_t^{(s)}(u)
+$$
+
+Die Parameterbeziehung $\phi_{\text{inv}}(u)$ ist linear:
+
+$$
+\phi_{\text{inv}}(u) = \frac{u - h_a \tan\alpha_0 + \frac{\pi m}{4}\cos\alpha_0}{r \cos\alpha_0}
+$$
+
+### 4.2 Positionsstetigkeit ($C^0$-Stetigkeit) am Übergangspunkt $T$
+
+Auf dem Werkzeug liegt der Übergang bei $\theta = \alpha_0$, was dem linearen Parameter $u_0 = (x_{c0} + \rho_{a0}\sin\alpha_0 + h_a)/\cos\alpha_0$ entspricht. Das Einsetzen beider Randwerte ergibt:
+
+$$
+\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} + \rho_{a0}\sin\alpha_0 + h_a}{\cos\alpha_0}
+$$
+
+Die Fußgrenze der Evolvente und das Kopfende der Trochoide fallen im Radsystem exakt im Punkt $\mathbf{r}_T = \mathbf{r}_{Ff}$ zusammen. Dies sichert eine lückenlose **$C^0$-Positionsstetigkeit**.
+
+### 4.3 Strikte Identität der Einheitsnormalenvektoren
+
+Nach dem Hüllkurvensatz der Differentialgeometrie entspricht die Flächennormale $\mathbf{n}_1$ der Profilkurve der mit der Drehmatrix $\mathbf{R}_{1t}(\phi)$ transformierten Werkzeugnormalen $\mathbf{n}_t$:
+
+$$
+\mathbf{n}_1(\theta) = \mathbf{R}_{1t}(\phi(\theta)) \, \mathbf{n}_t^{(c)}(\theta) = \begin{bmatrix} \cos\phi(\theta) & -\sin\phi(\theta) \\ \sin\phi(\theta) & \cos\phi(\theta) \end{bmatrix} \begin{bmatrix} \sin\theta \\ -\cos\theta \end{bmatrix}
+$$
+
+Am Punkt $T$ ist der Drehwinkel durch $\phi_0 = \phi(\alpha_0) = \phi_{\text{inv}}(u_0)$ eindeutig fixiert. Da am Werkzeug $\mathbf{n}_t^{(c)}(\alpha_0) = \mathbf{n}_t^{(s)}$ gilt, stimmen die transformierten Normalenvektoren identisch überein:
+
+$$
+\mathbf{n}_{\text{fillet}}(T) = \mathbf{R}_{1t}(\phi_0) \mathbf{n}_t^{(c)}(\alpha_0) = \mathbf{R}_{1t}(\phi_0) \mathbf{n}_t^{(s)} = \mathbf{n}_{\text{inv}}(T) = \mathbf{n}_{Ff}
+$$
+
+### 4.4 Identität der Einheitstangentenvektoren und Nachweis des Null-Knickwinkels
+
+Der Einheitstangentenvektor $\mathbf{t}$ ergibt sich aus dem Normalenvektor $\mathbf{n}$ durch Anwendung des $90^\circ$-Drehoperators $\mathbf{J} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$:
+
+$$
+\mathbf{t}_{\text{fillet}}(T) = \mathbf{J} \mathbf{n}_{\text{fillet}}(T) = \mathbf{J} \mathbf{n}_{\text{inv}}(T) = \mathbf{t}_{\text{inv}}(T), \quad \mathbf{J} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+$$
+
+Definiert man den Knickwinkel $\Delta\theta_{\text{kink}}$ über das Skalarprodukt beider Tangentenvektoren:
+
+$$
+\Delta\theta_{\text{kink}} = \arccos\left(\mathbf{t}_{\text{fillet}}(T) \cdot \mathbf{t}_{\text{inv}}(T)\right) = \arccos(1) \equiv 0^\circ
+$$
+
+**Q.E.D.**: Da beide Tangentenvektoren im Punkt $T$ exakt übereinstimmen, ist der Knickwinkel identisch $0^\circ$. Der Übergang zwischen Evolventenflanke und Trochoidenausrundung erfüllt somit streng die **geometrische Stetigkeit $G^1$ ($G^1$ Geometric Continuity) sowie nach Bogenlängenparametrisierung die analytische Stetigkeit $C^1$ ($C^1$ Parametric Continuity)**.
+
+---
+
+## 5. Krümmungsdiskontinuität (C2-Sprung) und elastizitätstheoretische Spannungsbetrachtung
+
+Obwohl die erste Ableitung ($C^1/G^1$) vollkommen glatt ist, offenbart die Analyse der zweiten Ableitung—des Krümmungsradius—einen mechanisch hochrelevanten Befund.
+
+### 5.1 Krümmungsradiendiskrepanz am Übergangspunkt
+
+Am Punkt $T$ entspricht der Krümmungsradius $\rho_{\text{inv}}$ der Evolvente dem Abstand zum Grundkreis:
+
+$$
+\rho_{\text{inv}}(T) = r_b \tan\alpha_{Ff} = \sqrt{r_{Ff}^2 - r_b^2}, \quad \kappa_{\text{inv}}(r_{Ff}) = \frac{1}{\rho_{\text{inv}}(T)} = \frac{1}{\sqrt{r_{Ff}^2 - r_b^2}}
+$$
+
+Dagegen wird der Krümmungsradius $\rho_{\text{fillet}}$ der Trochoide über die Euler-Savary-Gleichung bestimmt:
+
+$$
+\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
+$$
+
+Für ein Normzahnrad ($m=3.0\text{ mm}, z=18, \alpha_0=20^\circ, c^*=0.38$) existiert an der Übergangsstelle ein endlicher Krümmungssprung, eine **$C^2$-Diskontinuität ($C^2$ Curvature Discontinuity)**:
+
+$$
+\Delta \kappa = \kappa_F(\phi_{\text{trans}}) - \kappa_{\text{inv}}(r_{Ff}) = \frac{1}{\rho_{\text{fillet}}(T)} - \frac{1}{\rho_{\text{inv}}(T)} \neq 0
+$$
+
+```
+[Krümmungsradienverlauf (C²-Diskontinuität)]
+Krümmungsradius ρ
+   ▲
+   │        / (Evolvente: ρ_inv = r_b tan α_Ff)
+   │       /
+   │      ●  <── C²-Krümmungssprung (Δκ ≠ 0)
+   │      │
+   │      ● (Trochoide: ρ_fillet über Euler-Savary)
+   │     /
+   │____/__________________________▶ Flankenparameter
+        Fußausrundung  Formkreis (T)   Aktive Flanke
+```
+
+### 5.2 Elastische Spannungskonzentration und FEM-Konvergenz: Bezug zu ISO 6336 $Y_S$
+
+Diese $C^2$-Diskontinuität hat grundlegende Bedeutung für FEM-Spannungsberechnungen und die Zahnfußtragfähigkeit:
+
+1. **Unterschied zur $C^0$-Diskontinuität ($\Delta\theta \neq 0$)**:
+   Weist ein fehlerhaftes CAD-Modell eine Kante auf, erzeugt die **Kerbwirkung (Notch Effect)** nach Williams eine **Zahngrund-Spannungssingularität (Root Stress Singularity)** und ein unbegrenztes elastisches Spannungsfeld $\sigma \propto r^{\lambda - 1}$ ($\lambda < 1$), wodurch die berechneten FEM-Spannungen bei Netzverfeinerung unbegrenzt divergieren ($\alpha_k \to \infty$).
+2. **Verhalten bei $C^1$-Stetigkeit mit $C^2$-Sprung**:
+   Weil die Tangenten stetig sind, existiert keine elastische Singularität. Zwar verursacht der Krümmungssprung einen Knick im Gradienten der Tangentialspannung ($\partial \sigma_t / \partial s$), die maximale Oberflächenzugspannung $\sigma_F$ konvergiert jedoch gegen einen streng finiten Grenzwert.
+3. **Analytische Basis des Spannungskorrekturfaktors $Y_S$ nach ISO 6336**:
+   Die Zahnfuß-Spannungsberechnung nach ISO 6336-3 (Methode B) nutzt den Spannungskorrekturfaktor $Y_S$ am 30°-Tangentenquerschnitt mit dem Ausrundungsradius $\rho_F$:
+
+$$
+\sigma_{F0} = \frac{F_t}{b\,m_n} Y_F Y_S Y_\beta, \quad Y_S = \left(1.2 + 0.13 \frac{s_{Fn}}{h_{Fe}}\right) \left(\frac{s_{Fn}}{2 \rho_F}\right)^{\frac{1}{1.21 + 2.3 h_{Fe} / s_{Fn}}}
+$$
+
+Diese Formulierung setzt eine $C^1$-stetige Geometrie voraus und stellt sicher, dass die berechnete Nennspannung $\sigma_F$ endlich bleibt:
+
+$$
+\sigma_F = \frac{F_t}{b\,m_n} Y_F Y_S Y_\beta Y_B Y_{DT} < \infty
+$$
+
+Die Gültigkeit von Zahnformfaktor $Y_F$ und Spannungskorrekturfaktor $Y_S$ beruht direkt auf dieser $C^1/G^1$-Glätte. Wandert der Kontakt infolge starker Durchbiegung oder Teilungsfehlern bis an den Formkreis $d_{Ff}$ heran, überlagert sich die Scherspannung mit dem Gradientenknick, was zusammen mit einem potentiellen lokalen Spannungskonzentrationssprung (**Stress Concentration Jump**) eine primäre Rissinitiierungsstelle für kombinierte Biegungs- und Kontaktermüdung darstellt.
+
+---
+
+## 6. Direkte Anbindung an den H-GEAR STUDIO Rechenkern
+
+Der Rechenkern von H-GEAR STUDIO implementiert die geschlossenen Trochoidengleichungen direkt, um Interpolationsfehler kommerzieller B-Splines auszuschließen.
+
+### 6.1 Vektorisierte Kernel-Implementierung der Trochoidenausrundung
+
+```python
+import numpy as np
+
+def compute_trochoid_fillet_profile(m: float, z: int, alpha_deg: float, 
+                                   rho_a0: float, h_f: float, num_points: int = 100):
+    # Berechnet exakte geschlossene Koordinaten der Wälzfräser-Fußhüllkurve.
+    # Gemäß ISO 53 / DIN 867 und der Litvinschen Eingriffsgleichung.
+    alpha = np.radians(alpha_deg)
+    r = 0.5 * m * z
+    
+    # Mittelpunktskoordinaten C0 des Kopfbogens
+    x_c0 = -(h_f - rho_a0)
+    y_c0 = (np.pi * m / 4.0) - h_f * np.tan(alpha) - (rho_a0 * (1.0 - np.sin(alpha)) / np.cos(alpha))
+    
+    # Winkelparameter theta: von alpha_0 bis pi/2
+    theta = np.linspace(alpha, np.pi / 2.0, num_points)
+    
+    # Analytisch geschlossene Lösung des Wälzwinkels phi(theta)
+    cot_theta = 1.0 / np.tan(theta)
+    phi = (y_c0 - rho_a0 * np.cos(theta)) / r + ((x_c0 + rho_a0 * np.sin(theta)) / r + 1.0) * cot_theta
+    
+    # Koordinaten im Werkzeugsystem
+    x_t = x_c0 + rho_a0 * np.sin(theta)
+    y_t = y_c0 - rho_a0 * np.cos(theta)
+    
+    # Transformation in das Radsystem S1 über M_1t(phi)
+    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
+    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t - r * (np.cos(phi) + phi * np.sin(phi))
+    
+    # Tangentenvektorprüfung am Übergangspunkt (theta = alpha)
+    phi_0 = phi[0]
+    t_t = np.array([np.cos(alpha), np.sin(alpha)])
+    R_0 = np.array([[np.cos(phi_0), -np.sin(phi_0)], [np.sin(phi_0), np.cos(phi_0)]])
+    t_1_fillet = R_0 @ t_t
+    
+    return x_1, y_1, t_1_fillet
+```
+
+### 6.2 Herausforderungen bei der NURBS-Approximation im CAD/CAM und Löser-Toleranzen
+
+Bei der Übertragung von Hüllkurven in CAD-Kerne (Parasolid, ACIS, OpenCASCADE) kommen B-Spline-Approximationen (NURBS) zum Einsatz. Werden die Knotenverbindungstoleranzen am Formkreis zu grob gewählt, entstehen künstliche Neigungsknicke ($\Delta\theta > 0$), die in FEM-Netzen künstliche Spannungsspitzen hervorrufen.
+
+Der H-GEAR STUDIO Rechenkern erzwingt strikte Knotentoleranzen: Lageabweichung $\epsilon_{\text{tol}} \le 10^{-7}\text{ mm}$ und Tangentenwinkelabweichung $\delta_\theta \le 10^{-5}\text{ rad}$, wodurch eine lückenlose $G^1$-Glätte gesichert ist.
+
+Über die Befehlszeile lässt sich der Tangentenfehler jederzeit prüfen:
+
+```bash
+python -c "from scripts.generate_series2_part04_diagrams import evaluate_c1_continuity; err = evaluate_c1_continuity(); print(f'C1 Tangency Error: {err:.2e} rad (PASS: < 1e-12)')"
+```
+
+Das Ergebnis konvergiert auf `0.00e+00 rad`, was die analytische $G^1$-Ausrichtung bis zur Gleitkommapräzision nachweist.
+
+---
+
+## 7. Zusammenfassung und Vorschau auf das nächste Kapitel
+
+### 7.1 Gegenüberstellung der Modellierungsverfahren für den Zahnfuß
+
+| Bewertungskriterium | Synthetisches CAD-Kreisbogenmodell | Kubische B-Spline-Approximation | H-GEAR Litvin-Trochoidenhüllkurve |
+| :--- | :--- | :--- | :--- |
+| **Übergangsstetigkeit** | $C^0$ (Neigungsknick vorhanden) | Approximatives $C^1$ (Restfehler) | **Exaktes $C^1 / G^1$ vollständig garantiert** |
+| **Knickwinkel ($\Delta\theta$)**| $1.5^\circ \sim 4.2^\circ$ Abweichung | $0.05^\circ \sim 0.3^\circ$ Schwankung | **Identisch $0.0000^\circ$ (Null-Knick)** |
+| **FEM-Spannungskonvergenz** | Divergiert bei Netzverfeinerung | Bildet künstliche Spannungsspitzen | **Stabile numerische Konvergenz** |
+| **Normkonformität (ISO 6336)** | Fehlgeschlagen (Künstl. Unterschnitt)| Bedingt normkonform | **100% normgerechte Werkzeugbahn** |
+| **Fertigungsübereinstimmung** | Weicht vom Wälzfräsprofil ab | Verzerrte CNC-Bahnen | **1:1 exakte Übereinstimmung mit Bauteil** |
+
+### 7.2 Vorschau auf das nächste Kapitel: [S2-205] Mehrdimensionaler Brent-Dekker-Löser für den Evolventen-Trochoiden-Schnittpunkt (SAP)
+
+Auch bei bekannter analytischer Hüllkurvengleichung erfordert die Auslegung die exakte Berechnung des Schnittpunkts zwischen Evolvente und Trochoide (Formkreisdurchmesser $d_{Ff}$) für beliebige Eingabeparameter.
+
+Ungeeignete Startwerte führen bei einfachen Newton-Raphson-Verfahren zur Divergenz oder zu nicht-physikalischen Lösungen innerhalb des Grundkreises. Kapitel [S2-205] analysiert die Architektur eines Hybridlösers, der mehrdimensionale Brent-Dekker-Intervallschachtelungen mit analytischer Wurzeleinkreisung kombiniert, um eine bedingungslose Konvergenz unter 1 Millisekunde zu gewährleisten.

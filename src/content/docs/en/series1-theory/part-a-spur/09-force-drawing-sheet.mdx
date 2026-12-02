@@ -1,0 +1,258 @@
+---
+title: "Chapter 9. Two-Axis Force Decomposition and Engineering Drawing Data Sheet Practice: Line of Action Forces, Contact Limits, Shaft Bearing Reactions, and Data Sheet Standards"
+description: "Rigorous mathematical decomposition of normal flank force (Fn), tangential drive load (Ft), and radial separating force (Fr) along the line of action; contact boundary points (A, E) and single/double-pair meshing load sharing dynamics (HPSTC/LPSTC); shaft bearing 2-axis reaction calculations; KS B 0002 / KS B 1405 and ISO 21771 Gear Data Sheet drafting standards and troubleshooting case studies."
+series: theory
+part: 1
+chapter: 9
+gear_type: spur
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3966"
+  - "ISO 6336-1:2019"
+required_diagrams:
+  - "fig1_line_of_action_forces"
+  - "fig2_contact_limits_load_sharing"
+  - "fig3_gear_drawing_datasheet_standards"
+academic_level: undergraduate
+equations_hash: "b83b195cb2e291cb33c03beed7cff9cc3d3aac10e4ecc48b892fb3a99d19b5f4"
+review_date: "2026-11-21"
+sidebar:
+  order: 9
+status: PUBLISHED
+published_at: "2026-11-23 16:23:28"
+post_uid: "gear_20261123_en_09-force-drawing-sheet"
+tags:
+  - gear
+  - engineering
+  - 09-force-drawing-sheet
+---
+## 9.1 Physical Background & Motivation: Load Transmission Chains and Practical Troubleshooting
+
+When gear teeth mesh to transmit mechanical power, the physical forces generated extend far beyond basic kinematic contact points. The normal load of several kilonewtons generated at the pinion flank causes elastic tooth deflection, induces bending and torsional moments along the drive shaft, and transmits large dynamic reactions to the rolling element bearings. Ultimately, these reaction forces are discharged into the aluminum or cast iron gearbox housing.
+
+Over twenty years of powertrain engineering and industrial gearbox troubleshooting, many critical field failures have originated not from insufficient tooth fatigue strength, but from **miscalculating two-axis force components ($F_t, F_r$) and neglecting the structural interaction between the shaft and bearing system**. Underestimating the radial separating force ($F_r$) while focusing solely on tangential driving loads ($F_t$) has led to cracked bearing bosses in lightweight housings, while asymmetrical stiffening ribs that ignore resultant force vector orientations have caused minute center distance expansions ($\Delta a > 30\,\mu\text{m}$), triggering severe lead misalignment and premature surface pitting.
+
+Furthermore, even the most rigorous gear geometry and analytical calculations will collapse in production if the official medium of communication—the **Engineering Drawing Gear Data Sheet (KS B 0002 / KS B 1405, ISO 21771, DIN 3966)**—contains ambiguous or missing parameters. From drafting errors such as dimensioning imaginary pitch diameters directly on CAD body views, to omitting backlash allowances ($j_t$) or base tangent tolerances ($W_k$) that lead to thermal scuffing at operating temperatures, the link between engineering design and machine shop execution depends strictly on data sheet rigor.
+
+![Figure 1. Spur Gear Line of Action and Pitch Point 2-Axis Force Decomposition](/images/part9/en/fig1_line_of_action_forces.png)
+
+## 9.2 Kinematics of the Line of Action & 2-Axis Force Decomposition
+
+Because spur gears have zero helix angle ($\beta = 0^\circ$), axial thrust loads are absent ($F_a = 0$), leaving only two planar orthogonal force components in the transverse plane: tangential force ($F_t$) and radial separating force ($F_r$). The interaction of these two forces is strictly governed by the invariance of the line of action tangent to both base circles.
+
+### 9.2.1 Kinematic Definition of Tangential Force ($F_t$)
+
+Given input drive torque $T_1$ [$\text{N}\cdot\text{m}$], reference pitch diameter $d_1 = z_1 \cdot m$ [$\text{mm}$], and working pitch diameter $d_{w1}$ [$\text{mm}$], the circumferential tangential force ($F_t$) driving the mating gear at the pitch point is expressed as:
+
+$$F_t = \frac{2 T_1}{d_{w1}} = \frac{2 T_2}{d_{w2}} = \frac{2000 \cdot T_1}{d_{w1}} \quad [\text{N}]$$
+
+For standard center distance meshes ($\Sigma x = 0$), the working pitch circle coincides exactly with the reference pitch circle ($d_{w1} = d_1 = z_1 \cdot m$):
+
+$$F_t = \frac{2000 \cdot T_1}{z_1 \cdot m} \quad [\text{N}]$$
+
+When driving power $P$ [$\text{kW}$] and pinion speed $n_1$ [$\text{rpm}$] are specified, transmitted torque is derived from fundamental mechanics $P = T_1 \omega_1 = T_1 \frac{2\pi n_1}{60 \times 1000}$ as $T_1 = 9550 \cdot \frac{P}{n_1}\,\text{N}\cdot\text{m}$ (exact: $\frac{60 \times 1000}{2\pi} \approx 9549.3\,\text{N}\cdot\text{m}$), showing that tangential load is directly proportional to transmitted horsepower and inversely proportional to working pitch diameter and rotational velocity.
+
+### 9.2.2 Normal Flank Force ($F_n$) and Radial Separating Force ($F_r$) Formulation
+
+By the fundamental conjugate action law of involute profiles, all mechanical contact force is transmitted exclusively along the **line of action (pressure line)**, which is tangent to both base circles. Setting aside minor frictional effects ($\mu \approx 0.04 \sim 0.08$), the total normal force ($F_n$) is derived from the right-triangle geometry and Pythagorean theorem between tangential force $F_t$ and working pressure angle $\alpha_w$:
+
+$$F_n = \frac{F_t}{\cos \alpha_w} = \sqrt{F_t^2 + F_r^2} \quad [\text{N}]$$
+
+Projecting this normal force $F_n$ along the line connecting the gear centers yields the **radial separating force ($F_r$)**, which acts to push the two gear shafts apart:
+
+$$F_r = F_n \cdot \sin \alpha_w = F_t \cdot \tan \alpha_w \quad [\text{N}]$$
+
+By Newton's third law of motion, the force vector experienced by driven gear 2 and the reaction force vector on driving pinion 1 are equal in magnitude and opposite in direction:
+
+$$F_{t2} = -F_{t1}, \quad F_{r2} = -F_{r1}, \quad F_{n2} = -F_{n1}$$
+
+As the driving pinion flank drives the mating gear with circumferential tangential load $F_{t1}$, the driven wheel exerts an equal and opposite reaction $F_{t2} = -F_{t1}$, while the mutually repulsive radial separating loads $F_{r2} = -F_{r1}$ act simultaneously to force both supporting shafts apart in opposite directions.
+
+At standard pressure angle $\alpha_w = 20^\circ$, $\tan 20^\circ \approx 0.3640$ and $\frac{1}{\cos 20^\circ} \approx 1.0642$. Radial force $F_r$ represents approximately 36.4% of transmitted load $F_t$, while normal load $F_n$ is 6.4% higher than $F_t$. For high-pressure-angle gearing ($\alpha = 25^\circ$), $\tan 25^\circ \approx 0.4663$, imposing a separating load equal to 46.6% of tangential drive force against shafts and bearings.
+
+### 9.2.3 Center Distance Tolerances and Working Pressure Angle Sensitivity
+
+In physical gear assemblies, casing manufacturing tolerances, radial bearing clearances, and thermal expansion create center distance deviations $\Delta a$. Due to the geometric invariance of involute curves, the gear ratio $u = z_2 / z_1 \ge 1.0$ (in ISO 6336 and DIN 3960 standards, kinematic transmission ratio $i = n_1 / n_2 = \omega_1 / \omega_2$ and geometric tooth ratio $u = z_2 / z_1 \ge 1.0$ are strictly separated, with $u \ge 1.0$ always applied to external gear sets) remains constant, but the working pressure angle $\alpha_w$ shifts according to:
+
+$$\cos \alpha_w = \frac{a \cdot \cos \alpha}{a + \Delta a}$$
+
+As center distance expands ($\Delta a > 0$), $\cos \alpha_w$ decreases and $\alpha_w$ increases. Consequently, while tangential force $F_t$ experiences slight reduction from increased working pitch radius, radial separating force $F_r = F_t \tan \alpha_w$ rises sharply. This sensitivity must be factored into bearing preload calculations over the complete thermal operating envelope.
+
+![Figure 2. Line of Action Contact Limits, Single/Double Mesh Zones, and Load Sharing Factor](/images/part9/en/fig2_contact_limits_load_sharing.png)
+
+## 9.3 Active Contact Limits ($A, E$) and Dynamic Load Sharing
+
+Flank contact does not extend infinitely along the line of action; it is bounded by the intersections of the respective tip circles ($r_a$) across the common base tangent line.
+
+### 9.3.1 Length of Path of Contact ($g_\alpha$) Formulation
+
+Designating the pinion base circle tangent point as $T_1$ and the gear tangent point as $T_2$, the total distance between tangent points is given by:
+
+$$\overline{T_1 T_2} = a \cdot \sin \alpha_w$$
+
+Active engagement begins at Point $A$ (where gear tip radius $r_{a2}$ intersects the line of action) and ends at Point $E$ (where pinion tip radius $r_{a1}$ intersects the line of action). From the Pythagorean theorem:
+
+$$\overline{T_1 E} = \sqrt{r_{a1}^2 - r_{b1}^2}, \quad \overline{T_2 A} = \sqrt{r_{a2}^2 - r_{b2}^2}$$
+
+The active length of contact ($g_\alpha = \overline{AE}$) is derived as:
+
+$$g_\alpha = \overline{T_1 E} + \overline{T_2 A} - \overline{T_1 T_2} = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w$$
+
+Dividing active length $g_\alpha$ by transverse base pitch $p_b = \pi m \cos \alpha$ yields the **transverse contact ratio ($\epsilon_\alpha$)**:
+
+$$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w}{\pi \cdot m \cdot \cos \alpha}$$
+
+Continuous motion requires $\epsilon_\alpha > 1.0$, with standard industrial spur gears designed for $\epsilon_\alpha \approx 1.4 \sim 1.8$.
+
+### 9.3.2 Derivation of LPSTC and HPSTC Singularities
+
+When $1.0 < \epsilon_\alpha < 2.0$, tooth engagement alternates cyclically between **double-pair contact zones** (where load is shared between two pairs) and **single-pair contact zones** (where 100% of transmitted load is carried by a single tooth pair).
+
+The boundary points defining this transition are the **Lowest Point of Single Tooth Contact (LPSTC, Point $B$)** and the **Highest Point of Single Tooth Contact (HPSTC, Point $D$)**:
+
+1. **Point $A$ (Start of Contact)**: The pinion root meshes with the mating gear tip under double-pair contact alongside the preceding tooth pair.
+2. **Point $B$ (LPSTC)**: The preceding pair disengages at Point $E$, leaving the following pair to support total load alone. Coordinates: $B = E - p_b$.
+3. **Point $P$ (Pitch Point)**: Pure rolling point located inside the single-pair contact zone ($B \sim D$).
+4. **Point $D$ (HPSTC)**: The next tooth pair initiates contact at Point $A$, ending the single-tooth contact regime. Coordinates: $D = A + p_b$.
+5. **Point $E$ (End of Contact)**: Final disengagement between pinion tip and gear root.
+
+### 9.3.3 Load Sharing Factors ($X_F, X_\sigma$) and Root Bending Strength (ISO 6336)
+
+In double-pair contact zones ($A \sim B$ and $D \sim E$), tooth bending deflection splits normal force $F_n$ between two teeth, reducing individual flank loading to approximately $0.5 \sim 0.6 \cdot F_n$.
+
+Within the single-pair contact zone ($B \sim D$), load sharing factor jumps to $X = 1.0$, concentrating **100% of normal load on a single tooth**.
+
+This kinematic behavior determines the critical loading point for **pinion root bending fatigue**. Under cantilever beam theory, bending moment equals applied load multiplied by moment arm height ($h_{Fe}$):
+- Point $A$: Near pinion root (minimum moment arm)
+- Point $E$: Pinion tip (maximum moment arm, but reduced to 50% load due to double meshing)
+- **Point $D$ (HPSTC)**: **The highest point on the pinion flank subjected to 100% single-pair load!**
+
+Consequently, peak tooth root bending stress occurs precisely at **HPSTC (Point $D$)**, not at the tooth tip or pitch point. This is why international rating standard **ISO 6336-3 (Method B)** mandates calculating tooth form factor $Y_F$ and stress correction factor $Y_S$ with load applied strictly at the HPSTC.
+
+## 9.4 Shaft Equilibrium and Bearing Reaction Calculations
+
+Once two-axis forces $F_t$ and $F_r$ are established, the next task is evaluating shaft bending moment diagrams and reaction forces at support bearings. Over 80% of gearbox durability problems correlate directly with bearing fatigue life and shaft slope angles.
+
+### 9.4.1 Straddle-Mounted Shaft Architecture
+
+In straddle-mounted designs, the gear is positioned between support bearings A and B. With total bearing span $L$, distance from bearing A to gear center $L_1$, and distance to bearing B $L_2$ ($L = L_1 + L_2$), static equilibrium yields:
+
+1. **Horizontal reactions (from tangential force $F_t$)**:
+$$R_{Ay} = F_t \cdot \frac{L_2}{L}, \quad R_{By} = F_t \cdot \frac{L_1}{L}$$
+
+2. **Vertical reactions (from radial force $F_r$)**:
+$$R_{Ax} = F_r \cdot \frac{L_2}{L}, \quad R_{Bx} = F_r \cdot \frac{L_1}{L}$$
+
+3. **Total combined radial bearing reactions**:
+$$R_A = \sqrt{R_{Ax}^2 + R_{Ay}^2} = \frac{L_2}{L} \cdot \sqrt{F_r^2 + F_t^2} = F_n \cdot \frac{L_2}{L}$$
+$$R_B = \sqrt{R_{Bx}^2 + R_{By}^2} = \frac{L_1}{L} \cdot \sqrt{F_r^2 + F_t^2} = F_n \cdot \frac{L_1}{L}$$
+
+For spur gears, radial bearing load simplifies to a geometric fraction of normal force $F_n$. The reaction vector angle is $\theta_R = \arctan(F_r / F_t) = \alpha_w$, providing the exact directional vector for housing rib reinforcement.
+
+### 9.4.2 Overhung Mount Amplification and Lead Misalignment ($K_{H\beta}$)
+
+When space limitations force an overhung (cantilever) mount with distance $L_c$ beyond bearing A:
+
+$$R_A = F_n \cdot \frac{L + L_c}{L}, \quad R_B = F_n \cdot \frac{L_c}{L}$$
+
+Bearing A experiences load amplification $\frac{L + L_c}{L} > 1.0$, while bearing B experiences an opposing uplift reaction.
+
+More critically, shaft slope angle $\theta$ at the gear mesh is amplified:
+
+$$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
+
+Where $E$ is Young's modulus ($206\,\text{GPa}$ for steel) and $I = \frac{\pi d_{shaft}^4}{64}$. A deflection angle of merely $1 \sim 2\,\text{mrad}$ produces face-width gap deviations of $\Delta f_\Sigma = b \cdot \theta \approx 40 \sim 80\,\mu\text{m}$. Because this exceeds hydrodynamic film thickness ($0.5 \sim 2\,\mu\text{m}$), load concentrates severely at the face edge, elevating the ISO 6336-1 longitudinal load distribution factors for contact stress ($K_{H\beta}$) and tooth root bending stress ($K_{F\beta}$) above $2.0 \sim 3.0$ and precipitating early tooth fracture.
+
+![Figure 3. Engineering Drawing Data Sheet Architecture & Practices](/images/part9/en/fig3_gear_drawing_datasheet_standards.png)
+
+## 9.5 Drafting Standards for Gear Data Sheets (KS B 0002 / KS B 1405 / ISO 21771)
+
+No matter how sophisticated the mathematical analysis, the technical drawing is the sole contract delivered to the machine shop. Gear drafting requires strict adherence to standardized data sheet conventions.
+
+### 9.5.1 Separation of Concerns: CAD Body Views vs. Data Sheet Tables
+
+Global drafting standards (KS B 0002, ISO 21771, DIN 3966, AGMA 115) mandate strict separation between physical geometry and functional tooth parameters:
+
+1. **CAD Part Body View Dimensions**:
+   - Physical blank dimensions verifiable during lathe turning:
+   - Tip diameter ($d_a$) with tolerance (typically h8 or h7)
+   - Face width ($b$)
+   - Bore diameter ($d_h$) and fit tolerance (e.g. H7)
+   - Keyway geometry and symmetry tolerances
+   - Tip chamfer ($C$) or corner radius ($r_k$)
+   - Surface roughness (Ra $0.4 \sim 0.8\,\mu\text{m}$) and datum references
+
+2. **Forbidden Dimensions on CAD Views**:
+   - **Reference Pitch Diameter ($d = z \cdot m$)**: Must NEVER be dimensioned on the part contour (phantom centerlines only).
+   - **Base Diameter ($d_b = d \cdot \cos \alpha$)**: Non-measurable computational entity; omitted from body view.
+   - **Tooth Profile Radius or Flank Angles**: Involute curves are generated via hob kinematics; dimensioning flank angles on 2D views is prohibited.
+
+### 9.5.2 KS B 1405 Standard 12 Mandatory Data Sheet Entries
+
+All gear tooth geometry and metrology requirements are consolidated in the **Gear Data Sheet Table**:
+
+| No | Engineering Parameter | Symbol | Standard Entry Format | Guidelines |
+|:---:|:---|:---:|:---|:---|
+| 01 | Tooth Profile | — | Standard Involute | Basic rack profile ISO 53 / KS B 1404 |
+| 02 | Normal Module | $m$ | 3.00 | mm (Standard module Series 1) |
+| 03 | Standard Pressure Angle | $\alpha$ | $20^\circ$ | Generating tool normal pressure angle |
+| 04 | Number of Teeth | $z$ | 19 | Integer tooth count (Pinion, odd) |
+| 05 | Profile Shift Coefficient | $x$ | +0.350 | Sign mandatory (+: positive, -: negative) |
+| 06 | Reference Diameter | $d$ | 57.000 | $d = z \cdot m$ (3 decimal places) |
+| 07 | Tip Diameter | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, h7 tolerance |
+| 08 | Root Diameter | $d_f$ | 51.600 (Ref) | $d_f = d - 2m(h_a^* + c^* - x)$, reference value |
+| 09 | Metrology Method 1: Base Tangent | $W_k$ ($k=3$) | $23.658_{-0.064}^{-0.030}$ | Linked to DIN 3967 e25 backlash allowance |
+| 10 | Metrology Method 2: Over-Pin Dimension | $M_d$ ($d_p=5.250$) | $65.779_{-0.144}^{-0.068}$ | Gauge pin diameter specified ($d_p=5.250\,\text{mm}$) |
+| 11 | Accuracy Grade | — | ISO 1328-1 Grade 6 | Cumulative pitch and profile tolerances (ISO 1328-1 / DIN 3962 / JIS B 1702-1) |
+| 12 | Mating Gear Details | $z_2, a$ | $z_2 = 52$, $a = 107.232\,\text{mm}$ | Mating teeth, center distance, backlash $j_t$ ($u = 2.737$) |
+
+### 9.5.3 Metrology Specifications ($W_k, M_d$) and DIN 3967 Backlash Allowances
+
+In production inspection, the parameters governing part acceptance are **inspection dimensions ($W_k$ or $M_d$)** and **tooth thickness reduction allowances**. Infeed depth cannot be measured directly, so machinists monitor base tangent length ($W_k$) or dimension over pins ($M_d$).
+
+A frequent design error is stating only theoretical zero-backlash values ($W_{k,nom}$). Operating backlash must be provided by thinning teeth below nominal thickness:
+- In DIN 3967 tolerance designations (e.g. `7e25`):
+  - Letter `e`: Fundamental tooth thickness allowance ($A_{se} < 0$) defining minimum backlash.
+  - Number `25`: Tooth thickness tolerance bandwidth ($T_s$).
+
+Data sheets must state explicit tolerance values (e.g. $W_k = 23.658_{-0.064}^{-0.030}\,\text{mm}$) rather than expecting machine shops to guess required allowances.
+
+## 9.6 Field Troubleshooting Case Studies
+
+Real-world machinery failures illustrate the consequences of drawing ambiguities and force vector oversights.
+
+### 9.6.1 Case 1: Thermal Scuffing from Unspecified Backlash Tolerances
+
+During commissioning of a high-speed compressor step-up drive (input 3,000 rpm, pinion 12,000 rpm), the unit tripped on motor overload after 35 minutes. Disassembly revealed severe hot scuffing across the entire face width.
+
+- **Root Cause**: The junior engineer entered nominal theoretical base tangent length $W_k = 38.450\,\text{mm}$ with general bilateral tolerance $\pm 0.020$ without backlash reduction. The machinist delivered parts at $38.450\,\text{mm}$, leaving only $15\,\mu\text{m}$ room-temperature backlash.
+- Operating friction elevated gear temperature to $95^\circ\text{C}$ ($\Delta T = 75^\circ\text{C}$). With thermal expansion coefficient $\alpha_L = 11.5 \times 10^{-6}/\text{K}$, radial growth on the $120\,\text{mm}$ pinion reached $52\,\mu\text{m}$, consuming the initial $15\,\mu\text{m}$ backlash within 10 minutes. Zero-backlash operation destroyed the EHL oil film, causing thermal scuffing.
+- **Solution**: Minimum required circumferential backlash was recalculated as $j_{t,min} = 110\,\mu\text{m}$ for $100^\circ\text{C}$ operation. Specifying DIN 3967 `8d25` tolerances with $W_k = 38.320_{-0.045}^{-0.020}\,\text{mm}$ resolved the issue permanently.
+
+### 9.6.2 Case 2: Housing Fatigue Cracking from Neglected Radial Force Vectors
+
+During endurance testing of a robotic joint actuator under 150% rated torque, fatigue cracks appeared on the exterior wall of the aluminum die-cast casing after 200 hours.
+
+- **Root Cause**: Structural FEA modeled tangential force $F_t$ while omitting radial separating force $F_r = F_t \tan 20^\circ = 0.364 F_t$. Symmetrical ribs failed to support the combined normal force vector inclined at $20^\circ$. Local stress concentrations exceeded $180\,\text{MPa}$, surpassing the fatigue limit of cast aluminum. Housing deflection caused lead misalignment ($\Delta \beta > 0.15^\circ$) and flank spalling.
+- **Solution**: Directional gusset ribs aligned with the resultant force vector angle ($\theta = 20^\circ$) reduced peak housing stress below $85\,\text{MPa}$.
+
+### 9.6.3 Case 3: Over-Pin Dimension Reversal from Uncontrolled Tip Diameters
+
+A manufacturing batch of replacement pinions was rejected at final assembly despite supplier inspection reports showing valid over-pin dimensions ($M_d$).
+
+- **Root Cause**: CMM inspection showed actual tooth thickness was $60\,\mu\text{m}$ oversized. The drawing omitted precision tip diameter tolerances (h7: $0 / -0.030\,\text{mm}$), allowing general tolerance $\pm 0.2\,\text{mm}$. The turning shop produced tip diameters at $+0.18\,\text{mm}$.
+- In the gear shop, over-pin measurement fixtures referenced the oversized tip diameter, producing false in-spec $M_d$ readings while leaving excess tooth thickness.
+- **Solution**: Tip diameter was constrained to $d_a = 65.100_{-0.030}^{0}$ (h7), and base tangent measurement ($W_k$), which is completely independent of tip diameter errors, was mandated as primary acceptance criteria.
+
+## 9.7 Conclusion of Series 1 Part A and Transition to Helical Gearing
+
+Across Chapters 1 through 9, we have established the theoretical and practical framework of cylindrical spur gears:
+1. **Chapters 1~3**: Fundamental conjugate action, involute kinematics, contact ratios, and specific sliding.
+2. **Chapters 4~5**: Profile shift mechanics, undercut elimination, trochoid root fillets, and 6-criteria balance.
+3. **Chapters 6~7**: ISO 6336 strength rating for root bending fatigue and Hertzian contact pressure.
+4. **Chapters 8~9**: Precision metrology ($W_k, M_d$), two-axis force equilibrium, bearing reactions, and KS B 0002 / KS B 1405 drawing data sheet standards.
+
+With spur gear fundamentals complete, **Chapter 10 (Part B: Helical Gearing)** expands from 2D transverse planes into 3D space. Introducing helix angle $\beta$ separates transverse and normal planes, establishes 3D inclined contact lines, and delivers the acoustic and dynamic smoothness essential to modern gear transmission.

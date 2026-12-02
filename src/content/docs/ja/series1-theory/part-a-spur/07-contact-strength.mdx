@@ -1,0 +1,490 @@
+---
+title: "第7章. 平歯車の強度評価 (II): 歯面面圧強さ - ヘルツ接触応力およびISO 6336-2 ピッチング防止強度評価"
+description: "歯面ピッチングおよび表面下せん断破壊メカニズム、Heinrich Hertz 弾性接触力学の厳密な導出、表面下最大せん断応力(0.300 p0)の深さ(0.786 bH)解析、ISO 6336-2 Method B ゾーン係数(ZH)、材料弾性係数(ZE)、かみ合い率係数(Zeps)、ねじれ角係数(Zbeta)、単一歯接触係数(ZB, ZD)の閉形式数学的導出、許容接触応力(sigma_HP)算定およびピッチング疲労安全率(SH)評価 第7編"
+series: theory
+part: 1
+chapter: 7
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 6336-1:2019"
+  - "ISO 6336-2:2019"
+  - "DIN 3990"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_hertz_contact_stress_field"
+  - "fig2_contact_kinematics_zone_factor"
+  - "fig3_contact_fatigue_pitting_modes"
+academic_level: undergraduate
+equations_hash: "0efd84384155e062c18857e502b55e3c1f840f975afca6b86626e0052ce0ec5a"
+review_date: "2026-11-20"
+sidebar:
+  order: 7
+---
+
+## 7.1 直観的問題提起および物理的背景: 歯元折損と歯面ピッチング(Pitting)の破壊力学的相違
+
+産業用動力伝達システムにおける歯車の破損形態は、大きく二大系統に分類されます。前回の第6編で詳解した**歯元曲げ疲労破壊（Tooth Root Breakage）**が、極端な突発過負荷やき裂の急速進展によって歯全体が破断しプラントの緊急停止を引き起こす劇的な惨事であるのに対し、今回の第7編で解明する**歯面ピッチング（Flank Pitting）**は、数億回に及ぶ転がり・滑り接触サイクルの累積に伴い、歯面直下から微小き裂が密かに発生・進展し、貝殻状の金属片が剥離脱落していく**表面疲労（Surface Fatigue）**現象です。
+
+過去20年以上にわたり重工業用減速機や風力発電用増速機のトラブルシューティング現場に従事してきた経験上、実機歯車の損傷要因の70%以上は歯元破断ではなく歯面ピッチングに起因しています。潤滑油サンプルフィルタ内に0.1〜0.5 mmサイズの銀白色金属粉が急激に検出され、振動スペクトル上で歯車噛合い周波数（GMF）および軸受通過周波数帯の高周波振動（NVH）が定常時の3倍以上に急騰した瞬間、現場技術者は歯面損傷がすでに許容限界を超過したことを察知します。
+
+![図1. ハインリヒ・ヘルツ弾性接触楕円圧力分布および歯面直下最大せん断応力場幾何学](/images/part7/ja/fig1_hertz_contact_stress_field.png)
+
+歯面ピッチングを本質的に理解するための出発点は、古典接触力学が示す驚くべき物理的逆説にあります。二つの凸状弾性円筒が噛み合って転がる際、接触中心線（$x=0, z=0$）の表面で発生する垂直圧縮応力 $\sigma_z$ は最大値 $p_{\max}$ に達しますが、金属結晶の永久すべり塑性変形や疲労転位をもたらす**最大主せん断応力（Maximum Principal Shear Stress, $\tau_{45^\circ}$）**は接触表面ではなく、**歯面直下の深さ $z \approx 0.786 b_H$ に潜伏して発生**します。
+
+この地下深部（Subsurface）の最大せん断応力発生域において、まず微小疲労き裂が発生します。このき裂は繰り返し周期荷重の下で表面に向かって約45°の傾斜角度で斜めに進展し、やがて歯面表面へと開口します。き裂先端が歯面に達した瞬間、噛合い歯面間に介在する高圧潤滑油がき裂内部へと吸い込まれます。直後に相手歯車の歯面がローラーのようにき裂開口部を塞いで通過する際、密閉された油溜まり内で爆発的な超高圧油圧膨張が誘発される**油圧くさび作用（Hydraulic Oil Wedge Effect）**が発生し、金属片を外側へ吹き飛ばしてクレーター状の孔（Pit）を形成します。したがって、歯面面圧強度の設計においては、接触荷重のみならず、接触幅、せん断応力場の深さ、有効硬化層深さ（CHD）、および弾性流体潤滑（EHL）油膜形成を包括的に制御しなければなりません。
+
+---
+
+## 7.2 幾何学・三角関数・微積分に基づく厳密な数学的導出
+
+### 7.2.1 ハインリヒ・ヘルツ(1881)弾性接触力学の解析的導出
+
+インボリュート歯形の局所噛合いは、任意の接触点において二つの平行弾性円筒による2次元平面ひずみ（Plane Strain）接触モデルとして定式化されます。噛合い点における局所曲率半径を $\rho_1, \rho_2$、各歯車材料の縦弾性係数およびポアソン比を $E_1, E_2, \nu_1, \nu_2$ とするとき、等価合成曲率半径 $\rho_{\text{red}}$ および等価接触弾性率 $E^*$ は次のように定義されます。
+
+$$
+\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} \implies \rho_{\text{red}} = \frac{\rho_1 \rho_2}{\rho_1 + \rho_2}
+$$
+
+$$
+\frac{1}{E^*} = \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}
+$$
+
+作用線方向の全法線荷重を $F_n$、有効歯幅を $b$ とすると、単位歯幅あたりの線荷重強度は $F_n / b$ です。弾性半無限空間の境界値問題を解くことにより、接触圧力分布は接触中心（$x=0$）を頂点とする半楕円（Semi-elliptical）関数として厳密に決定されます。
+
+$$
+p(x) = p_{\max} \sqrt{1 - \left(\frac{x}{b_H}\right)^2}, \quad -b_H \le x \le b_H
+$$
+
+ここで $b_H$ は接触楕円体の中心線基準の片側幅である**接触半幅（Contact Half-Width）**であり、全接触幅は $2 b_H$ です。全法線荷重との釣合い条件 $\int_{-b_H}^{b_H} p(x) dx = \frac{F_n}{b}$ を適用すると、以下の関係式が得られます。
+
+$$
+\frac{F_n}{b} = p_{\max} \int_{-b_H}^{b_H} \sqrt{1 - \left(\frac{x}{b_H}\right)^2} dx = \frac{\pi}{2} p_{\max} b_H
+$$
+
+弾性変形幾何学方程式と連立させることで、接触半幅 $b_H$ および最大ヘルツ接触圧力 $p_{\max}$ の閉形式解（Closed-form solution）が導出されます。
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\text{red}}}{\pi b E^*}} = \sqrt{\frac{4 F_n}{\pi b} \frac{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}{\frac{1}{\rho_1} + \frac{1}{\rho_2}}}
+$$
+
+$$
+p_{\max} = \frac{2 F_n}{\pi b_H b} = \sqrt{\frac{F_n E^*}{\pi b \rho_{\text{red}}}} = \sqrt{\frac{F_n}{\pi b} \frac{\frac{1}{\rho_1} + \frac{1}{\rho_2}}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}
+$$
+
+---
+
+### 7.2.2 歯面直下の3次元応力場および最大主せん断応力の極値解析
+
+接触中心線直下（$x=0$）に沿って深さ方向 $z$ 軸へ進む際、3次元主応力成分 $\sigma_x(z), \sigma_y(z), \sigma_z(z)$ はポテンシャル論に基づき次のように導出されます。
+
+$$
+\begin{aligned}
+\sigma_x(z) &= -p_{\max} \left[ \frac{1 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right] \\
+\sigma_z(z) &= -\frac{p_{\max}}{\sqrt{1 + (z/b_H)^2}} \\
+\sigma_y(z) &= \nu (\sigma_x + \sigma_z) = -\nu p_{\max} \left[ \frac{2 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right]
+\end{aligned}
+$$
+
+表面接触部（$z=0$）では $\sigma_x(0) = \sigma_z(0) = -p_{\max}$ となり等二軸静水圧圧縮状態となるため、主せん断応力はゼロとなります。しかし、深さ $z$ の増加に伴い側方拘束応力 $\sigma_x$ は垂直圧縮応力 $\sigma_z$ よりも急峻に減衰するため、両主応力の差として定義される45°方向最大主せん断応力 $\tau_{45^\circ}(z)$ が表面下で急上昇します。
+
+$$
+\tau_{45^\circ}(z) = \frac{|\sigma_z(z) - \sigma_x(z)|}{2} = p_{\max} \left[ \frac{z}{b_H} - \frac{(z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} \right]
+$$
+
+無次元深さ変数 $\zeta = z / b_H$ を導入し、停留値条件 $\frac{d\tau_{45^\circ}}{d\zeta} = 0$ を設定します。
+
+$$
+\frac{d}{d\zeta} \left[ \zeta - \frac{\zeta^2}{\sqrt{1 + \zeta^2}} \right] = 1 - \frac{2\zeta \sqrt{1+\zeta^2} - \zeta^2 \frac{\zeta}{\sqrt{1+\zeta^2}}}{1 + \zeta^2} = 1 - \frac{2\zeta (1+\zeta^2) - \zeta^3}{(1+\zeta^2)^{3/2}} = 0
+$$
+
+これを整理すると次の特性代数方程式が得られます。
+
+$$
+(1 + \zeta^2)^{3/2} = 2\zeta + \zeta^3 = \zeta (2 + \zeta^2)
+$$
+
+両辺を二乗して展開すると、以下の4次多項式に到達します。
+
+$$
+(1 + \zeta^2)^3 = \zeta^2 (2 + \zeta^2)^2 \implies 1 + 3\zeta^2 + 3\zeta^4 + \zeta^6 = 4\zeta^2 + 4\zeta^4 + \zeta^6 \implies \zeta^4 + \zeta^2 - 1 = 0
+$$
+
+この複2次方程式の正の実根 $\zeta^2 = \frac{\sqrt{5}-1}{2}$ を解くことにより、最大せん断応力の発生深さおよびその応力比が厳密に確定します。
+
+$$
+\zeta = \frac{z}{b_H} = \sqrt{\frac{\sqrt{5}-1}{2}} \approx 0.78615 \implies z_{\tau,\max} \approx 0.786 b_H
+$$
+
+$$
+\tau_{\max} = \tau_{45^\circ}(0.78615 b_H) = p_{\max} \left[ 0.78615 - \frac{0.78615^2}{\sqrt{1 + 0.78615^2}} \right] \approx 0.30028 \cdot p_{\max}
+$$
+
+この解析的導出こそが、機械設計工学における普遍的設計指針である**「歯面直下の最大主せん断応力（Subsurface Shear Stress）は深さ $z \approx 0.786 b_H$ においてピーク接触面圧の約30.0%（$\tau_{\max} \approx 0.300 p_{\max} \approx 0.30 \sigma_H$）に達する」**という力学的真理の源泉です。
+
+---
+
+### 7.2.3 インボリュート作用線機構学およびピッチ点・単一歯接触曲率半径
+
+![図2. かみ合い作用線(Line of Action) 5大接触点の挙動およびISO 6336-2 ゾーン係数(ZH)幾何学](/images/part7/ja/fig2_contact_kinematics_zone_factor.png)
+
+インボリュート歯車の噛合い作用線 $N_1 N_2$ は小歯車基礎円（$r_{b1}$）および大歯車基礎円（$r_{b2}$）の共通内接線であり、中心距離 $a$ および噛合い圧力角 $\alpha_w$ に対して全長 $N_1 N_2 = a \sin\alpha_w$ を有します。小歯車基礎円接点 $N_1$ からの距離 $s$ を作用線座標とするとき、任意の接触点における歯面曲率半径 $\rho_1(s)$ および $\rho_2(s)$ は線形に変化します。
+
+$$
+\rho_1(s) = s, \quad \rho_2(s) = a \sin\alpha_w - s
+$$
+
+噛合いピッチ点（$P$ または $C$）における曲率半径は、噛合いピッチ円半径 $r_{w1}, r_{w2}$ に対応します。
+
+$$
+\rho_1 = r_{w1} \sin\alpha_w, \quad \rho_2 = r_{w2} \sin\alpha_w
+$$
+
+噛合いは開始点 $A$ から終了点 $E$ に至る区間で行われ、有効作用長さ $g_\alpha = s_E - s_A$ と法線ピッチ $p_b = \pi m \cos\alpha_0$ の比率から正面かみ合い率 $\epsilon_\alpha = g_\alpha / p_b$ が決定されます。作用線上の5大特性点は次のように配置されます。
+
+1. **点 $A$（かみ合い開始点, Start of Active Profile）**: 大歯車歯先円（$r_{a2}$）と作用線の交点（$s_A = a \sin\alpha_w - \sqrt{r_{a2}^2 - r_{b2}^2}$）
+2. **点 $B$（ピニオン LPSTC, Lowest Point of Single Tooth Contact）**: 単一歯かみ合い最下点、2対かみ合いから1対かみ合いへの移行点（$s_B = s_E - p_b$）
+3. **点 $P$ / $C$（ピッチ点, Pitch Point）**: 純粋転がり接触点、相対すべり速度ゼロ（$v_s = 0$, $s_P = r_{w1} \sin\alpha_w$）
+4. **点 $D$（ピニオン HPSTC, Highest Point of Single Tooth Contact）**: 単一歯かみ合い最外点、1対かみ合いから2対かみ合いへの移行点（$s_D = s_A + p_b$）
+5. **点 $E$（かみ合い終了点, End of Active Profile）**: 小歯車歯先円（$r_{a1}$）と作用線の交点（$s_E = \sqrt{r_{a1}^2 - r_{b1}^2}$）
+
+区間 $A-B$ および $D-E$ は2対の歯車が荷重を分担しますが、**区間 $B-D$ は単一対の歯車のみが伝達法線荷重の100%を単独で受容する単一歯かみ合い領域**です。特に小歯車歯元側の**点 $B$ は曲率半径 $\rho_1(B)$ が小さく、負の比すべり摩擦力が歯面引張応力を重畳**させるため、歯面ピッチングが最も発生しやすい最危険部位となります。
+
+---
+
+### 7.2.4 ISO 6336-2 (Method B) 歯面面圧応力マスター方程式の導出
+
+国際規格 ISO 6336-2（*Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*, Method B）は Heinrich Hertz の2次元弾性接触理論に基づき、歯形幾何学、材料弾性特性、かみ合い率荷重分担、および動的過負荷係数を分離して公称接触面圧応力（Nominal Contact Stress, $\sigma_{H0}$）を規格化しています。
+
+前述の7.2.1項で導出した二円筒のピークヘルツ面圧 $p_{\max} = \sqrt{\frac{F_n}{\pi b \rho_{\text{red}}} \frac{1}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}$ から ISO 6336 基本接触応力へと接続する物理的橋渡しを解明します。ピッチ点（$P$）における作用線法線荷重は $F_n = F_t / \cos\alpha_w$ であり、ピッチ点曲率半径は小歯車 $\rho_1 = r_{w1} \sin\alpha_w = \frac{d_1 \cos\alpha_0 \sin\alpha_w}{2 \cos\alpha_w}$、大歯車 $\rho_2 = u \rho_1$ で与えられます。ここで $u$ は幾何学的**歯数比（Gear Ratio, $u = z_2 / z_1 \ge 1.0$）**です。（ISO 6336 体系では運動学的変速比 $i = n_1 / n_2$ と幾何学的歯数比 $u = z_2 / z_1 \ge 1.0$ を厳格に分離し、外歯車の強度評価式には常に $u \ge 1.0$ を適用します。）
+
+等価曲率半径の逆数 $\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} \frac{u + 1}{u} = \frac{2 \cos\alpha_w}{d_1 \cos\alpha_0 \sin\alpha_w} \frac{u + 1}{u}$ をヘルツ公式に代入すると、法線荷重の分母にある $\cos\alpha_w$ と曲率項の分子にある $\cos\alpha_w$ が完全に相殺され、純粋な接線力 $F_t$ と基準ピッチ円直径 $d_1$ に基づく基本公称面圧応力 $\sigma_{H0}$ が導出されます:
+
+$$
+\sigma_{H0} = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b} \frac{u + 1}{u}}
+$$
+
+実稼働条件下における最大歯面面圧応力 $\sigma_H$ は、小歯車の場合は単一歯かみ合い最下点（LPSTC 点 $B$）の係数 $Z_B$、大歯車の場合は単一歯かみ合い最下点（大歯車LPSTC 点 $D$、小歯車基準ではHPSTC）の係数 $Z_D$ と運転荷重係数（$K_H = K_A K_v K_{H\beta} K_{H\alpha}$）を乗じて算出され、許容接触面圧応力（Permissible Contact Stress, $\sigma_{HP}$）以下であることが要求されます:
+
+$$
+\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}
+$$
+
+（大歯車の作用面圧応力評価時には小歯車係数 $Z_B$ の代わりに大歯車単一歯接触係数 $Z_D$ を適用し、大歯車の曲率半径が最小となる点 $D$ が大歯車の単一歯かみ合い最下点（LPSTC）に該当します。）
+
+各係数の定義および数学的導出は以下の通りです。
+
+1. **ゾーン係数（Zone Factor, $Z_H$）**:
+   ピッチ点における歯面曲率半径を基準ピッチ円直径 $d_1$ および歯数比 $u = z_2 / z_1 \ge 1.0$ の関数として無次元化する幾何係数です。
+   $$
+   Z_H = \sqrt{\frac{2 \cos\beta_b \cos\alpha_{wt}}{\cos^2\alpha_t \sin\alpha_{wt}}} \quad \xrightarrow{\beta=0} \quad Z_H = \sqrt{\frac{2 \cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}
+   $$
+
+2. **材料弾性係数（Elasticity Factor, $Z_E$）**:
+   噛み合う両歯車の縦弾性係数とポアソン比の合成弾性コンプライアンスを表します。
+   $$
+   Z_E = \sqrt{\frac{1}{\pi \left[ \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2} \right]}} \quad [\sqrt{\text{MPa}}]
+   $$
+   鋼対鋼の標準組合せ（$E_1 = E_2 = 2.06 \times 10^5\,\text{MPa}, \nu_1 = \nu_2 = 0.30$）において、$Z_E = 189.81\,\sqrt{\text{MPa}}$ です。
+
+3. **かみ合い率係数（Contact Ratio Factor, $Z_\epsilon$）**:
+   正面かみ合い率 $\epsilon_\alpha$ による歯間荷重分担緩和効果を表します。
+   $$
+   Z_\epsilon = \sqrt{\frac{4 - \epsilon_\alpha}{3}} \quad (\epsilon_\beta = 0)
+   $$
+
+4. **ねじれ角係数（Helix Angle Factor, $Z_\beta$）**:
+   $$
+   Z_\beta = \sqrt{\cos\beta} = 1.0000 \quad (\beta = 0^\circ)
+   $$
+
+5. **単一対歯接触係数（Single Pair Tooth Contact Factors, $Z_B, Z_D$）**:
+   公称接触面圧応力 $\sigma_{H0}$ を単一歯かみ合い最内点である点 $B$（小歯車LPSTC）および点 $D$（大歯車LPSTC／小歯車HPSTC）の実稼働最大応力へと変換する係数です。点 $B$ では単一対の歯車のみが伝達接線力（$F_t$）の100%を負担し、小歯車の曲率半径 $\rho_1(B)$ がピッチ点曲率半径 $\rho_1(P)$ よりも小さいため、局所接触応力が増幅されます:
+   $$
+   Z_B = \max(1.0, M_1), \quad Z_D = \max(1.0, M_2)
+   $$
+   $$
+   M_1 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - \frac{2\pi}{z_1} \right] \left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_2} \right]}}
+   $$
+   $$
+   M_2 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - \frac{2\pi}{z_2} \right] \left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_1} \right]}}
+   $$
+
+---
+
+### 7.2.5 許容接触応力およびトライボロジー補正係数体系
+
+歯面のピッチングに対する許容限界を示す許容接触応力 $\sigma_{HP}$ は、材料固有の面圧疲労限度 $\sigma_{H\lim}$ に油膜形成および表面粗さ補正係数を乗じ、要求最小安全率 $S_{H\min}$ で除して決定されます。
+
+$$
+\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X
+$$
+
+- $\sigma_{H\lim}$: 基準面圧疲労限度（$5 \times 10^7$ サイクル基準、浸炭焼入れ合金鋼 ISO Grade MQ は $1500\,\text{MPa}$、高清浄度 Grade ME は $1650\,\text{MPa}$）。
+- $Z_{NT}$: 接触応力寿命係数（$N_L \ge 5 \times 10^7$ 疲労限度域において $Z_{NT} = 1.000$）。
+- $Z_L, Z_v$: 潤滑油動粘度（$\nu_{50}$）およびピッチ円周速度（$v$）係数（EHL油膜形成補正）。
+- $Z_R$: 歯面粗さ（$Rz$）係数（研削仕上げ $Ra \le 0.4\,\mu\text{m}$ において $Z_R \approx 0.98 \sim 1.00$）。
+- $Z_W, Z_X$: 加工硬化係数および寸法係数（$m_n \le 10\,\text{mm}$ の浸炭鋼において $Z_W = 1.0, Z_X = 1.0$）。
+
+---
+
+## 7.3 主要計算式総括表および段階別数値計算ベンチマーク
+
+### 7.3.1 ISO 6336-2 歯面面圧強度評価主要パラメータ総括表
+
+| 記号 (Symbol) | パラメータ名称 | 計算式または規格値 | 設計適用数値 | 工学的意義および影響度 |
+|:---:|:---|:---|:---:|:---|
+| $m$ | 標準モジュール | 幾何基本諸元 | $3.000\,\text{mm}$ | 歯車の基本幾何尺度 |
+| $z_1, z_2$ | 歯数 | 小歯車 / 大歯車 | $17 / 50$ | 歯数比 (Gear Ratio) $u = z_2 / z_1 = 50/17 \approx 2.9412 \ge 1.0$ |
+| $x_1, x_2$ | 転位係数 | 小歯車 / 大歯車 | $+0.3000 / 0.0000$ | 切り下げ防止および強度バランス |
+| $\alpha_w$ | 噛合い圧力角 | $\text{inv}\,\alpha_w = \text{inv}\,\alpha_0 + \frac{2 x_\Sigma \tan\alpha_0}{z_1+z_2}$ | $21.3133^\circ$ | 実稼働中心距離 $a = 101.372\,\text{mm}$ |
+| $\epsilon_\alpha$ | 正面かみ合い率 | $g_\alpha / p_b$ | $1.5263$ | 円滑なかみ合い継続性 ($1.0 < \epsilon_\alpha < 2.0$) |
+| $F_t$ | 円周有効接線力 | $2000 T_1 / d_1$ | $5882.35\,\text{N}$ | 伝達トルク $T_1 = 150\,\text{N}\cdot\text{m}$ に対応 |
+| $F_n$ | 作用線法線荷重 | $F_t / \cos\alpha_w$ | $6314.20\,\text{N}$ | 歯面間の真の法線接触荷重 |
+| $\rho_{\text{red}}$ | 等価合成曲率半径 | $\rho_1 \rho_2 / (\rho_1 + \rho_2)$ | $6.9768\,\text{mm}$ | ピッチ点等価円筒曲率 |
+| $b_H$ | ヘルツ接触半幅 | $\sqrt{4 F_n \rho_{\text{red}} / (\pi b E^*)}$ | $0.12852\,\text{mm}$ | 全接触幅 $2 b_H = 257.05\,\mu\text{m}$ ($b=30\,\text{mm}$) |
+| $p_{\max}$ | 最大ヘルツ面圧 | $2 F_n / (\pi b_H b)$ | $1042.54\,\text{MPa}$ | 接触中心線におけるピーク圧縮応力 |
+| $\tau_{\max}$ | 最大主せん断応力 | $0.30028 \cdot p_{\max}$ | $313.05\,\text{MPa}$ | 発生深さ $z = 0.101\,\text{mm}$ ($0.786 b_H$) |
+| $Z_H$ | ゾーン係数 | $\sqrt{\frac{2\cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}$ | $2.4094$ | 歯形幾何曲率変換係数 |
+| $Z_E$ | 材料弾性係数 | $\sqrt{1 / [\pi(2(1-\nu^2)/E)]}$ | $189.81\,\sqrt{\text{MPa}}$ | 合金鋼対鋼合成コンプライアンス |
+| $Z_\epsilon$ | かみ合い率係数 | $\sqrt{(4 - \epsilon_\alpha)/3}$ | $0.9081$ | 複数歯接触による荷重分散緩和 |
+| $Z_\beta$ | ねじれ角係数 | $\sqrt{\cos\beta}$ | $1.0000$ | 平歯車 ($\beta = 0^\circ$) 基本値 |
+| $Z_B$ | 単一対歯接触係数 ($Z_B$) | $\max(1.0, M_1)$ | $1.0493$ | 点 B の過酷な曲率を反映 |
+| $K_H$ | 総合荷重係数 | $K_A K_v K_{H\beta} K_{H\alpha}$ | $1.5525$ | $\sqrt{K_H} = 1.2460$ |
+| $\sigma_{H0}$ | 公称面圧応力 (Nominal Contact Stress) | $Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u}}$ | $942.53\,\text{MPa}$ | 初期歯幅 $b = 30.0\,\text{mm}$ |
+| $\sigma_{H,1}$ | 小歯車実稼働面圧応力 | $Z_B \sigma_{H0} \sqrt{K_H}$ | $1232.31\,\text{MPa}$ | 点 B における実際のピーク応力 |
+| $\sigma_{H\lim}$ | 基準面圧疲労限度 | ISO 6336-5 材料等級 | $1500.0\,\text{MPa}$ | 浸炭合金鋼 18CrNiMo7-6 (Grade MQ) |
+| $S_H$ | ピッチング疲労安全率 ($b=30$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.193$ | 基準値未満 ($< 1.30$, ピッチング危険) |
+| $S_H$ | ピッチング疲労安全率 ($b=38$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.342 \sim 1.476$ | 歯幅適正化により目標達成 $\mathbf{PASS}$ |
+
+![図3. 歯面接触疲労損傷形態(ピッチング/スポーリング/マイクロピッチング)およびISO 6336 S-N線図](/images/part7/ja/fig3_contact_fatigue_pitting_modes.png)
+
+---
+
+### 7.3.2 段階別数値計算ベンチマーク: 小歯車($z_1=17, x_1=+0.30$) vs 大歯車($z_2=50, x_2=0.00$)
+
+第6編の曲げ強度評価と同一仕様を継承し、歯面面圧強度を5段階で検証します。
+
+- 入力トルク: $T_1 = 150.0\,\text{N}\cdot\text{m}$, 回転数: $n_1 = 1500.0\,\text{rpm}$
+- モジュール $m = 3.0\,\text{mm}$, 小歯車 $z_1 = 17, x_1 = +0.30$, 大歯車 $z_2 = 50, x_2 = 0.00$
+- 材質: 浸炭焼入れ合金鋼 18CrNiMo7-6 (ISO Grade MQ: $\sigma_{H\lim} = 1500\,\text{MPa}$, Grade ME: $\sigma_{H\lim} = 1650\,\text{MPa}$)
+- 荷重係数: $K_A = 1.25, K_v = 1.08, K_{H\beta} = 1.15, K_{H\alpha} = 1.00 \implies K_H = 1.5525$ ($\sqrt{K_H} = 1.2460$)
+
+#### 第1段階: 幾何諸元および作用線諸元の計算
+基準ピッチ円直径:
+$$
+d_1 = 17 \times 3.0 = 51.0000\,\text{mm}, \quad d_2 = 50 \times 3.0 = 150.0000\,\text{mm}
+$$
+基礎円直径:
+$$
+d_{b1} = 51.0 \cos 20^\circ = 47.9244\,\text{mm}, \quad d_{b2} = 150.0 \cos 20^\circ = 140.9539\,\text{mm}
+$$
+インボリュート関数および噛合い圧力角:
+$$
+\text{inv}\,\alpha_w = 0.014904 + \frac{2 \times 0.30 \times \tan 20^\circ}{17 + 50} = 0.018164\,\text{rad} \implies \alpha_w = 21.3133^\circ
+$$
+実稼働中心距離および噛合いピッチ円直径:
+$$
+a = 100.5000 \times \frac{\cos 20^\circ}{\cos 21.3133^\circ} = 101.3723\,\text{mm}
+$$
+噛合いピッチ円直径: 小歯車 $d_{w1} = \frac{2 a z_1}{z_1+z_2} = 51.4426\,\text{mm}$（$r_{w1} = 25.7213\,\text{mm}$）、大歯車 $d_{w2} = \frac{2 a z_2}{z_1+z_2} = 151.3019\,\text{mm}$（$r_{w2} = 75.6510\,\text{mm}$）。
+歯先円直径およびかみ合い率:
+$$
+d_{a1} = 58.7445\,\text{mm}, \quad d_{a2} = 155.9445\,\text{mm}
+$$
+$$
+g_\alpha = \sqrt{29.3723^2 - 23.9622^2} + \sqrt{77.9723^2 - 70.4769^2} - 101.3723 \sin 21.3133^\circ = 13.5179\,\text{mm}
+$$
+$$
+p_b = \pi \times 3.0 \times \cos 20^\circ = 8.8564\,\text{mm} \implies \epsilon_\alpha = \frac{13.5179}{8.8564} = 1.5263
+$$
+
+#### 第2段階: 歯面作用力および曲率半径の算定
+$$
+F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}, \quad F_n = \frac{5882.35}{\cos 21.3133^\circ} = 6314.20\,\text{N}
+$$
+ピッチ点曲率半径:
+$$
+\rho_1 = 25.7213 \times \sin 21.3133^\circ = 9.3489\,\text{mm}, \quad \rho_2 = 75.6510 \times \sin 21.3133^\circ = 27.4966\,\text{mm}
+$$
+$$
+\rho_{\text{red}} = \frac{9.3489 \times 27.4966}{9.3489 + 27.4966} = 6.9768\,\text{mm}
+$$
+
+#### 第3段階: ヘルツ面圧および表面下せん断応力の算出 ($b = 30.0\,\text{mm}$)
+等価弾性率 $E^* = 113186.8\,\text{MPa}$ より:
+$$
+b_H = \sqrt{\frac{4 \times 6314.20 \times 6.9768}{\pi \times 30.0 \times 113186.8}} = 0.12852\,\text{mm} = 128.52\,\mu\text{m}
+$$
+$$
+p_{\max} = \frac{2 \times 6314.20}{\pi \times 0.12852 \times 30.0} = 1042.54\,\text{MPa}
+$$
+最大せん断応力および発生深さ:
+$$
+z_{\tau,\max} = 0.78615 \times 128.52\,\mu\text{m} = 101.04\,\mu\text{m} \approx 0.101\,\text{mm}
+$$
+$$
+\tau_{\max} = 0.30028 \times 1042.54\,\text{MPa} = 313.05\,\text{MPa}
+$$
+
+#### 第4段階: ISO 6336-2 応力算定および安全率評価 ($b = 30.0\,\text{mm}$)
+各影響係数:
+$$
+Z_H = \sqrt{\frac{2 \cos 21.3133^\circ}{\cos^2 20.0^\circ \sin 21.3133^\circ}} = 2.4094, \quad Z_E = 189.81\,\sqrt{\text{MPa}}
+$$
+$$
+Z_\epsilon = \sqrt{\frac{4 - 1.5263}{3}} = 0.9081, \quad Z_\beta = 1.0000, \quad Z_B = 1.0493
+$$
+基本面圧応力および小歯車稼働面圧応力:
+$$
+\sigma_{H0} = 2.4094 \times 189.81 \times 0.9081 \times \sqrt{\frac{5882.35}{51.0 \times 30.0} \frac{2.9412+1}{2.9412}} = 942.53\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = Z_B \sigma_{H0} \sqrt{K_H} = 1.0493 \times 942.53 \times 1.2460 = 1232.31\,\text{MPa}
+$$
+公称許容応力（VG 220, $v=4.0\,\text{m/s}$, $Ra=0.4\,\mu\text{m} \implies Z_L Z_v Z_R = 0.9799$）:
+$$
+\sigma_{HP,\text{nominal}} = 1500.0 \times 0.9799 = 1469.85\,\text{MPa}
+$$
+安全率評価:
+$$
+S_H = \frac{1469.85}{1232.31} = 1.193 < S_{H\min} = 1.30
+$$
+初期歯幅（$b = 30\,\text{mm}$）では安全率が目標値 $1.30$ に未達であり、進行性ピッチング発生のリスクが極めて高いと判定されます。
+
+#### 第5段階: エンジニアリング設計改善 - 歯幅適正化 ($b = 30\,\text{mm} \to 38\,\text{mm}$)
+**エンジニアリング設計改善指示**: 面圧応力は歯幅の平方根の逆数（$\sqrt{1/b}$）に比例して減少するため、第6編で導出した歯幅拡張案（$b = 38.0\,\text{mm}$、26.7%増）を適用します。
+
+$$
+\sigma_{H0} = 415.30 \times \sqrt{\frac{5882.35}{51.0 \times 38.0} \times 1.3400} = 837.56\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = 1.0493 \times 837.56 \times 1.2460 = 1095.05\,\text{MPa}
+$$
+最終安全率判定:
+- Grade MQ ($\sigma_{H\lim} = 1500\,\text{MPa}$):
+$$
+S_H = \frac{1469.85}{1095.05} = 1.342 \ge S_{H\min} = 1.30 \quad (\mathbf{PASS})
+$$
+- Grade ME 高清浄度真空脱ガス鋼 ($\sigma_{H\lim} = 1650\,\text{MPa}$):
+$$
+S_H = \frac{1650 \times 0.9799}{1095.05} = \frac{1616.84}{1095.05} = 1.476 \approx 1.50 \quad (\mathbf{PASS})
+$$
+
+歯幅 $b = 38\,\text{mm}$ への最適化により、歯元曲げ疲労安全率（$S_F \ge 1.40$）および歯面ピッチング疲労安全率（$S_H \ge 1.34 \sim 1.48$）が同時に完全成立します。
+
+---
+
+## 7.4 精密寸法検査工学およびトライボロジー的ピッチング防止
+
+歯面ピッチングの発生有無は、巨視的な接触応力値だけでなく、弾性流体潤滑（EHL）油膜厚さと歯面表面粗さの微視的トライボロジー挙動によって決定されます。Dowson-Higginson の理論に基づく最小油膜厚さ $h_{\min}$ と合成二乗平均平方根（RMS）粗さ $\sigma_{\text{RMS}} = \sqrt{R_{q1}^2 + R_{q2}^2}$ の比として定義される**油膜パラメータ（Lambda 比, $\lambda$）**は、以下の3大潤滑領域を支配します。
+
+$$
+\lambda = \frac{h_{\min}}{\sqrt{R_{q1}^2 + R_{q2}^2}}
+$$
+
+1. **境界潤滑（$\lambda < 1.0$）**:
+   油膜が表面粗さ突起を隔離できず、直接的な金属接触が発生します。局所摩擦熱による油膜破断とき裂進展により、歯面全体が灰白色に曇る**マイクロピッチング（Micropitting）**が急拡大します。
+2. **混合潤滑（$1.0 \le \lambda \le 3.0$）**:
+   荷重が流体圧力と突起接触の双方で分担される一般産業用減速機の標準運転領域です。歯面研削加工により $Ra \le 0.4\,\mu\text{m}$ ($Rz \le 2.5\,\mu\text{m}$) を維持して $\lambda \ge 1.5 \sim 2.0$ を確保することで、破壊的ピッチングを抑制できます。
+3. **完全弾性流体潤滑（$\lambda > 3.0$）**:
+   歯面間が超高圧油膜によって完全に隔離され、金属突起接触がゼロとなります。歯面摩耗やピッチングが本質的に抑制され、純粋な内部せん断疲労寿命を達成します。
+
+---
+
+## 7.5 KS B 0002 / ISO 1328 製作図面要目表の実務
+
+歯面ピッチング防止設計を製造現場に反映させるため、図面要目表には寸法仕様に加えて熱処理仕様、有効硬化層深さ、歯面粗さ、および歯筋修正仕様を漏れなく明記します。
+
+````text
+====================================================================================================
+歯車製作図面要目表 (GEAR MANUFACTURING DATA SHEET) - ISO 1328-1 精度等級5級 / 歯面ピッチング防止仕様
+====================================================================================================
+項目 (Item)                         小歯車 (Pinion)             大歯車 (Wheel)              備考 (Remarks)
+----------------------------------------------------------------------------------------------------
+歯車形式 (Gear Type)                標準平歯車 (Spur)           標準平歯車 (Spur)           JIS B 1702 / ISO 21771
+歯形システム (Tooth Form)           インボリュート歯形          インボリュート歯形          ISO 53 基本ラック (ha*=1.0, c*=0.25)
+モジュール (Module, m)              3.000 mm                    3.000 mm                    正面/歯直角共通
+歯数 (Number of Teeth, z)           17                          50                          歯数比 u = 50/17 = 2.941
+基準圧力角 (Pressure Angle, alpha)  20.0000°                    20.0000°                    標準工具角
+転位係数 (Profile Shift, x)         +0.3000                     0.0000                      x_Sigma = +0.300
+噛合い圧力角 (Working Angle, alpha_w)21.3133°                   21.3133°                    中心距離 101.372 mm
+歯幅 (Face Width, b)                38.00 mm                    36.00 mm                    小歯車オーバハング +2mm
+基準ピッチ円直径 (Pitch Dia, d)     51.000 mm                   150.000 mm                  d = z * m (dw1=51.443, dw2=151.302)
+基礎円直径 (Base Dia, d_b)          47.924 mm                   140.954 mm                  d_b = d * cos(alpha)
+歯先円直径 (Tip Dia, d_a)           58.745 mm (-0.03)           155.945 mm (-0.04)          歯先切削公差
+歯底円直径 (Root Dia, d_f)          45.245 mm                   142.445 mm                  頂げき係数 c* = 0.25 (c = 0.25 m)
+正面噛合い率 (Contact Ratio, eps_a) 1.526                       1.526                       eps_a >= 1.30 満足
+----------------------------------------------------------------------------------------------------
+[精密寸法検査および公差 (Inspection & Tolerances - ISO 1328-1:2013 Grade 5)]
+----------------------------------------------------------------------------------------------------
+精度等級 (Accuracy Grade)           ISO 1328-1 Grade 5          ISO 1328-1 Grade 5          精密減速機級
+単一ピッチ誤差 (f_pt)               <= 4.5 μm                   <= 5.5 μm                   割出し検査
+全周累積ピッチ誤差 (F_p)            <= 16.0 μm                  <= 22.0 μm                  全周累積誤差
+歯形全誤差 (F_alpha)                <= 7.0 μm                   <= 8.5 μm                   インボリュート有効部
+歯筋全誤差 (F_beta)                 <= 8.0 μm                   <= 9.5 μm                   歯幅方向リード誤差
+歯面粗さ (Flank Roughness)          Ra <= 0.4 μm (Rz <= 2.5 μm) Ra <= 0.4 μm (Rz <= 2.5 μm) 精密歯面研削
+歯元フィレット粗さ (Root Roughness) Ra <= 0.8 μm                Ra <= 0.8 μm                切欠き防止仕上げ
+----------------------------------------------------------------------------------------------------
+[歯形・歯筋修正仕様 (Flank Modifications)]
+----------------------------------------------------------------------------------------------------
+歯筋クラウニング (C_beta)           8.0 μm +/- 2.0 μm           7.0 μm +/- 2.0 μm           中央クラウニング
+歯端レリーフ (End Relief)           歯端3mm区間 12μm逃がし      歯端3mm区間 12μm逃がし      端部応力集中排除
+歯先レリーフ (Tip Relief, C_alpha)  10.0 μm                     8.0 μm                      噛合い衝撃・騒音防止
+----------------------------------------------------------------------------------------------------
+[熱処理および歯面硬化仕様 (Heat Treatment & Case Hardening)]
+----------------------------------------------------------------------------------------------------
+材質 (Material)                     18CrNiMo7-6 (EN 10084)      18CrNiMo7-6 (EN 10084)      真空脱ガス高清浄鋼
+熱処理方法 (Method)                 真空浸炭焼入れ・低温焼戻し  真空浸炭焼入れ・低温焼戻し  浸炭硬化熱処理仕様
+歯面表面硬さ (Surface Hardness)     HRC 58 ~ 62 (700 ~ 750 HV1) HRC 58 ~ 62 (700 ~ 750 HV1) 耐ピッチング高硬度
+心部硬さ (Core Hardness)            HRC 32 ~ 40 (320 ~ 380 HV)  HRC 32 ~ 40 (320 ~ 380 HV)  靱性確保
+有効硬化層深さ (CHD / Eht 550 HV1)  0.80 ~ 1.20 mm              0.80 ~ 1.20 mm              Eht >= 2 * z_tau_max
+歯元ショットピーニング              必須施工 (アルメン強さ0.20A)必須施工 (アルメン強さ0.20A)圧縮残留応力付与
+残留オーステナイト (Retained Gamma) <= 15%                      <= 15%                      経年変形防止
+====================================================================================================
+````
+
+**製造品質管理における必須遵守規則**:
+1. **有効硬化層深さ（CHD / Eht 550 HV1）とせん断応力ピークの整合**: 計算上の最大せん断応力 $\tau_{\max} = 313\,\text{MPa}$ の発生深さは $z = 0.101\,\text{mm}$ です。仕様化された $Eht = 0.80 \sim 1.20\,\text{mm}$ は最大せん断応力深さの8倍以上を高硬度マルテンサイト組織（$\ge 550\,\text{HV1}$）で包摂するため、心部塑性流動および層剥離（Case Crushing）を物理的に防止します。
+2. **歯筋クラウニング（$C_\beta$）による偏荷重係数（$K_{H\beta}$）の抑制**: 軸のたわみや軸受内部すきまに起因する歯端偏当たりは局所面圧を200%以上急増させます。歯幅中央に $C_\beta = 8\,\mu\text{m}$ のクラウニングを施すことで、荷重分布係数 $K_{H\beta} \le 1.15$ を厳格に維持します。
+
+---
+
+## 7.6 二軸分力、相対すべり速度および接触疲労損傷機構
+
+噛合い作用線に沿って接触点が移動する際、歯面はピッチ点 $P$ を除いて複合転がり・すべり（Rolling-Sliding）挙動を示します。ピッチ円周速度 $v = \pi d_1 n_1 / 60000 = 4.005\,\text{m/s}$ において、局所歯面速度 $v_1, v_2$ および相対すべり速度 $v_s$ は次のように定義されます。
+
+$$
+v_1(s) = \omega_1 \rho_1(s), \quad v_2(s) = \omega_2 \rho_2(s), \quad v_s(s) = |v_1(s) - v_2(s)|
+$$
+
+- **接近区間（$A \to P$）**: 駆動小歯車において転がり方向と摩擦力方向が逆向きに作用し、歯面表面に**引張せん断応力**が発生します。
+- **ピッチ点（$P$）**: 速度が一致し $v_s = 0$ となる**純粋転がり接触**点です。
+- **後退区間（$P \to E$）**: 転がり方向と摩擦力方向が一致し、表面に**圧縮せん断応力**が作用します。
+
+小歯車の単一歯かみ合い開始点 $B$ は接近区間の終端に位置し、負の比すべり下で摩擦牽引力が歯面を歯元方向へ引っ張ります。その結果、**法線接触荷重による表面下せん断応力と表面摩擦による引張応力が相乗的に重畳**し、材料疲労限界を最初に突破します。これが小歯車ピッチ線直下においてピッチングが集中的に発生する根源的メカニズムです。
+
+---
+
+## 7.7 国際規格比較および参考文献
+
+### 7.7.1 ISO 6336-2:2019 vs AGMA 2001-D04 面圧強度評価体系比較
+
+| 評価項目 | ISO 6336-2:2019 (Method B) | AGMA 2001-D04 (Pitting Resistance) | 工学的知見および換算留意点 |
+|:---|:---|:---|:---|
+| **基本接触応力算定式** | $\sigma_H = Z_B Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u} K_H}$ | $s_c = C_p \sqrt{\frac{W_t}{F d I} K_o K_v K_s K_m C_f}$ | ISOは物理要因を個別係数化、AGMAは複合幾何係数 $I$ を採用 |
+| **弾性係数** | $Z_E = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | $C_p = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | 物理的定義は完全同一（$Z_E = C_p$）、単位系換算に留意 |
+| **幾何形状係数** | ゾーン係数 $Z_H$, かみ合い率係数 $Z_\epsilon$, 単一歯係数 $Z_B$ | 幾何係数 $I = \frac{\cos\phi_t \sin\phi_t}{2 m_N} \frac{m_G}{m_G+1}$ | ISOは点 B の局所曲率を $Z_B$ で厳密補正、AGMAは平均ピッチ線基準 |
+| **許容接触応力定義** | $\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X$ | $s_{ac} C_L C_H / (S_H K_T C_R)$ | ISOは粘度（$Z_L$）、速度（$Z_v$）、粗さ（$Z_R$）を陽に数式補正 |
+| **疲労限度基準繰返し数** | $N_L = 5 \times 10^7$ サイクル（Wöhler 屈曲点） | $N_L = 1 \times 10^7$ サイクル（AGMA 基準点） | ISOは無限寿命基準としてAGMAの5倍長いサイクル数を要求 |
+| **推奨最小安全率** | 標準 $1.20 \sim 1.30$, 高信頼性 $1.30 \sim 1.50$ | $1.00 \sim 1.50$（Service Factor 連動） | 精密減速機設計では一貫して $S_H \ge 1.30$ を適用 |
+
+### 7.7.2 主要参考文献
+1. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*.
+2. ISO 6336-2:2019, *Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*.
+3. DIN 3990 Teil 2:1987, *Tragfähigkeitsberechnung von Stirnrädern; Berechnung der Grübchentragfähigkeit*.
+4. Heinrich Hertz, *Ueber die Berührung fester elastischer Körper*, Journal für die reine und angewandte Mathematik, Band 92, pp. 156–171, 1881.
+5. K. L. Johnson, *Contact Mechanics*, Cambridge University Press, 1985 (Chapter 4: Hertzian Contact of Cylinders).
+6. AGMA 2001-D04, *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+7. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 24: Limiting Loads for Wear on Gears).
+8. JIS B 1702-1:1998, *円筒歯車 — 精度等級 — 第1部: 歯面に関する誤差の定義および公差*.

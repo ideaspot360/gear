@@ -1,0 +1,289 @@
+---
+title: "Chapter 10. 3D Geometry of Helical Gears and Transverse-to-Normal Plane Coordinate Transformation: Helix Angle (beta), Transverse (mt) vs Normal (mn) Modules, Virtual Spur Gear (zv) Derivation, and 3-Axis Load Fundamentals"
+description: "Physical imperative of helical teeth overcoming spur gear meshing impact; rigorous differential geometric transformation between transverse (rotation) and normal (tooling) planes; normal cutting ellipse apex curvature radius (rho_n) and virtual spur gear (zv = z / cos^3 beta) closed-form proof; drastic reduction of undercut tooth limit; 3-axis force decomposition (Ft, Fr, Fa) and thrust bearing design practice."
+series: theory
+part: 1
+chapter: 10
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_lead_sections_projection"
+  - "fig2_normal_ellipse_virtual_spur"
+  - "fig3_transverse_vs_normal_hobbing_standards"
+academic_level: undergraduate
+equations_hash: "5a454d1d0f0439d19766fa83c8d8d3bfbb80a69376a63124b2c763ece5fb4184"
+review_date: "2026-11-21"
+sidebar:
+  order: 10
+status: PUBLISHED
+published_at: "2026-11-25 14:53:24"
+post_uid: "gear_20261125_en_10-helical-3d-geometry"
+tags:
+  - gear
+  - engineering
+  - 10-helical-3d-geometry
+---
+## 10.1 Intuitive Problem Formulation & Physical Background: Meshing Noise Limits of Spur Gears and the Inevitable Rise of Helical Flanks
+
+In the NVH (Noise, Vibration, and Harshness) testing chambers of high-speed industrial reducers and modern electric vehicle (EV) e-axle gearboxes, the acoustic spectra tell an unforgiving story. Even when spur gears are manufactured with micro-geometrically optimized involute profiles, the instant rotational speeds exceed several thousand RPM and transmission loads reach hundreds of kilowatts, the gearbox housing erupts with intense, ear-piercing high-frequency peaks centered precisely at the Tooth Meshing Frequency (TMF).
+
+Over the past two decades of troubleshooting high-performance transmission prototypes and heavy industrial powertrains, the fundamental kinematic culprit of spur gearing has repeatedly presented itself with absolute clarity. Because the contact line of a spur gear tooth spans the entire facewidth ($b$) strictly parallel to the rotational axis, every single tooth flank entering the mesh initiates contact across its entire facewidth instantaneously. Several kilonewtons of normal force **strike the mating flank in a discontinuous impact from 0 to 100% in a fraction of a millisecond**, and upon exiting the mesh, the entire contact line snaps open simultaneously. This periodic impact excitation strikes the structural eigenmodes of the gear blanks, bends the supporting shafts, shakes the bearing journals, and radiates severe airborne acoustic noise and structure-borne vibration through the housing walls.
+
+The kinematic and physical breakthrough designed to permanently silence this impact mechanism is the **helical gear**, whose tooth flank is twisted into a continuous spatial helix relative to the gear shaft axis. By introducing a helix angle ($\beta$), contact lines across the plane of action are no longer parallel to the rotational axis, but inclined at the base helix angle ($\beta_b$) as slanted contact lines. Contact begins as a localized point at the leading edge of the tooth flank, expands smoothly along an oblique helical trajectory across the facewidth as the gear rotates, and recedes gently toward the trailing edge before disengaging. Consequently, the tooth meshing impact force is smoothly distributed over time. Combining the transverse contact ratio ($\epsilon_\alpha$) with the facewidth overlap ratio ($\epsilon_\beta$) yields a total contact ratio ($\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta \ge 2.0$), ensuring exceptional acoustic smoothness, reduced vibration amplitudes, and superior power density.
+
+However, the transition from planar spur gears to spatial helical gears introduces an entirely new three-dimensional differential geometric challenge for transmission engineers. In spur gears, a single transverse cross-section completely dictates all kinematics, tooth profiles, and structural stresses. In helical gears, **the transverse plane (perpendicular to the gear axis, governing rotation, kinematics, and shaft center distances)** and **the normal plane (perpendicular to the tooth helix curve, governing hob cutter generation and tooth root bending stresses)** are spatially inclined by the helix angle ($\beta$). Without mastering the mathematical transformations between these dual coordinate systems and the closed-form derivation of the Virtual Spur Gear ($z_v$), engineers risk critical errors in tooling specification, center distance misalignment, bearing failure from unmanaged thrust loads, and catastrophic gear tooth scuffing in production.
+
+![Figure 1. Helical Gear 3D Helix Lead (pz) and Transverse (t) vs Normal (n) Orthogonal Plane Projections](/images/part10/en/fig1_helical_lead_sections_projection.png)
+
+## 10.2 3D Differential Geometry of Helical Gears & Transverse-to-Normal Coordinate Transformations
+
+The three-dimensional geometry of helical gearing originates from the differential properties of a spatial helix wound smoothly around the reference pitch cylinder. Every kinematic and physical parameter linking the transverse system (subscript $t$) and the normal system (subscript $n$) can be rigorously derived from the fundamental right-triangle relationship formed by unwrapping the reference pitch cylinder onto a Euclidean plane.
+
+### 10.2.1 Helix Geometry: Helix Angle ($\beta$), Lead ($p_z$), and 3-Axis Pitch Components
+
+Let $d$ denote the reference pitch diameter and $\beta$ the reference helix angle. The axial distance advanced by the tooth helix during one complete $360^\circ$ ($2\pi\,\text{rad}$) revolution around the pitch cylinder is defined as the **helix lead ($p_z$)**. Unwrapping the pitch cylinder surface produces a right rectangle whose base equals the pitch circumference $\pi d$, whose height equals the lead $p_z$, and whose diagonal trace represents the tooth helix trajectory. From planar trigonometry, the relation between pitch diameter, helix angle, and lead is formulated as:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+Along the gear flank, the tooth spacing (pitch) is classified into three orthogonal directions:
+1. **Transverse Pitch ($p_t$)**: The arc length measured along the reference pitch circle in the transverse plane perpendicular to the gear axis.
+2. **Normal Pitch ($p_n$)**: The shortest distance between adjacent teeth measured in the normal plane perpendicular to the tooth helix line.
+3. **Axial Pitch ($p_x$)**: The tooth spacing measured along a line parallel to the gear shaft axis.
+
+Projecting the transverse pitch ($p_t$) onto the plane perpendicular to the helix line yields the normal pitch ($p_n$) scaled by the cosine of the helix angle:
+
+$$p_n = p_t \cdot \cos\beta$$
+
+### 10.2.2 Module Transformation: Transverse Module ($m_t$) vs Normal Module ($m_n$)
+
+Recalling the standard definition of gear module ($m = p / \pi$), we substitute the transverse module $m_t = p_t / \pi$ and normal module $m_n = p_n / \pi$. Dividing both sides of the pitch equation by $\pi$ yields the foundational module transformation:
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+This formulation carries paramount practical significance in powertrain engineering. Because $\cos\beta < 1$, the transverse module $m_t$ and the reference pitch diameter $d$ expand continuously as $1/\cos\beta$ for any non-zero helix angle. In production gear design, this grants the engineer exceptional flexibility: even with fixed integer tooth counts ($z_1, z_2$), fine-tuning the helix angle $\beta$ allows exact matching of the operating center distance $a = (d_1 + d_2)/2$ to an exact integer casing bore dimension without requiring costly non-standard tooling.
+
+### 10.2.3 Pressure Angle Spatial Transformation: Normal ($\alpha_n$) vs Transverse ($\alpha_t$)
+
+Standard gear manufacturing tooling—such as gear hobs and rack-type shaping cutters—follows the normal plane profile standardized by ISO 53 (standard basic rack tooth profile, normal pressure angle $\alpha_n = 20^\circ$). Conversely, when gears mesh on parallel shafts, the physical line of action along which conjugate contact occurs lies within the transverse plane of rotation.
+
+Because tooth height ($h$) remains perpendicular to the gear axis in both projections, the horizontal projected width is foreshortened by the cosine of the helix angle. Establishing the geometric tangent ratio between flank inclinations establishes the exact relation between normal pressure angle $\alpha_n$ and transverse pressure angle $\alpha_t$:
+
+$$\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}$$
+
+Since $\cos\beta < 1$, the transverse pressure angle $\alpha_t$ is strictly greater than the tool normal pressure angle $\alpha_n$. For instance, at standard tool angle $\alpha_n = 20^\circ$ and helix angle $\beta = 21.5^\circ$, the transverse pressure angle expands to $\alpha_t = 21.3644^\circ$. An increased transverse pressure angle steepens the line of action, enhancing tooth root bending strength while moderately increasing radial separating loads on shaft bearings.
+
+### 10.2.4 Base Helix Angle ($\beta_b$) and Base Diameter ($d_b$) Derivation
+
+The involute tooth surface originates from the base cylinder of diameter $d_b$. The helix line traced along this base cylinder possesses a distinct helix angle known as the **base helix angle ($\beta_b$)**. Because the axial advance per full revolution (lead $p_z$) is a spatial invariant of the helicoid, the lead on the base cylinder must equal the lead on the pitch cylinder:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta} = \frac{\pi \cdot d_b}{\tan\beta_b}$$
+
+Substituting the fundamental base diameter relationship $d_b = d \cos\alpha_t$ yields the exact relationship between the base helix angle and the pitch helix angle:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+Using trigonometric identities, this relationship can also be expressed in terms of the cosine of both normal and transverse pressure angles:
+
+$$\cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t}$$
+
+The spatial 3D geometry of the helical involute flank is generated as a ruled surface known as the **Involute Helicoid**, formed when an unrolling tangent plane rolls without slipping across the base cylinder (diameter $d_b$), and a straight generator line inclined at the base helix angle ($\beta_b$) sweeps through three-dimensional space. Slicing this 3D helicoid with any transverse plane perpendicular to the gear axis yields a mathematically exact 2D involute curve. Slicing with any concentric cylinder generates a spatial helix, and intersecting with any tangent plane to the base cylinder forms a straight contact line.
+
+The base helix angle $\beta_b$ serves as the mathematical foundation for evaluating the contact lines on the plane of action. Furthermore, the axial pitch $p_x$ and base diameter $d_b$ are rigorously established as:
+
+$$p_x = \frac{p_t}{\tan\beta} = \frac{\pi \cdot m_n}{\sin\beta}$$
+
+$$d_b = d \cdot \cos\alpha_t = m_t \cdot z \cdot \cos\alpha_t$$
+
+![Figure 2. Normal Section Ellipse Curvature Radius rho_n = r / cos^2 beta and Virtual Spur Gear (zv = z / cos^3 beta) Geometric Derivation](/images/part10/en/fig2_normal_ellipse_virtual_spur.png)
+
+### 10.2.5 Normal Cutting Ellipse & Closed-Form Proof of Virtual Spur Gear ($z_v = z / \cos^3\beta$)
+
+Evaluating the tooth thickness, Lewis bending form factors, tip pointing limits, and kinematic undercutting criteria of a three-dimensionally twisted helical flank using 3D partial differential equations is computationally impractical for production design. To circumvent this complexity, classical gear mechanicians introduced the **Virtual Spur Gear (Equivalent Spur Gear, $z_v$)**, projecting the normal tooth section into an equivalent 2D spur gear geometry.
+
+When a cylinder of reference radius $r = d / 2$ is sliced by an inclined plane (the normal plane) oriented at angle $\beta$ to the transverse plane, the resulting intersection curve is an **ellipse**. The semi-minor axis ($b_e$) of this ellipse equals the original cylinder radius $r$, whereas the semi-major axis ($a_e$) is elongated along the inclined plane by $1/\cos\beta$:
+
+$$a_e = \frac{r}{\cos\beta}, \quad b_e = r$$
+
+In the canonical ellipse equation $\frac{x^2}{a_e^2} + \frac{y^2}{b_e^2} = 1$, the pitch point $P$ where conjugate meshing action occurs is positioned exactly at the apex of the minor axis. According to Euler's curvature theorem and Meusnier's theorem in differential geometry governing oblique planar sections of cylinders, the normal radius of osculating curvature ($R_n = \rho_n$, with cylinder radius $R = r = d/2$) at the minor axis apex of an ellipse is governed by the ratio of the semi-axes:
+
+$$\rho_n = \frac{a_e^2}{b_e} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+Establishing an equivalent virtual spur gear whose pitch radius equals this apex curvature radius ($r_v = \rho_n = r / \cos^2\beta$), the virtual pitch diameter $d_v$ becomes:
+
+$$d_v = 2 \cdot \rho_n = \frac{2 \cdot r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+Because gear cutting tools (hobs) cut the flank with normal module $m_n$ in this normal section, the **virtual / equivalent number of teeth ($z_v$ or $z_n$)** is determined by dividing the virtual pitch diameter $d_v$ by the normal module $m_n$. Substituting $d = z m_t$ and $m_t = m_n / \cos\beta$ yields the celebrated **cubic cosine law ($\cos^3\beta$)**:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d}{m_n \cdot \cos^2\beta} = \frac{z \cdot m_t}{m_n \cdot \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+The base cylinder equivalent tooth count $z_{vb}$ follows the identical mathematical structure:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+This cubic cosine law provides tremendous practical value in machine design. In standard spur gears ($\alpha = 20^\circ, h_a^* = 1.0$), undercutting occurs whenever the tooth count falls below $z_{\min} = 2 / \sin^2(20^\circ) = 17.1 \approx 17$. In helical gears, however, undercutting resistance is governed by the virtual spur tooth count $z_v$. Consequently, the actual minimum tooth count to prevent undercutting decreases dramatically:
+
+$$z_{\min} = \frac{2 \cdot h_a^* \cdot \cos^3\beta}{\sin^2\alpha_n}$$
+
+For a helical pinion designed with $\beta = 25^\circ$, we have $\cos^3(25^\circ) = 0.7444$. Even with a low tooth count of $z = 13$, the virtual tooth count reaches $z_v = 13 / 0.7444 = 17.46 > 17$, **completely eliminating undercut**. This mathematical leverage is the primary reason why helical gearing is universally adopted in compact automotive transmissions and high-reduction robotics actuators.
+
+![Figure 3. Transverse System vs Normal System Geometry Comparison and Hobbing Standard (ISO 53) Mapping Chart](/images/part10/en/fig3_transverse_vs_normal_hobbing_standards.png)
+
+## 10.3 Core Formulation Summary & Step-by-Step Numerical Verification
+
+To validate the analytical formulations derived above, we perform a rigorous step-by-step calculation using a benchmark automotive reducer specification.
+
+### 10.3.1 Input Design Specifications
+- Normal Module ($m_n$): $3.0000\,\text{mm}$ (ISO 54 Standard Module)
+- Number of Teeth ($z$): $23$ (Drive Pinion)
+- Mating Wheel Number of Teeth ($z_2$): $47$ (Left-Hand LH, $\beta = 21.5000^\circ$)
+- Gear Tooth Ratio ($u$): $u = z_2 / z = 47 / 23 = 2.0435 \ge 1.0$ (Strict ISO 6336 / DIN 3960 tooth ratio, separated from kinematic ratio $i$)
+- Reference Helix Angle ($\beta$): $21.5000^\circ$ (Right-Hand RH, $\cos\beta = 0.930418, \tan\beta = 0.393911, \sin\beta = 0.366501$)
+- Normal Pressure Angle ($\alpha_n$): $20.0000^\circ$ ($\tan\alpha_n = 0.363970, \cos\alpha_n = 0.939693$)
+- Facewidth ($b$): $35.0000\,\text{mm}$
+- Input Drive Torque ($T_1$): $150.0000\,\text{N}\cdot\text{m}$
+
+### 10.3.2 10-Step Sequential Calculation Procedure
+
+1. **Transverse Module ($m_t$)**:
+   $$m_t = \frac{3.0000}{0.930418} = 3.22436\,\text{mm}$$
+2. **Reference Pitch Diameter ($d$)**:
+   $$d = 23 \times 3.22436 = 74.1603\,\text{mm}$$
+3. **Transverse Pressure Angle ($\alpha_t$)**:
+   $$\tan\alpha_t = \frac{\tan(20^\circ)}{\cos(21.5^\circ)} = \frac{0.363970}{0.930418} = 0.391190 \implies \alpha_t = 21.3644^\circ$$
+   $$\cos\alpha_t = \cos(21.3644^\circ) = 0.931268$$
+4. **Base Helix Angle ($\beta_b$)**:
+   $$\tan\beta_b = \tan(21.5^\circ) \cdot \cos(21.3644^\circ) = 0.393911 \times 0.931268 = 0.366837 \implies \beta_b = 20.1447^\circ$$
+5. **Base Diameter ($d_b$)**:
+   $$d_b = 74.1603 \times \cos(21.3644^\circ) = 74.1603 \times 0.931268 = 69.0631\,\text{mm}$$
+6. **3-Axis Pitches ($p_t, p_n, p_x$) and Helix Lead ($p_z$)**:
+   $$p_t = \pi \times 3.22436 = 10.1296\,\text{mm}$$
+   $$p_n = \pi \times 3.0000 = 9.4248\,\text{mm} \quad (10.1296 \times \cos(21.5^\circ) = 9.4248\,\text{mm})$$
+   $$p_x = \frac{10.1296}{\tan(21.5^\circ)} = \frac{10.1296}{0.393911} = 25.7155\,\text{mm}$$
+   $$p_z = \frac{\pi \times 74.1603}{\tan(21.5^\circ)} = \frac{232.9818}{0.393911} = 591.4560\,\text{mm} \quad (z \cdot p_x = 23 \times 25.7155 = 591.4565\,\text{mm})$$
+7. **Normal Cutting Ellipse Apex Curvature ($\rho_n$) and Virtual Diameter ($d_v$)**:
+   $$\rho_n = \frac{74.1603 / 2}{(0.930418)^2} = \frac{37.0801}{0.865677} = 42.8337\,\text{mm}$$
+   $$d_v = 2 \times 42.8337 = 85.6673\,\text{mm}$$
+8. **Virtual Spur Tooth Count ($z_v$)**:
+   $$z_v = \frac{23}{(0.930418)^3} = \frac{23}{0.805441} = 28.5558 \approx 28.56$$
+9. **Minimum Undercut Limit Tooth Count ($z_{\min}$)**:
+   $$z_{\min} = \frac{2 \times 1.0 \times 0.805441}{\sin^2(20^\circ)} = \frac{1.610882}{0.116978} = 13.77 \approx 14$$
+   Because the actual tooth count $z = 23$ substantially exceeds $14$, undercutting is completely avoided with ample margin.
+10. **Facewidth Overlap Contact Ratio ($\epsilon_\beta$)**:
+    $$\epsilon_\beta = \frac{b}{p_x} = \frac{35.0000}{25.7155} = 1.3610$$
+    With $\epsilon_\beta > 1.0$, smooth continuous helical tooth overlap is guaranteed across the entire mesh cycle.
+
+| Geometric Parameter | Symbol | Value | Unit | Engineering Standards & Formulas |
+| :--- | :---: | :---: | :---: | :--- |
+| Normal Module | $m_n$ | 3.0000 | mm | ISO 54 Standard Integer |
+| Transverse Module | $m_t$ | 3.2244 | mm | $m_t = m_n / \cos\beta$ |
+| Reference Helix Angle | $\beta$ | 21.5000 | deg | Right-Hand (RH), DIN 3960 |
+| Normal Pressure Angle | $\alpha_n$ | 20.0000 | deg | ISO 53 Standard Basic Rack |
+| Transverse Pressure Angle | $\alpha_t$ | 21.3644 | deg | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| Base Helix Angle | $\beta_b$ | 20.1447 | deg | $\tan\beta_b = \tan\beta \cos\alpha_t$ |
+| Pitch Diameter | $d$ | 74.1603 | mm | $d = z \cdot m_t$ |
+| Base Diameter | $d_b$ | 69.0631 | mm | $d_b = d \cdot \cos\alpha_t$ |
+| Transverse Pitch | $p_t$ | 10.1296 | mm | $p_t = \pi \cdot m_t$ |
+| Normal Pitch | $p_n$ | 9.4248 | mm | $p_n = \pi \cdot m_n$ |
+| Axial Pitch | $p_x$ | 25.7155 | mm | $p_x = p_t / \tan\beta$ |
+| Helix Lead | $p_z$ | 591.4560 | mm | $p_z = \pi d / \tan\beta$ |
+| Virtual Spur Teeth | $z_v$ | 28.5558 | - | $z_v = z / \cos^3\beta$ |
+| Undercut Minimum Teeth | $z_{\min}$ | 13.77 | - | $\cos^3\beta$ Compensated Bound |
+| Overlap Contact Ratio | $\epsilon_\beta$ | 1.3610 | - | $b / p_x > 1.0$ (Continuous Action) |
+| Gear Tooth Ratio | $u$ | 2.0435 | - | $u = z_2 / z \ge 1.0$ (ISO 6336 Definition) |
+
+## 10.4 Precision Metrology & Helix Deviation Inspection
+
+In production manufacturing, the three-dimensional helical profile introduces stringent metrological challenges. A minor helix angle error of just $\Delta\beta = 0.05^\circ$ creates severe lead misalignment, concentrating transmitted torque onto a narrow tooth edge and causing premature micro-pitting and scuffing.
+
+### 10.4.1 Hand of Helix Determination and Mating Pair Parity
+Standards ISO 21771 and DIN 3960 strictly define the hand of helix:
+- Orienting the gear with its rotational axis vertical, if the tooth trace ascends from lower-left to upper-right, the gear is **Right-Hand (RH)**.
+- If the tooth trace ascends from lower-right to upper-left, the gear is **Left-Hand (LH)**.
+- **Parallel Axis Meshing Mandate**: An external helical pinion and gear operating on parallel shafts **must have opposite helix hands** (e.g., Pinion RH, Wheel LH), and their absolute helix angle magnitudes must match to four decimal places ($|\beta_1| = |\beta_2|$). A discrepancy of $0.0500^\circ$ across a $35\,\text{mm}$ facewidth creates an axial gap of $\Delta = 35 \times \tan(0.05^\circ) \approx 30.5\,\mu\text{m}$, reducing effective contact area to under 40%.
+
+### 10.4.2 CNC Gear Measurement Machine (GMM) Inspection Protocols
+Modern quality assurance utilizes multi-axis CNC Gear Measuring Machines (GMM), tracing an analytical ruby stylus along the spatial helix on the reference cylinder to quantify three essential parameters per ISO 1328-1 and DIN 3962:
+1. **Total Helix Deviation ($F_\beta$)**: The maximum distance between the measured helical trace and the theoretical design profile within the evaluation facewidth.
+2. **Helix Form Deviation ($f_{f\beta}$)**: The waviness and micro-undulation remaining after removing the linear tilt component.
+3. **Helix Slope Deviation ($f_{H\beta}$)**: The linear slope deviation, directly indicating hobber head swivel setting misalignment or asymmetric heat treatment distortion.
+
+## 10.5 Engineering Drawing Data Sheet Practice (ISO 21771 / KS B 1405)
+
+The most destructive manufacturing defect in helical gear production occurs when the engineering drawing fails to explicitly declare whether tooth parameters belong to the normal system or transverse system. Following ISO 21771:2007 and KS B 1405, every helical gear drawing must incorporate a standardized Gear Data Sheet.
+
+### 10.5.1 Standard Helical Gear Data Sheet Specification
+
+| Entry No. | Parameter Description | Symbol | Value & Tolerance | Production & Metrology Directive |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | Tooth Reference System | - | Normal System (ISO 53) | Standard ISO 53 Basic Rack Hob |
+| 2 | Normal Module | $m_n$ | 3.0000 mm | Tool selection module |
+| 3 | Normal Pressure Angle | $\alpha_n$ | 20.0000° | Tool cutting edge profile angle |
+| 4 | Reference Helix Angle | $\beta$ | 21.5000° | Hobber swivel head setting base |
+| 5 | Hand of Helix | - | Right-Hand (RH) | Mating gear must be Left-Hand (LH) |
+| 6 | Number of Teeth | $z$ | 23 | Integer tooth count |
+| 7 | Transverse Module | $m_t$ | [3.2244 mm] | Reference value for calculation |
+| 8 | Transverse Pressure Angle | $\alpha_t$ | [21.3644°] | Reference value for calculation |
+| 9 | Normal Addendum Mod. Coeff. | $x_n$ | +0.1500 | Profile shift along normal plane |
+| 10 | Reference Pitch Diameter | $d$ | [74.1603 mm] | Theoretical non-measurable pitch line |
+| 11 | Tip Diameter | $d_a$ | 81.060 mm (+0 / -0.045) | Outer turning diameter (h7) |
+| 12 | Root Diameter | $d_f$ | 66.060 mm | Hobbing depth setting reference |
+| 13 | Base Tangent Length | $W_k$ | 32.145 mm (-0.018 / -0.042) | Spanning $k=4$ teeth, DIN 3967 fit |
+| 14 | Quality Grade | - | ISO 1328-1 Grade 6 | Ground powertrain accuracy class |
+| 15 | Mating Gear Tooth Count | $z_2$ | 47 (LH, $\beta=21.5^\circ$) | Explicit pairing record mandatory ($u = 2.0435$) |
+| 16 | Nominal Center Distance | $a$ | 112.852 mm ($\pm 0.015$) | Housing bore center tolerance |
+
+## 10.6 3-Axis Force Decomposition & Bearing Reaction Mechanics: The Dynamics of Thrust Force ($F_a$)
+
+The pivotal dynamic distinction separating helical gears from spur gears is the generation of a substantial **axial thrust force ($F_a$)** resulting directly from the helix inclination. While spur gears produce only a 2-axis force system ($F_t, F_r$), helical gears generate a true spatial 3-axis force system ($F_t, F_r, F_a$).
+
+### 10.6.1 Rigorous 3-Axis Kinetic Formulations
+
+Given input drive torque $T_1$ [$\text{N}\cdot\text{m}$] and reference pitch diameter $d$ [$\text{mm}$], the spatial force vector components and total resultant normal flank force ($F_n$) are formulated as follows:
+
+1. **Tangential Force ($F_t$, Driving Force)**:
+   $$F_t = \frac{2 \cdot T_1}{d_w} = \frac{2000 \cdot T_1}{d} \quad [\text{N}]$$
+2. **Radial Separating Force ($F_r$)**:
+   $$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta} \quad [\text{N}]$$
+3. **Thrust Force / Axial Force ($F_x = F_a$)**:
+   $$F_x = F_a = F_t \cdot \tan\beta \quad [\text{N}]$$
+4. **Total Flank Normal Load ($F_n$)**:
+   $$F_n = \frac{F_t}{\cos\alpha_n \cdot \cos\beta} = \frac{F_t}{\cos\alpha_t \cdot \cos\beta_b} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]$$
+
+Applying our verified design parameters ($T_1 = 150\,\text{N}\cdot\text{m}, d = 74.1603\,\text{mm}, \beta = 21.5^\circ, \alpha_n = 20^\circ$):
+- $F_t = 2000 \times 150.0 / 74.1603 = 4045.30\,\text{N}$
+- $F_r = 4045.30 \times \tan(21.3644^\circ) = 1582.48\,\text{N}$
+- $F_a = 4045.30 \times \tan(21.5^\circ) = 1593.49\,\text{N}$
+- $F_n = 4045.30 / (\cos(20^\circ)\cos(21.5^\circ)) = 4626.87\,\text{N}$
+
+### 10.6.2 Bearing Selection & Shaft Structural Deflection Management
+
+The axial thrust force ($F_a = 1593.5\,\text{N}$) constitutes approximately 39.4% of the useful driving force ($F_t$). If unconstrained, this thrust force pushes the shaft axially, distorting tooth contact alignment and causing severe casing friction.
+- **Bearing Selection Practice**: Standard deep-groove ball bearings must never be used alone to support high-power helical shafts. Designers must implement **Tapered Roller Bearings in paired back-to-back (O-arrangement) or face-to-face (X-arrangement) mounting**, or preloaded **Angular Contact Ball Bearings**.
+- **Double Helical (Herringbone) Alternative**: In ultra-high-power marine propulsion gearboxes and turbomachinery, double helical gears combining symmetric RH and LH helices on a single blank cancel thrust forces internally ($+F_a - F_a = 0$), eliminating bearing axial loads completely.
+- **Minimum Facewidth & Total Contact Ratio Constraints**: To fully secure the NVH benefits of helical meshing, the overlap contact ratio must satisfy $\epsilon_\beta \ge 1.0$ (with $\epsilon_\beta \ge 1.2$ recommended for high-speed EV and NVH-critical transmissions):
+  $$\epsilon_\beta = \frac{b \cdot \sin\beta}{\pi \cdot m_n} = \frac{b}{p_x}$$
+  $$p_{bt} = p_t \cdot \cos\alpha_t = \pi \cdot m_t \cdot \cos\alpha_t$$
+  $$\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta = \frac{g_\alpha}{p_{bt}} + \frac{b \cdot \sin\beta}{\pi \cdot m_n}$$
+  Therefore, maintaining $b \ge p_x = \frac{\pi m_n}{\sin\beta}$ is the first cardinal rule of helical gear structural design. Most crucially, when the overlap ratio approaches integer values ($\epsilon_\beta \approx 1.0$ or $2.0$), the sum of the instantaneous contact line lengths ($\sum L_{\text{contact}}$) across all meshing teeth remains nearly constant throughout rotation. This eliminates periodic mesh stiffness pulsation ($\Delta k_\gamma \approx 0$), fundamentally eradicating the parametric excitation source of dynamic transmission error (DTE) and gear whine.
+
+## 10.7 International Engineering Standards & References
+
+The analytical three-dimensional geometry and coordinate transformations of helical gears are standardized across premier global engineering authorities:
+- **ISO 21771:2007**: *Gears - Cylindrical involute gears and gear pairs - Concepts and geometry* (Section 4: Helical gear transverse and normal transformations).
+- **ISO 53:1998**: *Cylindrical gears for general and heavy engineering - Standard basic rack tooth profile* (Normal system tool standards).
+- **DIN 3960**: *Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare mit Evolventenverzahnung* (Comprehensive helical involute geometry and virtual spur gear proofs).
+- **DIN 3962 / ISO 1328-1**: *Tolerances for cylindrical gear teeth* (Helix deviation metrology and accuracy grading).
+- **KS B 0002 / KS B 1405**: *Korean Industrial Standards - Gear Drawing and Data Sheet Principles*.
+- **AGMA 2001-D04 / AGMA 917**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **Earle Buckingham**: *Analytical Mechanics of Gears*, McGraw-Hill (Chapters 7 & 8: *Involutometry of Helical Gears and Equivalent Spur Mechanics*).
+- **Dudley's Gear Handbook** (2nd Edition, Dennis P. Townsend): Chapter 2 (*Gear Geometry and Design Parameters*).
+
+The 3D spatial geometry and coordinate transformation principles established in this Chapter 10 whitepaper form the indispensable mathematical bedrock for Chapter 11, where helical profile shift optimization ($x_n, x_t$) and 3D loaded tooth contact analysis (LTCA) will be rigorously formulated.

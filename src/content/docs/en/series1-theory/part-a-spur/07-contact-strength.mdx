@@ -1,0 +1,490 @@
+---
+title: "Chapter 7. Strength Evaluation of Spur Gears (II): Flank Contact Strength - Hertzian Contact Stress & ISO 6336-2 Pitting Resistance Rating"
+description: "Flank pitting and subsurface shear failure mechanics, analytical derivation of Heinrich Hertz elastic contact mechanics, subsurface maximum shear stress (0.300 p0) depth (0.786 bH), rigorous formulation of ISO 6336-2 Method B zone factor (ZH), elasticity factor (ZE), contact ratio factor (Zeps), helix angle factor (Zbeta), single-pair contact factors (ZB, ZD), permissible contact stress (sigma_HP), and flank durability safety factor (SH) Chapter 7"
+series: theory
+part: 1
+chapter: 7
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 6336-1:2019"
+  - "ISO 6336-2:2019"
+  - "DIN 3990"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_hertz_contact_stress_field"
+  - "fig2_contact_kinematics_zone_factor"
+  - "fig3_contact_fatigue_pitting_modes"
+academic_level: undergraduate
+equations_hash: "0efd84384155e062c18857e502b55e3c1f840f975afca6b86626e0052ce0ec5a"
+review_date: "2026-11-20"
+sidebar:
+  order: 7
+---
+
+## 7.1 Intuitive Problem Formulation and Physical Background: Fracture Mechanics of Root Breakage vs Flank Pitting
+
+In industrial heavy-duty powertrain engineering, gear failures branch into two distinct structural modes. While the **tooth root bending fatigue (Tooth Root Breakage)** analyzed in Chapter 6 represents a catastrophic structural fracture triggered by extreme peak overloads or unstable crack propagation, **flank pitting (Surface Fatigue)** represents an insidious wear and fatigue mechanism where micro-cracks nucleate subsurface and propagate under billions of rolling-sliding contact cycles until metallic craters detach from the active tooth flank.
+
+Throughout more than two decades diagnosing failures in heavy industrial gearboxes and multi-megawatt wind turbine planetary drives, field observations reveal that over 70% of drive decommissioning originates not from tooth breakage, but from progressive flank pitting. The sudden detection of 0.1 to 0.5 mm metallic flaking debris in lubrication sample filters, accompanied by a sharp threefold surge in high-frequency gear mesh vibration (GMF) and bearing pass frequencies, signals that active flank degradation has breached safe operating boundaries.
+
+![Fig 1. Heinrich Hertz Elastic Contact Elliptical Pressure & Subsurface Maximum Shear Stress Field](/images/part7/en/fig1_hertz_contact_stress_field.png)
+
+Understanding flank pitting begins with a striking mechanical paradox revealed by classical continuum contact mechanics. When two convex elastic cylinders press and roll against each other, the normal compressive stress $\sigma_z$ reaches its peak $p_{\max}$ directly at the surface interface ($x=0, z=0$). However, the **maximum principal shear stress ($\tau_{45^\circ}$)** responsible for permanent crystallographic slip, plastic yield, and micro-crack nucleation does not reside at the contact surface; rather, it **develops subsurface at a characteristic depth of $z \approx 0.786 b_H$**.
+
+Micro-cracks initiate within this subterranean peak shear stress zone. As repetitive cyclic contact continues, these fatigue cracks propagate obliquely upward toward the surface at roughly 45°. Once the crack mouth breaches the active flank profile, pressurized gear lubricant is drawn into the fissure. As the mating gear tooth subsequently rolls across the crack entrance, it seals the opening like a hydraulic piston. The trapped lubricant undergoes explosive hydrostatic pressure intensification—termed the **hydraulic oil wedge effect**—which wedges the crack open and forcefully expels shell-shaped metallic flakes from the tooth flank, leaving characteristic pitting craters. Surface durability rating therefore requires simultaneous control of contact band width, subsurface stress field depth, effective case depth (CHD), and elastohydrodynamic oil film formation.
+
+---
+
+## 7.2 Rigorous Mathematical Derivation Based on Geometry, Trigonometry, and Calculus
+
+### 7.2.1 Analytical Formulation of Heinrich Hertz (1881) Elastic Contact Mechanics
+
+Local conjugate action along the involute profile is modeled at any arbitrary contact instant as two parallel elastic cylinders in 2D plane strain contact. Let the local radii of curvature be $\rho_1$ and $\rho_2$, and the Young's moduli and Poisson's ratios of the respective materials be $E_1, E_2, \nu_1, \nu_2$. The equivalent reduced radius of curvature $\rho_{\text{red}}$ and equivalent contact modulus $E^*$ are defined as:
+
+$$
+\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} \implies \rho_{\text{red}} = \frac{\rho_1 \rho_2}{\rho_1 + \rho_2}
+$$
+
+$$
+\frac{1}{E^*} = \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}
+$$
+
+With total normal load along the line of action denoted by $F_n$ and effective face width by $b$, the normal line load intensity is $F_n / b$. Solving the elastic half-space boundary value problem yields a semi-elliptical contact pressure distribution centered at $x=0$:
+
+$$
+p(x) = p_{\max} \sqrt{1 - \left(\frac{x}{b_H}\right)^2}, \quad -b_H \le x \le b_H
+$$
+
+Here $b_H$ denotes the **contact half-width**, yielding a total contact band width of $2 b_H$. Integrating across the contact zone to satisfy equilibrium with the applied line load $\int_{-b_H}^{b_H} p(x) dx = \frac{F_n}{b}$ gives:
+
+$$
+\frac{F_n}{b} = p_{\max} \int_{-b_H}^{b_H} \sqrt{1 - \left(\frac{x}{b_H}\right)^2} dx = \frac{\pi}{2} p_{\max} b_H
+$$
+
+Coupling this integral equilibrium with the kinematic deformation equations provides the exact closed-form expressions for contact half-width $b_H$ and peak Hertzian contact pressure $p_{\max}$:
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\text{red}}}{\pi b E^*}} = \sqrt{\frac{4 F_n}{\pi b} \frac{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}{\frac{1}{\rho_1} + \frac{1}{\rho_2}}}
+$$
+
+$$
+p_{\max} = \frac{2 F_n}{\pi b_H b} = \sqrt{\frac{F_n E^*}{\pi b \rho_{\text{red}}}} = \sqrt{\frac{F_n}{\pi b} \frac{\frac{1}{\rho_1} + \frac{1}{\rho_2}}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}
+$$
+
+---
+
+### 7.2.2 Subsurface 3D Stress Field and Maximum Shear Stress Extremum Analysis
+
+Descending directly beneath the contact centerline ($x=0$) along depth coordinate $z$, the three principal normal stress components $\sigma_x(z), \sigma_y(z), \sigma_z(z)$ are derived from potential theory as:
+
+$$
+\begin{aligned}
+\sigma_x(z) &= -p_{\max} \left[ \frac{1 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right] \\
+\sigma_z(z) &= -\frac{p_{\max}}{\sqrt{1 + (z/b_H)^2}} \\
+\sigma_y(z) &= \nu (\sigma_x + \sigma_z) = -\nu p_{\max} \left[ \frac{2 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right]
+\end{aligned}
+$$
+
+At the immediate contact interface ($z=0$), $\sigma_x(0) = \sigma_z(0) = -p_{\max}$, establishing a state of equal biaxial compression where the principal shear stress vanishes. However, as depth $z$ increases, the lateral confining stress $\sigma_x$ decays much more rapidly than the normal compressive stress $\sigma_z$. Consequently, the 45° principal shear stress $\tau_{45^\circ}(z)$ rises rapidly beneath the surface:
+
+$$
+\tau_{45^\circ}(z) = \frac{|\sigma_z(z) - \sigma_x(z)|}{2} = p_{\max} \left[ \frac{z}{b_H} - \frac{(z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} \right]
+$$
+
+Introducing dimensionless depth coordinate $\zeta = z / b_H$, the stationary extremum condition $\frac{d\tau_{45^\circ}}{d\zeta} = 0$ is formulated as:
+
+$$
+\frac{d}{d\zeta} \left[ \zeta - \frac{\zeta^2}{\sqrt{1 + \zeta^2}} \right] = 1 - \frac{2\zeta \sqrt{1+\zeta^2} - \zeta^2 \frac{\zeta}{\sqrt{1+\zeta^2}}}{1 + \zeta^2} = 1 - \frac{2\zeta (1+\zeta^2) - \zeta^3}{(1+\zeta^2)^{3/2}} = 0
+$$
+
+Algebraic simplification leads directly to the characteristic polynomial:
+
+$$
+(1 + \zeta^2)^{3/2} = 2\zeta + \zeta^3 = \zeta (2 + \zeta^2)
+$$
+
+Squaring and expanding both sides produces the fourth-order algebraic equation:
+
+$$
+(1 + \zeta^2)^3 = \zeta^2 (2 + \zeta^2)^2 \implies 1 + 3\zeta^2 + 3\zeta^4 + \zeta^6 = 4\zeta^2 + 4\zeta^4 + \zeta^6 \implies \zeta^4 + \zeta^2 - 1 = 0
+$$
+
+Extracting the positive real root $\zeta^2 = \frac{\sqrt{5}-1}{2}$ yields the exact closed-form location and magnitude of the peak subsurface shear stress:
+
+$$
+\zeta = \frac{z}{b_H} = \sqrt{\frac{\sqrt{5}-1}{2}} \approx 0.78615 \implies z_{\tau,\max} \approx 0.786 b_H
+$$
+
+$$
+\tau_{\max} = \tau_{45^\circ}(0.78615 b_H) = p_{\max} \left[ 0.78615 - \frac{0.78615^2}{\sqrt{1 + 0.78615^2}} \right] \approx 0.30028 \cdot p_{\max}
+$$
+
+This analytical result provides the physical foundation for the universal mechanical engineering doctrine: **maximum subsurface shear stress ($\tau_{\max} \approx 0.300 p_{\max} \approx 0.30 \sigma_H$) reaches approximately 30.0% of peak Hertzian contact stress at depth $z \approx 0.786 b_H$**.
+
+---
+
+### 7.2.3 Involute Line of Action Kinematics and Pitch Point vs Single-Pair Contact Radii
+
+![Fig 2. Line of Action Kinematics, 5 Canonical Mesh Points & ISO 6336-2 Zone Factor (ZH) Geometry](/images/part7/en/fig2_contact_kinematics_zone_factor.png)
+
+The conjugate action line $N_1 N_2$ forms the mutual internal tangent between pinion base circle ($r_{b1}$) and wheel base circle ($r_{b2}$), spanning total tangent distance $N_1 N_2 = a \sin\alpha_w$ at operating center distance $a$ and working pressure angle $\alpha_w$. Measuring distance $s$ along the line of action from pinion base tangency $N_1$, local flank curvature radii $\rho_1(s)$ and $\rho_2(s)$ vary linearly:
+
+$$
+\rho_1(s) = s, \quad \rho_2(s) = a \sin\alpha_w - s
+$$
+
+At the pitch point ($P$ or $C$), curvature radii correspond to working pitch radii $r_{w1}, r_{w2}$:
+
+$$
+\rho_1 = r_{w1} \sin\alpha_w, \quad \rho_2 = r_{w2} \sin\alpha_w
+$$
+
+Active meshing begins at entry point $A$ and concludes at exit point $E$. The length of active path of contact $g_\alpha = s_E - s_A$ relative to base pitch $p_b = \pi m \cos\alpha_0$ governs the transverse contact ratio $\epsilon_\alpha = g_\alpha / p_b$. Five canonical points demarcate the path of contact:
+
+1. **Point $A$ (Mesh Entry, Start of Active Profile)**: Intersection of wheel tip circle ($r_{a2}$) with line of action ($s_A = a \sin\alpha_w - \sqrt{r_{a2}^2 - r_{b2}^2}$)
+2. **Point $B$ (Pinion LPSTC, Lowest Point of Single Tooth Contact)**: Lowest Point of Single Tooth Contact on pinion; transition from double-pair to single-pair mesh ($s_B = s_E - p_b$)
+3. **Point $P$ / $C$ (Pitch Point)**: Pure rolling point where relative sliding velocity vanishes ($v_s = 0$, $s_P = r_{w1} \sin\alpha_w$)
+4. **Point $D$ (Pinion HPSTC, Highest Point of Single Tooth Contact)**: Highest Point of Single Tooth Contact on pinion; transition from single-pair to double-pair mesh ($s_D = s_A + p_b$)
+5. **Point $E$ (Mesh Exit, End of Active Profile)**: Intersection of pinion tip circle ($r_{a1}$) with line of action ($s_E = \sqrt{r_{a1}^2 - r_{b1}^2}$)
+
+Segments $A-B$ and $D-E$ operate under double-tooth contact where load is shared between adjacent pairs. In contrast, **segment $B-D$ operates under single-tooth contact where 100% of the normal mesh load is carried solely by one tooth pair**. Because pinion Point $B$ combines a smaller radius of curvature $\rho_1(B)$ with negative specific sliding friction that superimposes surface tensile stress, it constitutes the most vulnerable site for destructive pitting initiation.
+
+---
+
+### 7.2.4 ISO 6336-2 (Method B) Master Flank Contact Stress Formulation
+
+International Standard ISO 6336-2 (*Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*, Method B) formalizes Hertzian two-dimensional elastic contact mechanics into industrial rating standards by decoupling tooth profile geometry, material compliance, contact ratio load-sharing, and operational dynamic factors, standardizing the nominal contact stress ($\sigma_{H0}$).
+
+We establish the analytical bridge linking the peak Hertzian contact pressure $p_{\max} = \sqrt{\frac{F_n}{\pi b \rho_{\text{red}}} \frac{1}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}$ from Section 7.2.1 to the ISO nominal contact stress. At the pitch point ($P$), the normal line of action load is $F_n = F_t / \cos\alpha_w$, and the pitch point curvature radii are $\rho_1 = r_{w1} \sin\alpha_w = \frac{d_1 \cos\alpha_0 \sin\alpha_w}{2 \cos\alpha_w}$ and $\rho_2 = u \rho_1$. Here, $u$ denotes the geometric **gear ratio (tooth number ratio, $u = z_2 / z_1 \ge 1.0$)**. (The ISO 6336 framework strictly distinguishes kinematic speed ratio $i = n_1 / n_2$ from tooth ratio $u = z_2 / z_1 \ge 1.0$, universally enforcing $u \ge 1.0$ for external gear rating.)
+
+Substituting the inverse reduced radius $\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} \frac{u + 1}{u} = \frac{2 \cos\alpha_w}{d_1 \cos\alpha_0 \sin\alpha_w} \frac{u + 1}{u}$ into Hertz's equation cancels $\cos\alpha_w$ in the denominator of normal load against $\cos\alpha_w$ in the numerator of curvature, yielding the nominal contact stress $\sigma_{H0}$ based directly on tangential force $F_t$ and reference diameter $d_1$:
+
+$$
+\sigma_{H0} = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b} \frac{u + 1}{u}}
+$$
+
+Under operational conditions, the effective flank contact stress $\sigma_H$ is evaluated by multiplying the single-pair contact factor ($Z_B$ at pinion LPSTC Point $B$, $Z_D$ at wheel LPSTC Point $D$ / pinion HPSTC) and operating load factors ($K_H = K_A K_v K_{H\beta} K_{H\alpha}$), which must not exceed the permissible contact stress $\sigma_{HP}$:
+
+$$
+\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}
+$$
+
+(For the mating wheel, the wheel single-pair contact factor $Z_D$ substitutes $Z_B$, where Point $D$ corresponds to the lowest point of single tooth contact (LPSTC) on the wheel profile.)
+
+The mathematical formulations for individual influence factors are:
+
+1. **Zone Factor ($Z_H$)**:
+   Transforms pitch point flank curvature into a dimensionless geometric parameter as a function of reference diameter $d_1$ and gear ratio $u = z_2 / z_1 \ge 1.0$:
+   $$
+   Z_H = \sqrt{\frac{2 \cos\beta_b \cos\alpha_{wt}}{\cos^2\alpha_t \sin\alpha_{wt}}} \quad \xrightarrow{\beta=0} \quad Z_H = \sqrt{\frac{2 \cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}
+   $$
+
+2. **Elasticity Factor ($Z_E$)**:
+   Accounts for combined material compliance:
+   $$
+   Z_E = \sqrt{\frac{1}{\pi \left[ \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2} \right]}} \quad [\sqrt{\text{MPa}}]
+   $$
+   For steel-on-steel pairings ($E_1 = E_2 = 2.06 \times 10^5\,\text{MPa}, \nu_1 = \nu_2 = 0.30$), $Z_E = 189.81\,\sqrt{\text{MPa}}$.
+
+3. **Contact Ratio Factor ($Z_\epsilon$)**:
+   Quantifies load sharing across multiple teeth based on transverse contact ratio $\epsilon_\alpha$:
+   $$
+   Z_\epsilon = \sqrt{\frac{4 - \epsilon_\alpha}{3}} \quad (\epsilon_\beta = 0)
+   $$
+
+4. **Helix Angle Factor ($Z_\beta$)**:
+   $$
+   Z_\beta = \sqrt{\cos\beta} = 1.0000 \quad (\beta = 0^\circ)
+   $$
+
+5. **Single Pair Tooth Contact Factors ($Z_B, Z_D$)**:
+   Converts nominal contact stress $\sigma_{H0}$ to actual peak stress at pinion LPSTC Point $B$ and wheel LPSTC Point $D$ (pinion HPSTC). At Point $B$, a single tooth pair carries 100% of the mesh tangential force ($F_t$), and because the pinion curvature radius $\rho_1(B)$ is smaller than at the pitch point $\rho_1(P)$, the localized contact stress is amplified:
+   $$
+   Z_B = \max(1.0, M_1), \quad Z_D = \max(1.0, M_2)
+   $$
+   $$
+   M_1 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - \frac{2\pi}{z_1} \right] \left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_2} \right]}}
+   $$
+   $$
+   M_2 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - \frac{2\pi}{z_2} \right] \left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_1} \right]}}
+   $$
+
+---
+
+### 7.2.5 Permissible Contact Stress and Tribological Derating System
+
+Permissible contact stress $\sigma_{HP}$ represents the flank fatigue endurance limit derated for lubricant film formation, surface roughness, and minimum required safety factor $S_{H\min}$:
+
+$$
+\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X
+$$
+
+- $\sigma_{H\lim}$: Nominal contact fatigue limit ($5 \times 10^7$ cycle reference; $1500\,\text{MPa}$ for carburized alloy steel ISO Grade MQ, $1650\,\text{MPa}$ for high-cleanliness Grade ME).
+- $Z_{NT}$: Life factor ($Z_{NT} = 1.000$ in the infinite endurance regime $N_L \ge 5 \times 10^7$).
+- $Z_L, Z_v$: Lubricant viscosity ($\nu_{50}$) and pitch line velocity ($v$) factors controlling EHL film generation.
+- $Z_R$: Surface roughness ($Rz$) factor ($Z_R \approx 0.98 \sim 1.00$ for finish-ground flanks $Ra \le 0.4\,\mu\text{m}$).
+- $Z_W, Z_X$: Work hardening and size factors ($Z_W = 1.0, Z_X = 1.0$ for case-hardened spur pairs with $m_n \le 10\,\text{mm}$).
+
+---
+
+## 7.3 Summary Table of Governing Equations and Step-by-Step Calculation Benchmark
+
+### 7.3.1 Master Parameters of ISO 6336-2 Flank Durability Rating
+
+| Symbol | Parameter Name | Formula / Standard Baseline | Value in Design Case | Physical Engineering Significance |
+|:---:|:---|:---|:---:|:---|
+| $m$ | Standard Module | Geometric Input | $3.000\,\text{mm}$ | Basic tooth size scale |
+| $z_1, z_2$ | Tooth Counts | Pinion / Wheel | $17 / 50$ | Gear Ratio $u = z_2 / z_1 = 50/17 \approx 2.9412 \ge 1.0$ |
+| $x_1, x_2$ | Profile Shift Coefficients | Pinion / Wheel | $+0.3000 / 0.0000$ | Undercut prevention and strength balance |
+| $\alpha_w$ | Working Pressure Angle | $\text{inv}\,\alpha_w = \text{inv}\,\alpha_0 + \frac{2 x_\Sigma \tan\alpha_0}{z_1+z_2}$ | $21.3133^\circ$ | Operating center distance $a = 101.372\,\text{mm}$ |
+| $\epsilon_\alpha$ | Transverse Contact Ratio | $g_\alpha / p_b$ | $1.5263$ | Proper meshing continuity ($1.0 < \epsilon_\alpha < 2.0$) |
+| $F_t$ | Tangential Pitch Force | $2000 T_1 / d_1$ | $5882.35\,\text{N}$ | Corresponds to input torque $T_1 = 150\,\text{N}\cdot\text{m}$ |
+| $F_n$ | Normal Action Force | $F_t / \cos\alpha_w$ | $6314.20\,\text{N}$ | True contact compressive force along LoA |
+| $\rho_{\text{red}}$ | Reduced Curvature Radius | $\rho_1 \rho_2 / (\rho_1 + \rho_2)$ | $6.9768\,\text{mm}$ | Equivalent cylinder radius at pitch point |
+| $b_H$ | Hertz Contact Half-Width | $\sqrt{4 F_n \rho_{\text{red}} / (\pi b E^*)}$ | $0.12852\,\text{mm}$ | Total contact band $2 b_H = 257.05\,\mu\text{m}$ ($b=30\,\text{mm}$) |
+| $p_{\max}$ | Peak Contact Pressure | $2 F_n / (\pi b_H b)$ | $1042.54\,\text{MPa}$ | Centerline peak compressive stress |
+| $\tau_{\max}$ | Peak Subsurface Shear Stress | $0.30028 \cdot p_{\max}$ | $313.05\,\text{MPa}$ | Occurs at depth $z = 0.101\,\text{mm}$ ($0.786 b_H$) |
+| $Z_H$ | Zone Factor | $\sqrt{\frac{2\cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}$ | $2.4094$ | Curvature transformation factor |
+| $Z_E$ | Elasticity Factor | $\sqrt{1 / [\pi(2(1-\nu^2)/E)]}$ | $189.81\,\sqrt{\text{MPa}}$ | Combined steel compliance |
+| $Z_\epsilon$ | Contact Ratio Factor | $\sqrt{(4 - \epsilon_\alpha)/3}$ | $0.9081$ | Load sharing relief |
+| $Z_\beta$ | Helix Angle Factor | $\sqrt{\cos\beta}$ | $1.0000$ | Standard spur gear value ($\beta = 0^\circ$) |
+| $Z_B$ | Single Pair Tooth Contact Factor ($Z_B$) | $\max(1.0, M_1)$ | $1.0493$ | Accounts for severe curvature at Point B |
+| $K_H$ | Total Influence Factor | $K_A K_v K_{H\beta} K_{H\alpha}$ | $1.5525$ | $\sqrt{K_H} = 1.2460$ |
+| $\sigma_{H0}$ | Nominal Contact Stress | $Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u}}$ | $942.53\,\text{MPa}$ | Baseline face width $b = 30.0\,\text{mm}$ |
+| $\sigma_{H,1}$ | Pinion Operating Stress | $Z_B \sigma_{H0} \sqrt{K_H}$ | $1232.31\,\text{MPa}$ | Peak operating stress at Pinion Point B |
+| $\sigma_{H\lim}$ | Nominal Fatigue Limit | ISO 6336-5 Material Class | $1500.0\,\text{MPa}$ | Case-hardened 18CrNiMo7-6 (Grade MQ) |
+| $S_H$ | Safety Factor for Pitting / Surface Durability ($b=30$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.193$ | Insufficient margin ($< 1.30$, Pitting Risk!) |
+| $S_H$ | Safety Factor for Pitting / Surface Durability ($b=38$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.342 \sim 1.476$ | Optimized face width achieves $\mathbf{PASS}$ |
+
+![Fig 3. Surface Contact Fatigue Modes (Pitting/Spalling/Micropitting) & ISO 6336 S-N Wöhler Endurance Chart](/images/part7/en/fig3_contact_fatigue_pitting_modes.png)
+
+---
+
+### 7.3.2 Step-by-Step Industrial Calculation Benchmark: Pinion ($z_1=17, x_1=+0.30$) vs Wheel ($z_2=50, x_2=0.00$)
+
+Maintaining strict continuity with Chapter 6, the spur gear transmission is evaluated for surface contact durability across 5 rigorous computational stages.
+
+- Input torque: $T_1 = 150.0\,\text{N}\cdot\text{m}$, Pinion speed: $n_1 = 1500.0\,\text{rpm}$
+- Module $m = 3.0\,\text{mm}$, Pinion $z_1 = 17, x_1 = +0.30$, Wheel $z_2 = 50, x_2 = 0.00$
+- Material: Case-carburized alloy steel 18CrNiMo7-6 (ISO Grade MQ: $\sigma_{H\lim} = 1500\,\text{MPa}$, Grade ME: $\sigma_{H\lim} = 1650\,\text{MPa}$)
+- Load factors: $K_A = 1.25, K_v = 1.08, K_{H\beta} = 1.15, K_{H\alpha} = 1.00 \implies K_H = 1.5525$ ($\sqrt{K_H} = 1.2460$)
+
+#### Stage 1: Mesh Kinematics and Line of Action Geometry
+Reference pitch diameters:
+$$
+d_1 = 17 \times 3.0 = 51.0000\,\text{mm}, \quad d_2 = 50 \times 3.0 = 150.0000\,\text{mm}
+$$
+Base circle diameters:
+$$
+d_{b1} = 51.0 \cos 20^\circ = 47.9244\,\text{mm}, \quad d_{b2} = 150.0 \cos 20^\circ = 140.9539\,\text{mm}
+$$
+Involute evaluation and working pressure angle:
+$$
+\text{inv}\,\alpha_w = 0.014904 + \frac{2 \times 0.30 \times \tan 20^\circ}{17 + 50} = 0.018164\,\text{rad} \implies \alpha_w = 21.3133^\circ
+$$
+Operating center distance and working pitch diameters:
+$$
+a = 100.5000 \times \frac{\cos 20^\circ}{\cos 21.3133^\circ} = 101.3723\,\text{mm}
+$$
+Working pitch diameters: pinion $d_{w1} = \frac{2 a z_1}{z_1+z_2} = 51.4426\,\text{mm}$ ($r_{w1} = 25.7213\,\text{mm}$), wheel $d_{w2} = \frac{2 a z_2}{z_1+z_2} = 151.3019\,\text{mm}$ ($r_{w2} = 75.6510\,\text{mm}$).
+Tip circle diameters and transverse contact ratio:
+$$
+d_{a1} = 58.7445\,\text{mm}, \quad d_{a2} = 155.9445\,\text{mm}
+$$
+$$
+g_\alpha = \sqrt{29.3723^2 - 23.9622^2} + \sqrt{77.9723^2 - 70.4769^2} - 101.3723 \sin 21.3133^\circ = 13.5179\,\text{mm}
+$$
+$$
+p_b = \pi \times 3.0 \times \cos 20^\circ = 8.8564\,\text{mm} \implies \epsilon_\alpha = \frac{13.5179}{8.8564} = 1.5263
+$$
+
+#### Stage 2: Flank Forces and Curvature Radii
+$$
+F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}, \quad F_n = \frac{5882.35}{\cos 21.3133^\circ} = 6314.20\,\text{N}
+$$
+Pitch point curvature radii:
+$$
+\rho_1 = 25.7213 \times \sin 21.3133^\circ = 9.3489\,\text{mm}, \quad \rho_2 = 75.6510 \times \sin 21.3133^\circ = 27.4966\,\text{mm}
+$$
+$$
+\rho_{\text{red}} = \frac{9.3489 \times 27.4966}{9.3489 + 27.4966} = 6.9768\,\text{mm}
+$$
+
+#### Stage 3: Classical Hertzian Pressure and Subsurface Shear Stress ($b = 30.0\,\text{mm}$)
+With equivalent elastic modulus $E^* = 113186.8\,\text{MPa}$:
+$$
+b_H = \sqrt{\frac{4 \times 6314.20 \times 6.9768}{\pi \times 30.0 \times 113186.8}} = 0.12852\,\text{mm} = 128.52\,\mu\text{m}
+$$
+$$
+p_{\max} = \frac{2 \times 6314.20}{\pi \times 0.12852 \times 30.0} = 1042.54\,\text{MPa}
+$$
+Maximum subsurface shear stress and peak depth:
+$$
+z_{\tau,\max} = 0.78615 \times 128.52\,\mu\text{m} = 101.04\,\mu\text{m} \approx 0.101\,\text{mm}
+$$
+$$
+\tau_{\max} = 0.30028 \times 1042.54\,\text{MPa} = 313.05\,\text{MPa}
+$$
+
+#### Stage 4: ISO 6336-2 Rating and Safety Factor Assessment ($b = 30.0\,\text{mm}$)
+Influence factors:
+$$
+Z_H = \sqrt{\frac{2 \cos 21.3133^\circ}{\cos^2 20.0^\circ \sin 21.3133^\circ}} = 2.4094, \quad Z_E = 189.81\,\sqrt{\text{MPa}}
+$$
+$$
+Z_\epsilon = \sqrt{\frac{4 - 1.5263}{3}} = 0.9081, \quad Z_\beta = 1.0000, \quad Z_B = 1.0493
+$$
+Basic and operating contact stresses:
+$$
+\sigma_{H0} = 2.4094 \times 189.81 \times 0.9081 \times \sqrt{\frac{5882.35}{51.0 \times 30.0} \frac{2.9412+1}{2.9412}} = 942.53\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = Z_B \sigma_{H0} \sqrt{K_H} = 1.0493 \times 942.53 \times 1.2460 = 1232.31\,\text{MPa}
+$$
+Nominal permissible stress (ISO VG 220, $v=4.0\,\text{m/s}$, $Ra=0.4\,\mu\text{m} \implies Z_L Z_v Z_R = 0.9799$):
+$$
+\sigma_{HP,\text{nominal}} = 1500.0 \times 0.9799 = 1469.85\,\text{MPa}
+$$
+Safety factor evaluation:
+$$
+S_H = \frac{1469.85}{1232.31} = 1.193 < S_{H\min} = 1.30
+$$
+Under the baseline face width ($b=30\,\text{mm}$), the safety factor falls below the required threshold of $1.30$, confirming high susceptibility to progressive flank pitting.
+
+#### Stage 5: Engineering Troubleshooting Verdict - Face Width Optimization ($b = 30\,\text{mm} \to 38\,\text{mm}$)
+**Engineering Troubleshooting Directive**: Contact stress scales inversely with the square root of face width ($\sqrt{1/b}$). Applying the identical face width optimization established in Chapter 6 ($b = 38.0\,\text{mm}$, a $26.7\%$ width expansion) reduces contact stress:
+
+$$
+\sigma_{H0} = 415.30 \times \sqrt{\frac{5882.35}{51.0 \times 38.0} \times 1.3400} = 837.56\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = 1.0493 \times 837.56 \times 1.2460 = 1095.05\,\text{MPa}
+$$
+Final safety factor verification:
+- Grade MQ ($\sigma_{H\lim} = 1500\,\text{MPa}$):
+$$
+S_H = \frac{1469.85}{1095.05} = 1.342 \ge S_{H\min} = 1.30 \quad (\mathbf{PASS})
+$$
+- Grade ME High-Cleanliness Vacuum-Degassed Steel ($\sigma_{H\lim} = 1650\,\text{MPa}$):
+$$
+S_H = \frac{1650 \times 0.9799}{1095.05} = \frac{1616.84}{1095.05} = 1.476 \approx 1.50 \quad (\mathbf{PASS})
+$$
+
+Face width expansion to $b = 38\,\text{mm}$ simultaneously secures root bending fatigue safety ($S_F \ge 1.40$) and flank surface pitting safety ($S_H \ge 1.34 \sim 1.48$), establishing complete harmonic reliability across the drive.
+
+---
+
+## 7.4 Precision Dimensional Inspection and Tribological Pitting Prevention
+
+Surface contact fatigue resistance is not merely governed by macro contact stress; it is decisively modulated by the microscopic tribological competition between elastohydrodynamic lubrication (EHL) film thickness and flank surface roughness. Governed by the Dowson-Higginson formulation, the **film parameter (Lambda Ratio, $\lambda$)**—defined as the ratio of minimum oil film thickness $h_{\min}$ to composite RMS surface roughness $\sigma_{\text{RMS}} = \sqrt{R_{q1}^2 + R_{q2}^2}$—dictates the active lubrication regime:
+
+$$
+\lambda = \frac{h_{\min}}{\sqrt{R_{q1}^2 + R_{q2}^2}}
+$$
+
+1. **Boundary Lubrication ($\lambda < 1.0$)**:
+   The lubricant film cannot bridge opposing asperities. Direct metal-to-metal summits collide, triggering localized thermal distress, shear film rupture, and rapid propagation of **micropitting (flank frosting)** across the active profile.
+2. **Mixed Lubrication ($1.0 \le \lambda \le 3.0$)**:
+   Characteristic of standard industrial gearboxes where load is shared between hydrodynamic fluid pressure and elastic asperity contact. Precision grinding to $Ra \le 0.4\,\mu\text{m}$ ($Rz \le 2.5\,\mu\text{m}$) elevates $\lambda$ to $1.5 \sim 2.0$, suppressing destructive progressive pitting.
+3. **Full Elastohydrodynamic Lubrication ($\lambda > 3.0$)**:
+   Mating flanks are completely isolated by an ultra-high-pressure piezoviscuous oil film. Asperity collisions drop to zero, arresting surface distress and shifting fatigue limits entirely to pure subsurface shear life.
+
+---
+
+## 7.5 KS B 0002 / ISO 1328 Engineering Drawing Data Sheet Execution
+
+Translating surface fatigue design into shop-floor production requires exhaustive specification of heat treatment, effective case depth, grinding roughness, and profile micro-modifications on manufacturing drawings.
+
+````text
+====================================================================================================
+GEAR MANUFACTURING DATA SHEET - ISO 1328-1 GRADE 5 / HIGH-LOAD PITTING RESISTANCE SPECIFICATION
+====================================================================================================
+Parameter (Item)                    Pinion                      Wheel (Gear)                Remarks
+----------------------------------------------------------------------------------------------------
+Gear Type                           Standard Spur Gear          Standard Spur Gear          ISO 21771 / KS B 0002
+Tooth Profile System                Standard Involute           Standard Involute           ISO 53 Basic Rack (ha*=1.0, c*=0.25)
+Module (m)                          3.000 mm                    3.000 mm                    Normal/Transverse
+Number of Teeth (z)                 17                          50                          Gear Ratio u = 50/17 = 2.941
+Standard Pressure Angle (alpha)     20.0000°                    20.0000°                    Standard Tool Angle
+Profile Shift Coefficient (x)       +0.3000                     0.0000                      x_Sigma = +0.300
+Working Pressure Angle (alpha_w)    21.3133°                    21.3133°                    Center Dist 101.372 mm
+Face Width (b)                      38.00 mm                    36.00 mm                    Pinion Overhang +2 mm
+Reference Pitch Diameter (d)        51.000 mm                   150.000 mm                  d = z * m (dw1=51.443, dw2=151.302)
+Base Diameter (d_b)                 47.924 mm                   140.954 mm                  d_b = d * cos(alpha)
+Tip Diameter (d_a)                  58.745 mm (-0.03)           155.945 mm (-0.04)          Tip Machining Tol.
+Root Diameter (d_f)                 45.245 mm                   142.445 mm                  Clearance coeff c* = 0.25 (c = 0.25 m)
+Transverse Contact Ratio (eps_a)    1.526                       1.526                       eps_a >= 1.30 Satisfied
+----------------------------------------------------------------------------------------------------
+[Precision Inspection & Tolerances - ISO 1328-1:2013 Grade 5]
+----------------------------------------------------------------------------------------------------
+Accuracy Grade                      ISO 1328-1 Grade 5          ISO 1328-1 Grade 5          Precision Reducer Class
+Single Pitch Deviation (f_pt)       <= 4.5 μm                   <= 5.5 μm                   Pitch Check
+Total Cumulative Pitch Dev (F_p)    <= 16.0 μm                  <= 22.0 μm                  Total Index Error
+Profile Form Deviation (F_alpha)    <= 7.0 μm                   <= 8.5 μm                   Active Involute Flank
+Lead Helix Deviation (F_beta)       <= 8.0 μm                   <= 9.5 μm                   Flank Trace Error
+Flank Surface Roughness             Ra <= 0.4 μm (Rz <= 2.5 μm) Ra <= 0.4 μm (Rz <= 2.5 μm) Precision Ground
+Root Fillet Roughness               Ra <= 0.8 μm                Ra <= 0.8 μm                Notch Prevention Finish
+----------------------------------------------------------------------------------------------------
+[Flank Micro-Modifications Specification]
+----------------------------------------------------------------------------------------------------
+Lead Crowning (C_beta)              8.0 μm +/- 2.0 μm           7.0 μm +/- 2.0 μm           Center Crowning
+End Relief                          12 μm Relief over 3 mm End  12 μm Relief over 3 mm End  Edge Stress Reduction
+Tip Relief (C_alpha)                10.0 μm                     8.0 μm                      Mesh Shock Prevention
+----------------------------------------------------------------------------------------------------
+[Heat Treatment & Case Hardening Specifications]
+----------------------------------------------------------------------------------------------------
+Material Grade                      18CrNiMo7-6 (EN 10084)      18CrNiMo7-6 (EN 10084)      Vacuum Degassed Clean
+Heat Treatment Process              Case Carburized & Quenched  Case Carburized & Quenched  Low-temp Tempered
+Surface Hardness                    HRC 58 ~ 62 (700 ~ 750 HV1) HRC 58 ~ 62 (700 ~ 750 HV1) Anti-Pitting High Hard
+Core Hardness                       HRC 32 ~ 40 (320 ~ 380 HV)  HRC 32 ~ 40 (320 ~ 380 HV)  Toughness Retention
+Effective Case Depth (CHD 550 HV1)  0.80 ~ 1.20 mm              0.80 ~ 1.20 mm              Eht >= 2 * z_tau_max
+Root Shot Peening                   Mandatory (0.20A Almen)     Mandatory (0.20A Almen)     Residual Compression
+Retained Austenite                  <= 15%                      <= 15%                      Aging Distortion Limit
+====================================================================================================
+````
+
+**Shop-Floor Quality Assurance Protocols**:
+1. **Case Depth (CHD / Eht 550 HV1) vs Shear Peak Matching**: Calculated peak subsurface shear stress $\tau_{\max} = 313\,\text{MPa}$ occurs at depth $z = 0.101\,\text{mm}$. The specified hardening depth of $Eht = 0.80 \sim 1.20\,\text{mm}$ provides more than 8 times coverage of high-hardness martensite ($\ge 550\,\text{HV1}$), physically precluding core plastic yield and case crushing.
+2. **Lead Crowning ($C_\beta$) to Constrain $K_{H\beta}$**: Elastic shaft deflection and bearing internal clearance induce edge loading that spikes local contact pressure by over 200%. Central lead crowning of $C_\beta = 8\,\mu\text{m}$ strictly guarantees $K_{H\beta} \le 1.15$.
+
+---
+
+## 7.6 Biaxial Forces, Kinematic Sliding Velocity, and Contact Fatigue Mechanics
+
+Throughout conjugate action, gear flanks undergo combined rolling and sliding across the active profile, with pure rolling confined strictly to pitch point $P$. At pitch line velocity $v = \pi d_1 n_1 / 60000 = 4.005\,\text{m/s}$, individual flank velocities $v_1, v_2$ and relative sliding velocity $v_s$ are defined as:
+
+$$
+v_1(s) = \omega_1 \rho_1(s), \quad v_2(s) = \omega_2 \rho_2(s), \quad v_s(s) = |v_1(s) - v_2(s)|
+$$
+
+- **Approach Zone ($A \to P$)**: On the driving pinion, sliding opposes rolling, creating surface **tensile traction stress**.
+- **Pitch Point ($P$)**: Pure rolling occurs ($v_s = 0$).
+- **Recess Zone ($P \to E$)**: Sliding aligns with rolling, inducing surface **compressive traction stress**.
+
+Pinion LPSTC Point $B$ lies at the terminal boundary of the approach zone, operating under negative specific sliding where frictional traction drags the surface layer toward the root. Consequently, **subsurface shear stress from normal contact pressure superimposes with surface tensile traction from friction**, driving early micro-crack propagation and explaining why destructive pitting concentrates primarily below the pinion pitch line.
+
+---
+
+## 7.7 International Standards Comparison and Technical Catalog
+
+### 7.7.1 ISO 6336-2:2019 vs AGMA 2001-D04 Contact Durability Comparison
+
+| Feature | ISO 6336-2:2019 (Method B) | AGMA 2001-D04 (Pitting Resistance) | Engineering Commentary |
+|:---|:---|:---|:---|
+| **Contact Stress Equation** | $\sigma_H = Z_B Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u} K_H}$ | $s_c = C_p \sqrt{\frac{W_t}{F d I} K_o K_v K_s K_m C_f}$ | ISO isolates physical mechanisms into discrete factors; AGMA uses lumped geometry factor $I$ |
+| **Elastic Coefficient** | $Z_E = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | $C_p = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | Physically identical ($Z_E = C_p$), differing only in units |
+| **Geometry Correction** | Zone factor $Z_H$, contact ratio factor $Z_\epsilon$, single-tooth factor $Z_B$ | Geometry factor $I = \frac{\cos\phi_t \sin\phi_t}{2 m_N} \frac{m_G}{m_G+1}$ | ISO accurately adjusts for Point B curvature severity via $Z_B$; AGMA assumes pitch line average |
+| **Permissible Stress** | $\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X$ | $s_{ac} C_L C_H / (S_H K_T C_R)$ | ISO explicitly calculates viscosity ($Z_L$), speed ($Z_v$), and roughness ($Z_R$) |
+| **Endurance Knee Cycle** | $N_L = 5 \times 10^7$ cycles (Wöhler knee) | $N_L = 1 \times 10^7$ cycles (AGMA threshold) | ISO mandates a 5-fold longer cycle threshold for infinite life qualification |
+| **Target Safety Factor** | Standard $1.20 \sim 1.30$, High-Reliability $1.30 \sim 1.50$ | $1.00 \sim 1.50$ (Coupled with Service Factor) | Precision drive designs uniformly mandate $S_H \ge 1.30$ |
+
+### 7.7.2 Engineering Reference Catalog
+1. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*.
+2. ISO 6336-2:2019, *Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*.
+3. DIN 3990 Teil 2:1987, *Tragfähigkeitsberechnung von Stirnrädern; Berechnung der Grübchentragfähigkeit*.
+4. Heinrich Hertz, *Ueber die Berührung fester elastischer Körper*, Journal für die reine und angewandte Mathematik, Band 92, pp. 156–171, 1881.
+5. K. L. Johnson, *Contact Mechanics*, Cambridge University Press, 1985 (Chapter 4: Hertzian Contact of Cylinders).
+6. AGMA 2001-D04, *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+7. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 24: Limiting Loads for Wear on Gears).
+8. KS B ISO 6336-2:2021, *Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*.

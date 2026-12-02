@@ -1,0 +1,411 @@
+---
+title: "제8장. 평치차 정밀 치수 검사 공학: 걸치기 이두께(Wk) 및 오버핀 치수(Md)의 수학적 유도와 ISO/DIN 공차 실무"
+description: "기어 피치원 치두께의 비접촉 측정 한계, 인벌류트 기초원 전개 평면 불변성에 기반한 걸치기 이두께(Wk) 유도, 최적 걸치기 잇수(k) 선정 윈도우, 오버핀 치수(Md)의 초월방정식 뉴턴-라프슨 수치해석, 우수/기수 잇수 기하학 보정, 치두께 공차(Δs) 대비 측정 감도(1/sin α) 역학, DIN 3967 백래시 환산 및 도면 요목표 실무 제8편"
+series: theory
+part: 1
+chapter: 8
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3967"
+  - "ISO 1328-1:2013"
+  - "AGMA 2002-B88"
+required_diagrams:
+  - "fig1_base_tangent_span_measurement"
+  - "fig2_over_pin_dimension_geometry"
+  - "fig3_metrology_sensitivity_tolerances"
+academic_level: undergraduate
+equations_hash: "446917b82abbf0a47b4aed56add9f8454be0a7b56441b29a7eb4c4dfa11e7b51"
+review_date: "2026-11-21"
+sidebar:
+  order: 8
+status: PUBLISHED
+published_at: "2026-11-21 21:50:14"
+post_uid: "gear_20261121_ko_08-inspection-measurement"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 08-inspection-measurement
+---
+## 8.1 직관적 문제 제기 및 물리적 배경: 피치원 치두께 측정의 물리적 불가능성과 현장 계측의 딜레마
+
+기어 가공 현장에서 수치제어 호빙머신(CNC Hobber)이나 기어 연삭기(Gear Grinder)의 셋업을 마치고 초품(First Article)을 가공한 직후, 생산 기술 엔지니어가 가장 먼저 부딪히는 본질적 난제는 **"피치원 치두께(Arc Tooth Thickness, $s$)를 물리적으로 직접 측정할 수 없다"**는 기하학적 사실입니다. 피치원 직경 $d = z \cdot m$은 두 기어가 맞물려 회전할 때 기구학적으로 정의되는 가상의 원(Virtual Circle)일 뿐, 치차의 표면에 물리적으로 새겨진 실체가 아닙니다.
+
+과거 일부 현장에서 버니어 캘리퍼스 형태의 치후 마이크로미터(Gear Tooth Caliper)를 사용하여 이끝원 외경($d_a$)을 기준으로 치형 깊이를 잰 후 측정하는 **현 치두께(Chordal Tooth Thickness, $s_c$)** 측정법을 적용하기도 했습니다. 그러나 이 방식은 선반 가공 단계에서 발생하는 이끝원 외경 공차, 편심 런아웃(Radial Runout, $F_r$), 그리고 이끝 모따기(Tip Chamfer) 오차가 치두께 측정 오차로 고스란히 전이되어 $10 \sim 30\,\mu\text{m}$ 수준의 누적 측정 불확도를 유발합니다. $5\,\mu\text{m}$ 이내의 치형 정밀도를 다투는 현대 고정밀 감속기 생산 공정에서 현 치두께 측정은 사실상 품질 보증 수단으로 기능할 수 없습니다.
+
+지난 20여 년간 정밀 트랜스미션 양산 라인과 특수 기어박스 트러블슈팅 현장에서 겪은 불량 사례의 상당수는 바로 이 치수 측정 방식의 혼선에서 비롯되었습니다. 열처리 후 침탄 왜곡(Distortion)으로 치면이 비틀린 상태에서 잘못된 치수 검사 기법을 적용하면, 조립 후 치간 백래시(Backlash, $j_t$)가 제로로 수렴하여 잼(Jamming) 현상이 발생하거나, 반대로 과도한 백래시로 인해 백래시 타격음(Rattle Noise)과 가감속 충격 파손이 촉발됩니다.
+
+![그림 1. 평치차 걸치기 이두께(Base Tangent Length, Wk) 기하학 및 측정 접촉 메커니즘](/images/part8/ko/fig1_base_tangent_span_measurement.png)
+
+기어 기하학은 이러한 측정 딜레마를 극복하기 위해 두 가지 비파괴 정밀 측정 공학 체계를 완성했습니다.
+1. **걸치기 이두께(Base Tangent Length / Span Measurement, $W_k$ / Wildhaber Method / Zahnweite)**: 평평한 평판 측정 조(Disk Micrometer Anvil)를 $k$개의 치아에 걸쳐 접촉시킴으로써, 인벌류트 기초원 접선의 기하학적 불변성을 활용하는 절대적 측정법.
+2. **오버핀/볼 치수(Measurement Over Pins or Balls, $M_d$ / Rollenmaß / DOP / MOP)**: 반대편 치홈(Tooth Space)에 정밀 게이지 핀이나 볼을 삽입하고 외측 치수를 측정함으로써, 치두께 미세 변위를 약 3배 증폭 감지하는 초정밀 기상 계측법.
+
+---
+
+## 8.2 걸치기 이두께($W_k$)의 엄밀한 수학적 유도 및 불변성 증명
+
+### 8.2.1 인벌류트 기초원 접면의 기하학적 불변성 (Wildhaber 원리)
+
+인벌류트 곡선의 본질은 기초원(Base Circle, 직경 $d_b = d \cos \alpha$) 위에 감긴 실을 팽팽하게 유지하며 풀 때 실의 끝단이 그리는 궤적입니다. 따라서 기초원에 접하는 임의의 직선(접선)은 인벌류트 곡선과 만나는 모든 점에서 **항상 치면의 법선(Normal)**과 일치합니다.
+
+서로 반대 방향을 향하는 두 인벌류트 치면을 평행한 두 평판 측정면(Disk Micrometer Anvils)으로 협지할 때, 두 측정면이 기초원에 접하는 한 **마이크로미터가 치형 안쪽으로 얼마나 깊게 들어가는가(측정 깊이) 또는 손으로 잡은 각도가 미세하게 기울어지는가에 무관하게 두 평행면 사이의 최단 거리는 완벽하게 동일**합니다. 이것이 바로 걸치기 이두께 계측법이 가진 '평행 접면 거리 불변성의 원리(Wildhaber Principle)'입니다.
+
+### 8.2.2 걸치기 이두께($W_k$) 정통 수식 유도
+
+$k$개의 치아를 걸쳐 측정할 때, 측정 구간 내부에는 $(k - 1)$개의 치홈(Space)과 치아(Tooth) 쌍이 포함되며, 측정면이 접촉하는 양단 치아의 기초원 치두께가 결합됩니다.
+
+기초원 피치(Base Pitch, $p_b$)와 기준 피치원 원주 피치($p = \pi m$) 사이의 관계는 다음과 같습니다.
+
+$$
+p_b = p \cos \alpha = \pi m \cos \alpha
+$$
+
+전위계수 $x$를 갖는 기어의 기준 피치원 원주 치두께 $s$는 다음과 같이 정의됩니다.
+
+$$
+s = m \left( \frac{\pi}{2} + 2 x \tan \alpha \right)
+$$
+
+인벌류트 함수 전개에 따라 기초원 원호 치두께 $s_b$는 다음과 같이 도출됩니다.
+
+$$
+s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+여기서 인벌류트 함수는 $\operatorname{inv} \alpha = \tan \alpha - \alpha$ (단위: rad, 라디안)입니다.
+
+걸치기 이두께 $W_k$는 기하학적으로 $(k - 1)$개의 기초원 피치 $p_b$에 하나의 기초원 치두께 $s_b$를 더한 선분 길이와 엄밀히 일치합니다.
+
+$$
+W_k = (k - 1) p_b + s_b
+$$
+
+이 식에 $p_b$와 $s_b$의 정의식을 대입하여 전개합니다.
+
+$$
+W_k = (k - 1) \pi m \cos \alpha + m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+공통 인수 $m \cos \alpha$로 묶어 정리하면, ISO 21771 및 DIN 3960에 규정된 걸치기 이두께 표준 방정식이 완성됩니다.
+
+$$
+W_k = m \cos \alpha \left[ \pi \left( k - \frac{1}{2} \right) + z \operatorname{inv} \alpha \right] + 2 x m \sin \alpha
+$$
+
+이 공식은 전위 계수 $x$에 의해 치두께가 증가할 때, 걸치기 이두께의 증가량이 정확히 $2 x m \sin \alpha$임을 명확히 보여줍니다.
+
+---
+
+### 8.2.3 유효 걸치기 잇수($k$) 선정 윈도우 ($k_{\min} \le k \le k_{\max}$) 및 접촉 한계 검증
+
+걸치기 이두께 측정이 유효하기 위해서는 마이크로미터 평판 조의 접촉점 $C_1, C_2$가 반드시 **기초원 하부 언더컷이나 이뿌리 필렛 곡선($d_{Ff}$)을 벗어나 순수 인벌류트 영역에 놓여야 하며**, 동시에 **이끝 모따기나 이끝원($d_a$)을 벗어나 치아 바깥으로 떨어지지 않아야** 합니다. 접촉점의 유효 직경 $d_c$는 반드시 다음 한계 조건을 만족해야 합니다.
+
+$$
+d_{Ff} < d_c < d_a
+$$
+
+이끝원($d_a$)에서의 압력각 $\alpha_a$는 기본 랙 이끝높이 계수 $h_a^* = 1.0$에 대해 다음과 같이 계산됩니다.
+
+$$
+\cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
+$$
+
+ISO 21771 및 DIN 3960에 따른 이론적 추천 걸치기 잇수 근사 계산식은 다음과 같습니다.
+
+$$
+k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
+$$
+
+실제 현장 적용 잇수 $k$는 $k_{\text{approx}}$를 반올림(Round)한 정수로 선정합니다.
+
+$$
+k = \operatorname{round}(k_{\text{approx}})
+$$
+
+치폭 $b$에 대한 기하학적 구속 조건도 필수적입니다. 헬리컬 기어의 경우 캘리퍼 평판이 치폭 밖으로 탈락하지 않으려면 최소 치폭 조건 $b > W_k \sin \beta_b$를 만족해야 합니다.
+반면 내치차(Internal Gears)의 경우, 치면이 치홈을 향해 오목한 볼록 형상을 띠고 있어 평행한 두 평판 측정면이 기초원의 공통 접평면 상에서 양측 치면에 동시에 접촉하는 것이 기하학적으로 불가능합니다. 따라서 내치차는 걸치기 이두께로 측정할 수 없으며, 후술할 오버핀(또는 핀간 치수 $M_i$) 계측법을 적용해야 합니다.
+
+---
+
+## 8.3 오버핀/볼 치수($M_d$)의 기구학 및 초월방정식 수치해석
+
+걸치기 이두께가 뛰어난 생산성을 자랑하지만, 내치차(Internal Gears)나 치폭이 극단적으로 좁은 기어, 스플라인(Spline) 가공에서는 캘리퍼 조의 진입이 불가능합니다. 이때 적용되는 절대적 기준이 바로 정밀 게이지 핀을 치홈에 안착시켜 외측(또는 내측) 거리를 측정하는 **오버핀 치수(Measurement Over Pins, $M_d$)**입니다.
+
+![그림 2. 오버핀/볼 치수(Measurement Over Pins, Md) 기구학 및 우수/기수 잇수 기하학](/images/part8/ko/fig2_over_pin_dimension_geometry.png)
+
+### 8.3.1 핀 중심 압력각($\alpha_M$)의 인벌류트 초월방정식 유도
+
+직경 $d_p$(반경 $r_p = d_p / 2$)의 정밀 핀이 두 대칭 인벌류트 치면 사이에 무간섭으로 밀착 안착되었을 때의 기하학적 접촉 조건을 유도합니다.
+
+핀 중심 $M$의 중심 반경을 $r_M$, 핀 중심이 위치하는 원 상에서의 압력각을 $\alpha_M$이라 정의합니다. 핀 중심에서 치면 접촉점까지의 법선 거리는 핀 반경 $r_p$와 정확히 일치하며, 이 법선은 기초원에 접합니다.
+
+치홈 중심선(Tooth Space Centerline)을 기준으로 각도 관계를 전개하면 다음과 같은 ISO 21771 / DIN 3960 기본 기하학적 항등식이 수립됩니다.
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{s}{d} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+기준 피치원 치두께 $s = m(\pi/2 + 2 x \tan \alpha)$와 피치 직경 $d = z m$을 대입하면 다음과 같습니다.
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{\pi/2 + 2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+항을 묶어 최종 정리하면 다음과 같습니다.
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{2 z}
+$$
+
+이 방정식은 $\operatorname{inv} \alpha_M = \tan \alpha_M - \alpha_M$ 형태의 **비선형 초월방정식(Transcendental Equation)**입니다. 대수적으로 직접 해를 구할 수 없으므로, 뉴턴-라프슨(Newton-Raphson) 수치 반복법 또는 데커(Dekker) 브래킷법을 통해 잔차 $10^{-12}$ 이하로 정밀하게 역산합니다.
+
+$$
+f(\alpha_M) = \tan \alpha_M - \alpha_M - \operatorname{inv} \alpha_M^{\text{target}} = 0
+$$
+
+$$
+f'(\alpha_M) = \sec^2 \alpha_M - 1 = \tan^2 \alpha_M
+$$
+
+$$
+\alpha_M^{(n+1)} = \alpha_M^{(n)} - \frac{\tan \alpha_M^{(n)} - \alpha_M^{(n)} - \operatorname{inv} \alpha_M^{\text{target}}}{\tan^2 \alpha_M^{(n)}}
+$$
+
+초기 추정값으로 $\alpha_M^{(0)} = \alpha$를 부여하면 통상 3~4회의 반복 계산만으로 기계 배정밀도(Float64) 한계 내에서 완벽히 수렴합니다.
+
+압력각 $\alpha_M$이 확정되면 핀 중심 반경 $r_M$ 및 핀 중심원 직경 $d_M$은 기초원 직경 $d_b = z m \cos \alpha$로부터 직접 산출됩니다.
+
+$$
+r_M = \frac{r_b}{\cos \alpha_M} = \frac{z m \cos \alpha}{2 \cos \alpha_M}, \quad d_M = 2 r_M = \frac{d_b}{\cos \alpha_M}
+$$
+
+---
+
+### 8.3.2 잇수 우수/기수(Even vs Odd)에 따른 기하학적 보정
+
+핀을 양측 치홈에 배치할 때, 치차 전체 잇수 $z$가 짝수(Even)인가 홀수(Odd)인가에 따라 두 핀의 공간적 배치가 완전히 달라집니다.
+
+1. **우수 잇수 ($z$ Even)**:
+   대칭 치홈이 원주 상에서 정확히 $180^\circ$ 맞은편에 위치합니다. 따라서 두 핀의 중심과 기어 중심이 일직선(Collinear) 상에 정렬됩니다.
+   $$
+   M_d = d_M + d_p = \frac{d_b}{\cos \alpha_M} + d_p = 2 r_M + d_p
+   $$
+
+2. **기수 잇수 ($z$ Odd)**:
+   기수 잇수 기어에서는 한쪽 치홈의 정반대편($180^\circ$)에 치홈이 아닌 **치아의 중심(Tooth Tip)**이 위치합니다. 따라서 반대편 핀은 가장 가까운 인접 치홈에 안착되어야 하며, 두 핀 중심선 사이의 각도는 $180^\circ - \frac{180^\circ}{z}$가 됩니다.
+   치차 중심선에서 각 핀 중심까지의 편향 각도는 $\theta = \frac{90^\circ}{z} = \frac{\pi}{2z}$이므로, 외측 직경선에 투영된 기하학적 현 길이(Chord Length)에 핀 직경을 더해야 합니다.
+   $$
+   M_d = d_M \cos\left(\frac{90^\circ}{z}\right) + d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{90^\circ}{z}\right) + d_p = 2 r_M \cos\left(\frac{\pi}{2 z}\right) + d_p
+   $$
+
+3. **내치차 오버핀(볼) 치수 ($M_i$, Between Pins)**:
+   내치차의 경우 핀 사이의 최단 내측 거리를 측정하므로 핀 직경 $d_p$를 감산합니다.
+   $$
+   M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
+   $$
+
+---
+
+### 8.3.3 표준 핀 직경($d_p$)의 최적 선정 기준 및 오차 민감도
+
+측정 핀의 접촉 위치가 피치원 반경($r$)에 최대한 근접할 때 치형 오차 및 압력각 변동에 대한 측정 안정성이 극대화됩니다. 즉, $\alpha_M \approx \alpha$가 되는 이상적 핀 직경 $d_{p,\text{opt}}$는 다음과 같습니다.
+
+$$
+d_{p,\text{opt}} \approx \frac{\pi m}{2 \cos \alpha}
+$$
+
+표준 압력각 $\alpha = 20^\circ$를 대입하면 $d_{p,\text{opt}} \approx 1.6716 \cdot m \approx 1.68 \cdot m$ 수준이 산출됩니다. 실제 가공 현장에서는 핀 게이지 공구 세트에 구비된 표준 직경(예: $\phi 5.0, \phi 5.25, \phi 5.5, \phi 6.0\,\text{mm}$ 등) 중 이끝원 위로 핀이 적절히 돌출되고($r_M + r_p > r_a$), 이뿌리 바닥에 닿지 않는($r_M - r_p > r_f$) 규격을 선정합니다.
+오버핀 측정은 단일 피치 오차($f_p$) 및 반경 방향 편심 런아웃($F_r$)에 극도로 민감하므로, 품질 보증을 위해서는 원주 상에서 최소 3~4개 이상의 대칭 치홈 쌍을 샘플링 측정하여 평균값을 관리해야 합니다.
+
+---
+
+## 8.4 정밀 치수 계측 감도(Sensitivity) 및 DIN 3967 공차 환산 역학
+
+기어 제작 도면 요목표를 작성할 때 치두께 공차(Tolerance on Tooth Thickness, $T_{sn}$)를 걸치기 이두께 공차($T_{Wk}$) 및 오버핀 치수 공차($T_{Md}$)로 정확하게 환산하는 것은 가공 엔지니어와 품질 관리자의 상호 신뢰를 결정짓는 핵심 엔지니어링입니다.
+
+![그림 3. 정밀 치수 측정 감도(Sensitivity) 및 ISO 1328 / DIN 3967 공차 변환 체계](/images/part8/ko/fig3_metrology_sensitivity_tolerances.png)
+
+### 8.4.1 측정 감도 변환비(Sensitivity Ratio)의 미분 유도
+
+원주 치두께가 미소량 $\Delta s$만큼 변화할 때(예: 절입 깊이 조정으로 인한 치두께 감소), 각 계측 방식의 지침 변위량 사이의 관계를 1차 미분 도함수로 규명합니다.
+
+1. **걸치기 이두께 변위 감도**:
+   걸치기 이두께 공식 $W_k = (k - 1) p_b + s_b$에서 $s_b = s \cos \alpha + \dots$ 이므로, 치두께 변화 $\Delta s$에 대한 미분 감도는 다음과 같습니다.
+   $$
+   \frac{\partial W_k}{\partial s} = \cos \alpha
+   $$
+   표준 압력각 $\alpha = 20^\circ$에서 $\cos 20^\circ = 0.9397$입니다. 즉, 치두께가 $10\,\mu\text{m}$ 얇아지면 걸치기 이두께는 약 $9.4\,\mu\text{m}$ 감소합니다. 감도 비율이 거의 1:1에 가깝습니다.
+
+2. **오버핀 치수 변위 감도**:
+   핀 중심 반경 $r_M$의 미분 거동을 해석하면 다음과 같은 놀라운 증폭 관계가 성립합니다.
+   $$
+   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   $$
+   우수 잇수 및 $\alpha \approx 20^\circ$ 조건에서 $\frac{1}{\sin 20^\circ} \approx 2.924$입니다.
+   **원주 치두께가 $10\,\mu\text{m}$ 변화할 때 오버핀 치수는 약 $29.2\,\mu\text{m}$나 변화**합니다. 이는 측정 계측기 상에서 치두께 오차 신호가 3배 가까이 기하학적으로 증폭됨을 의미합니다.
+
+이러한 특성으로 인해 오버핀 측정법은 CNC 치절삭 가공 시 기상 측정(In-process Metrology)에서 미세 절입량을 제어하는 데 있어 전 세계 기어 가공 공장의 표준으로 확고히 자리 잡았습니다.
+
+---
+
+### 8.4.2 DIN 3967 백래시 및 치수 공차 연동 체계
+
+DIN 3967 표준 체계에서 기어 치두께는 호칭 치수(Nominal)를 기준으로 조립 시 최소 백래시를 보장하기 위해 음(-)의 치두께 여유량(Allowance)을 부여합니다.
+
+- 상한 치두께 편차 (Upper Allowance, $A_{sne}$): 최소 필요 백래시 보장선
+- 하한 치두께 편차 (Lower Allowance, $A_{sni}$): 가공 공차 누적 허용한도선
+- 치두께 공차: $T_{sn} = |A_{sni} - A_{sne}|$
+
+이를 각 측정 규격으로 환산하는 공식은 다음과 같습니다.
+
+$$
+A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk} = T_{sn} \cos \alpha
+$$
+
+$$
+A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+$$
+
+---
+
+## 8.5 산업용 정밀 감속기 기어쌍 완전 수치 벤치마크 및 요목표 실무
+
+이론의 완결성을 실증하기 위해, 산업용 로봇 감속기 1단 평치차 기어쌍의 완전한 제원을 바탕으로 $W_k$ 및 $M_d$의 전수 계산과 공차 산정을 단 한자리의 오차 없이 Float64 배정밀도로 집행합니다.
+
+### 8.5.1 설계 사양 (Gear Pair Specifications)
+- 법선 모듈 ($m$): $3.000\,\text{mm}$
+- 기준 압력각 ($\alpha$): $20.0000^\circ$ ($\operatorname{inv} \alpha = 0.01490438\,\text{rad}$)
+- 기본 랙 치형 계수: $h_a^* = 1.000, c^* = 0.250$ (치틈 $c = c^* m = 0.750\,\text{mm}$)
+- 피니언 (Pinion, 1): 잇수 $z_1 = 19$ (기수 Odd), 전위계수 $x_1 = +0.3500$, 치폭 $b_1 = 38.0\,\text{mm}$
+- 대기어 (Wheel, 2): 잇수 $z_2 = 52$ (우수 Even), 전위계수 $x_2 = -0.1000$, 치폭 $b_2 = 36.0\,\text{mm}$
+- 잇수비 (Gear Ratio): $u = z_2 / z_1 = 52 / 19 = 2.7368 \approx 2.737$
+- 정밀도 등급: ISO 1328-1:2013 Grade 6 / DIN 3967 공차 등급 `e25`
+  - 피니언 치두께 허용차: $A_{sne1} = -32\,\mu\text{m}$, $A_{sni1} = -68\,\mu\text{m}$ ($T_{sn1} = 36\,\mu\text{m}$)
+  - 대기어 치두께 허용차: $A_{sne2} = -40\,\mu\text{m}$, $A_{sni2} = -85\,\mu\text{m}$ ($T_{sn2} = 45\,\mu\text{m}$)
+
+---
+
+### 8.5.2 단계별 수치 계산 과정
+
+#### [단계 1] 피니언 ($z_1 = 19$, Odd) 계산
+1. **기초원 및 피치 직경**:
+   - $d_1 = 19 \times 3.0 = 57.000\,\text{mm}$
+   - $d_{b1} = 57.000 \times \cos(20^\circ) = 53.5625\,\text{mm}$
+   - $d_{a1} = 57.000 + 2 \times 3.0 \times (1.0 + 0.35) = 65.100\,\text{mm}$
+   - $d_{f1} = 57.000 - 2 \times 3.0 \times (1.0 + 0.25 - 0.35) = 51.600\,\text{mm}$
+2. **걸치기 잇수 $k_1$ 및 $W_{k1}$ 산정**:
+   - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
+   - 따라서 $k_1 = \operatorname{round}(2.692) = 3$ (선정 잇수: $k_1 = 3$)
+   - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - 공차: $A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$, $A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
+   - **피니언 걸치기 이두께: $W_{3} = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
+3. **오버핀 치수 $M_{d1}$ 산정**:
+   - 최적 핀 직경 $d_{p,\text{opt}} \approx \frac{\pi \times 3.0}{2 \cos(20^\circ)} = 5.015\,\text{mm} \implies$ 표준 측정 핀 $d_{p1} = 5.250\,\text{mm}$ 선정
+   - $\operatorname{inv} \alpha_{M1} = 0.01490438 + \frac{2(0.35)\tan(20^\circ)}{19} + \frac{5.250}{19 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 19}$
+   - $\operatorname{inv} \alpha_{M1} = 0.01490438 + 0.01340943 + 0.09801637 - 0.08267349 = 0.04365670\,\text{rad}$
+   - Newton-Raphson 수치 역산: $\alpha_{M1} = 28.1289^\circ$ ($\cos \alpha_{M1} = 0.881889$)
+   - 핀 중심 반경: $r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
+   - 기수 잇수 보정 ($z_1 = 19$): $\theta_1 = 90^\circ / 19 = 4.7368^\circ$, $\cos(4.7368^\circ) = 0.996584$
+   - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
+   - 감도: $\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
+   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$, $A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
+   - **피니언 오버핀 치수: $M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+
+---
+
+#### [단계 2] 대기어 ($z_2 = 52$, Even) 계산
+1. **기초원 및 피치 직경**:
+   - $d_2 = 52 \times 3.0 = 156.000\,\text{mm}$
+   - $d_{b2} = 156.000 \times \cos(20^\circ) = 146.5921\,\text{mm}$
+   - $d_{a2} = 156.000 + 2 \times 3.0 \times (1.0 - 0.10) = 161.400\,\text{mm}$
+   - $d_{f2} = 156.000 - 2 \times 3.0 \times (1.0 + 0.25 + 0.10) = 147.900\,\text{mm}$
+2. **걸치기 잇수 $k_2$ 및 $W_{k2}$ 산정**:
+   - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
+   - 따라서 $k_2 = \operatorname{round}(6.255) = 6$ (추천 걸치기 잇수: $k_2 = 6$)
+   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ)$
+   - $W_{k2} = 2.819078 \times [17.278760 + 0.775028] - 0.60 \times 0.342020 = 50.8950 - 0.2052 = 50.690\,\text{mm}$
+   - 공차: $A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$, $A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
+   - **대기어 걸치기 이두께: $W_{6} = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
+3. **오버핀 치수 $M_{d2}$ 산정**:
+   - 표준 측정 핀 $d_{p2} = 5.250\,\text{mm}$ 선정
+   - $\operatorname{inv} \alpha_{M2} = 0.01490438 + \frac{2(-0.10)\tan(20^\circ)}{52} + \frac{5.250}{52 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 52}$
+   - $\operatorname{inv} \alpha_{M2} = 0.01490438 - 0.00139989 + 0.03581368 - 0.03020762 = 0.01911055\,\text{rad}$
+   - Newton-Raphson 수치 역산: $\alpha_{M2} = 21.6633^\circ$ ($\cos \alpha_{M2} = 0.929369$)
+   - 핀 중심 반경: $r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
+   - 우수 잇수 정렬 ($z_2 = 52$): 직경선 정렬 ($\theta_2 = 0^\circ$)
+   - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
+   - 감도: $1 / \sin(21.6633^\circ) = 2.7089$
+   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
+   - **대기어 오버핀 치수: $M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+
+---
+
+### 8.5.3 KS B 0002 / ISO 도면 요목표(Gear Data Sheet) 정밀 검사 블록
+
+````text
+====================================================================================================
+H-GEAR STUDIO 정밀 기어 도면 요목표 — 치수 검사 및 공차 사양 블록 (DIN 3967 / ISO 1328-1)
+====================================================================================================
+항목 (Designation)                     피니언 (Pinion, 1)          대기어 (Wheel, 2)           비고 (Remarks)
+----------------------------------------------------------------------------------------------------
+모듈 (Module, m)                     3.000 mm                    3.000 mm                    표준 공구 규격
+잇수 (Number of Teeth, z)            19 (기수 Odd)               52 (우수 Even)              잇수비 u = 2.737
+기준 압력각 (Pressure Angle, alpha)  20.0000°                    20.0000°                    표준 치형각
+기본 랙 치형 계수 (Rack Coeff)       ha* = 1.000, c* = 0.250     ha* = 1.000, c* = 0.250     ISO 53 표준형
+전위계수 (Profile Shift, x)          +0.3500                     -0.1000                     전위합 x_Sigma = +0.250
+치폭 (Face Width, b)                 38.00 mm                    36.00 mm                    피니언 오버행 +2 mm
+기준 피치원 직경 (Pitch Dia, d)      57.000 mm                   156.000 mm                  d = z * m
+기초원 직경 (Base Dia, d_b)          53.562 mm                   146.592 mm                  d_b = d * cos(alpha)
+이끝원 직경 (Tip Dia, d_a)           65.100 mm (-0.03)           161.400 mm (-0.04)          외경 가공 공차
+이뿌리원 직경 (Root Dia, d_f)        51.600 mm                   147.900 mm                  치틈 c = c* * m = 0.750 mm
+----------------------------------------------------------------------------------------------------
+[걸치기 이두께 검사 사양 (Base Tangent Length - Wk)]
+----------------------------------------------------------------------------------------------------
+걸치기 잇수 (Span Teeth, k)          3                           6                           k_min <= k <= k_max
+공칭 걸치기 이두께 (Nominal Wk)      23.658 mm                   50.690 mm                   Wk = (k-1)pb + sb
+치두께 허용차 (Tooth Allowance)      -0.032 ~ -0.068 mm          -0.040 ~ -0.085 mm          DIN 3967 e25 등급
+걸치기 이두께 상한 (Wk_max)          23.628 mm                   50.652 mm                   Wk + Asne * cos(alpha)
+걸치기 이두께 하한 (Wk_min)          23.594 mm                   50.610 mm                   Wk + Asni * cos(alpha)
+도면 기재 치수 (Drawing Dimension)   23.658 (-0.030 / -0.064)    50.690 (-0.038 / -0.080)    밀리미터 단위
+----------------------------------------------------------------------------------------------------
+[오버핀 치수 검사 사양 (Measurement Over Pins - Md)]
+----------------------------------------------------------------------------------------------------
+측정 핀 직경 (Pin Diameter, d_p)     5.250 mm (Grade 0)          5.250 mm (Grade 0)          정밀 측정 게이지핀
+핀 중심 압력각 (Angle, alpha_M)      28.1289°                    21.6633°                    Newton-Raphson 수치해
+기수 잇수 보정각 (Offset Angle, th)  4.7368° (cos = 0.996584)    0.0000° (Collinear)         Odd tooth correction
+공칭 오버핀 치수 (Nominal Md)        65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
+오버핀 치수 상한 (Md_max)            65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
+오버핀 치수 하한 (Md_min)            65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
+도면 기재 치수 (Drawing Dimension)   65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   기상 측정 표준
+====================================================================================================
+````
+
+---
+
+## 8.6 국제 표준 규격 비교 및 참고 문헌
+
+### 8.6.1 ISO 21771 / DIN 3960 vs AGMA 2002-B88 측정 체계 비교
+
+| 비교 항목 (Metrology Item) | ISO 21771:2007 / DIN 3960 | AGMA 2002-B88 (Tooth Thickness) | 현장 적용 가이드라인 및 공학적 해석 |
+|:---|:---|:---|:---|
+| **걸치기 이두께 호칭** | $W_k$ (Zahnweite) | $W$ (Base Tangent Length) | 수학적 기본 방정식 완벽 동일, $k$ 정수 선정 기준 일치 |
+| **오버핀 측정 호칭** | $M_d$ (Rollenmaß / Zapfenmaß) | $M$ (Measurement Over Wires/Pins) | DIN은 핀/볼 직경을 표준화하여 수식 연계, AGMA는 와이어 호칭 병행 |
+| **기수 잇수 보정 방식** | $\cos(90^\circ/z)$ 해석적 기하 보정 | 보정 계수표 및 근사 삼각 보정식 사용 | 현대 3차원 CNC 측정 소프트웨어는 모두 정밀 삼각함수 보정 적용 |
+| **백래시 공차 체계** | DIN 3967 (문자/숫자 조합: e25 등) | AGMA 2000-A88 / 2015-1 (Backlash Class) | DIN 공차 체계가 가공 오차와 백래시 분리에 있어 훨씬 체계적임 |
+| **내치차 핀 측정** | $M_i$ (Between Pins) 공식 표준화 | Internal Measurement Over Pins | 핀이 치홈에 파묻히지 않도록 핀 직경 선정 윈도우 필수 확인 |
+
+### 8.6.2 핵심 공학 참고 문헌 (References)
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*.
+2. DIN 3960:1987, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare (Zylinderradpaare) mit Evolventenverzahnung*.
+3. DIN 3967:1978, *Getriebe-Passystem; Getriebe-Passauswahl, Abmaße, Flankenspiele*.
+4. ISO 1328-1:2013, *Cylindrical gears — ISO system of flank tolerance classification — Part 1: Definitions and allowable values of deviations relevant to flanks of gear teeth*.
+5. AGMA 2002-B88, *Tooth Thickness and Backlash Measurement of Cylindrical Involute Gearing*.
+6. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 18: Inspection of Gear Teeth).
+7. G. Niemann, H. Winter, *Maschinenelemente Band 2: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003.
+8. KS B 0102:2021, *기어 용어 (기하학 및 치수)*.
+9. KS B 1405:2021, *평기어 및 헬리컬 기어의 도면 요목표*.

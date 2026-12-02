@@ -1,0 +1,290 @@
+---
+title: "제10장. 헬리컬 기어의 3차원 기하학 및 단면/법선 좌표계 변환: 비틀림각(beta), 정면 모듈(mt) vs 법선 모듈(mn), 상당 평치차(zv) 수학적 유도와 3축 하중 기초"
+description: "평치차의 전치폭 동시 물림 충격 한계 극복을 위한 나선형 치면의 탄생 배경, 정면(축직각)과 법선(치직각) 이중 직교 좌표계의 엄밀 미분기하학적 변환, 경사 타원 절단면의 곡률 반경(rho_n) 및 상당 평치차(zv = z / cos^3 beta) 3승 법칙 닫힌 해 유도, 언더컷 한계 잇수 대폭 감소 원리, 3축 분력(Ft, Fr, Fa) 및 스러스트 베어링 설계 실무 제10편"
+series: theory
+part: 1
+chapter: 10
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_lead_sections_projection"
+  - "fig2_normal_ellipse_virtual_spur"
+  - "fig3_transverse_vs_normal_hobbing_standards"
+academic_level: undergraduate
+equations_hash: "5a454d1d0f0439d19766fa83c8d8d3bfbb80a69376a63124b2c763ece5fb4184"
+review_date: "2026-11-21"
+sidebar:
+  order: 10
+status: PUBLISHED
+published_at: "2026-11-25 14:53:24"
+post_uid: "gear_20261125_ko_10-helical-3d-geometry"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 10-helical-3d-geometry
+---
+## 10.1 직관적 문제 제기 및 물리적 배경: 평치차의 충격음 한계와 나선형 치면의 필연적 탄생
+
+고속 회전하는 산업용 감속기나 전기차(EV) 감속 구동계의 NVH(Noise, Vibration, Harshness) 시험실에서 마주하는 소음 스펙트럼은 가혹합니다. 설계실에서 완벽한 인벌류트 치형으로 모델링된 평치차(Spur Gear)라 할지라도, 회전 속도가 수천 rpm을 넘어서고 수백 킬로와트의 고부하가 인가되는 순간 차실 내부는 찢어지는 듯한 기어 물림 주파수(Tooth Meshing Frequency, TMF) 고주파 피크로 가득 차게 됩니다.
+
+지난 20여 년간 정밀 파워트레인 및 고성능 기어박스 개발 현장에서 겪은 수많은 트러블슈팅 사례에서 확인된 평치차의 결정적 기구학적 한계는 매우 명확합니다. 평치차는 치 폭($b$) 전체가 축선과 완벽하게 평행한 직선 접촉선(Line of Contact)을 형성하기 때문에, 치면이 맞물림 구간에 진입하는 순간 치 폭 전체에 걸쳐 수 킬로뉴턴(kN)의 법선 하중이 **한순간에 0에서 100%로 불연속 충격 타격을 가하며 진입**하고, 물림을 벗어날 때도 치 폭 전체가 동시에 이탈합니다. 이러한 주기적인 하중 단속 충격은 기어 바디의 구조적 공진을 자극하고, 베어링 지지 강성을 흔들며, 감속기 하우징을 통하여 극심한 공기 전파음(Airborne Noise)과 구조 전달음(Structure-borne Noise)을 방출합니다.
+
+이와 같은 평치차의 근원적 충격 메커니즘을 물리적으로 무력화하기 위해 고안된 기하학적 해법이 바로 **치면을 축선에 대해 나선형(Helix)으로 비틀어 놓은 헬리컬 기어(Helical Gear)**입니다. 치형이 비틀림각($\beta$)을 갖게 되면, 작용면(Plane of Action) 상의 접촉선은 더 이상 축과 평행하지 않고 기초원 나선각($\beta_b$)만큼 경사지게(Slanted Contact Line) 배열됩니다. 치의 한쪽 끝 모서리(Leading Edge)에서 점 접촉 형태로 부드럽게 진입하여, 치 폭 방향을 따라 나선 궤적을 그리며 대각선 방향으로 점진적으로 접촉 영역을 넓혀가다가, 반대편 끝 모서리(Trailing Edge)를 통해 점진적으로 빠져나갑니다. 이로 인해 치합 충격력이 시간 축에 걸쳐 완만하게 분산되며, 정면 물림률($\epsilon_\alpha$)에 치폭 방향의 겹침 물림률($\epsilon_\beta$)이 가산된 전 물림률($\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta \ge 2.0$)이 확보되어 놀라운 수준의 정숙성과 고부하 전달 능력을 달성합니다.
+
+그러나 나선형 치형의 도입은 기어 엔지니어에게 완전히 새로운 3차원 미분기하학적 도전 과제를 안겨줍니다. 평치차에서는 회전 단면 하나만으로 모든 기하학과 치형 강도를 규정할 수 있었으나, 헬리컬 기어에서는 **기어가 회전하고 상대 치차와 조립되는 '정면(Transverse Plane, 축직각 단면)'**과, **호브(Hob) 절삭 공구가 치형을 가공하고 치면 응력이 작용하는 '법선(Normal Plane, 치직각 단면)'**이 공간상에서 비틀림각($\beta$)만큼 기울어져 완전히 분리되기 때문입니다. 설계자가 이 두 좌표계의 엄밀한 변환 수식과 상당 평치차(Virtual Spur Gear) 유도 과정을 체화하지 못한다면, 공구 선정 실수로 인한 치형 간섭, 나선각 방향 착오로 인한 스러스트 베어링 파손, 중심거리 오차로 인한 기어 고착 등 현장에서 뼈아픈 양산 참사를 피할 수 없습니다.
+
+![그림 1. 헬리컬 기어 3차원 나선 리드(Lead, pz) 및 원주 단면(t)과 법선 단면(n) 직교 기하 투영도](/images/part10/ko/fig1_helical_lead_sections_projection.png)
+
+## 10.2 헬리컬 기어 3차원 기하학 및 단면/법선 좌표계의 정통 수학적 유도
+
+헬리컬 기어의 3차원 기하학은 기준 피치 원통(Reference Pitch Cylinder) 표면에 감긴 연속 공간 나선(Spatial Helix)의 미분기하학적 성질로부터 출발합니다. 정면계(Transverse System, 첨자 $t$)와 법선계(Normal System, 첨자 $n$) 사이의 모든 파라미터는 피치 원통을 평면으로 전개했을 때 나타나는 직각삼각형 피치 관계로부터 엄밀하게 유도됩니다.
+
+### 10.2.1 원통 나선(Helix)의 기하학: 비틀림각($\beta$), 리드($p_z$) 및 3방향 피치
+
+기준 피치원 직경을 $d$, 기준 나선각(Helix Angle, 비틀림각)을 $\beta$라 할 때, 치면 나선이 피치 원통을 1회전($2\pi\,\text{rad}$) 감아 올라가는 동안 전진하는 축방향 거리를 **나선 리드(Lead, $p_z$)**라고 정의합니다. 피치 원통을 원주 방향으로 펼친 전개 직사각형에서, 밑변은 원주 길이 $\pi d$가 되고 높이는 리드 $p_z$가 되며, 대각선은 나선 진행 궤적이 됩니다. 따라서 리드 $p_z$와 비틀림각 $\beta$ 사이에는 다음 삼각비 관계가 성립합니다:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+기어 치면 상에서 이웃하는 치 사이의 간격(피치, Pitch)은 측정하는 단면 방향에 따라 세 가지로 엄밀하게 구분됩니다:
+1. **정면 피치 (원주 피치, Transverse Pitch, $p_t$)**: 기어 축선에 수직인 정면(축직각 평면)에서 측정한 피치원주 호의 길이입니다.
+2. **법선 피치 (치직각 피치, Normal Pitch, $p_n$)**: 치면 나선 곡선에 수직인 법선 평면에서 측정한 최단 치간 거리입니다.
+3. **축방향 피치 (Axial Pitch, $p_x$)**: 축선과 평행한 방향을 따라 측정한 인접 치선 사이의 거리입니다.
+
+피치 원통 표면의 전개 평면에서 정면 피치($p_t$)를 빗변으로 하고, 법선 피치($p_n$)를 빗변에 수직한 높이로 투영하면, 비틀림각 $\beta$에 의해 다음과 같은 정밀 기하 관계식이 도출됩니다:
+
+$$p_n = p_t \cdot \cos\beta$$
+
+### 10.2.2 정면 모듈($m_t$)과 법선 모듈($m_n$)의 변환 관계
+
+모듈의 정의($m = p / \pi$)에 따라, 정면 모듈을 $m_t = p_t / \pi$, 법선 모듈을 $m_n = p_n / \pi$로 치환하면, 위 피치 관계식 양변을 $\pi$로 나눔으로써 정면 모듈과 법선 모듈 사이의 핵심 변환 공식이 직접 유도됩니다:
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+이 수식은 기계 설계 실무에서 대단히 중요한 물리적 의미를 갖습니다. 헬리컬 기어는 동일한 공구 모듈($m_n$)로 가공하더라도 비틀림각 $\beta$가 커질수록 $\cos\beta$가 작아지므로, 정면 모듈 $m_t$와 기준 피치원 직경 $d$가 $1/\cos\beta$에 비례하여 연속적으로 팽창합니다. 따라서 피니언과 휠의 잇수($z_1, z_2$)가 고정되어 있더라도, 나선각 $\beta$를 미세하게 조절함으로써 중심거리 $a = (d_1 + d_2)/2$를 임의의 목표 정수값으로 소수점 오차 없이 정확히 맞추는 고도의 설계 유연성이 확보됩니다.
+
+### 10.2.3 기준 압력각의 공간 변환: 법선 압력각($\alpha_n$) vs 정면 압력각($\alpha_t$)
+
+호빙 가공용 호브(Hob) 절삭날이나 랙 커터는 법선 단면을 기준으로 표준 치형(ISO 53 기본 랙, 압력각 $\alpha_n = 20^\circ$)을 갖습니다. 그러나 기어가 축에 장착되어 회전할 때 상대 기어 치면과 맞물림을 형성하는 실제 접촉 작용선은 축직각 회전 평면인 정면 내에서 전개됩니다.
+
+법선 단면 내에서의 이높이($h$)와 정면 단면 내에서의 이높이는 축방향과 수직이므로 동일한 크기를 유지합니다. 반면, 치면 경사에 따른 수평 투영폭은 비틀림각 $\beta$만큼 경사 투영되므로, 기하학적 정접(Tangent) 삼각비에 의해 법선 압력각 $\alpha_n$과 정면 압력각 $\alpha_t$ 사이에는 다음과 같은 엄밀 변환식이 성립합니다:
+
+$$\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}$$
+
+$\cos\beta < 1$ 이므로, 정면 압력각 $\alpha_t$는 언제나 법선 압력각 $\alpha_n$보다 큽니다. 예를 들어 표준 법선 압력각 $\alpha_n = 20^\circ$이고 나선각 $\beta = 21.5^\circ$인 경우, 정면 압력각은 $\alpha_t = 21.3644^\circ$로 확대됩니다. 정면 압력각이 커지면 기초원 직경($d_b = d\cos\alpha_t$)이 작아지고 작용선 경사가 가팔라져 이뿌리 굽힘 강도는 증가하지만 베어링을 밀어내는 반경 하중도 함께 증가하게 됩니다.
+
+### 10.2.4 기저 나선각(Base Helix Angle, $\beta_b$) 및 기초원 직경($d_b$)의 엄밀 유도
+
+인벌류트 곡선이 시작되는 기초원통(Base Cylinder, 직경 $d_b$) 상에 형성되는 나선선은 피치 원통 상의 나선선과 서로 다른 비틀림각을 갖게 되는데, 이를 **기저 나선각(Base Helix Angle, $\beta_b$)**이라 부릅니다. 기초원통 상에서도 1회전당 전진하는 리드 $p_z$는 축방향 불변량이므로 피치 원통에서의 리드와 완전히 동일해야 합니다:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta} = \frac{\pi \cdot d_b}{\tan\beta_b}$$
+
+기초원 직경 정의식 $d_b = d \cos\alpha_t$를 대입하여 정리하면, 기저 나선각과 기준 나선각 사이의 엄밀한 관계식이 유도됩니다:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+삼각함수 항등식을 결합하여 코사인 형태로 변환하면 다음과 같이 법선 압력각과 정면 압력각의 비로도 표현됩니다:
+
+$$\cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t}$$
+
+인벌류트 치면의 3차원 공간 기하학은 기초원통(Base Cylinder, 직경 $d_b$)에 접하는 평면이 미끄럼 없이 굴러 풀려나갈 때(Unrolling Tangent Plane), 그 평면 위에 기초원 나선각($\beta_b$)으로 기울어져 그어진 직선(생성선, Generating Line)이 공간상에서 쓸고 지나가는 선직면(Ruled Surface), 즉 **인벌류트 헬리코이드(Involute Helicoid)** 곡면으로 형성됩니다. 이 3차원 곡면은 축직각 임의 단면(정면)으로 절단하면 언제나 순수한 2차원 인벌류트 곡선이 나타나고, 동축의 임의 원통면으로 절단하면 공간 나선선(Spatial Helix)이 형성되며, 기초원통에 접하는 작용평면과의 교선은 언제나 곧은 직선(경사 접촉선)을 이룹니다.
+
+기저 나선각 $\beta_b$는 기초원 상에서의 치 폭 방향 물림 길이 및 작용면(Plane of Action) 해석을 수행할 때 절대적인 진실 원천으로 작용합니다. 또한 축방향으로 인접한 치선 사이의 축방향 피치 $p_x$와 기초원 직경 $d_b$는 다음과 같이 확정됩니다:
+
+$$p_x = \frac{p_t}{\tan\beta} = \frac{\pi \cdot m_n}{\sin\beta}$$
+
+$$d_b = d \cdot \cos\alpha_t = m_t \cdot z \cdot \cos\alpha_t$$
+
+![그림 2. 법선 절단면 타원 곡률 반경 ρn = r / cos²β 및 상당 평치차(zv = z / cos³β) 기하 유도도](/images/part10/ko/fig2_normal_ellipse_virtual_spur.png)
+
+### 10.2.5 법선 절단면 타원(Ellipse) 기하학과 상당 평치차(Virtual Spur Gear, $z_v$) 엄밀 유도
+
+3차원으로 비틀린 헬리컬 기어의 이두께, 치근 굽힘 응력(Lewis Form Factor), 이끝 뾰족화, 그리고 언더컷(Undercutting) 한계 잇수를 해석할 때 3차원 편미분 탄성방정식을 매번 직접 푸는 것은 공학적으로 비효율적입니다. 따라서 기어 공학의 선구자들은 헬리컬 기어의 치직각 단면 형상을 등가의 2차원 평치차(상당 평치차, Virtual Spur Gear 또는 Equivalent Spur Gear)로 환산하여 평치차 해석 이론을 그대로 적용하는 천재적인 기하학적 해법을 정립하였습니다.
+
+반경 $r = d / 2$인 원통을 축선에 대해 나선각 $\beta$만큼 경사진 평면(법선 평면)으로 절단하면, 그 단면은 완벽한 **타원(Ellipse)**을 형성합니다. 이 절단 타원의 단축 반경(Semi-minor Axis, $b_e$)은 원래 원통의 반경 $r$과 동일하지만, 장축 반경(Semi-major Axis, $a_e$)은 경사각 $\beta$에 의해 다음과 같이 확대됩니다:
+
+$$a_e = \frac{r}{\cos\beta}, \quad b_e = r$$
+
+타원 방정식 $\frac{x^2}{a_e^2} + \frac{y^2}{b_e^2} = 1$에서, 치면 접촉이 발생하는 피치점 $P$는 타원 단축의 정점(Apex)에 위치합니다. 미분기하학의 오일러 곡률 반경 정리(Euler's Theorem) 및 뫼니에 정리(Meusnier's Theorem)에 따라 회전 원통면의 경사 절단선 곡률을 해석하면, 접촉이 발생하는 피치점 $P$에서의 법선 접촉 곡률 반경(Normal Radius of Curvature, $R_n = \rho_n$, 원통 반경 $R = r = d/2$)은 장축과 단축의 기하학적 비에 의해 다음과 같이 유도됩니다:
+
+$$\rho_n = \frac{a_e^2}{b_e} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+이 법선 절단면 타원의 정점 곡률 반경 $\rho_n$을 피치원 반경($r_v$)으로 갖는 가상의 원형 평치차를 상정하면, 이 상당 평치차의 피치 직경 $d_v$는 다음과 같습니다:
+
+$$d_v = 2 \cdot \rho_n = \frac{2 \cdot r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+법선 단면에서 기어 치형을 가공하는 호브 공구의 모듈은 법선 모듈 $m_n$이므로, 이 가상 평치차의 잇수 즉 **상당 평치차 잇수(Virtual Tooth Count, $z_v$ 또는 $z_n$)**는 상당 직경 $d_v$를 법선 모듈 $m_n$으로 나눔으로써 결정됩니다. 여기에 $d = z m_t$와 $m_t = m_n / \cos\beta$ 관계를 대입하면, 기어 역학사에서 가장 유명한 **$\cos^3\beta$ 3승 법칙 닫힌 해(Closed-form Solution)**가 도출됩니다:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d}{m_n \cdot \cos^2\beta} = \frac{z \cdot m_t}{m_n \cdot \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+기초원통 상에서의 기저 나선각 $\beta_b$를 적용한 기초원 상당 잇수 $z_{vb}$ 역시 동일한 구조를 가집니다:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+이 $z_v = z / \cos^3\beta$ 수식은 헬리컬 기어 설계에서 막대한 실무적 가치를 제공합니다. 평치차에서 전위 없는 표준 치형($\alpha = 20^\circ, h_a^* = 1.0$)의 언더컷 한계 최소 잇수는 $z_{\min} = 2 / \sin^2(20^\circ) = 17.1 \approx 17$개입니다. 그러나 헬리컬 기어에서는 치형의 언더컷 발생 여부가 가상 평치차 잇수 $z_v$에 의해 지배되므로, 실제 기어의 최소 한계 잇수 $z_{\min}$은 다음과 같이 극적으로 감소합니다:
+
+$$z_{\min} = \frac{2 \cdot h_a^* \cdot \cos^3\beta}{\sin^2\alpha_n}$$
+
+예를 들어 나선각 $\beta = 25^\circ$를 적용하면 $\cos^3(25^\circ) = 0.7444$가 되므로, 실제 잇수가 $z = 13$개에 불과한 소잇수 피니언이라 할지라도 $z_v = 13 / 0.7444 = 17.46 > 17$이 되어 **언더컷이 완전히 소멸**합니다. 이것이 바로 자동차 자동변속기 및 로봇 감속기에서 고감속비를 얻기 위해 헬리컬 기어를 채택하는 핵심적인 기하학적 이유입니다.
+
+![그림 3. 정면계(Transverse System) vs 법선계(Normal System) 치형 제원 비교 및 호빙 가공 표준(ISO 53) 매핑 차트](/images/part10/ko/fig3_transverse_vs_normal_hobbing_standards.png)
+
+## 10.3 핵심 공식 요약표 및 단계별 수치 계산 예제
+
+헬리컬 기어 치형 제원 산출 과정을 명확히 규명하기 위해, 현업 양산 감속기에서 가장 빈번하게 적용되는 대표 설계 제원을 선정하여 정밀 수치 검증을 수행합니다.
+
+### 10.3.1 기준 입력 제원
+- 법선 모듈 ($m_n$): $3.0000\,\text{mm}$ (ISO 54 표준 모듈)
+- 잇수 ($z$): $23$ (구동 피니언)
+- 상대 휠 잇수 ($z_2$): $47$ (좌나선 LH, $\beta = 21.5000^\circ$)
+- 잇수비 ($u$): $u = z_2 / z = 47 / 23 = 2.0435 \ge 1.0$ (ISO 6336 규격 치수비 정의 준수, 변속비 $i$와 엄격 분리)
+- 기준 나선각 ($\beta$): $21.5000^\circ$ (우선 RH, $\cos\beta = 0.930418, \tan\beta = 0.393911, \sin\beta = 0.366501$)
+- 법선 기준 압력각 ($\alpha_n$): $20.0000^\circ$ ($\tan\alpha_n = 0.363970, \cos\alpha_n = 0.939693$)
+- 치폭 ($b$): $35.0000\,\text{mm}$
+- 입력 전달 토크 ($T_1$): $150.0000\,\text{N}\cdot\text{m}$
+
+### 10.3.2 10단계 순차 기하 제원 계산 절차
+
+1. **정면 모듈 ($m_t$) 산출**:
+   $$m_t = \frac{3.0000}{0.930418} = 3.22436\,\text{mm}$$
+2. **기준 피치원 직경 ($d$) 산출**:
+   $$d = 23 \times 3.22436 = 74.1603\,\text{mm}$$
+3. **정면 압력각 ($\alpha_t$) 산출**:
+   $$\tan\alpha_t = \frac{\tan(20^\circ)}{\cos(21.5^\circ)} = \frac{0.363970}{0.930418} = 0.391190 \implies \alpha_t = 21.3644^\circ$$
+   $$\cos\alpha_t = \cos(21.3644^\circ) = 0.931268$$
+4. **기저 나선각 ($\beta_b$) 산출**:
+   $$\tan\beta_b = \tan(21.5^\circ) \cdot \cos(21.3644^\circ) = 0.393911 \times 0.931268 = 0.366837 \implies \beta_b = 20.1447^\circ$$
+5. **기초원 직경 ($d_b$) 산출**:
+   $$d_b = 74.1603 \times \cos(21.3644^\circ) = 74.1603 \times 0.931268 = 69.0631\,\text{mm}$$
+6. **3방향 피치 ($p_t, p_n, p_x$) 및 리드 ($p_z$) 산출**:
+   $$p_t = \pi \times 3.22436 = 10.1296\,\text{mm}$$
+   $$p_n = \pi \times 3.0000 = 9.4248\,\text{mm} \quad (10.1296 \times \cos(21.5^\circ) = 9.4248\,\text{mm})$$
+   $$p_x = \frac{10.1296}{\tan(21.5^\circ)} = \frac{10.1296}{0.393911} = 25.7155\,\text{mm}$$
+   $$p_z = \frac{\pi \times 74.1603}{\tan(21.5^\circ)} = \frac{232.9818}{0.393911} = 591.4560\,\text{mm} \quad (z \cdot p_x = 23 \times 25.7155 = 591.4565\,\text{mm})$$
+7. **법선 타원 정점 곡률 반경 ($\rho_n$) 및 상당 직경 ($d_v$) 산출**:
+   $$\rho_n = \frac{74.1603 / 2}{(0.930418)^2} = \frac{37.0801}{0.865677} = 42.8337\,\text{mm}$$
+   $$d_v = 2 \times 42.8337 = 85.6673\,\text{mm}$$
+8. **상당 평치차 잇수 ($z_v$) 산출**:
+   $$z_v = \frac{23}{(0.930418)^3} = \frac{23}{0.805441} = 28.5558 \approx 28.56$$
+9. **언더컷 한계 최소 잇수 ($z_{\min}$) 산출**:
+   $$z_{\min} = \frac{2 \times 1.0 \times 0.805441}{\sin^2(20^\circ)} = \frac{1.610882}{0.116978} = 13.77 \approx 14$$
+   실제 잇수 $z = 23$개는 한계치 $14$개를 대폭 상회하므로 언더컷 여유도가 극히 풍부합니다.
+10. **치폭 겹침 물림률 ($\epsilon_\beta$) 산출**:
+    $$\epsilon_\beta = \frac{b}{p_x} = \frac{35.0000}{25.7155} = 1.3610$$
+    겹침 물림률 $\epsilon_\beta > 1.0$을 만족하므로, 치 폭 전체에 걸쳐 나선형 맞물림의 연속성이 완벽하게 보장됩니다.
+
+| 기하학 파라미터 (Parameter) | 기호 (Symbol) | 계산 수치 (Value) | 공학 단위 (Unit) | 비고 및 준수 표준 |
+| :--- | :---: | :---: | :---: | :--- |
+| 법선 모듈 (Normal Module) | $m_n$ | 3.0000 | mm | ISO 54 기준 정수 표준 |
+| 정면 모듈 (Transverse Module) | $m_t$ | 3.2244 | mm | $m_t = m_n / \cos\beta$ |
+| 기준 나선각 (Helix Angle) | $\beta$ | 21.5000 | deg | 우나선(RH), DIN 3960 |
+| 법선 압력각 (Normal Pressure Angle) | $\alpha_n$ | 20.0000 | deg | ISO 53 공구 표준 랙 |
+| 정면 압력각 (Transverse Pressure Angle) | $\alpha_t$ | 21.3644 | deg | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| 기저 나선각 (Base Helix Angle) | $\beta_b$ | 20.1447 | deg | $\tan\beta_b = \tan\beta \cos\alpha_t$ |
+| 기준 피치원 직경 (Pitch Diameter) | $d$ | 74.1603 | mm | $d = z \cdot m_t$ |
+| 기초원 직경 (Base Diameter) | $d_b$ | 69.0631 | mm | $d_b = d \cdot \cos\alpha_t$ |
+| 정면 피치 (Transverse Pitch) | $p_t$ | 10.1296 | mm | $p_t = \pi \cdot m_t$ |
+| 법선 피치 (Normal Pitch) | $p_n$ | 9.4248 | mm | $p_n = \pi \cdot m_n$ |
+| 축방향 피치 (Axial Pitch) | $p_x$ | 25.7155 | mm | $p_x = p_t / \tan\beta$ |
+| 나선 리드 (Helix Lead) | $p_z$ | 591.4560 | mm | $p_z = \pi d / \tan\beta$ |
+| 상당 평치차 잇수 (Virtual Teeth) | $z_v$ | 28.5558 | - | $z_v = z / \cos^3\beta$ |
+| 언더컷 최소 잇수 (Min Undercut Teeth) | $z_{\min}$ | 13.77 | - | $\cos^3\beta$ 보정 한계치 |
+| 겹침 물림률 (Overlap Ratio) | $\epsilon_\beta$ | 1.3610 | - | $b / p_x > 1.0$ (연속 맞물림) |
+| 잇수비 (Gear Tooth Ratio) | $u$ | 2.0435 | - | $u = z_2 / z \ge 1.0$ (ISO 6336 치수비) |
+
+## 10.4 정밀 치수 검사 공학 및 나선각 오차 관리
+
+헬리컬 기어 양산에서 품질 검사 엔지니어를 가장 괴롭히는 요인은 3차원 나선 형상의 편차입니다. 나선각 $\beta$가 단 $0.05^\circ$만 틀어져도 치 폭 양단에서 접촉 불균일(Lead Misalignment)이 발생하여 치면 한쪽 끝단에만 하중이 집중되는 편하중(Edge Loading)과 조기 피팅(Pitting)이 유발됩니다.
+
+### 10.4.1 나선 방향(Hand of Helix) 판정 및 1:1 대칭 물림 법칙
+KS B 0102 및 DIN 3960에 규정된 비틀림 방향 판정은 매우 엄격합니다:
+- 기어를 축선이 수직이 되도록 정면으로 세워놓았을 때, 치면 나선이 **좌하단에서 우상단으로 올라가면 우나선(Right-Hand, RH)**입니다.
+- 반대로 **우하단에서 좌상단으로 올라가면 좌나선(Left-Hand, LH)**입니다.
+- **외치차 헬리컬 기어 쌍의 평행축 맞물림 철칙**: 구동 피니언이 우나선(RH)이면, 맞물리는 피동 기어는 반드시 **반대 방향인 좌나선(LH)**이어야 하며, 두 기어의 비틀림각 절댓값은 소수점 4자리까지 완벽히 일치해야 합니다 ($|\beta_1| = |\beta_2|$). 만약 가공 불량으로 피니언($21.5000^\circ$)과 기어($21.4500^\circ$) 사이에 $0.0500^\circ$의 각도차가 존재한다면 치 폭 $35\,\text{mm}$ 끝단에서 $\Delta = 35 \times \tan(0.05^\circ) \approx 30.5\,\mu\text{m}$의 간극이 벌어져 유효 치접촉률이 40% 이하로 급락합니다.
+
+### 10.4.2 CNC 기어 측정기(GMM) 상의 나선선 편차(Helix Evaluation)
+현대 정밀 검사 공정에서는 3차원 CNC 기어 형상 측정기(GMM)의 스타일러스를 피치원통 상의 나선 궤적을 따라 주사하여 다음 3대 파라미터를 DIN 3962 및 ISO 1328-1에 따라 정밀 평가합니다:
+1. **전 나선선 편차 ($F_\beta$, Total Helix Deviation)**: 규정 치 폭 내에서 실제 측정된 나선선 프로파일과 이론적 기준 나선선 사이의 최대 거리 편차.
+2. **나선선 형태 편차 ($f_{f\beta}$, Helix Form Deviation)**: 전체 편차 곡선에서 평균 경사 성분을 제거한 순수 치면 굴곡 오차.
+3. **나선선 경사 편차 ($f_{H\beta}$, Helix Slope Deviation)**: 평균 선형 기울기 오차로서 호빙기 커터 선회각 세팅 오차나 소재 열처리 비틀림 변형을 직접적으로 지시합니다.
+
+## 10.5 KS B 0002 / KS B 1405 도면 요목표 작성 실무
+
+헬리컬 기어 도면 작성 시 가장 치명적인 불량은 도면 요목표(Gear Data Sheet)에 치형의 기준 단면계를 명확히 기재하지 않아 가공 공장에서 엉뚱한 공구를 장착하는 사고입니다. 한국 산업 표준(KS B 0002 / KS B 1405) 및 ISO 21771에 의거한 필수 작성 원칙은 다음과 같습니다.
+
+### 10.5.1 도면 요목표 표준 기재 양식 (ISO 53 법선계 기준)
+
+| 항목 번호 | 기재 항목 (Item Description) | 표시 기호 | 규격 수치 및 공차 | 설계 및 가공 지침 |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | 치형 기준 방식 (Standard System) | - | 법선 방식 치형 (Normal System) | ISO 53 기본 랙 공구 기준 |
+| 2 | 공구 모듈 (Normal Module) | $m_n$ | 3.0000 mm | 표준 호브 선정 기준치 |
+| 3 | 공구 압력각 (Normal Pressure Angle) | $\alpha_n$ | 20.0000° | 호브 절삭날 기준 각도 |
+| 4 | 기준 나선각 (Helix Angle) | $\beta$ | 21.5000° | 가공 커터 선회각 기초치 |
+| 5 | 나선 비틀림 방향 (Hand of Helix) | - | 우나선 (Right Hand, RH) | 상대 기어: 좌나선(LH) |
+| 6 | 잇수 (Number of Teeth) | $z$ | 23 | 정수 잇수 |
+| 7 | 정면 모듈 (Transverse Module) | $m_t$ | [3.2244 mm] | 참고 기재 (계산값) |
+| 8 | 정면 압력각 (Transverse Pressure Angle)| $\alpha_t$ | [21.3644°] | 참고 기재 (계산값) |
+| 9 | 전위계수 (Normal Addendum Mod.) | $x_n$ | +0.1500 | 법선 기준 치형 이동량 |
+| 10 | 기준 피치원 직경 (Ref. Diameter) | $d$ | [74.1603 mm] | 참고 기재 (가상 기하선) |
+| 11 | 이끝원 직경 (Tip Diameter) | $d_a$ | 81.060 mm (+0 / -0.045) | 선반 가공 외경 치수 (h7) |
+| 12 | 이뿌리원 직경 (Root Diameter) | $d_f$ | 66.060 mm | 호빙 깊이 결정 기준 |
+| 13 | 걸치기 이두께 (Base Tangent) | $W_k$ | 32.145 mm (-0.018 / -0.042) | $k=4$매 걸침, DIN 3967 공차 |
+| 14 | 정밀도 등급 (Accuracy Grade) | - | ISO 1328-1 Grade 6 | 파워트레인 정밀 연삭급 |
+| 15 | 맞물림 상대 치차 잇수 (Mating Teeth)| $z_2$ | 47 (좌나선 LH, $\beta=21.5^\circ$) | 짝 기어 정보 명시 의무 ($u = 2.0435$) |
+| 16 | 규정 중심거리 (Center Distance) | $a$ | 112.852 mm ($\pm 0.015$) | 하우징 보링 가공 공차 |
+
+## 10.6 3축 분력 및 베어링 하중 해석 기초: 스러스트력($F_a$)의 물리적 지배
+
+헬리컬 기어가 평치차와 구별되는 가장 결정적인 기구동역학적 차이는 비틀림각 $\beta$로 인해 **축방향 스러스트력(Axial Thrust Force, $F_a$)이 필연적으로 발생한다는 점**입니다. 2축 분력($F_t, F_r$)만 존재하던 평치차와 달리, 헬리컬 기어는 공간 3축 분력계($F_t, F_r, F_a$)를 형성합니다.
+
+### 10.6.1 3차원 분력의 엄밀 역학 관계식
+
+구동 피니언의 입력 토크를 $T_1$ [$\text{N}\cdot\text{m}$], 기준 피치원 직경을 $d$ [$\text{mm}$]라 할 때, 3축 분력과 치면 전체 법선 합성 하중($F_n$)은 다음과 같이 계산됩니다:
+
+1. **원주 접선력 (전달 하중, Tangential Force, $F_t$)**:
+   $$F_t = \frac{2 \cdot T_1}{d_w} = \frac{2000 \cdot T_1}{d} \quad [\text{N}]$$
+2. **반경 분력 (축 분리 하중, Radial Separating Force, $F_r$)**:
+   $$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta} \quad [\text{N}]$$
+3. **축방향 스러스트력 (추력, Thrust Force / Axial Force, $F_x = F_a$)**:
+   $$F_x = F_a = F_t \cdot \tan\beta \quad [\text{N}]$$
+4. **치면 전체 법선 하중 (Total Normal Load, $F_n$)**:
+   $$F_n = \frac{F_t}{\cos\alpha_n \cdot \cos\beta} = \frac{F_t}{\cos\alpha_t \cdot \cos\beta_b} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]$$
+
+앞선 수치 예제($T_1 = 150\,\text{N}\cdot\text{m}, d = 74.1603\,\text{mm}, \beta = 21.5^\circ, \alpha_n = 20^\circ$)를 대입하면:
+- $F_t = 2000 \times 150.0 / 74.1603 = 4045.30\,\text{N}$
+- $F_r = 4045.30 \times \tan(21.3644^\circ) = 1582.48\,\text{N}$
+- $F_a = 4045.30 \times \tan(21.5^\circ) = 1593.49\,\text{N}$
+- $F_n = 4045.30 / (\cos(20^\circ)\cos(21.5^\circ)) = 4626.87\,\text{N}$
+
+### 10.6.2 스러스트 하중이 베어링 및 샤프트 설계에 미치는 영향
+
+위 수치에서 알 수 있듯이, 축방향 스러스트력($F_a = 1593.5\,\text{N}$)은 전달 하중($F_t$)의 약 39.4%에 달하는 거대한 크기입니다. 이 스러스트력을 적절히 지지하지 못하면 샤프트가 축방향으로 밀려나 치면 맞물림 위상이 어긋나고 변속기 케이스 벽면을 갉아먹는 파손이 발생합니다.
+- **베어링 선정 실무**: 헬리컬 기어 샤프트에는 순수 레이디얼 깊은홈 볼베어링(Deep Groove Ball Bearing)의 단독 사용을 엄금하며, 반드시 축방향 복합 하중을 견딜 수 있는 **테이퍼 롤러 베어링(Tapered Roller Bearing) 대향(Back-to-Back 또는 Face-to-Face) 배치**나 **앵귤러 콘택트 볼베어링(Angular Contact Ball Bearing)**을 적용해야 합니다.
+- **더블 헬리컬(Double Helical / Herringbone) 기어의 대안**: 초고출력 선박용 감속기나 광산용 터빈 구동계에서는 비틀림 방향이 반대인 우나선과 좌나선을 하나의 휠에 대칭으로 결합한 더블 헬리컬 기어를 적용함으로써 두 나선에서 발생하는 스러스트력($+F_a, -F_a$)을 기어 바디 내부에서 상쇄시켜 베어링 스러스트 부하를 0으로 소멸시키는 고도의 구조적 해법을 채택합니다.
+- **최소 치폭 및 전물림률 설계 조건**: 헬리컬 기어의 나선 맞물림 이점을 완전무결하게 누리기 위해서는 겹침 물림률이 반드시 1.0 이상(고속·NVH 민감 구동계에서는 $\epsilon_\beta \ge 1.2$ 권장)이어야 하므로, 기어의 최소 치폭($b_{\min}$)은 축방향 피치 $p_x$보다 커야 합니다:
+  $$\epsilon_\beta = \frac{b \cdot \sin\beta}{\pi \cdot m_n} = \frac{b}{p_x}$$
+  $$p_{bt} = p_t \cdot \cos\alpha_t = \pi \cdot m_t \cdot \cos\alpha_t$$
+  $$\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta = \frac{g_\alpha}{p_{bt}} + \frac{b \cdot \sin\beta}{\pi \cdot m_n}$$
+  따라서 $b \ge p_x = \frac{\pi m_n}{\sin\beta}$ 조건을 만족하도록 치폭을 충분히 확보하는 것이 헬리컬 기어 치폭 설계의 제1원칙입니다. 특히 겹침 물림률이 정수($\epsilon_\beta \approx 1.0$ 또는 $2.0$)에 근접할 경우, 회전 위상각이 변화하더라도 동시에 물려 있는 치면 접촉선들의 총 유효 접촉 길이 합($\sum L_{\text{contact}}$)이 회전 내내 거의 일정하게 유지됩니다. 이는 기어 물림 강성의 주기적 맥동($\Delta k_\gamma \approx 0$)을 원천 소멸시켜 동적 전달오차(DTE)의 기진력을 극한으로 억제합니다.
+
+## 10.7 국제 표준 규격 비교 및 참고 문헌
+
+헬리컬 기어의 3차원 기하학 및 단면 변환 이론은 전 세계 산업 표준 규격에서 가장 엄밀하게 다루어지는 핵심 엔지니어링 영역입니다:
+- **ISO 21771:2007**: *Gears - Cylindrical involute gears and gear pairs - Concepts and geometry* (제4장 헬리컬 기어 단면/법선 파라미터 변환 공식 체계).
+- **ISO 53:1998**: *Cylindrical gears for general and heavy engineering - Standard basic rack tooth profile* (법선계 표준 랙 치형 사양).
+- **DIN 3960**: *Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare mit Evolventenverzahnung* (독일 정통 인벌류트 기하학 및 상당 평치차 유도 규격).
+- **DIN 3962 / ISO 1328-1**: *Tolerances for cylindrical gear teeth* (나선선 편차 $F_\beta, f_{H\beta}, f_{f\beta}$ 측정 및 정밀도 등급 분류 체계).
+- **KS B 0002 / KS B 1405**: *한국산업표준 기어 제도 및 평치차·헬리컬 기어 요목표 작성 통칙*.
+- **AGMA 2001-D04 / AGMA 917**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **Earle Buckingham**: *Analytical Mechanics of Gears*, McGraw-Hill (Ch 7 & 8: *Involutometry of Helical Gears and Virtual Spur Analysis*).
+- **Dudley's Gear Handbook** (2nd Edition, Dennis P. Townsend): Chapter 2 (*Gear Geometry and Design Parameters*).
+
+본 백서 제10장에서 정립된 3차원 나선 기하학과 단면 변환 수식 체계는 향후 제11장에서 전개될 헬리컬 기어 전위 설계($x_n, x_t$)와 치 폭 방향 물림률 합성 해석의 견고한 수학적 기반이 됩니다.

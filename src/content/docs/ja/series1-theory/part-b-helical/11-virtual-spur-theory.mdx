@@ -1,0 +1,375 @@
+---
+title: "第11章. 相当平歯車理論の数学的厳密誘導: 楕円曲率半径(rho_n)、トレッドゴールド近似の限界および ISO 6336 強度計算等価モデル"
+description: "3次元空間インボリュート・ヘリコイドの機構学的複雑性を克服するための微分幾何学的射影原理、基準ピッチ円筒の法線傾斜切断楕円方程式および短軸頂点曲率半径 rho_n = r / cos^2 beta の証明、相当歯数 zv = z / cos^3 beta 3乗則の閉形式誘導、小歯数ピニオンの切り下げ(アンダーカット)完全消滅メカニズム、トレッドゴールド等価背円錐近似の誤差限界、および ISO 6336 歯元曲げ(YF, YS)・歯面面圧(ZH)強度評価等価モデル 第11編"
+series: theory
+part: 1
+chapter: 11
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_normal_cutting_ellipse_geometry"
+  - "fig2_virtual_spur_gear_mapping"
+  - "fig3_tredgold_iso6336_strength_model"
+academic_level: undergraduate
+equations_hash: "607a387854200614f34152cae0d1eb4e8da449323977cf0837e77d8e187bc1d1"
+review_date: "2026-11-21"
+sidebar:
+  order: 11
+status: PUBLISHED
+published_at: "2026-11-30 21:24:22"
+post_uid: "gear_20261130_ja_11-virtual-spur-theory"
+category: "歯車工学理論 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 11-virtual-spur-theory
+---
+## 11.1 直観的問題提起および工学的背景: 3次元ねじれ歯面の2次元等価モデル化の必然性
+
+大出力風力発電機増速機、電気自動車(EV)用減速機、建設機械の終減速遊星歯車機構において、はすば歯車(ヘリカルギヤ)は静粛性と高トルク伝達性能を両立させる必須の機械要素です。しかしながら、3次元空間インボリュート・ヘリコイド(Involute Helicoid)として連続的にねじれた歯面幾何学は、CAE強度解析技術者や歯車設計者に対して過大な計算負荷を強い続けてきました。
+
+20年以上にわたるパワートレイン開発およびNVHトラブルシューティングの実務現場において最も過酷な技術的障壁は、3次元自由曲面として定義されるはすば歯車の歯厚、歯元応力集中、創成加工時の干渉(切り下げ)を解く際、3次元偏微分弾性力学方程式を直接解こうとして数値発散や設計スケジュールの遅延に陥る事態でした。とりわけホブ盤による歯切り加工時のホブ選定や、製作された歯車の歯形誤差を2次元光学測定器で検査する現場において、3次元ねじれ面全体をリアルタイムにスキャンすることは多大なコストを要します。
+
+ここで機械工学の先駆者たちが到達した極めて鮮やかな幾何学的着想が、「3次元空間でねじれて回転するはすば歯車の噛み合い挙動を、歯面に垂直な法線断面上で局所曲率半径が一致する**『仮想の2次元平歯車(相当平歯車: Virtual Spur Gear)』**へと厳密に縮約できないか?」という問いでした。
+
+歯元曲げ強度や加工工具の創成作用は、回転軸に垂直な端面(正面)ではなく、歯面に直接荷重が作用し工具が切り込む**法線断面(Normal Plane)**において支配されます。基準ピッチ円筒面の法線断面接触円(Osculating Circle)に基づく相当平歯車モデルを数学的に厳密に構築できれば、過去150年間にわたり平歯車を対象に体系化されたインボリュート関数、ルイス(Lewis)曲げ強度式、30度接線法、そしてISO 6336国際規格の強度計算式をはすば歯車に対して完全に適用することが可能となります。
+
+本稿では、基準ピッチ円筒を法線平面で傾斜切断した際に生じる楕円(Ellipse)の微分幾何学的性質から出発し、短軸頂点における曲率半径 $\rho_n = r / \cos^2\beta$ を厳密に証明した上で、相当歯数の公式 $z_v = z / \cos^3\beta$ という有名な**「3乗則(Cubic Cosine Law)」**の閉形式解を導出します。さらに古典的なトレッドゴールド(Tredgold)近似の歴史的限界と現代の誤差補正、ISO 6336規格の曲げ強度($Y_F, Y_S$)および面圧強度($Z_H, \rho_{red}$)計算との厳密な結合体系を明らかにします。
+
+![図 1. ヘリカルギヤ円筒の法線傾斜切断面楕円幾何学および短軸頂点曲率円(ρn = r / cos²β)微分幾何学解析図](/images/part11/ja/fig1_normal_cutting_ellipse_geometry.png)
+
+## 11.2 微分幾何学に基づく正統的数学誘導
+
+はすば歯車の幾何学的基準は、基準ピッチ円筒(Reference Pitch Cylinder)と歯面ねじれ線(Helix)から始まります。基準直径 $d$、ねじれ角 $\beta$ に対してリード $p_z$、法線ピッチ $p_n$、正面モジュール $m_t$ の基本関係は以下の通りです:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+$$p_n = p_t \cdot \cos\beta$$
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+### 11.2.1 ピッチ円筒と法線傾斜切断平面の交線楕円方程式
+
+3次元デカルト座標系 $(X, Y, Z)$ において $Z$ 軸を歯車の回転中心軸とし、半径 $r = d/2$ の基準ピッチ円筒面を定義します。その横断面方程式は次式で表されます:
+
+$$x^2 + y^2 = r^2$$
+
+ピッチ円筒面上の任意のピッチ点 $P(0, r, 0)$（円周接線が $X$ 軸方向）を通り、歯面ねじれ線に直角な法線切断平面 $\Pi_n$ を設定します。ねじれ線が円周方向に対して角度 $\beta$ だけ傾いているため、法線切断平面は $Y$ 軸回りに角度 $\beta$ だけ傾斜して切断します:
+
+$$z = x \tan\beta$$
+
+切断平面 $\Pi_n$ 上に固有の直交座標系 $(\xi, \eta)$ を導入します。切断面内で $\eta$ 軸は元の $Y$ 軸に一致し($\eta = y$)、$\xi$ 軸は傾斜した $XZ$ 面に沿う方向軸とします。空間座標 $(x, z)$ と $\xi$ の間には $x = \xi \cos\beta$、 $z = \xi \sin\beta$ の幾何関係が成り立ちます:
+
+$$\xi = \frac{x}{\cos\beta}, \quad \eta = y$$
+
+これを円筒面方程式 $x^2 + y^2 = r^2$ に代入すると、切断面 $\Pi_n$ 上の交線軌跡を表す2次曲線方程式が得られます:
+
+$$\frac{\xi^2}{a^2} + \frac{\eta^2}{b^2} = 1$$
+
+ここで長半径 $a$ および短半径 $b$ は次のように一意に確定します:
+
+$$a = \frac{r}{\cos\beta}, \quad b = r$$
+
+切断面に現れる形状は数学的に完全な楕円(Ellipse)であり、歯車軸と直角な方向の短半径は元のピッチ円筒半径 $r$ をそのまま保ちますが、傾斜方向の長半径は $1/\cos\beta$ の割合で伸長されます。
+
+### 11.2.2 短軸頂点(ピッチ点 P)における微分曲率半径 $\rho_n$ の誘導
+
+実際の噛み合い接触点であるピッチ点 $P$ はこの切断楕円上のどこに位置するか。点 $P$ は円筒の頂点に位置するため、 $\xi = 0, \eta = b = r$ である**楕円の短軸頂点(Minor Axis Vertex)**に正確に位置します。
+
+媒介変数 $\theta$ を導入して楕円曲線をパラメータ表示します:
+
+$$\xi(\theta) = a \sin\theta, \quad \eta(\theta) = b \cos\theta$$
+
+微分幾何学において平面曲線の局所曲率 $\kappa$ は次式で厳密に与えられます:
+
+$$\kappa = \frac{|\xi' \eta'' - \xi'' \eta'|}{(\xi'^2 + \eta'^2)^{3/2}}$$
+
+媒介変数による1階および2階導関数を計算します:
+
+$$\xi' = a \cos\theta, \quad \eta' = -b \sin\theta$$
+
+$$\xi'' = -a \sin\theta, \quad \eta'' = -b \cos\theta$$
+
+短軸頂点 $P$ は $\theta = 0$ に対応するため、 $\xi'(0) = a, \eta'(0) = 0, \xi''(0) = 0, \eta''(0) = -b$ となります。これを代入すると頂点曲率 $\kappa_0$ が得られます:
+
+$$\kappa_0 = \frac{|a(-b) - 0|}{(a^2 + 0)^{3/2}} = \frac{a \cdot b}{a^3} = \frac{b}{a^2}$$
+
+曲率半径 $\rho_n$ は曲率の逆数($\rho_n = 1/\kappa_0$)であるため、 $a = r/\cos\beta$ と $b = r$ を代入することで、以下の微分幾何学的頂点曲率半径公式が導かれます:
+
+$$\rho_n = \frac{1}{\kappa_0} = \frac{a^2}{b} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+円筒を傾斜切断した際、最も緩やかに湾曲する短軸頂点での局所曲率半径 $\rho_n$ は、元の円筒半径 $r$ よりも正確に $1/\cos^2\beta$ 倍だけ拡大するという物理的事実を示しています。
+
+### 11.2.3 相当平歯車ピッチ円直径($d_v$)および相当歯数($z_v$)の 3乗則閉形式解
+
+相当平歯車(Virtual Spur Gear)の定義は以下の通りです:
+「法線断面におけるピッチ点 $P$ の接触円半径 $\rho_n$ をピッチ半径とし、標準工具モジュールである法線モジュール $m_n$ を有する等価平歯車。」
+
+したがって相当平歯車の仮想ピッチ円直径 $d_v$ は曲率半径 $\rho_n$ の2倍となります:
+
+$$d_v = 2 \rho_n = \frac{2r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+相当歯数 $z_v$(または $z_n$)は、相当直径 $d_v$ を法線モジュール $m_n$ で除した値として定義されます。ここに $d = z \cdot m_t$ および $m_t = m_n / \cos\beta$ を代入します:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d / \cos^2\beta}{m_n} = \frac{z \cdot m_t}{m_n \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+これが機械工学において広く知られる**「相当歯数 3乗則($z_v = z / \cos^3\beta$)」**の厳密な閉形式解です。分母の3乗のうち、 **$\cos^2\beta$ の2乗分は楕円切断面の曲率拡大**に起因し、残る **$\cos\beta$ の1乗分は正面から法線へのモジュール換算**に起因します。
+
+さらに基礎円筒(Base Cylinder)上において基礎ねじれ角 $\beta_b$ は次式で定義されます:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+歯面曲げ強度計算や作用線解析に適用される基礎円基準の相当歯数 $z_{vb}$ は次のように定まります:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+### 11.2.4 アンダーカット防止メカニズムと限界歯数の低減原理
+
+並歯(Full-depth, $h_a^* = 1.0$)、圧力角 $\alpha = 20^\circ$ の平歯車において、創成歯切り時の切り下げ(アンダーカット)を防止するための最小歯数 $z_{\min}$ は以下の通りです:
+
+$$z \ge \frac{2 h_a^*}{\sin^2\alpha}$$
+
+$\alpha = 20^\circ$ では $z_{\min} \approx 17.1$ 枚となり、16枚以下の平歯車ピニオンでは歯元が切り取られて曲げ強度が著しく低下します。
+
+しかしはすば歯車ではホブが法線断面に沿って創成を行うため、切り下げ防止基準は実歯数 $z$ ではなく**法線相当歯数 $z_v$** によって支配されます:
+
+$$z_v \ge \frac{2 h_a^*}{\sin^2\alpha_n} \implies z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$$
+
+$\alpha_n = 20^\circ, h_a^* = 1.0, \beta = 25^\circ$ のはすば歯車ピニオンの場合:
+
+$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744432}{0.116978} = 12.728 \approx 13$$
+
+平歯車では17枚必要であった限界歯数が、ねじれ角 $25^\circ$ の適用により**13枚へと大幅に低減**します。実歯数 $z = 14$ 枚のピニオンは相当歯数が $z_v = 14 / 0.744432 = 18.81$ 枚となり、転位係数を付与せずともアンダーカットが完全に防止されます。
+
+![図 2. 実際のヘリカルギヤ歯形と相当平歯車(dv = d/cos²β, zv = z/cos³β)歯形の比較およびアンダーカット防止機構](/images/part11/ja/fig2_virtual_spur_gear_mapping.png)
+
+### 11.2.5 トレッドゴールド近似の限界と現代の誤差補正
+
+19世紀初頭のトーマス・トレッドゴールド(Thomas Tredgold)は、かさ歯車の球面歯形を平面に射影するため背円錐(Back Cone)を用いる近似法を提案しました。初期の歯車研究者はこの手法をはすば歯車にも準用しました。
+
+しかし円筒の法線断面は厳密な楕円であり、ピッチ点(短軸頂点)以外では曲率が大きく変化します。古典的な等価背円錐近似($z_{v,\text{approx}} = z/\cos^2\beta$)と厳密な3乗則($z_v = z/\cos^3\beta$)の相対幾何誤差 $\varepsilon$ は次式で定式化されます:
+
+$$\varepsilon = \left| \frac{z_{v,\text{approx}} - z_v}{z_v} \right| = 1 - \cos\beta$$
+
+この相対誤差は、微小ねじれ角($\beta \le 8^\circ$)でのみ1.0%未満に留まり、一般的な駆動系設計領域($\beta = 20^\circ \sim 30^\circ$)では $6.0\% \sim 13.4\%$ に急増し、$\beta \ge 35^\circ$ の高ねじれ角では18%を突破して強度評価に致命的な誤差を招きます。現代の規格(ISO 21771 / DIN 3960 / ISO 6336)では単純円錐近似を完全に排し、インボリュート・ヘリコイドの3次元接触線を直接解法して高精度な歯形修整($f_{f\alpha}, f_{H\beta}$)を行います。
+
+### 11.2.6 ISO 6336 強度計算規格における相当平歯車モデルの統合
+
+国際規格 **ISO 6336:2019** は、はすば歯車の強度計算において相当平歯車モデルを公認の入力パラメータとして採用しています。
+
+#### (1) ISO 6336-3 歯元曲げ強度計算
+公称歯元曲げ応力 $\sigma_F$ は次式で算出されます:
+
+$$\sigma_F = \frac{F_t}{b \cdot m_n} \cdot Y_F \cdot Y_S \cdot Y_\beta \cdot Y_B \cdot Y_{DT} \le \sigma_{FP}$$
+
+**歯形係数($Y_F$)**および**応力修正係数($Y_S$)**は、実歯数ではなく**基礎円相当歯数 $z_n = z_{vb} = z / \cos^3\beta_b$** を基準に30度接線法により決定されます:
+
+$$Y_F = f(z_n, x_n, \alpha_n), \quad Y_S = f(z_n, s_{Fn}, h_{Fe})$$
+
+$z_n$ が実歯数より大幅に大きくなるため、はすば歯車の $Y_F$ は平歯車に比べ顕著に小さくなり、優れた歯元曲げ耐力を実現します。
+
+#### (2) ISO 6336-2 歯面面圧強度計算 (ピッチング)
+ヘルツ接触応力 $\sigma_H$ の計算式は以下の通りです:
+
+$$\sigma_H = Z_B \cdot Z_H \cdot Z_E \cdot Z_\epsilon \cdot Z_\beta \sqrt{\frac{F_t}{d_1 \cdot b} \frac{u+1}{u}} \le \sigma_{HP}$$
+
+**区域係数($Z_H$)**はピッチ点曲率を正規化する係数です:
+
+$$Z_H = \sqrt{\frac{2 \cos\beta_b}{\cos^2\alpha_t \cdot \tan\alpha_{tw}}}$$
+
+一方、ピッチ点における3次元歯面法線曲率半径は $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$、$\rho_{Cn2} = \frac{d_2 \sin\alpha_t}{2 \cos\beta_b}$ で与えられ、相対有効曲率半径 $\rho_{red}$ はその調和平均として次式で表されます:
+
+$$\rho_{red} = \frac{\rho_{Cn1} \cdot \rho_{Cn2}}{\rho_{Cn1} + \rho_{Cn2}} = \frac{d_1 \cdot d_2 \sin\alpha_t}{2(d_1 + d_2) \cos\beta_b}$$
+
+![図 3. トレッドゴールド近似 vs 厳密幾何誤差率ベンチマークおよび ISO 6336 強度計算パラメータマッピング図](/images/part11/ja/fig3_tredgold_iso6336_strength_model.png)
+
+## 11.3 核心計算式要約表および段階別数値計算例
+
+相当平歯車理論の計算式を整理します:
+
+| パラメータ名 | 記号および定義式 | 物理的意味および影響 |
+| :--- | :--- | :--- |
+| **楕円長半径** | $a = r / \cos\beta$ | 傾斜切断方向の伸長半径 |
+| **楕円短半径** | $b = r$ | ピッチ円筒半径と同一 |
+| **短軸頂点曲率半径** | $\rho_n = r / \cos^2\beta$ | ピッチ点 $P$ における接触円半径 |
+| **相当ピッチ円直径** | $d_v = d / \cos^2\beta$ | 等価平歯車のピッチ円直径 |
+| **相当歯数** | $z_v = z / \cos^3\beta$ | 工具選定および切り下げ判定基準 |
+| **基礎円相当歯数** | $z_{vb} = z / \cos^3\beta_b$ | ISO 6336 歯形係数($Y_F, Y_S$)算定基準 |
+| **最小限界歯数** | $z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$ | 切り下げ防止の限界歯数 |
+
+### 11.3.1 EV減速機ギヤ段の段階別数値計算
+
+- **設計諸元**: ピニオン歯数 $z_1 = 14$, ギヤ歯数 $z_2 = 42$, 法線モジュール $m_n = 2.5\,\text{mm}$, 法線圧力角 $\alpha_n = 20.0^\circ$, ねじれ角 $\beta = 25.0^\circ$, 歯幅 $b = 35.0\,\text{mm}$, トルク $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+**[Step 1] 三角関数定数**:
+- $\cos(25^\circ) = 0.906308$, $\cos^2(25^\circ) = 0.821394$, $\cos^3(25^\circ) = 0.744432$
+
+**[Step 2] 正面モジュールおよび基準ピッチ円直径**:
+- 正面モジュール: $m_t = 2.5 / 0.906308 = 2.75844\,\text{mm}$
+- ピニオン直径: $d_1 = 14 \times 2.75844 = 38.618\,\text{mm}$ ($r_1 = 19.309\,\text{mm}$)
+- ギヤ直径: $d_2 = 42 \times 2.75844 = 115.855\,\text{mm}$ ($r_2 = 57.927\,\text{mm}$)
+
+**[Step 3] 相当歯数および相当直径**:
+- ピニオン相当歯数:
+$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744432} = 18.806 \approx 19$$
+- ギヤ相当歯数:
+$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744432} = 56.419 \approx 56$$
+- ピニオン相当ピッチ直径:
+$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.618}{(0.906308)^2} = \frac{38.618}{0.821394} = 47.015\,\text{mm}$$
+
+**[Step 4] 正面圧力角および基礎ねじれ角**:
+$$ \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta} = \frac{\tan(20^\circ)}{\cos(25^\circ)} = \frac{0.363970}{0.906308} = 0.401597 \implies \alpha_t = 21.880^\circ$$
+$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927964} = 0.917765 \implies \beta_b = 23.399^\circ$$
+
+**[Step 5] 基礎円相当歯数**:
+$$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.773010} = 18.111$$
+
+**[Step 6] 切り下げ検証**:
+- 限界歯数: $z_{\min} = 17.097 \times 0.744432 = 12.728$ 枚。
+- ピニオン実歯数 $z_1 = 14 \ge 12.728$: アンダーカットのない健全性を確認!
+
+### 11.3.2 Python自動計算スクリプト
+
+```python
+# H-GEAR STUDIO ヘリカルギヤ相当平歯車(Virtual Spur Gear)計算スクリプト
+# ISO 21771 / DIN 3960 / ISO 6336 準拠の精密幾何および強度因子計算
+import math
+
+def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0):
+    beta = math.radians(beta_deg)
+    alpha_n = math.radians(alpha_n_deg)
+
+    # 1. Transverse module and reference pitch diameter
+    cos_b = math.cos(beta)
+    mt = mn / cos_b
+    d = z * mt
+    r = d / 2.0
+
+    # 2. Transverse pressure angle and base helix angle
+    tan_at = math.tan(alpha_n) / cos_b
+    alpha_t = math.atan(tan_at)
+    tan_bb = math.tan(beta) * math.cos(alpha_t)
+    beta_b = math.atan(tan_bb)
+    cos_bb = math.cos(beta_b)
+
+    # 3. Virtual spur gear parameters (Differential geometry)
+    rho_n = r / (cos_b ** 2)
+    dv = 2.0 * rho_n
+    zv = z / (cos_b ** 3)
+    zv_base = z / (cos_bb ** 3)
+
+    # 4. Undercut threshold tooth count (ha* = 1.0)
+    z_min = 2.0 * 1.0 * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
+
+    # 5. Tredgold approximation error rate
+    zv_tredgold = z / (cos_b ** 2)
+    tredgold_error = abs(zv_tredgold - zv) / zv * 100.0
+
+    return {
+        "mn": mn, "z": z, "beta_deg": beta_deg, "mt": mt, "d": d,
+        "alpha_t_deg": math.degrees(alpha_t), "beta_b_deg": math.degrees(beta_b),
+        "rho_n": rho_n, "dv": dv, "zv": zv, "zv_base": zv_base,
+        "z_min": z_min, "tredgold_error_pct": tredgold_error
+    }
+
+# Calculation Example: z=14, mn=2.5 mm, beta=25.0 deg, alpha_n=20.0 deg
+res = calculate_virtual_spur_gear(mn=2.5, z=14, beta_deg=25.0, alpha_n_deg=20.0)
+print(f"Ref Pitch Diameter d = {res['d']:.4f} mm")
+print(f"Virtual Pitch Diameter dv = {res['dv']:.4f} mm")
+print(f"Virtual Teeth zv = {res['zv']:.4f} (Actual: {res['z']})")
+print(f"Base Virtual Teeth zv_base = {res['zv_base']:.4f}")
+print(f"Undercut Limit z_min = {res['z_min']:.4f} (Undercut SAFE: {res['z'] >= res['z_min']})")
+print(f"Tredgold Approx Error = {res['tredgold_error_pct']:.3f} %")
+```
+
+## 11.4 精密歯車寸法検査工学
+
+### 11.4.1 ホブ盤加工における工具選定と相当歯数基準
+
+インボリュートはすば歯車の歯切り加工では、使用するホブカッタの番号は実歯数ではなく**相当歯数 $z_v$** を基準に選定します:
+
+| カッタ番号 | 対象相当歯数範囲 ($z_v$) | 本計算例ピニオン ($z_1=14, z_{v1}=18.8$) |
+| :---: | :---: | :---: |
+| **#1** | 135枚 〜 ラック | – |
+| **#2** | 55枚 〜 134枚 | **ギヤ ($z_{v2} = 56.4$) 選定!** |
+| **#3** | 35枚 〜 54枚 | – |
+| **#4** | 26枚 〜 34枚 | – |
+| **#5** | 21枚 〜 25枚 | – |
+| **#6** | 17枚 〜 20枚 | **ピニオン ($z_{v1} = 18.8$) 選定!** |
+| **#7** | 14枚 〜 16枚 | (実歯数 $z=14$ での誤選定リスク!) |
+| **#8** | 12枚 〜 13枚 | – |
+
+実歯数 $z=14$ に惑わされて #7 を選定すると歯元丸みが過小となり、疲労破壊の直接的原因となります。必ず $z_v = 18.8$ に基づく **#6 カッタ** を選定します。
+
+### 11.4.2 2次元オーバーピン計測の限界と3次元空間接触
+
+ピン・ボールを歯溝に挿入して外側寸法を測るオーバーピン径測定において、2次元相当平歯車モデルは概略計算には有用ですが、JIS B 1702 精度等級5級以上の精密歯車では 5〜15 $\mu\text{m}$ の系統的誤差を生じます。ピンと歯面の接触は空間的なねじれ接触線となるため、最終検査治具では3次元空間接触解析を反映させる必要があります。
+
+## 11.5 JIS B 1701 / KS B 0002 製作図面要目表実務
+
+製作図面に記載される標準歯車諸元表の様式です:
+
+| 項目 (Item) | 諸元および数値 (Specification) | 備考 (Remarks) |
+| :--- | :--- | :--- |
+| **歯車形式 (Gear Type)** | インボリュートはすば歯車 (Involute Helical) | 並行軸外歯車 |
+| **基準歯形 (Standard)** | JIS B 1701-1 / ISO 53 基本ラック | 並歯 ($h_a^* = 1.0, c^* = 0.25$) |
+| **法線モジュール (Normal Module, $m_n$)** | $2.500\,\text{mm}$ | 工具基準 |
+| **正面モジュール (Transverse Module, $m_t$)** | $2.758\,\text{mm}$ | $m_t = m_n / \cos\beta$ |
+| **法線圧力角 (Normal Pressure Angle, $\alpha_n$)** | $20.000^\circ$ ($20^\circ 00' 00"$) | 工具圧力角 |
+| **正面圧力角 (Transverse Pressure Angle, $\alpha_t$)** | $21.880^\circ$ ($21^\circ 52' 48"$) | 噛み合い作動角 |
+| **ねじれ角および方向 (Helix Angle & Hand)** | $25.000^\circ$ 右ねじれ (RH) | ピッチ円筒基準 |
+| **歯数 (Number of Teeth, $z$)** | $14$ | 実歯数 |
+| **相当歯数 (Virtual Teeth, $z_v$)** | $18.806$ ($\approx 19$) | 工具選定・強度計算用 |
+| **基準ピッチ円直径 (Pitch Diameter, $d$)** | $38.618\,\text{mm}$ | $d = z \cdot m_t$ |
+| **相当ピッチ円直径 (Virtual Diameter, $d_v$)** | $47.015\,\text{mm}$ | $d_v = d / \cos^2\beta$ |
+| **基礎円直径 (Base Diameter, $d_b$)** | $35.836\,\text{mm}$ | $d_b = d \cdot \cos\alpha_t$ |
+| **歯先円直径 (Tip Diameter, $d_a$)** | $43.618\,\text{mm}$ | $d_a = d + 2 m_n$ |
+| **歯底円直径 (Root Diameter, $d_f$)** | $32.368\,\text{mm}$ | $d_f = d - 2.5 m_n$ |
+| **歯幅 (Face Width, $b$)** | $35.000\,\text{mm}$ | 有効歯幅 |
+| **精度等級 (Accuracy Grade)** | ISO 1328-1 6級 | はだ焼焼入れ・研削仕上げ |
+
+## 11.6 3軸分力および軸受荷重解析
+
+はすば歯車の噛み合い力は3次元空間で以下の3分力に分解されます:
+
+$$F_t = \frac{2 \times 10^3 \cdot T}{d}$$
+
+$$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta}$$
+
+$$F_a = F_t \cdot \tan\beta$$
+
+本計算例($T_1 = 180\,\text{N}\cdot\text{m}, d_1 = 38.618\,\text{mm}$)における3軸荷重:
+1. **円周力(接線力) ($F_t$)**:
+   $$F_t = \frac{2000 \times 180}{38.618} = 9,322.08\,\text{N} \approx 9.32\,\text{kN}$$
+2. **径方向力(ラジアル荷重) ($F_r$)**:
+   $$F_r = 9322.08 \times \tan(21.880^\circ) = 9322.08 \times 0.401597 = 3,743.72\,\text{N} \approx 3.74\,\text{kN}$$
+3. **軸方向力(スラスト荷重) ($F_a$)**:
+   $$F_a = 9322.08 \times \tan(25.0^\circ) = 9322.08 \times 0.466308 = 4,346.96\,\text{N} \approx 4.35\,\text{kN}$$
+
+接線力の46.6%に及ぶ 4.35 kN のスラスト力が発生するため、深溝玉軸受単体ではなく**円すいころ軸受(テーパードローラーベアリング)**や**アンギュラ玉軸受**の背面(DB)・正面(DF)配置によるスラスト支持構造が不可欠となります。
+
+## 11.7 国際規格比較および参考文献
+
+| 規格コード | 規格名称 | 相当平歯車に関する規定詳細 |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | 円筒インボリュート歯車および歯車対の幾何計算 | ピッチ円筒と法線断面の幾何学 $\rho_n = r/\cos^2\beta$ を規定 |
+| **ISO 6336:2019** | 平歯車およびはすば歯車の負荷容量計算 | 歯形係数 $Y_F$ の計算基準として $z_n = z/\cos^3\beta_b$ を厳格に適用 |
+| **DIN 3960** | 円筒歯車に関する用語および諸元 | ドイツ規格。Ersatzzahnrad(相当平歯車)の原典規定 |
+| **KS B 0002 / 1405** | 歯車製図およびはすば歯車規格 | 韓国規格。製図要目表および法線モジュール基準の記載規則 |
+| **AGMA 911-A94** | はだ焼および研削歯車の設計指針 | 米国規格。法線断面荷重分担係数($J$-Factor)による直接評価 |
+
+### 参考文献 (References)
+1. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover reprint, Chapter 7).
+2. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21).
+3. Richard G. Budynas & J. Keith Nisbett, *Shigley's Mechanical Engineering Design*, 11th Edition, McGraw-Hill, 2020 (Chapter 13, Section 13-6).
+4. Darle W. Dudley, *Handbook of Practical Gear Design*, CRC Press, 1994 (Chapter 3).
+5. ISO 6336-3:2019, *Calculation of load capacity of spur and helical gears — Part 3: Calculation of tooth bending strength*, ISO, Geneva.

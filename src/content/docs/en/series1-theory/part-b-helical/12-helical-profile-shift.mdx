@@ -1,0 +1,460 @@
+---
+title: "Chapter 12. Profile Shift Design and 3D Oblique Contact Line Kinematics in Helical Gears: Normal (xn) vs Transverse (xt) Shift Coefficients, Face Load Distribution, and Total Contact Ratio (eps_gamma)"
+description: "Rigorous mathematical derivation of profile shift transformations between normal (xn) and transverse (xt = xn cos beta) coefficients from backlash-free pitch thickness conditions, transcendental working pressure angle (alpha_wt) and closed-form operating center distance (aw), 3D plane of action kinematics with oblique contact lines inclined at base helix angle (beta_b), transverse (eps_alpha), overlap (eps_beta), and total (eps_gamma) contact ratio synthesis, face load distribution, and transmission error minimization in advanced powertrain engineering (Chapter 12)"
+series: theory
+part: 1
+chapter: 12
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_profile_shift_geometry"
+  - "fig2_oblique_contact_lines_action_plane"
+  - "fig3_total_contact_ratio_helical_matrix"
+academic_level: undergraduate
+equations_hash: "18674f19903c65dc9432dac8a4243e36c523817b16fc353ae73cafe2a23c475b"
+review_date: "2026-11-22"
+sidebar:
+  order: 12
+status: RESERVED
+post_uid: "gear_20261202_en_12-helical-profile-shift"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 12-helical-profile-shift
+reserved_at: "2026-12-02 19:17:19"
+---
+## 12.1 Physical Background & Intuitive Problem Formulation: Limitations of Spur Gear Line Contact and the Necessity of 3D Oblique Contact Lines & Profile Shift
+
+When engineering high-output electric vehicle (EV) speed reducers or heavy-duty industrial turbomachinery gearboxes, the primary noise, vibration, and harshness (NVH) and structural durability challenges stem from abrupt discontinuities in tooth mesh stiffness ($c_\gamma(t)$). In a standard spur gear, the contact line sweeping across the plane of action is a straight line oriented strictly parallel to the shaft rotational axis. Consequently, during the transition between single-tooth and double-tooth meshing zones, the contact line impacts across the entire face width ($b$) instantaneously. This abrupt engagement injects high-amplitude transmission error (TE) spikes into the geartrain, radiating intense tonal gear whine into the vehicle cabin and surrounding environment.
+
+To eliminate this impulsive mesh shock at its physical origin, helical gears introduce a continuous helix angle ($\beta$) along the pitch cylinder. This inclination transforms the instantaneous contact lines on the plane of action into **3D oblique contact lines** inclined at the base helix angle ($\beta_b$). Engagement initiates smoothly at a single discrete point at the leading face of the tooth, elongates obliquely across the face width, and fades out gently at the trailing edge. This progressive, gradual load transfer fundamentally attenuates tooth mesh shock and delivers superior acoustic refinement.
+
+![Fig 1: Normal Shift (xn) vs Transverse Shift (xt) Geometry and Pitch Circles](/images/part12/en/fig1_helical_profile_shift_geometry.png)
+
+However, translating the acoustic benefits of helical gears into mass-production reality presents powertrain engineers with severe geometric and manufacturing dilemmas: the threat of tooth root undercut on low-tooth-count pinions and rigid housing center distance constraints. In spur gears, profile shift ($x$) is applied within a single planar cross-section to displace the rack tool radially outward. In contrast, helical gear teeth are generated along a spatial helix by a hobbing rack cutter traversing in the normal plane ($N-N$). Therefore, cutting tools are standardized by the **normal profile shift coefficient ($x_n$)**, whereas power transmission and kinematic meshing occur exclusively in the **transverse plane ($T-T$)** perpendicular to the gear shaft.
+
+When gears mesh in the transverse plane, the effective profile shift must be rigorously converted into the transverse profile shift coefficient ($x_t$). Furthermore, satisfying fixed housing operating center distances ($a_w$) under backlash-free meshing conditions demands solving a transcendental equation for the working transverse pressure angle ($\alpha_{wt}$). Over the past twenty years of developing high-speed e-Axles and high-load planetary reduction sets, improper conversions between normal and transverse shift factors or ill-considered overlap ratios ($\varepsilon_\beta$) consistently triggered total contact line ripples, causing severe housing acoustic resonance. This technical whitepaper establishes the rigorous mathematical foundation of helical gear profile shift and the complete spatial kinematics of oblique contact lines without empirical shortcuts.
+
+
+## 12.2 Rigorous Mathematical Derivation: Normal Shift ($x_n$) vs Transverse Shift ($x_t$), Operating Pressure Angle ($\alpha_{wt}$), and 3D Plane of Action Oblique Contact Lines
+
+### 12.2.1 Fundamental Helical Geometry and Normal-to-Transverse Module Conversion
+Consider a cylindrical helical gear defined with a reference helix angle $\beta$. The transverse pitch $p_t$ measured perpendicular to the gear axis and the normal pitch $p_n$ measured along the tooth flank normal are geometrically related by the helix angle projection: $p_n = p_t \cos\beta$. By applying the standard definition of gear module $m = p / \pi$, the relationship between the transverse module $m_t$ and the standard normal module $m_n$ is derived:
+
+$$
+m_t = \frac{m_n}{\cos\beta}
+$$
+
+For a pinion with tooth count $z_1$ and a gear with tooth count $z_2$, the reference pitch diameter $d$ is determined directly from the transverse module:
+
+$$
+d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}
+$$
+
+### 12.2.2 Geometric Equivalence of Normal ($x_n$) and Transverse ($x_t$) Profile Shift
+Standard generating tooling (such as hobbing cutters or rack shapers) is standardized according to normal rack cutter proportions. The physical radial displacement of the rack cutter reference datum line away from the reference pitch cylinder of the gear blank is denoted as $x_n m_n$ (in millimeters).
+When observed in the transverse cross-section, this exact same physical radial displacement is expressed as the product of the transverse profile shift coefficient $x_t$ and the transverse module $m_t$. Because both expressions describe the identical spatial radial shift of the generating tool, exact geometric equality holds:
+
+$$
+x_t \cdot m_t = x_n \cdot m_n
+$$
+
+Substituting the module relation from Equation (12.1) into Equation (12.3) yields the fundamental conversion law between normal and transverse profile shift coefficients:
+
+$$
+x_t = x_n \frac{m_n}{m_t} = x_n \cos\beta
+$$
+
+This relation reveals an essential kinematic principle: since $\cos\beta < 1$ for any non-zero helix angle $\beta$, the effective profile shift coefficient $x_t$ operating in the transverse plane is always smaller than the nominal normal shift coefficient $x_n$ by a factor of $\cos\beta$.
+
+Similarly, the generating pressure angle projects between the normal plane ($\alpha_n$) and the transverse plane ($\alpha_t$) through the tangent relationship:
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}
+$$
+
+### 12.2.3 Involute Kinematics and Backlash-Free Meshing Pitch Tooth Thickness
+To describe the analytical geometry of the resulting involute helicoid flanks, we define the standard involute function:
+
+$$
+\text{inv}\,\alpha = \tan\alpha - \alpha
+$$
+
+The base circle diameter $d_b$ in the transverse plane is governed by the transverse pressure angle $\alpha_t$:
+
+$$
+d_b = d \cos\alpha_t = z \cdot m_t \cos\alpha_t = \frac{z \cdot m_n \cos\alpha_t}{\cos\beta}
+$$
+
+On the reference pitch cylinder, the standard unshifted transverse circular tooth thickness is $s_{t0} = \pi m_t / 2$. Displacing the rack cutter radially outward by $x_t m_t$ widens the tooth thickness on the reference pitch circle:
+
+$$
+s_{t0} = \frac{\pi m_t}{2} = \frac{\pi m_n}{2 \cos\beta}
+$$
+
+$$
+s_t = m_t \left(\frac{\pi}{2} + 2 x_t \tan\alpha_t\right) = \frac{m_n}{\cos\beta} \left(\frac{\pi}{2} + 2 x_n \tan\alpha_n\right)
+$$
+
+Utilizing Equations (12.4) and (12.5), the identity $x_t \tan\alpha_t = (x_n \cos\beta) (\tan\alpha_n / \cos\beta) = x_n \tan\alpha_n$ demonstrates that the transverse tooth thickness expression is identically invariant when formulated with normal parameters.
+
+When a pair of helical gears meshes at an operating center distance $a_w$ with zero backlash, the sum of their transverse tooth thicknesses measured on their working pitch circles (diameters $d_{w1}$ and $d_{w2}$) must strictly equal the working transverse circular pitch $\pi m_{wt}$:
+
+$$
+s_{wt1} + s_{wt2} = \pi m_{wt} = \frac{2\pi a_w}{z_1 + z_2}
+$$
+
+### 12.2.4 Transcendental Equation for Working Transverse Pressure Angle ($\alpha_{wt}$)
+According to the fundamental property of the involute curve, the tooth thickness $s_{wt}$ at any working radius $r_w$ relates to the reference pitch radius $r$ and tooth thickness $s_t$ via:
+
+$$
+s_{wt} = d_w \left( \frac{s_t}{d} + \text{inv}\,\alpha_t - \text{inv}\,\alpha_{wt} \right)
+$$
+
+Summing the working tooth thicknesses for both pinion and wheel, substituting the zero-backlash meshing condition from Equation (12.10), and invoking the working pitch diameter ratio $d_{w1}/d_1 = d_{w2}/d_2 = a_w/a$, we obtain the transcendental working pressure angle equation:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{t1} + x_{t2}}{z_1 + z_2}\tan\alpha_t
+$$
+
+Substituting the normal parameter invariant $x_{t1} \tan\alpha_t = x_{n1} \tan\alpha_n$ produces the canonical equation used across ISO 21771 and DIN 3960 standards:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{n1} + x_{n2}}{z_1 + z_2}\tan\alpha_n
+$$
+
+Because Equation (12.13) is transcendental, it cannot be solved analytically in closed algebraic form. Instead, the exact working pressure angle $\alpha_{wt}$ is computed using the Newton-Raphson iteration algorithm with the derivative $\frac{d}{d\alpha}(\text{inv}\,\alpha) = \tan^2\alpha$:
+
+$$
+\alpha_{wt}^{(k+1)} = \alpha_{wt}^{(k)} - \frac{\tan\alpha_{wt}^{(k)} - \alpha_{wt}^{(k)} - \text{inv}\,\alpha_{wt}}{\tan^2 \alpha_{wt}^{(k)}}
+$$
+
+### 12.2.5 Closed-Form Operating Center Distance ($a_w$) and Working Helix Angle ($\beta_w$)
+Once $\alpha_{wt}$ converges, the operating center distance $a_w$ is obtained in exact closed form by preserving base circle diameter invariance ($d_b = d \cos\alpha_t = d_w \cos\alpha_{wt}$):
+
+$$
+a = \frac{d_1 + d_2}{2} = \frac{m_n (z_1 + z_2)}{2 \cos\beta} = \frac{m_t (z_1 + z_2)}{2}
+$$
+
+$$
+a_w = a \frac{\cos\alpha_t}{\cos\alpha_{wt}} = \frac{m_n (z_1 + z_2)}{2 \cos\beta}\frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+The working pitch diameters $d_{w1}$ and $d_{w2}$ scale proportionally with operating center distance:
+
+$$
+d_{w1} = \frac{2 a_w z_1}{z_1 + z_2} = d_1 \frac{\cos\alpha_t}{\cos\alpha_{wt}}, \quad d_{w2} = \frac{2 a_w z_2}{z_1 + z_2} = d_2 \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+Furthermore, the helical lead $p_z$ represents an invariant spatial pitch that does not vary across concentric cylinders. The kinematic identity between reference and working pitch cylinders dictates:
+
+$$
+p_z = \frac{\pi d}{\tan\beta} = \frac{\pi d_w}{\tan\beta_w} = \frac{\pi d_b}{\tan\beta_b}
+$$
+
+Consequently, as the pitch cylinder expands from reference diameter $d$ to working diameter $d_w$, the **working helix angle ($\beta_w$)** shifts according to:
+
+$$
+\tan\beta_w = \tan\beta \frac{d_w}{d} = \tan\beta \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+![Fig 2: 3D Plane of Action Domain and Oblique Contact Lines Kinematics](/images/part12/en/fig2_oblique_contact_lines_action_plane.png)
+
+### 12.2.6 3D Plane of Action and Oblique Contact Lines at Base Helix Angle ($\beta_b$)
+The spatial surface where involute helicoid tooth flanks make physical contact is a flat plane tangent to both base cylinders, termed the **plane of action**. Unwrapping this plane into a 2D rectangular domain yields dimensions of face width $b$ along the $Z$-axis and transverse path of contact $g_\alpha$ along the $Y$-axis: $[0, b] \times [0, g_\alpha]$.
+
+In stark contrast to spur gears, the contact lines sweeping across this domain are inclined at the **base helix angle ($\beta_b$)**. From the unwrapped geometry of the base cylinder, the base helix angle $\beta_b$ is derived:
+
+$$
+\tan\beta_b = \tan\beta \cos\alpha_t
+$$
+
+Expanding $\cos\alpha_t = \cos\alpha_n / \sqrt{\cos^2\alpha_n + \sin^2\alpha_n \cos^2\beta}$ yields the elegant trigonometric identity:
+
+$$
+\sin\beta_b = \sin\beta \cos\alpha_n
+$$
+
+The base transverse pitch $p_{bt}$ and base normal pitch $p_{bn}$ are expressed as:
+
+$$
+p_{bt} = \pi m_t \cos\alpha_t = \frac{\pi m_n \cos\alpha_t}{\cos\beta}
+$$
+
+$$
+p_{bn} = p_{bt} \cos\beta_b = \pi m_n \cos\alpha_n
+$$
+
+The transverse path of contact length $g_\alpha$ is evaluated from pinion and wheel tip radii ($r_{a1}, r_{a2}$) and base radii ($r_{b1}, r_{b2}$):
+
+$$
+g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}
+$$
+
+### 12.2.7 Contact Ratio Synthesis: Transverse ($\varepsilon_\alpha$), Overlap ($\varepsilon_\beta$), and Total ($\varepsilon_\gamma$)
+Helical contact continuity combines transverse planar engagement and spatial axial overlap.
+The transverse contact ratio $\varepsilon_\alpha$ represents the average number of tooth pairs engaged in the transverse plane:
+
+$$
+\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}}{\pi m_t \cos\alpha_t}
+$$
+
+The overlap (face) contact ratio $\varepsilon_\beta$ quantifies the helical twist continuity across the face width:
+
+$$
+\varepsilon_\beta = \frac{b \sin\beta}{\pi m_n} = \frac{b \tan\beta_b}{p_{bt}}
+$$
+
+The combined metric governing total mesh continuity is the **total contact ratio ($\varepsilon_\gamma$)**:
+
+$$
+\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+### 12.2.8 Instantaneous Contact Line Length $L_{\text{total}}(t)$ and Transmission Error Cancellation
+The trajectory of the $j$-th oblique contact line across the plane of action is governed by:
+
+$$
+Y = (Z - Z_0) \tan\beta_b
+$$
+
+where $Z_0(t) = v_{mesh} t - j \cdot p_x$, with axial pitch $p_x = p_{bt} / \tan\beta_b = \pi m_n / \sin\beta$.
+The active length of contact line $j$ intersecting the rectangular boundary $[0, b] \times [0, g_\alpha]$ is:
+
+$$
+L_j(t) = \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}
+$$
+
+Summing over all active contact lines currently residing in the plane of action yields the instantaneous total contact line length $L_{\text{total}}(t)$:
+
+$$
+L_{\text{total}}(t) = \sum_{j} L_j(t)
+$$
+
+The time-averaged mean contact line length $\bar{L}_{\text{total}}$ is derived in closed form:
+
+$$
+\bar{L}_{\text{total}} = \frac{b \cdot g_\alpha}{p_{bn}} = \frac{b \cdot g_\alpha}{\pi m_n \cos\alpha_n} = \frac{\varepsilon_\alpha \cdot b}{\cos\beta_b}
+$$
+
+![Fig 3: Contact Ratio Dynamics and Face Width vs Helix Angle Design Matrix](/images/part12/en/fig3_total_contact_ratio_helical_matrix.png)
+
+When the overlap ratio $\varepsilon_\beta$ is engineered to an exact positive integer ($1.0, 2.0, 3.0, \dots$), the rate at which an exiting contact line shortens is precisely balanced by the rate at which an entering contact line lengthens. Under this optimal condition, **$\Delta L_{\text{total}}(t) = 0$**, eliminating mesh stiffness fluctuations and minimizing dynamic transmission error (TE). This principle represents the theoretical foundation of high-quietness gear design.
+
+
+## 12.3 Core Formula Synthesis Table & Step-by-Step Numerical Example: $m_n = 3.0\,\text{mm}, z_1 = 17, z_2 = 51, \beta = 20^\circ, x_{n1} = +0.25$
+
+To eliminate ambiguities during engineering execution, the complete analytical formula suite is synthesized below, accompanied by step-by-step verification of an industrial helical gearset.
+
+| Parameter | Formula & Symbol | Numerical Value & Engineering Role |
+| :--- | :--- | :--- |
+| **Transverse Module** | $m_t = m_n / \cos\beta = 3.1925\,\text{mm}$ | Transverse geometric scale factor |
+| **Transverse Pressure Angle** | $\tan\alpha_t = \tan\alpha_n / \cos\beta \implies \alpha_t = 21.1728^\circ$ | Pressure angle in transverse motion plane |
+| **Transverse Shift Factor** | $x_t = x_n \cos\beta = +0.2349$ | Effective profile shift in transverse plane |
+| **Working Pressure Angle** | $\text{inv}\,\alpha_{wt} = 0.020470\,\text{rad} \implies \alpha_{wt} = 22.1449^\circ$ | Operating angle under positive profile shift |
+| **Operating Center Distance** | $a_w = a (\cos\alpha_t / \cos\alpha_{wt}) = 109.2799\,\text{mm}$ | Assembly distance ($+0.7338\,\text{mm}$ vs reference) |
+| **Working Helix Angle** | $\tan\beta_w = \tan\beta (\cos\alpha_t / \cos\alpha_{wt}) \implies \beta_w = 20.1244^\circ$ | Operating helix angle at working pitch circle |
+| **Base Helix Angle** | $\tan\beta_b = \tan\beta \cos\alpha_t \implies \beta_b = 18.7472^\circ$ | Spatial inclination of oblique contact lines |
+| **Transverse Contact Ratio** | $\varepsilon_\alpha = g_\alpha / p_{bt} = 1.4282$ | Transverse plane tooth pair continuity |
+| **Overlap Ratio** | $\varepsilon_\beta = b \sin\beta / (\pi m_n) = 1.6330$ | Axial face width helical overlap ratio |
+| **Total Contact Ratio** | $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta = 3.0612$ | 3D combined contact ratio ($>3.0$, ultra-quiet) |
+
+### Step-by-Step Computational Verification Procedure
+- **Design Baseline**: $m_n = 3.0\,\text{mm}$, $\alpha_n = 20^\circ$, $\beta = 20^\circ$ (Pinion Right-hand, Wheel Left-hand), $z_1 = 17$, $z_2 = 51$, $b = 45.0\,\text{mm}$, $x_{n1} = +0.25$, $x_{n2} = 0.00$, Input Torque $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+1. **Transverse Parameters**:
+   - $\cos(20^\circ) = 0.939693$, $\tan(20^\circ) = 0.363970$.
+   - $m_t = 3.0 / 0.939693 = 3.192533\,\text{mm}$.
+   - $d_1 = 17 \times 3.192533 = 54.2731\,\text{mm}$, $d_2 = 51 \times 3.192533 = 162.8192\,\text{mm}$.
+   - Reference center distance $a = (54.2731 + 162.8192) / 2 = 108.5461\,\text{mm}$.
+   - $\tan\alpha_t = 0.363970 / 0.939693 = 0.387329 \implies \alpha_t = 21.1728^\circ$ ($0.369534\,\text{rad}$).
+   - $\text{inv}\,\alpha_t = \tan(0.369534) - 0.369534 = 0.017793\,\text{rad}$.
+
+2. **Profile Shift Sum & Working Pressure Angle**:
+   - $\Sigma x_n = 0.25 + 0.00 = +0.25$, $\Sigma z = 17 + 51 = 68$.
+   - $\text{inv}\,\alpha_{wt} = 0.017793 + 2 \times [0.25 / 68] \times 0.363970 = 0.017793 + 0.002676 = 0.020470\,\text{rad}$.
+   - Newton-Raphson iteration yields: $\alpha_{wt} = 22.1449^\circ$ ($0.386500\,\text{rad}$).
+
+3. **Operating Center Distance & Pitch Diameters**:
+   - $\cos\alpha_t = \cos(21.1728^\circ) = 0.932483$.
+   - $\cos\alpha_{wt} = \cos(22.1449^\circ) = 0.926227$.
+   - $a_w = 108.5461 \times (0.932483 / 0.926227) = 109.2799\,\text{mm}$.
+   - $d_{w1} = 2 \times 109.2799 \times (17 / 68) = 54.6400\,\text{mm}$.
+   - $d_{w2} = 2 \times 109.2799 \times (51 / 68) = 163.9199\,\text{mm}$.
+
+4. **Working & Base Helix Angles**:
+   - $\tan\beta_w = \tan(20^\circ) \times (0.932483 / 0.926227) = 0.363970 \times 1.006754 = 0.366428 \implies \beta_w = 20.1244^\circ$.
+   - $\tan\beta_b = \tan(20^\circ) \cos(21.1728^\circ) = 0.363970 \times 0.932483 = 0.339396 \implies \beta_b = 18.7472^\circ$.
+   - Identity check: $\sin\beta_b = \sin(20^\circ) \cos(20^\circ) = 0.342020 \times 0.939693 = 0.321394 \implies \beta_b = 18.7472^\circ$ (Exact match).
+
+5. **Pitch, Diameters, and Contact Length**:
+   - $p_{bt} = \pi \times 3.192533 \times \cos(21.1728^\circ) = 9.3526\,\text{mm}$.
+   - $p_{bn} = 9.3526 \times \cos(18.7472^\circ) = 8.8564\,\text{mm}$.
+   - Center distance modification $y = (109.2799 - 108.5461) / 3.0 = 0.2446$.
+   - Tip shortening coefficient $k = 0.25 - 0.2446 = 0.0054$.
+   - Tip diameters: $d_{a1} = 54.2731 + 2 \times 3.0 \times (1.0 + 0.25 - 0.0054) = 61.7407\,\text{mm}$, $d_{a2} = 162.8192 + 2 \times 3.0 \times (1.0 + 0.0 - 0.0054) = 168.7868\,\text{mm}$.
+   - Base diameters: $d_{b1} = 54.2731 \times 0.932483 = 50.6094\,\text{mm}$, $d_{b2} = 162.8192 \times 0.932483 = 151.8281\,\text{mm}$.
+   - $g_\alpha = \sqrt{(61.7407/2)^2 - (50.6094/2)^2} + \sqrt{(168.7868/2)^2 - (151.8281/2)^2} - 109.2799 \times \sin(22.1449^\circ) = 17.6534 + 36.9112 - 41.2070 = 13.3576\,\text{mm}$.
+
+6. **Contact Ratios**:
+   - $\varepsilon_\alpha = 13.3576 / 9.3526 = 1.4282$.
+   - $\varepsilon_\beta = 45.0 \times \sin(20^\circ) / (\pi \times 3.0) = 1.6330$.
+   - $\varepsilon_\gamma = 1.4282 + 1.6330 = 3.0612$.
+   - Because total contact ratio exceeds 3.0, at least three tooth pairs share load continuously, maximizing durability and NVH suppression.
+
+
+## 12.4 Precision Metrology & Inspection: Tip Shortening Compensation, Base Tangent Length ($W_k$), and Over-Pin Measurement ($d_M$) for Shifted Helical Gears
+
+Applying a positive profile shift to expand operating center distance ($a_w > a$) requires compensating tooth tip diameters. Maintaining standard addendum ($h_a = 1.0 m_n$) would alter root bottom clearance ($c = 0.25 m_n$). ISO 21771 enforces **tip shortening** to preserve proper clearance.
+
+### 12.4.1 Tip Shortening Compensation Equations
+The center distance modification factor $y$ and tip shortening factor $k$ are computed as:
+
+$$
+d_{a1} = d_1 + 2 m_n (h_a^* + x_{n1} - k), \quad d_{a2} = d_2 + 2 m_n (h_a^* + x_{n2} - k)
+$$
+
+$$
+y = \frac{a_w - a}{m_n}, \quad k = (x_{n1} + x_{n2}) - y
+$$
+
+The root diameter $d_f$ depends exclusively on the tool generating path and profile shift, independent of tip shortening:
+
+$$
+d_{f1} = d_1 - 2 m_n (h_a^* + c^* - x_{n1}), \quad d_{f2} = d_2 - 2 m_n (h_a^* + c^* - x_{n2})
+$$
+
+### 12.4.2 Base Tangent Length ($W_k$) Inspection
+In helical gear inspection, base tangent length $W_k$ measures across $k$ teeth tangent to the base cylinder:
+
+$$
+k \approx \frac{z_v \cdot \alpha_n}{180^\circ} + 0.5 = \frac{z \cdot \alpha_n}{180^\circ \cos^3\beta} + 0.5
+$$
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z \cdot \text{inv}\,\alpha_t \right] + 2 x_n m_n \sin\alpha_n
+$$
+
+This dimension governs precision tooth thickness monitoring after heat treatment and finish grinding.
+
+### 12.4.3 Dimension Over Pins / Balls ($d_M$)
+Measurement over calibrated pins placed in opposite tooth spaces provides accurate verification of effective backlash and transverse profile shift.
+
+
+## 12.5 Engineering Drawing & Gear Data Sheet Practice (KS B 0002 / ISO 21771): Specifying Normal, Transverse, and Operating Parameters
+
+Specifying only normal parameters on production drawings leads to critical shop-floor confusion. Hobbing operators require normal module ($m_n$) and shift ($x_n$), whereas CMM quality inspectors and casing boring machinists require operating center distance ($a_w$), working helix angle ($\beta_w$), and transverse contact ratio ($\varepsilon_\alpha$).
+
+Below is the standardized manufacturing gear data sheet for the pinion in full compliance with ISO 21771 and KS B 0002:
+
+| Item No. | Parameter Description | Unit | Value / Specification | Reference Standard |
+| :---: | :--- | :---: | :---: | :--- |
+| **01** | Tooth Profile | - | Standard Involute | ISO 53:1998 Basic Rack |
+| **02** | Reference Section | - | Normal Section | Standard tooling basis |
+| **03** | Normal Module ($m_n$) | mm | 3.0000 | Standard metric module |
+| **04** | Transverse Module ($m_t$) | mm | 3.1925 | $m_n / \cos\beta$ |
+| **05** | Normal Pressure Angle ($\alpha_n$) | deg | 20.0000° | Basic rack cutter angle |
+| **06** | Transverse Pressure Angle ($\alpha_t$) | deg | 21.1728° | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| **07** | Number of Teeth ($z_1$) | - | 17 | Pinion tooth count |
+| **08** | Helix Angle & Hand ($\beta$) | deg | 20.0000° Right-hand | Mating wheel is 20° Left-hand |
+| **09** | Normal Shift Factor ($x_{n1}$) | - | +0.2500 | Undercut prevention |
+| **10** | Transverse Shift Factor ($x_{t1}$) | - | +0.2349 | $x_t = x_n \cos\beta$ |
+| **11** | Reference Pitch Diameter ($d_1$) | mm | 54.2731 | $z_1 \cdot m_t$ |
+| **12** | Working Pitch Diameter ($d_{w1}$) | mm | 54.6400 | $2 a_w z_1 / (z_1 + z_2)$ |
+| **13** | Base Diameter ($d_{b1}$) | mm | 50.6094 | $d_1 \cos\alpha_t$ |
+| **14** | Tip Diameter ($d_{a1}$) | mm | 61.7407 | Tip shortening $k=0.0054$ applied |
+| **15** | Root Diameter ($d_{f1}$) | mm | 48.2731 | $d_1 - 2 m_n (1.25 - x_{n1})$ |
+| **16** | Face Width ($b$) | mm | 45.0000 | Overlap ratio $\varepsilon_\beta = 1.6330$ |
+| **17** | Mating Tooth Count ($z_2$) | - | 51 | Wheel tooth count |
+| **18** | Operating Center Distance ($a_w$) | mm | 109.2799 | Specified housing bore center |
+| **19** | Working Pressure Angle ($\alpha_{wt}$) | deg | 22.1449° | Operating meshing angle |
+| **20** | Working Helix Angle ($\beta_w$) | deg | 20.1244° | Operating kinematic helix |
+| **21** | Base Tangent Setting ($k / W_k$) | mm | 3 teeth / 23.507 ± 0.015 | Caliper inspection standard |
+
+
+## 12.6 Three-Axis Force Analysis & Bearing Load Distribution: Dynamic Impact of Working Pressure Angle and Working Helix Angle on Shaft Bearings
+
+A frequent pitfall in gearbox structural FEA is evaluating tooth forces using nominal pitch diameter ($d$) and reference angles ($\alpha_n, \beta$) rather than working pitch parameters. Profile shifting relocates the pitch point to working diameter $d_{w1}$, increases working pressure angle to $\alpha_{wt}$, and alters the working helix angle to $\beta_w$. Accurate bearing reaction loads must be formulated from **working parameters**.
+
+### 12.6.1 Triaxial Working Force Equations
+1. **Tangential Force ($F_t$)**:
+   Evaluated at the active working pitch diameter $d_{w1}$:
+
+$$
+F_t = \frac{2000 \cdot T_1}{d_{w1}}
+$$
+
+   Because $d_{w1} = 54.6400\,\text{mm}$ exceeds $d_1 = 54.2731\,\text{mm}$, nominal tangential force decreases by 0.67% to $6588.58\,\text{N}$.
+
+2. **Radial Force ($F_r$)**:
+   The separating force acting between shaft centers, governed by the working transverse pressure angle $\alpha_{wt}$:
+
+$$
+F_r = F_t \tan\alpha_{wt}
+$$
+
+   Because working pressure angle increases from $\alpha_t = 21.1728^\circ$ to $\alpha_{wt} = 22.1449^\circ$, radial load increases by 4.37% relative to the unshifted baseline ($F_{r0} = 2569.20\,\text{N}$) to $2681.36\,\text{N}$, increasing shaft deflection.
+
+3. **Axial Thrust Force ($F_a$)**:
+   Thrust force generated along the shaft axis:
+
+$$
+F_a = F_t \tan\beta_w
+$$
+
+   With working helix angle $\beta_w = 20.1244^\circ$, axial thrust equals $2414.26\,\text{N}$.
+
+4. **Total Normal Force ($F_n$)**:
+   The resultant normal force vector acting perpendicular to the tooth flank:
+
+$$
+F_n = \sqrt{F_t^2 + F_r^2 + F_a^2} = \frac{F_t}{\cos\beta_b \cos\alpha_{wt}}
+$$
+
+   The resultant force of $7511.84\,\text{N}$ is distributed smoothly across the active oblique contact lines.
+
+### 12.6.2 Shaft Overturning Moment and ISO 6336 Face Load Factor ($K_{H\beta}$)
+Because axial thrust $F_a$ acts at working pitch radius $r_{w1} = 27.32\,\text{mm}$, it generates a shaft overturning tilting moment $M_{\text{tilt}}$:
+
+$$
+M_{\text{tilt}} = F_a \cdot r_{w1}
+$$
+
+This moment induces differential radial deflection between supporting bearings, producing face load maldistribution. According to ISO 6336-1:
+
+$$
+K_{H\beta} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+$$
+
+where $c_\gamma$ is mesh stiffness and $F_{\beta y}$ is mesh gap misalignment. If casing rigidity is inadequate or micro-geometry modifications (such as lead crowning) are omitted, increased radial forces can induce severe edge loading and premature pitting fatigue.
+
+
+## 12.7 International Standards Comparison & References: ISO 21771, DIN 3960, AGMA 911, and ISO 6336-1
+
+Global geartrain engineering relies on distinct standards with subtle variations in nomenclature and calculation frameworks:
+
+| Standard Code | Title & Issuing Body | Profile Shift & Oblique Contact Line Specifications |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Cylindrical involute gears and gear pairs — Concepts and geometry | International benchmark. Establishes normal shift ($x_n$) as single truth source; defines $x_t = x_n \cos\beta$, tip shortening $k$, and zero-backlash equations |
+| **DIN 3960 / 3962** | Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare | German national standard. Original mathematical formulation of Profilverschiebungsfaktor $x_n$, Betriebs-Eingriffswinkel $\alpha_{wt}$, and Grundschrägungswinkel $\beta_b$ |
+| **AGMA 911-A94 / 2001-D04** | Fundamental Rating Factors and Calculation Methods for Involute Helical Teeth | American standard. Employs 3D geometry factors ($J, I$) and strictly penalizes gears with overlap ratio $\varepsilon_\beta < 1.0$ |
+| **ISO 6336-1:2019** | Calculation of load capacity of spur and helical gears — Part 1 | Standardizes mesh stiffness smoothing based on total contact ratio $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$ and face load factor $K_{H\beta}$ |
+| **KS B 0002 / 1405** | Technical drawings and helical gear geometry specifications | Korean standard. Fully harmonized with ISO 21771; mandates dual documentation of normal and operating parameters on engineering drawings |
+
+### Key References
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*, International Organization for Standardization, Geneva.
+2. DIN 3960:1987-03, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare mit Evolventenverzahnung*, Deutsches Institut für Normung, Berlin.
+3. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Geometrie der Schrägstirnräder und Profilverschiebung").
+4. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Publications, Chapter 8: "Contact on Helical Gears and Oblique Action Lines").
+5. Raymond J. Drago, *Fundamentals of Gear Design*, Butterworth-Heinemann, 1988 (Chapter 6: "Profile Shift and Contact Ratio Optimization in Helical Gearing").
+6. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*, International Organization for Standardization, Geneva.

@@ -1,0 +1,402 @@
+---
+title: "Chapter 8. Precision Inspection Engineering: Base Tangent Length (Wk) and Measurement Over Pins (Md) — Involute Metrology and ISO/DIN Tolerance Systems"
+description: "Non-contact measurement limits of pitch circle tooth thickness, rigorous derivation of Base Tangent Length (Wk) via base cylinder unwrapping invariance, permissible span teeth (k) window, transcendental Newton-Raphson solver for Measurement Over Pins (Md), even vs odd tooth number chordal corrections, 1/sin α sensitivity mechanics, DIN 3967 backlash translation and gear drawing data sheet practice — Chapter 8"
+series: theory
+part: 1
+chapter: 8
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3967"
+  - "ISO 1328-1:2013"
+  - "AGMA 2002-B88"
+required_diagrams:
+  - "fig1_base_tangent_span_measurement"
+  - "fig2_over_pin_dimension_geometry"
+  - "fig3_metrology_sensitivity_tolerances"
+academic_level: undergraduate
+equations_hash: "446917b82abbf0a47b4aed56add9f8454be0a7b56441b29a7eb4c4dfa11e7b51"
+review_date: "2026-11-21"
+sidebar:
+  order: 8
+status: PUBLISHED
+published_at: "2026-11-21 21:50:14"
+post_uid: "gear_20261121_en_08-inspection-measurement"
+tags:
+  - gear
+  - engineering
+  - 08-inspection-measurement
+---
+## 8.1 Physical Background & Problem Statement: The Virtual Nature of Pitch Circles and Metrological Challenges
+
+On the manufacturing floor of a precision gear transmission plant, immediately after completing the initial workpiece run on a CNC gear hobbing or grinding machine, the manufacturing engineer confronts an undeniable geometric reality: **"Arc tooth thickness ($s$) on the reference pitch circle cannot be directly probed by any physical contact gage."** The pitch circle diameter $d = z \cdot m$ is merely an imaginary kinematic pitch boundary formed when two conjugate gears mesh; it has no physical manifestation, ridge, or scribed line on the steel gear blank.
+
+Historically, gear tooth calipers were utilized to measure **chordal tooth thickness ($s_c$)** referenced from the outside tip diameter ($d_a$). However, this approach carries severe cumulative uncertainties: blank turning runout, tip circle diameter tolerances, and tip edge chamfers directly propagate into the thickness reading, introducing measurement errors of $10 \sim 30\,\mu\text{m}$. In modern high-performance planetary gearboxes and precision robotics where single pitch errors are bounded within $5\,\mu\text{m}$, chordal calipers cannot serve as a viable quality assurance method.
+
+Over the past two decades of troubleshooting transmissions in aerospace and heavy industrial machinery, improper gear inspection has repeatedly proven to be the root cause of catastrophic gearbox failures. When heat-treatment distortion alters tooth profiles and improper metrology fails to detect tooth thickness errors, the assembled gears either suffer zero backlash leading to thermal jamming, or excessive backlash that induces severe rattle vibration, transmission error spikes, and dynamic impact fracture.
+
+![Fig 1. Spur Gear Base Tangent Length (Wk / Span Measurement) Geometry and Invariant Kinematics](/images/part8/en/fig1_base_tangent_span_measurement.png)
+
+To transcend these physical measurement barriers, gear engineering established two non-destructive, gold-standard metrological systems:
+1. **Base Tangent Length (Span Measurement / Wildhaber Method / Zahnweite, $W_k$)**: Clamping $k$ teeth across parallel disk micrometer anvils, exploiting the absolute geometric invariance of tangent planes unwrapping from the involute base cylinder.
+2. **Measurement Over Pins or Balls ($M_d$ / Rollenmaß / DOP / MOP)**: Seating calibrated precision gage pins into diametrically or chordally opposed tooth spaces, amplifying microscopic tooth thickness variations by roughly three times ($1/\sin \alpha$) for unmatched shop-floor sensitivity.
+
+---
+
+## 8.2 Base Tangent Length ($W_k$): Rigorous Mathematical Derivation and Invariance Proof
+
+### 8.2.1 Invariance Principle of Base Cylinder Tangent Planes (Wildhaber Principle)
+
+The defining characteristic of an involute profile is that it represents the trajectory traced by a point on a taut cord unwrapping from a base cylinder of diameter $d_b = d \cos \alpha$. Consequently, any straight line tangent to the base cylinder is **everywhere normal to the involute flank** at its point of contact.
+
+When opposing flanks of two teeth separated by $k$ teeth are held between two parallel planar measuring faces (disk micrometer anvils), as long as the measuring planes remain tangent to the base cylinder, **the measured distance between the parallel anvils is entirely independent of the radial insertion depth or slight hand-held angular tilt**. This establishes the fundamental invariance principle of span measurement in involute metrology (Wildhaber Principle).
+
+### 8.2.2 Mathematical Formulation of $W_k$
+
+Across a span of $k$ teeth, the measured segment encompasses $(k - 1)$ tooth pitches along the base circle plus the base tooth thickness of the bounding teeth.
+
+The base pitch $p_b$ relates to standard circular pitch $p = \pi m$ as follows:
+
+$$
+p_b = p \cos \alpha = \pi m \cos \alpha
+$$
+
+For a gear modified with a profile shift coefficient $x$, the circular tooth thickness $s$ on the reference pitch circle is:
+
+$$
+s = m \left( \frac{\pi}{2} + 2 x \tan \alpha \right)
+$$
+
+By standard involute polar coordinates, the arc thickness $s_b$ measured along the base circle is:
+
+$$
+s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+where the involute function is defined as $\operatorname{inv} \alpha = \tan \alpha - \alpha$ (in radians).
+
+Geometrically, the span measurement $W_k$ is the exact sum of $(k - 1)$ base pitches and one base tooth thickness:
+
+$$
+W_k = (k - 1) p_b + s_b
+$$
+
+Substituting $p_b$ and $s_b$ into this expression yields:
+
+$$
+W_k = (k - 1) \pi m \cos \alpha + m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+Factoring out the common parameter $m \cos \alpha$ provides the universal base tangent formulation formalized in ISO 21771 and DIN 3960:
+
+$$
+W_k = m \cos \alpha \left[ \pi \left( k - \frac{1}{2} \right) + z \operatorname{inv} \alpha \right] + 2 x m \sin \alpha
+$$
+
+This equation demonstrates that profile shifting expands the span length by exactly $2 x m \sin \alpha$.
+
+---
+
+### 8.2.3 Permissible Span Teeth Selection Window ($k_{\min} \le k \le k_{\max}$) and Kinematic Contact Verification
+
+For a span measurement to be valid, contact points $C_1$ and $C_2$ between the micrometer anvils and the gear teeth must reside strictly on the active, unmodified involute profile. They must neither slip into the trochoidal root fillet ($d_{Ff}$) nor drop off the tip circle chamfer ($d_a$). The active contact diameter $d_c$ must strictly obey:
+
+$$
+d_{Ff} < d_c < d_a
+$$
+
+The pressure angle at the tip circle $\alpha_a$, referenced to standard rack addendum coefficient $h_a^* = 1.0$, is:
+
+$$
+\cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
+$$
+
+The theoretical recommended span tooth count formulation defined in ISO 21771 / DIN 3960 is:
+
+$$
+k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
+$$
+
+The integer number of teeth $k$ to span is selected by standard rounding:
+
+$$
+k = \operatorname{round}(k_{\text{approx}})
+$$
+
+For helical gears, face width $b$ must also satisfy the minimum threshold $b > W_k \sin \beta_b$ to prevent the caliper anvils from disengaging off the side faces.
+Conversely, for internal gears, the tooth flanks curve concavely with respect to the tooth space, making it geometrically impossible for a planar caliper anvil to simultaneously touch opposing flanks on a tangent plane to the base cylinder without structural collision. Consequently, internal gears cannot be inspected via Wildhaber span measurement and require pin metrology (or dimension between pins $M_i$).
+
+---
+
+## 8.3 Measurement Over Pins ($M_d$): Kinematics and Transcendental Solver
+
+While span measurement offers exceptional shop-floor convenience, it cannot inspect internal gears, narrow splines, or clustered gears with tight shoulder clearances. In such applications, **Measurement Over Pins or Balls ($M_d$)** provides the definitive reference.
+
+![Fig 2. Measurement Over Pins / Balls (Md) Kinematics & Even/Odd Tooth Number Geometry](/images/part8/en/fig2_over_pin_dimension_geometry.png)
+
+### 8.3.1 Transcendental Involute Formulation for Pin Center Pressure Angle ($\alpha_M$)
+
+Consider a calibrated precision cylindrical pin of diameter $d_p$ (radius $r_p = d_p / 2$) seated symmetrically within the tooth space between two opposing involute flanks.
+
+Let $r_M$ denote the radial distance from the gear center to the pin center $M$, and let $\alpha_M$ represent the profile pressure angle evaluated at the pin center radius. The normal distance from the pin center to the flank contact point equals $r_p$, and this normal line is tangent to the base cylinder.
+
+Summing polar angle components about the space centerline gives the fundamental kinematic relation in ISO 21771 and DIN 3960:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{s}{d} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+Substituting $s = m(\pi/2 + 2 x \tan \alpha)$ and $d = z m$ yields:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{\pi/2 + 2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+Simplifying:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{2 z}
+$$
+
+Because $\operatorname{inv} \alpha_M = \tan \alpha_M - \alpha_M$ is a nonlinear transcendental equation, it cannot be solved analytically. It is solved to double precision using the Newton-Raphson method or Dekker bracket solver:
+
+$$
+f(\alpha_M) = \tan \alpha_M - \alpha_M - \operatorname{inv} \alpha_M^{\text{target}} = 0
+$$
+
+$$
+f'(\alpha_M) = \sec^2 \alpha_M - 1 = \tan^2 \alpha_M
+$$
+
+$$
+\alpha_M^{(n+1)} = \alpha_M^{(n)} - \frac{\tan \alpha_M^{(n)} - \alpha_M^{(n)} - \operatorname{inv} \alpha_M^{\text{target}}}{\tan^2 \alpha_M^{(n)}}
+$$
+
+With an initial estimate $\alpha_M^{(0)} = \alpha$, convergence to machine precision ($< 10^{-12}$) occurs within three to four iterations.
+
+Once $\alpha_M$ is determined, the radial position of the pin center $r_M$ and the pin center circle diameter $d_M$ are obtained directly from the base cylinder diameter $d_b = z m \cos \alpha$:
+
+$$
+r_M = \frac{r_b}{\cos \alpha_M} = \frac{z m \cos \alpha}{2 \cos \alpha_M}, \quad d_M = 2 r_M = \frac{d_b}{\cos \alpha_M}
+$$
+
+---
+
+### 8.3.2 Even vs Odd Tooth Count ($z$) Geometric Corrections
+
+When placing pins in opposing spaces, the total tooth count $z$ determines whether the pins are diametrically aligned:
+
+1. **Even Teeth ($z$ Even)**:
+   The opposing tooth spaces are positioned exactly $180^\circ$ apart. The two pin centers and the gear axis are collinear:
+   $$
+   M_d = d_M + d_p = \frac{d_b}{\cos \alpha_M} + d_p = 2 r_M + d_p
+   $$
+
+2. **Odd Teeth ($z$ Odd)**:
+   In an odd-toothed gear, the position diametrically opposite to a tooth space is a tooth crest. The closest space is offset by an angle $\theta = \frac{90^\circ}{z} = \frac{\pi}{2z}$. Projecting the chord onto the diametral measuring axis gives:
+   $$
+   M_d = d_M \cos\left(\frac{90^\circ}{z}\right) + d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{90^\circ}{z}\right) + d_p = 2 r_M \cos\left(\frac{\pi}{2 z}\right) + d_p
+   $$
+
+3. **Internal Gears ($M_i$, Measurement Between Pins)**:
+   For internal rings, the micrometer measures inside clearance between pins, subtracting the pin diameter:
+   $$
+   M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
+   $$
+
+---
+
+### 8.3.3 Optimal Pin Diameter ($d_p$) Criteria and Error Sensitivity
+
+Pin measurement stability is maximized when contact occurs near the pitch circle, ensuring $\alpha_M \approx \alpha$. The optimal theoretical pin diameter $d_{p,\text{opt}}$ is:
+
+$$
+d_{p,\text{opt}} \approx \frac{\pi m}{2 \cos \alpha}
+$$
+
+For $\alpha = 20^\circ$, this yields $d_{p,\text{opt}} \approx 1.6716 \cdot m \approx 1.68 \cdot m$. In practice, standard gage pins are selected such that the pin protrudes above the tip cylinder ($r_M + r_p > r_a$) without bottoming out in the root fillet ($r_M - r_p > r_f$).
+Because pin measurement directly samples individual tooth spaces, it is acutely sensitive to single pitch errors ($f_p$) and radial runout ($F_r$), necessitating multi-space rotational sampling across the circumference for dependable quality assurance.
+
+---
+
+## 8.4 Inspection Sensitivity and DIN 3967 Tolerance Transformation
+
+Translating tooth thickness tolerances ($T_{sn}$) into span tolerances ($T_{Wk}$) and over-pin tolerances ($T_{Md}$) is essential for ensuring consistency between machining and quality assurance.
+
+![Fig 3. Precision Inspection Sensitivity & ISO 1328 / DIN 3967 Tolerance Transformation](/images/part8/en/fig3_metrology_sensitivity_tolerances.png)
+
+### 8.4.1 Differential Sensitivity Ratios
+
+Differentiating the measurement equations with respect to circular tooth thickness variation $\Delta s$ reveals the fundamental sensitivity behavior:
+
+1. **Span Measurement Sensitivity**:
+   $$
+   \frac{\partial W_k}{\partial s} = \cos \alpha
+   $$
+   At $\alpha = 20^\circ$, $\cos 20^\circ = 0.9397$. A $10\,\mu\text{m}$ thinning of tooth thickness produces a $9.4\,\mu\text{m}$ reduction in span measurement, a near 1:1 response.
+
+2. **Over-Pin Measurement Sensitivity**:
+   $$
+   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   $$
+   For $\alpha \approx 20^\circ$, $\frac{1}{\sin 20^\circ} \approx 2.924$.
+   **A $10\,\mu\text{m}$ tooth thickness variation induces a $29.2\,\mu\text{m}$ change in pin measurement**. This nearly threefold amplification makes over-pin measurement exceptionally sensitive for CNC hobbing in-process adjustments.
+
+---
+
+### 8.4.2 DIN 3967 Backlash and Tolerance Stack-Up
+
+In accordance with DIN 3967, tooth thickness is assigned negative allowances below nominal to guarantee minimum assembly backlash:
+
+- Upper allowance ($A_{sne}$): Governs minimum permissible backlash.
+- Lower allowance ($A_{sni}$): Dictates maximum allowable material removal.
+- Tooth thickness tolerance: $T_{sn} = |A_{sni} - A_{sne}|$.
+
+The conversion equations are:
+
+$$
+A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk} = T_{sn} \cos \alpha
+$$
+
+$$
+A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+$$
+
+---
+
+## 8.5 Numerical Benchmark Case Study and Gear Drawing Data Block
+
+To validate the theoretical formulations, a complete benchmark calculation is performed for an industrial robotic spur gear drive to Float64 double precision.
+
+### 8.5.1 Design Specifications
+- Normal Module ($m$): $3.000\,\text{mm}$
+- Pressure Angle ($\alpha$): $20.0000^\circ$ ($\operatorname{inv} \alpha = 0.01490438\,\text{rad}$)
+- Basic Rack Profile: $h_a^* = 1.000, c^* = 0.250$ (bottom clearance $c = c^* m = 0.750\,\text{mm}$)
+- Pinion (1): $z_1 = 19$ (Odd), $x_1 = +0.3500$, $b_1 = 38.0\,\text{mm}$
+- Gear (2): $z_2 = 52$ (Even), $x_2 = -0.1000$, $b_2 = 36.0\,\text{mm}$
+- Gear Ratio: $u = z_2 / z_1 = 52 / 19 = 2.7368 \approx 2.737$
+- Accuracy Class: ISO 1328-1:2013 Grade 6 / DIN 3967 `e25`
+  - Pinion thickness allowance: $A_{sne1} = -32\,\mu\text{m}$, $A_{sni1} = -68\,\mu\text{m}$ ($T_{sn1} = 36\,\mu\text{m}$)
+  - Gear thickness allowance: $A_{sne2} = -40\,\mu\text{m}$, $A_{sni2} = -85\,\mu\text{m}$ ($T_{sn2} = 45\,\mu\text{m}$)
+
+---
+
+### 8.5.2 Step-by-Step Numerical Results
+
+#### [Step 1] Pinion ($z_1 = 19$, Odd)
+1. **Pitch, Base, and Tip Diameters**:
+   - $d_1 = 19 \times 3.0 = 57.000\,\text{mm}$
+   - $d_{b1} = 57.000 \times \cos(20^\circ) = 53.5625\,\text{mm}$
+   - $d_{a1} = 57.000 + 2 \times 3.0 \times (1.0 + 0.35) = 65.100\,\text{mm}$
+   - $d_{f1} = 57.000 - 2 \times 3.0 \times (1.0 + 0.25 - 0.35) = 51.600\,\text{mm}$
+2. **Span Length $W_{k1}$**:
+   - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
+   - Selected span teeth: $k_1 = \operatorname{round}(2.692) = 3$
+   - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - Tolerances: $A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$, $A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
+   - **Pinion Base Tangent Length: $W_3 = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
+3. **Over-Pin Dimension $M_{d1}$**:
+   - Optimal pin: $d_{p,\text{opt}} \approx \frac{\pi \times 3.0}{2 \cos(20^\circ)} = 5.015\,\text{mm} \implies$ standard pin $d_{p1} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M1} = 0.01490438 + \frac{2(0.35)\tan(20^\circ)}{19} + \frac{5.250}{19 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 19} = 0.04365670\,\text{rad}$
+   - Newton-Raphson: $\alpha_{M1} = 28.1289^\circ$ ($\cos \alpha_{M1} = 0.881889$)
+   - Pin center radius: $r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
+   - Odd teeth factor: $\theta_1 = 90^\circ / 19 = 4.7368^\circ$, $\cos(4.7368^\circ) = 0.996584$
+   - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
+   - Sensitivity factor: $\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
+   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$, $A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
+   - **Pinion Over-Pin Dimension: $M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+
+---
+
+#### [Step 2] Gear ($z_2 = 52$, Even)
+1. **Pitch, Base, and Tip Diameters**:
+   - $d_2 = 52 \times 3.0 = 156.000\,\text{mm}$
+   - $d_{b2} = 156.000 \times \cos(20^\circ) = 146.5921\,\text{mm}$
+   - $d_{a2} = 156.000 + 2 \times 3.0 \times (1.0 - 0.10) = 161.400\,\text{mm}$
+   - $d_{f2} = 156.000 - 2 \times 3.0 \times (1.0 + 0.25 + 0.10) = 147.900\,\text{mm}$
+2. **Span Length $W_{k2}$**:
+   - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
+   - Optimal span teeth: $k_2 = \operatorname{round}(6.255) = 6$
+   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ) = 50.690\,\text{mm}$
+   - Tolerances: $A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$, $A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
+   - **Gear Base Tangent Length: $W_6 = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
+3. **Over-Pin Dimension $M_{d2}$**:
+   - Selected gage pin: $d_{p2} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M2} = 0.01490438 + \frac{2(-0.10)\tan(20^\circ)}{52} + \frac{5.250}{52 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 52} = 0.01911055\,\text{rad}$
+   - Newton-Raphson: $\alpha_{M2} = 21.6633^\circ$ ($\cos \alpha_{M2} = 0.929369$)
+   - Pin center radius: $r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
+   - Collinear diametral alignment ($z_2 = 52$): $\theta_2 = 0^\circ$
+   - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
+   - Sensitivity factor: $1 / \sin(21.6633^\circ) = 2.7089$
+   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
+   - **Gear Over-Pin Dimension: $M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+
+---
+
+### 8.5.3 Gear Engineering Drawing Data Sheet Block
+
+````text
+====================================================================================================
+H-GEAR STUDIO Precision Gear Engineering Drawing — Metrology and Inspection Block (DIN 3967 / ISO 1328)
+====================================================================================================
+Parameter                            Pinion (1)                  Gear (2)                    Remarks
+----------------------------------------------------------------------------------------------------
+Module (m)                           3.000 mm                    3.000 mm                    Standard Tool
+Number of Teeth (z)                  19 (Odd)                    52 (Even)                   Ratio u = 2.737
+Pressure Angle (alpha)               20.0000°                    20.0000°                    Standard Involute
+Basic Rack Profile (ha*, c*)         ha* = 1.000, c* = 0.250     ha* = 1.000, c* = 0.250     ISO 53 Standard
+Profile Shift Coefficient (x)        +0.3500                     -0.1000                     Sum x_Sigma = +0.250
+Face Width (b)                       38.00 mm                    36.00 mm                    Pinion Overhang +2 mm
+Reference Pitch Diameter (d)         57.000 mm                   156.000 mm                  d = z * m
+Base Diameter (d_b)                  53.562 mm                   146.592 mm                  d_b = d * cos(alpha)
+Tip Diameter (d_a)                   65.100 mm (-0.03)           161.400 mm (-0.04)          Turning Tolerance
+Root Diameter (d_f)                  51.600 mm                   147.900 mm                  Clearance c = c* * m = 0.750 mm
+----------------------------------------------------------------------------------------------------
+[Base Tangent Length Inspection (Wk)]
+----------------------------------------------------------------------------------------------------
+Span Number of Teeth (k)             3                           6                           k_min <= k <= k_max
+Nominal Span Length (Wk)             23.658 mm                   50.690 mm                   Wk = (k-1)pb + sb
+Tooth Thickness Allowance            -0.032 to -0.068 mm         -0.040 to -0.085 mm         DIN 3967 e25 Class
+Upper Span Limit (Wk_max)            23.628 mm                   50.652 mm                   Wk + Asne * cos(alpha)
+Lower Span Limit (Wk_min)            23.594 mm                   50.610 mm                   Wk + Asni * cos(alpha)
+Drawing Dimension Specification      23.658 (-0.030 / -0.064)    50.690 (-0.038 / -0.080)    Millimeters
+----------------------------------------------------------------------------------------------------
+[Measurement Over Pins Inspection (Md)]
+----------------------------------------------------------------------------------------------------
+Gage Pin Diameter (d_p)              5.250 mm (Grade 0)          5.250 mm (Grade 0)          Calibrated Pins
+Pin Center Pressure Angle (alpha_M)  28.1289°                    21.6633°                    Newton-Raphson Root
+Odd Tooth Offset Angle (th)          4.7368° (cos = 0.996584)    0.0000° (Collinear)         Odd tooth correction
+Nominal Over-Pin Dimension (Md)      65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
+Upper Over-Pin Limit (Md_max)        65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
+Lower Over-Pin Limit (Md_min)        65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
+Drawing Dimension Specification      65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   In-Process Metrology
+====================================================================================================
+````
+
+---
+
+## 8.6 International Standards Comparison and References
+
+### 8.6.1 ISO 21771 / DIN 3960 vs AGMA 2002-B88 Inspection Framework
+
+| Comparison Metric | ISO 21771:2007 / DIN 3960 | AGMA 2002-B88 (Tooth Thickness) | Engineering Guidelines |
+|:---|:---|:---|:---|
+| **Base Tangent Designation** | $W_k$ (Zahnweite) | $W$ (Base Tangent Length) | Mathematically identical; same integer rounding rules |
+| **Over-Pin Designation** | $M_d$ (Rollenmaß) | $M$ (Measurement Over Wires/Pins) | DIN emphasizes pin diameter integration; AGMA uses wire charts |
+| **Odd Tooth Correction** | $\cos(90^\circ/z)$ analytical chord factor | Empirical correction tables and formulas | Modern CMM routines apply full trigonometric chord algorithms |
+| **Backlash System** | DIN 3967 (Alphanumeric, e.g., e25) | AGMA 2000-A88 / 2015-1 | DIN provides clearer separation between machining tolerance and backlash |
+| **Internal Gearing** | Standardized $M_i$ (Between Pins) | Internal Wire Measurement | Requires verification that pin centers remain within accessible cavity |
+
+### 8.6.2 Engineering References
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*.
+2. DIN 3960:1987, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare (Zylinderradpaare) mit Evolventenverzahnung*.
+3. DIN 3967:1978, *Getriebe-Passystem; Getriebe-Passauswahl, Abmaße, Flankenspiele*.
+4. ISO 1328-1:2013, *Cylindrical gears — ISO system of flank tolerance classification — Part 1: Definitions and allowable values of deviations relevant to flanks of gear teeth*.
+5. AGMA 2002-B88, *Tooth Thickness and Backlash Measurement of Cylindrical Involute Gearing*.
+6. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 18: Inspection of Gear Teeth).
+7. G. Niemann, H. Winter, *Maschinenelemente Band 2: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003.
+8. KS B 0102:2021, *Glossary of Terms for Gears (Geometry and Dimensions)*.
+9. KS B 1405:2021, *Information on Gear Drawings for Spur and Helical Gears*.

@@ -1,0 +1,490 @@
+---
+title: "Kapitel 7. Tragfähigkeitsberechnung von Stirnrädern (II): Flankentragfähigkeit - Hertzsche Pressung & Grübchentragfähigkeit nach ISO 6336-2"
+description: "Schadensmechanismen der Grübchenbildung (Pitting) und Werkstoffermüdung unter der Oberfläche, analytische Herleitung der Hertzschen Pressung paralleler Zylinder, Tiefenlage der maximalen Schubspannung (0.300 p0 bei 0.786 bH), geschlossene Berechnung des Zonenfaktors (ZH), Elastizitätsfaktors (ZE), Überdeckungsfaktors (Zeps) und Einzeleingriffsfaktors (ZB, ZD) nach ISO 6336-2 Methode B sowie rechnerischer Nachweis der Grübchensicherheit (SH) Kapitel 7"
+series: theory
+part: 1
+chapter: 7
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 6336-1:2019"
+  - "ISO 6336-2:2019"
+  - "DIN 3990"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_hertz_contact_stress_field"
+  - "fig2_contact_kinematics_zone_factor"
+  - "fig3_contact_fatigue_pitting_modes"
+academic_level: undergraduate
+equations_hash: "0efd84384155e062c18857e502b55e3c1f840f975afca6b86626e0052ce0ec5a"
+review_date: "2026-11-20"
+sidebar:
+  order: 7
+---
+
+## 7.1 Intuitive Problemstellung und physikalischer Hintergrund: Bruchmechanische Differenzierung zwischen Zahnfußbruch und Grübchenbildung (Pitting)
+
+In der industriellen Getriebetechnik unterliegen Zahnradgetriebe zwei grundlegend verschiedenen Versagensmechanismen. Während der in Kapitel 6 behandelte **Zahnfußbruch (Tooth Root Breakage)** einen katastrophalen Gewalt- oder Dauerbruch darstellt, der durch extreme Spitzenüberlastungen oder instabiles Risswachstum zum sofortigen Stillstand führt, ist die **Grübchenbildung (Flank Pitting)** ein tückischer Ermüdungsschaden der Zahnflankenoberfläche (**Oberflächenermüdung**), bei dem unter Milliarden von Wälz-Gleit-Zyklen mikroskopische Risse unter der Oberfläche entstehen und muschelförmige Werkstoffpartikel ausbrechen.
+
+In über zwanzig Jahren praktischer Schadensanalyse an Schwerlastgetrieben und Multi-Megawatt-Windkraftanlagen zeigt die Betriebserfahrung, dass über 70% aller Getriebeausfälle nicht auf Zahnfußbruch, sondern auf fortschreitende Grübchenbildung zurückzuführen sind. Sobald in Schmierölfilterproben silbergraue Metallflocken von 0.1 bis 0.5 mm Größe nachgewiesen werden und die Schwingungsbeschleunigung im Zahneingriffsfrequenzbereich (GMF) auf das Dreifache ansteigt, steht fest, dass die Flankenschädigung die kritische Grenze überschritten hat.
+
+![Abb 1. Hertzsche elliptische Druckverteilung und Werkstoffbeanspruchung unter der Oberfläche](/images/part7/de/fig1_hertz_contact_stress_field.png)
+
+Das mechanische Verständnis der Grübchenbildung gründet auf einem bemerkenswerten Paradoxon der klassischen Kontaktmechanik: Wenn zwei konvexe elastische Zylinder aufeinander abwälzen, erreicht die Druckspannung $\sigma_z$ direkt an der Berührfläche ($x=0, z=0$) ihren Höchstwert $p_{\max}$. Die für plastische Verformungen und Rissinitiierung maßgebliche **Hauptschubspannung ($\tau_{45^\circ}$)** tritt jedoch nicht an der Oberfläche auf, sondern **in einer charakteristischen Tiefe von $z \approx 0.786 b_H$ unter der Flankenoberfläche**.
+
+In dieser Zone maximaler Schubspannung unter der Oberfläche bilden sich primäre Ermüdungsrisse. Unter zyklischer Wechselbeanspruchung wachsen diese Mikrorisse unter einem Winkel von etwa 45° schräg zur Oberfläche. Sobald der Riss an der Flanke austritt, dringt Schmieröl unter hohem Druck in den Spalt ein. Überrollt der Gegenradzahn den Rissmund, wirkt er wie ein Kolben und verschließt die Öffnung. Das eingeschlossene Schmieröl erfährt einen extremen Druckanstieg—den **hydraulischen Ölkeileffekt**—, der den Riss schlagartig aufweitet und metallische Werkstoffpartikel kraterförmig aus der Flanke herausbricht. Eine zuverlässige Flankenauslegung erfordert daher die gleichzeitige Beherrschung von Berührbreite, Schubspannungstiefe, Einsatzhärtetiefe (Eht) und elastohydrodynamischer Schmierfilmbildung.
+
+---
+
+## 7.2 Mathematisch strenge Herleitung auf Basis von Geometrie, Trigonometrie und Infinitesimalrechnung
+
+### 7.2.1 Analytische Formulierung der elastischen Kontaktmechanik nach Heinrich Hertz (1881)
+
+Der lokale Zahneingriff zweier Evolventenflanken wird an jedem Berührpunkt als 2D-Kontakt zweier paralleler elastischer Zylinder unter ebenem Verzerrungszustand (Plane Strain) modelliert. Mit den lokalen Krümmungsradien $\rho_1, \rho_2$ sowie den Elastizitätsmoduln und Querkontraktionszahlen $E_1, E_2, \nu_1, \nu_2$ werden der äquivalente Krümmungsradius $\rho_{\text{red}}$ und der Ersatz-Elastizitätsmodul $E^*$ definiert:
+
+$$
+\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} \implies \rho_{\text{red}} = \frac{\rho_1 \rho_2}{\rho_1 + \rho_2}
+$$
+
+$$
+\frac{1}{E^*} = \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}
+$$
+
+Mit der Normalkraft $F_n$ entlang der Eingriffslinie und der wirksamen Zahnbreite $b$ beträgt die Linienlast $F_n / b$. Die Lösung des elastischen Halbraumproblems führt auf eine halbelliptische Druckverteilung:
+
+$$
+p(x) = p_{\max} \sqrt{1 - \left(\frac{x}{b_H}\right)^2}, \quad -b_H \le x \le b_H
+$$
+
+Hierbei bezeichnet $b_H$ die **halbe Hertzsche Berührbreite**, womit die gesamte Kontaktbreite $2 b_H$ beträgt. Aus der Gleichgewichtsbedingung $\int_{-b_H}^{b_H} p(x) dx = \frac{F_n}{b}$ folgt:
+
+$$
+\frac{F_n}{b} = p_{\max} \int_{-b_H}^{b_H} \sqrt{1 - \left(\frac{x}{b_H}\right)^2} dx = \frac{\pi}{2} p_{\max} b_H
+$$
+
+Verknüpft mit den geometrischen Verformungsgleichungen ergeben sich die geschlossenen Ausdrücke für die halbe Berührbreite $b_H$ und die maximale Hertzsche Pressung $p_{\max}$:
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\text{red}}}{\pi b E^*}} = \sqrt{\frac{4 F_n}{\pi b} \frac{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}{\frac{1}{\rho_1} + \frac{1}{\rho_2}}}
+$$
+
+$$
+p_{\max} = \frac{2 F_n}{\pi b_H b} = \sqrt{\frac{F_n E^*}{\pi b \rho_{\text{red}}}} = \sqrt{\frac{F_n}{\pi b} \frac{\frac{1}{\rho_1} + \frac{1}{\rho_2}}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}
+$$
+
+---
+
+### 7.2.2 Spannungszustand unter der Oberfläche und Extremwertanalyse der maximalen Schubspannung
+
+Unterhalb des Kontaktzentrums ($x=0$) entlang der Tiefenkoordinate $z$ lauten die drei Hauptnormalspannungen:
+
+$$
+\begin{aligned}
+\sigma_x(z) &= -p_{\max} \left[ \frac{1 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right] \\
+\sigma_z(z) &= -\frac{p_{\max}}{\sqrt{1 + (z/b_H)^2}} \\
+\sigma_y(z) &= \nu (\sigma_x + \sigma_z) = -\nu p_{\max} \left[ \frac{2 + 2 (z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} - 2 \frac{z}{b_H} \right]
+\end{aligned}
+$$
+
+Direkt an der Flankenoberfläche ($z=0$) herrscht ein hydrostatischer Druckzustand mit $\sigma_x(0) = \sigma_z(0) = -p_{\max}$, sodass die Hauptschubspannung verschwindet. Mit zunehmender Tiefe $z$ fällt die Querspannung $\sigma_x$ jedoch rascher ab als $\sigma_z$, wodurch die 45°-Hauptschubspannung $\tau_{45^\circ}(z)$ unter der Oberfläche stark ansteigt:
+
+$$
+\tau_{45^\circ}(z) = \frac{|\sigma_z(z) - \sigma_x(z)|}{2} = p_{\max} \left[ \frac{z}{b_H} - \frac{(z/b_H)^2}{\sqrt{1 + (z/b_H)^2}} \right]
+$$
+
+Mit der dimensionslosen Tiefe $\zeta = z / b_H$ lautet die Extremwertbedingung $\frac{d\tau_{45^\circ}}{d\zeta} = 0$:
+
+$$
+\frac{d}{d\zeta} \left[ \zeta - \frac{\zeta^2}{\sqrt{1 + \zeta^2}} \right] = 1 - \frac{2\zeta \sqrt{1+\zeta^2} - \zeta^2 \frac{\zeta}{\sqrt{1+\zeta^2}}}{1 + \zeta^2} = 1 - \frac{2\zeta (1+\zeta^2) - \zeta^3}{(1+\zeta^2)^{3/2}} = 0
+$$
+
+Dies führt auf die charakteristische Bestimmungsgleichung:
+
+$$
+(1 + \zeta^2)^{3/2} = 2\zeta + \zeta^3 = \zeta (2 + \zeta^2)
+$$
+
+Durch Quadrieren und Umformen entsteht das biquadratische Polynom:
+
+$$
+(1 + \zeta^2)^3 = \zeta^2 (2 + \zeta^2)^2 \implies 1 + 3\zeta^2 + 3\zeta^4 + \zeta^6 = 4\zeta^2 + 4\zeta^4 + \zeta^6 \implies \zeta^4 + \zeta^2 - 1 = 0
+$$
+
+Die positive reelle Wurzel $\zeta^2 = \frac{\sqrt{5}-1}{2}$ liefert die exakte Tiefenlage und Größe der maximalen Schubspannung:
+
+$$
+\zeta = \frac{z}{b_H} = \sqrt{\frac{\sqrt{5}-1}{2}} \approx 0.78615 \implies z_{\tau,\max} \approx 0.786 b_H
+$$
+
+$$
+\tau_{\max} = \tau_{45^\circ}(0.78615 b_H) = p_{\max} \left[ 0.78615 - \frac{0.78615^2}{\sqrt{1 + 0.78615^2}} \right] \approx 0.30028 \cdot p_{\max}
+$$
+
+Damit ist mathematisch exakt bewiesen: **Die maximale Tiefenschubspannung ($\tau_{\max} \approx 0.300 p_{\max} \approx 0.30 \sigma_H$) tritt in einer Tiefe von $z \approx 0.786 b_H$ auf und beträgt rund 30.0% der maximalen Hertzschen Pressung**.
+
+---
+
+### 7.2.3 Kinematik der Eingriffslinie und Flankenkrümmung im Wälzpunkt sowie Einzeleingriff
+
+![Abb 2. Kinematik der Eingriffslinie, charakteristische Eingriffspunkte & ISO 6336-2 Zonenfaktor (ZH)](/images/part7/de/fig2_contact_kinematics_zone_factor.png)
+
+Die Eingriffslinie $N_1 N_2$ ist die gemeinsame innere Tangente an den Grundkreis des Ritzels ($r_{b1}$) und des Rades ($r_{b2}$) mit der Gesamtlänge $N_1 N_2 = a \sin\alpha_w$. Mit dem Abstand $s$ vom Tangentenpunkt $N_1$ ändern sich die Krümmungsradien $\rho_1(s)$ und $\rho_2(s)$ linear:
+
+$$
+\rho_1(s) = s, \quad \rho_2(s) = a \sin\alpha_w - s
+$$
+
+Im Wälzpunkt ($C$ bzw. $P$) entsprechen die Krümmungsradien den Wälzkreisradien $r_{w1}, r_{w2}$:
+
+$$
+\rho_1 = r_{w1} \sin\alpha_w, \quad \rho_2 = r_{w2} \sin\alpha_w
+$$
+
+Der Eingriff beginnt im Punkt $A$ und endet im Punkt $E$. Die wirksame Eingriffsstrecke $g_\alpha = s_E - s_A$ bestimmt zusammen mit der Grundkreisteilung $p_b = \pi m \cos\alpha_0$ die Profilüberdeckung $\epsilon_\alpha = g_\alpha / p_b$. Fünf charakteristische Punkte gliedern die Eingriffslinie:
+
+1. **Punkt $A$ (Eingriffsbeginn, Start of Active Profile)**: Schnittpunkt des Kopfkreises des Rades ($r_{a2}$) mit der Eingriffslinie ($s_A = a \sin\alpha_w - \sqrt{r_{a2}^2 - r_{b2}^2}$)
+2. **Punkt $B$ (Ritzel-LPSTC, Lowest Point of Single Tooth Contact / unterer Einzeleingriffspunkt)**: Übergang von Doppel- zu Einzeleingriff ($s_B = s_E - p_b$)
+3. **Punkt $P$ / $C$ (Wälzpunkt / Pitch Point)**: Reines Rollen ohne Relativgleiten ($v_s = 0$, $s_P = r_{w1} \sin\alpha_w$)
+4. **Punkt $D$ (Ritzel-HPSTC, Highest Point of Single Tooth Contact / oberer Einzeleingriffspunkt)**: Übergang von Einzel- zu Doppeleingriff ($s_D = s_A + p_b$)
+5. **Punkt $E$ (Eingriffsende, End of Active Profile)**: Schnittpunkt des Kopfkreises des Ritzels ($r_{a1}$) mit der Eingriffslinie ($s_E = \sqrt{r_{a1}^2 - r_{b1}^2}$)
+
+In den Abschnitten $A-B$ und $D-E$ teilen sich zwei Zahnpaare die Last. Im **Bereich $B-D$ hingegen überträgt ein einziges Zahnpaar 100% der gesamten Normalkraft**. Da der ritzelseitige Punkt $B$ einen kleinen Krümmungsradius $\rho_1(B)$ mit negativer Gleitreibung kombiniert, die zusätzliche Flankenzugspannungen induziert, stellt Punkt $B$ die gefährdetste Stelle für Grübchenbildung dar.
+
+---
+
+### 7.2.4 Mastergleichung der Flankenpressung nach ISO 6336-2 (Methode B)
+
+Die internationale Norm ISO 6336-2 (*Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*, Methode B) überführt die zweidimensionale Hertzsche Elastizitätstheorie in die Ingenieurpraxis, indem geometrische Flankeneigenschaften, Werkstoffelastizität, Überdeckungsentlastung und dynamische Einflussfaktoren getrennt erfasst werden, um die Nennflankenpressung ($\sigma_{H0}$) zu standardisieren.
+
+Der analytische Brückenschlag von der in Abschnitt 7.2.1 hergeleiteten Hertzschen Spitzenpressung $p_{\max} = \sqrt{\frac{F_n}{\pi b \rho_{\text{red}}} \frac{1}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}$ zur ISO-Nennflankenpressung vollzieht sich im Wälzpunkt ($P$): Die Normalkraft entlang der Eingriffslinie beträgt $F_n = F_t / \cos\alpha_w$, und die Wälzpunktkrümmungsradien lauten $\rho_1 = r_{w1} \sin\alpha_w = \frac{d_1 \cos\alpha_0 \sin\alpha_w}{2 \cos\alpha_w}$ sowie $\rho_2 = u \rho_1$. Hierbei bezeichnet $u$ das geometrische **Zähnezahlverhältnis (Gear Ratio, $u = z_2 / z_1 \ge 1.0$)**. (Das ISO 6336-Regelwerk unterscheidet strikt zwischen der kinematischen Übersetzung $i = n_1 / n_2$ und dem Zähnezahlverhältnis $u = z_2 / z_1 \ge 1.0$, wobei für Außenverzahnungen ausnahmslos $u \ge 1.0$ angesetzt wird.)
+
+Wird der reziproke Ersatzkrümmungsradius $\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} \frac{u + 1}{u} = \frac{2 \cos\alpha_w}{d_1 \cos\alpha_0 \sin\alpha_w} \frac{u + 1}{u}$ in die Hertz-Gleichung eingesetzt, kürzt sich $\cos\alpha_w$ im Nenner der Normalkraft gegen $\cos\alpha_w$ im Zähler des Krümmungsglieds heraus, womit die Nennflankenpressung $\sigma_{H0}$ direkt auf Basis der Umfangskraft $F_t$ und des Teilkreisdurchmessers $d_1$ folgt:
+
+$$
+\sigma_{H0} = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b} \frac{u + 1}{u}}
+$$
+
+Unter Betriebsbedingungen wird die maßgebende Flankenpressung $\sigma_H$ durch Multiplikation mit dem Einzeleingriffsfaktor ($Z_B$ im unteren Einzeleingriffspunkt $B$ des Ritzels, $Z_D$ im unteren Einzeleingriffspunkt $D$ des Rades / oberen Einzeleingriffspunkt des Ritzels) und den Betriebslastfaktoren ($K_H = K_A K_v K_{H\beta} K_{H\alpha}$) ermittelt und muss unter der zulässigen Flankenpressung $\sigma_{HP}$ liegen:
+
+$$
+\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}
+$$
+
+(Für das Gegenrad wird anstelle von $Z_B$ der Einzeleingriffsfaktor des Rades $Z_D$ eingesetzt, wobei Punkt $D$ dem unteren Einzeleingriffspunkt (LPSTC) auf dem Radprofil entspricht.)
+
+Die Faktoren sind wie folgt definiert:
+
+1. **Zonenfaktor ($Z_H$)**:
+   Beschreibt die Flankenkrümmung im Wälzpunkt als Funktion von Teilkreisdurchmesser $d_1$ und Zähnezahlverhältnis $u = z_2 / z_1 \ge 1.0$:
+   $$
+   Z_H = \sqrt{\frac{2 \cos\beta_b \cos\alpha_{wt}}{\cos^2\alpha_t \sin\alpha_{wt}}} \quad \xrightarrow{\beta=0} \quad Z_H = \sqrt{\frac{2 \cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}
+   $$
+
+2. **Elastizitätsbeiwert ($Z_E$)**:
+   Erfasst die elastischen Werkstoffeigenschaften der Paarung:
+   $$
+   Z_E = \sqrt{\frac{1}{\pi \left[ \frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2} \right]}} \quad [\sqrt{\text{MPa}}]
+   $$
+   Für Stahl/Stahl-Paarungen ($E_1 = E_2 = 2.06 \times 10^5\,\text{MPa}, \nu_1 = \nu_2 = 0.30$) gilt $Z_E = 189.81\,\sqrt{\text{MPa}}$.
+
+3. **Überdeckungsfaktor ($Z_\epsilon$)**:
+   Berücksichtigt die Lastaufteilung über die Profilüberdeckung $\epsilon_\alpha$:
+   $$
+   Z_\epsilon = \sqrt{\frac{4 - \epsilon_\alpha}{3}} \quad (\epsilon_\beta = 0)
+   $$
+
+4. **Schrägungswinkelfaktor ($Z_\beta$)**:
+   $$
+   Z_\beta = \sqrt{\cos\beta} = 1.0000 \quad (\beta = 0^\circ)
+   $$
+
+5. **Einzeleingriffsfaktoren (Single Pair Tooth Contact Factors, $Z_B, Z_D$)**:
+   Rechnen die Nennflankenpressung $\sigma_{H0}$ auf die maßgebenden Punkte $B$ (unterer Einzeleingriffspunkt LPSTC des Ritzels) und $D$ (unterer Einzeleingriffspunkt LPSTC des Rades / oberer Einzeleingriffspunkt des Ritzels) um. Im Punkt $B$ überträgt ein einziges Zahnpaar 100% der Umfangskraft ($F_t$), und da der Ritzelkrümmungsradius $\rho_1(B)$ kleiner ist als im Wälzpunkt $\rho_1(P)$, wird die Flankenpressung lokal überhöht:
+   $$
+   Z_B = \max(1.0, M_1), \quad Z_D = \max(1.0, M_2)
+   $$
+   $$
+   M_1 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - \frac{2\pi}{z_1} \right] \left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_2} \right]}}
+   $$
+   $$
+   M_2 = \frac{\tan\alpha_{wt}}{\sqrt{\left[ \sqrt{\left(\frac{d_{a2}}{d_{b2}}\right)^2 - 1} - \frac{2\pi}{z_2} \right] \left[ \sqrt{\left(\frac{d_{a1}}{d_{b1}}\right)^2 - 1} - (\epsilon_\alpha - 1)\frac{2\pi}{z_1} \right]}}
+   $$
+
+---
+
+### 7.2.5 Zulässige Flankenpressung und tribologische Einflussfaktoren
+
+Die zulässige Flankenpressung $\sigma_{HP}$ basiert auf der Dauerwälzfestigkeit $\sigma_{H\lim}$ des Werkstoffs unter Berücksichtigung von Schmierfilmbildung, Rauheit und gefordertem Sicherheitsbeiwert $S_{H\min}$:
+
+$$
+\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X
+$$
+
+- $\sigma_{H\lim}$: Dauerwälzfestigkeit ($5 \times 10^7$ Lastspiele; $1500\,\text{MPa}$ für Einsatzstahl ISO-Güte MQ, $1650\,\text{MPa}$ für hochreinen Stahl Güte ME).
+- $Z_{NT}$: Lebensdauerbeiwert ($Z_{NT} = 1.000$ im Dauerfestigkeitsbereich $N_L \ge 5 \times 10^7$).
+- $Z_L, Z_v$: Schmierstoffviskositäts- ($\nu_{50}$) und Geschwindigkeitsbeiwert ($v$) zur Erfassung des EHL-Schmierfilms.
+- $Z_R$: Rauheitsbeiwert ($Z_R \approx 0.98 \sim 1.00$ bei geschliffenen Flanken $Ra \le 0.4\,\mu\text{m}$).
+- $Z_W, Z_X$: Werkstoffpaarungs- und Größenfaktor ($Z_W = 1.0, Z_X = 1.0$ bei Einsatzstahl mit $m_n \le 10\,\text{mm}$).
+
+---
+
+## 7.3 Zusammenfassende Formeltabelle und schrittweises Berechnungsbeispiel
+
+### 7.3.1 Hauptparameter der Flankentragfähigkeitsberechnung nach ISO 6336-2
+
+| Symbol | Parameterbezeichnung | Berechnungsformel / Normwert | Wert im Berechnungsbeispiel | Physikalische Bedeutung |
+|:---:|:---|:---|:---:|:---|
+| $m$ | Normalmodul | Geometrievorgabe | $3.000\,\text{mm}$ | Grundlegender Zahnmaßstab |
+| $z_1, z_2$ | Zähnezahlen | Ritzel / Rad | $17 / 50$ | Zähnezahlübersetzung $u = z_2 / z_1 = 50/17 \approx 2.9412 \ge 1.0$ |
+| $x_1, x_2$ | Profilverschiebungsfaktoren | Ritzel / Rad | $+0.3000 / 0.0000$ | Unterschnittvermeidung und Festigkeitsausgleich |
+| $\alpha_w$ | Betriebseingriffswinkel | $\text{inv}\,\alpha_w = \text{inv}\,\alpha_0 + \frac{2 x_\Sigma \tan\alpha_0}{z_1+z_2}$ | $21.3133^\circ$ | Betriebsaxabstand $a = 101.372\,\text{mm}$ |
+| $\epsilon_\alpha$ | Profilüberdeckung | $g_\alpha / p_b$ | $1.5263$ | Kontinuierlicher Zahneingriff ($1.0 < \epsilon_\alpha < 2.0$) |
+| $F_t$ | Nennumfangskraft | $2000 T_1 / d_1$ | $5882.35\,\text{N}$ | Bezogen auf Antriebsmoment $T_1 = 150\,\text{N}\cdot\text{m}$ |
+| $F_n$ | Normalkraft | $F_t / \cos\alpha_w$ | $6314.20\,\text{N}$ | Tatsächliche Berührkraft entlang Eingriffslinie |
+| $\rho_{\text{red}}$ | Äquivalenter Krümmungsradius | $\rho_1 \rho_2 / (\rho_1 + \rho_2)$ | $6.9768\,\text{mm}$ | Wälzpunktkrümmung der Zylinderpaarung |
+| $b_H$ | Halbe Hertzsche Berührbreite | $\sqrt{4 F_n \rho_{\text{red}} / (\pi b E^*)}$ | $0.12852\,\text{mm}$ | Gesamte Berührbreite $2 b_H = 257.05\,\mu\text{m}$ ($b=30\,\text{mm}$) |
+| $p_{\max}$ | Maximale Hertzsche Pressung | $2 F_n / (\pi b_H b)$ | $1042.54\,\text{MPa}$ | Druckspitze in der Berührmitte |
+| $\tau_{\max}$ | Maximale Schubspannung | $0.30028 \cdot p_{\max}$ | $313.05\,\text{MPa}$ | Tritt in Tiefe $z = 0.101\,\text{mm}$ ($0.786 b_H$) auf |
+| $Z_H$ | Zonenfaktor | $\sqrt{\frac{2\cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}$ | $2.4094$ | Geometrischer Krümmungsumrechnungsfaktor |
+| $Z_E$ | Elastizitätsbeiwert | $\sqrt{1 / [\pi(2(1-\nu^2)/E)]}$ | $189.81\,\sqrt{\text{MPa}}$ | Elastische Nachgiebigkeit von Stahl |
+| $Z_\epsilon$ | Überdeckungsfaktor | $\sqrt{(4 - \epsilon_\alpha)/3}$ | $0.9081$ | Spannungsreduktion durch Mehrfacheingriff |
+| $Z_\beta$ | Schrägungswinkelfaktor | $\sqrt{\cos\beta}$ | $1.0000$ | Geradverzahnung ($\beta = 0^\circ$) |
+| $Z_B$ | Einzeleingriffsfaktor ($Z_B$) | $\max(1.0, M_1)$ | $1.0493$ | Berücksichtigt ungünstige Krümmung in Punkt B |
+| $K_H$ | Gesamtzusatzfaktor | $K_A K_v K_{H\beta} K_{H\alpha}$ | $1.5525$ | $\sqrt{K_H} = 1.2460$ |
+| $\sigma_{H0}$ | Nennflankenpressung (Nominal Contact Stress) | $Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u}}$ | $942.53\,\text{MPa}$ | Ausgangszahnbreite $b = 30.0\,\text{mm}$ |
+| $\sigma_{H,1}$ | Betriebsflankenpressung Ritzel | $Z_B \sigma_{H0} \sqrt{K_H}$ | $1232.31\,\text{MPa}$ | Tatsächliche Flankenpressung in Ritzelpunkt B |
+| $\sigma_{H\lim}$ | Dauerwälzfestigkeit | ISO 6336-5 Werkstoffklasse | $1500.0\,\text{MPa}$ | Einsatzstahl 18CrNiMo7-6 (Güte MQ) |
+| $S_H$ | Grübchensicherheitsfaktor ($b=30$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.193$ | Unzureichend ($< 1.30$, Grübchengefahr!) |
+| $S_H$ | Grübchensicherheitsfaktor ($b=38$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.342 \sim 1.476$ | Durch Breitenoptimierung $\mathbf{PASS}$ |
+
+![Abb 3. Flankenschadensformen (Grübchen/Spalling/Graufleckigkeit) & ISO 6336 Wöhlerlinie](/images/part7/de/fig3_contact_fatigue_pitting_modes.png)
+
+---
+
+### 7.3.2 Rechnerischer Nachweis Schritt für Schritt: Ritzel ($z_1=17, x_1=+0.30$) gegen Rad ($z_2=50, x_2=0.00$)
+
+In direkter Fortführung der Auslegung aus Kapitel 6 wird die Stirnradstufe für dieselben Betriebsdaten auf Flankentragfähigkeit hin überprüft.
+
+- Antriebsmoment: $T_1 = 150.0\,\text{N}\cdot\text{m}$, Drehzahl: $n_1 = 1500.0\,\text{min}^{-1}$
+- Normalmodul $m = 3.0\,\text{mm}$, Ritzel $z_1 = 17, x_1 = +0.30$, Rad $z_2 = 50, x_2 = 0.00$
+- Werkstoff: Einsatzgehärteter legierter Stahl 18CrNiMo7-6 (ISO Güte MQ: $\sigma_{H\lim} = 1500\,\text{MPa}$, Güte ME: $\sigma_{H\lim} = 1650\,\text{MPa}$)
+- Lastfaktoren: $K_A = 1.25, K_v = 1.08, K_{H\beta} = 1.15, K_{H\alpha} = 1.00 \implies K_H = 1.5525$ ($\sqrt{K_H} = 1.2460$)
+
+#### Schritt 1: Geometrie und Eingriffskinematik
+Teilkreisdurchmesser:
+$$
+d_1 = 17 \times 3.0 = 51.0000\,\text{mm}, \quad d_2 = 50 \times 3.0 = 150.0000\,\text{mm}
+$$
+Grundkreisdurchmesser:
+$$
+d_{b1} = 51.0 \cos 20^\circ = 47.9244\,\text{mm}, \quad d_{b2} = 150.0 \cos 20^\circ = 140.9539\,\text{mm}
+$$
+Evolventenfunktion und Betriebseingriffswinkel:
+$$
+\text{inv}\,\alpha_w = 0.014904 + \frac{2 \times 0.30 \times \tan 20^\circ}{17 + 50} = 0.018164\,\text{rad} \implies \alpha_w = 21.3133^\circ
+$$
+Betriebsaxabstand und Betriebswälzkreisdurchmesser:
+$$
+a = 100.5000 \times \frac{\cos 20^\circ}{\cos 21.3133^\circ} = 101.3723\,\text{mm}
+$$
+Betriebswälzkreisdurchmesser: Ritzel $d_{w1} = \frac{2 a z_1}{z_1+z_2} = 51.4426\,\text{mm}$ ($r_{w1} = 25.7213\,\text{mm}$), Rad $d_{w2} = \frac{2 a z_2}{z_1+z_2} = 151.3019\,\text{mm}$ ($r_{w2} = 75.6510\,\text{mm}$).
+Kopfkreisdurchmesser und Profilüberdeckung:
+$$
+d_{a1} = 58.7445\,\text{mm}, \quad d_{a2} = 155.9445\,\text{mm}
+$$
+$$
+g_\alpha = \sqrt{29.3723^2 - 23.9622^2} + \sqrt{77.9723^2 - 70.4769^2} - 101.3723 \sin 21.3133^\circ = 13.5179\,\text{mm}
+$$
+$$
+p_b = \pi \times 3.0 \times \cos 20^\circ = 8.8564\,\text{mm} \implies \epsilon_\alpha = \frac{13.5179}{8.8564} = 1.5263
+$$
+
+#### Schritt 2: Zahnkräfte und Krümmungsradien
+$$
+F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}, \quad F_n = \frac{5882.35}{\cos 21.3133^\circ} = 6314.20\,\text{N}
+$$
+Krümmungsradien im Wälzpunkt:
+$$
+\rho_1 = 25.7213 \times \sin 21.3133^\circ = 9.3489\,\text{mm}, \quad \rho_2 = 75.6510 \times \sin 21.3133^\circ = 27.4966\,\text{mm}
+$$
+$$
+\rho_{\text{red}} = \frac{9.3489 \times 27.4966}{9.3489 + 27.4966} = 6.9768\,\text{mm}
+$$
+
+#### Schritt 3: Hertzsche Pressung und Schubspannung unter der Oberfläche ($b = 30.0\,\text{mm}$)
+Mit $E^* = 113186.8\,\text{MPa}$:
+$$
+b_H = \sqrt{\frac{4 \times 6314.20 \times 6.9768}{\pi \times 30.0 \times 113186.8}} = 0.12852\,\text{mm} = 128.52\,\mu\text{m}
+$$
+$$
+p_{\max} = \frac{2 \times 6314.20}{\pi \times 0.12852 \times 30.0} = 1042.54\,\text{MPa}
+$$
+Maximale Schubspannung und Tiefenlage:
+$$
+z_{\tau,\max} = 0.78615 \times 128.52\,\mu\text{m} = 101.04\,\mu\text{m} \approx 0.101\,\text{mm}
+$$
+$$
+\tau_{\max} = 0.30028 \times 1042.54\,\text{MPa} = 313.05\,\text{MPa}
+$$
+
+#### Schritt 4: Berechnung nach ISO 6336-2 und Sicherheitsbeurteilung ($b = 30.0\,\text{mm}$)
+Einflussbeiwerte:
+$$
+Z_H = \sqrt{\frac{2 \cos 21.3133^\circ}{\cos^2 20.0^\circ \sin 21.3133^\circ}} = 2.4094, \quad Z_E = 189.81\,\sqrt{\text{MPa}}
+$$
+$$
+Z_\epsilon = \sqrt{\frac{4 - 1.5263}{3}} = 0.9081, \quad Z_\beta = 1.0000, \quad Z_B = 1.0493
+$$
+Nennflankenpressung und Betriebsflankenpressung:
+$$
+\sigma_{H0} = 2.4094 \times 189.81 \times 0.9081 \times \sqrt{\frac{5882.35}{51.0 \times 30.0} \frac{2.9412+1}{2.9412}} = 942.53\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = Z_B \sigma_{H0} \sqrt{K_H} = 1.0493 \times 942.53 \times 1.2460 = 1232.31\,\text{MPa}
+$$
+Zulässige Pressung (ISO VG 220, $v=4.0\,\text{m/s}$, $Ra=0.4\,\mu\text{m} \implies Z_L Z_v Z_R = 0.9799$):
+$$
+\sigma_{HP,\text{nominal}} = 1500.0 \times 0.9799 = 1469.85\,\text{MPa}
+$$
+Sicherheitsbeurteilung:
+$$
+S_H = \frac{1469.85}{1232.31} = 1.193 < S_{H\min} = 1.30
+$$
+Unter der Ausgangszahnbreite von $b = 30\,\text{mm}$ liegt der Sicherheitsbeiwert deutlich unter dem Mindestwert von $1.30$, weshalb akute Gefahr von fortschreitender Grübchenbildung besteht.
+
+#### Schritt 5: Konstruktive Optimierung - Zahnbreitenvergrößerung ($b = 30\,\text{mm} \to 38\,\text{mm}$)
+**Konstruktive Optimierungsanweisung**: Da die Flankenpressung umgekehrt proportional zur Quadratwurzel der Zahnbreite ($\sqrt{1/b}$) abnimmt, führt die aus Kapitel 6 übernommene Breitenvergrößerung auf $b = 38.0\,\text{mm}$ ($+26.7\%$) zu einer spürbaren Entlastung:
+
+$$
+\sigma_{H0} = 415.30 \times \sqrt{\frac{5882.35}{51.0 \times 38.0} \times 1.3400} = 837.56\,\text{MPa}
+$$
+$$
+\sigma_{H,1} = 1.0493 \times 837.56 \times 1.2460 = 1095.05\,\text{MPa}
+$$
+Abschließender Sicherheitsnachweis:
+- Güte MQ ($\sigma_{H\lim} = 1500\,\text{MPa}$):
+$$
+S_H = \frac{1469.85}{1095.05} = 1.342 \ge S_{H\min} = 1.30 \quad (\mathbf{PASS})
+$$
+- Güte ME Hochreiner Stahl ($\sigma_{H\lim} = 1650\,\text{MPa}$):
+$$
+S_H = \frac{1650 \times 0.9799}{1095.05} = \frac{1616.84}{1095.05} = 1.476 \approx 1.50 \quad (\mathbf{PASS})
+$$
+
+Mit $b = 38\,\text{mm}$ sind sowohl die Zahnfußdauerfestigkeit ($S_F \ge 1.40$) als auch die Grübchentragfähigkeit ($S_H \ge 1.34 \sim 1.48$) zuverlässig gewährleistet.
+
+---
+
+## 7.4 Fertigungsmesstechnik und tribologischer Grübchenschutz
+
+Das Entstehen von Flankenermüdungsschäden wird entscheidend durch das mikro-tribologische Zusammenspiel von elastohydrodynamischer Schmierfilmdicke und Flankenoberflächenrauheit bestimmt. Gemäß der Dowson-Higginson-Gleichung charakterisiert der **Schmierfilmparameter (Lambda-Verhältnis, $\lambda$)**—das Verhältnis der minimalen Schmierfilmdicke $h_{\min}$ zur effektiven RMS-Rauheit $\sigma_{\text{RMS}} = \sqrt{R_{q1}^2 + R_{q2}^2}$—drei fundamentale Schmierungszustände:
+
+$$
+\lambda = \frac{h_{\min}}{\sqrt{R_{q1}^2 + R_{q2}^2}}
+$$
+
+1. **Grenzreibung ($\lambda < 1.0$)**:
+   Der Schmierfilm kann die Rauheitsspitzen nicht trennen. Unmittelbarer Metallkontakt führt zu Scherfilmabriss und schneller Ausbreitung von **Graufleckigkeit (Micropitting)** über das Flankenprofil.
+2. **Mischreibung ($1.0 \le \lambda \le 3.0$)**:
+   Standardbereich industrieller Industriegetriebe, in dem die Last teils hydrodynamisch, teils über Rauheitskontakte getragen wird. Präzisionsschleifen auf $Ra \le 0.4\,\mu\text{m}$ ($Rz \le 2.5\,\mu\text{m}$) hebt $\lambda$ auf $1.5 \sim 2.0$ an und stoppt fortschreitende Grübchenbildung.
+3. **Vollständige EHL-Schmierung ($\lambda > 3.0$)**:
+   Beide Zahnflanken sind durch einen hochviskosen Hochdruckschmierfilm vollständig voneinander getrennt. Direkter Festkörperkontakt entfällt, womit die Lebensdauer allein durch die Werkstoffdauerfestigkeit bestimmt wird.
+
+---
+
+## 7.5 Zeichnungsangaben nach KS B 0002 / ISO 1328 in der Praxis
+
+Zur fertigungstechnischen Umsetzung müssen neben den Geometriemaßen auch Härteangaben, Einsatzhärtetiefe, Flankenschliff und Breitenballigkeit vollständig im Zeichnungskopf verankert werden.
+
+````text
+====================================================================================================
+ZEICHNUNGSTABELLE VERZAHNUNGSDATEN - ISO 1328-1 QUALITÄT 5 / HOCHLAST-GRÜBCHENSCHUTZ
+====================================================================================================
+Merkmal (Parameter)                 Ritzel (Pinion)             Großrad (Wheel)             Bemerkungen
+----------------------------------------------------------------------------------------------------
+Zahnradtyp                          Geradstirnrad (Spur)        Geradstirnrad (Spur)        DIN 3960 / ISO 21771
+Zahnprofil                          Evolventenverzahnung        Evolventenverzahnung        ISO 53 Bezugsprofil (ha*=1.0, c*=0.25)
+Modul (m)                           3.000 mm                    3.000 mm                    Stirnmodul = Normalmodul
+Zähnezahl (z)                       17                          50                          Zähnezahlverhältnis u = 50/17 = 2.941
+Normaleingriffswinkel (alpha)       20.0000°                    20.0000°                    Werkzeugbezugswinkel
+Profilverschiebungsfaktor (x)       +0.3000                     0.0000                      x_Sigma = +0.300
+Betriebseingriffswinkel (alpha_w)   21.3133°                    21.3133°                    Achsabstand 101.372 mm
+Zahnbreite (b)                      38.00 mm                    36.00 mm                    Ritzelüberstand +2 mm
+Teilkreisdurchmesser (d)            51.000 mm                   150.000 mm                  d = z * m (dw1=51.443, dw2=151.302)
+Grundkreisdurchmesser (d_b)         47.924 mm                   140.954 mm                  d_b = d * cos(alpha)
+Kopfkreisdurchmesser (d_a)          58.745 mm (-0.03)           155.945 mm (-0.04)          Kopfdurchmessertoleranz
+Fußkreisdurchmesser (d_f)           45.245 mm                   142.445 mm                  Kopfspielbeiwert c* = 0.25 (c = 0.25 m)
+Profilüberdeckung (eps_a)           1.526                       1.526                       eps_a >= 1.30 erfüllt
+----------------------------------------------------------------------------------------------------
+[Prüfmaße und Toleranzen nach ISO 1328-1:2013 Qualität 5]
+----------------------------------------------------------------------------------------------------
+Verzahnungsqualität                 ISO 1328-1 Qualität 5       ISO 1328-1 Qualität 5       Präzisionsgetriebestufe
+Teilungs-Einzelabweichung (f_pt)    <= 4.5 μm                   <= 5.5 μm                   Teilungsprüfung
+Teilungs-Gesamtabweichung (F_p)     <= 16.0 μm                  <= 22.0 μm                  Gesamt-Rundlauffehler
+Profil-Gesamtabweichung (F_alpha)   <= 7.0 μm                   <= 8.5 μm                   Nutzbare Flanke
+Flankenlinien-Gesamtabw. (F_beta)   <= 8.0 μm                   <= 9.5 μm                   Breitenlinienprüfung
+Flankenoberflächenrauheit           Ra <= 0.4 μm (Rz <= 2.5 μm) Ra <= 0.4 μm (Rz <= 2.5 μm) Präzisionsgeschliffen
+Zahnfußrauheit                      Ra <= 0.8 μm                Ra <= 0.8 μm                Kerbfreie Ausrundung
+----------------------------------------------------------------------------------------------------
+[Flankenkorrekturen (Flank Modifications)]
+----------------------------------------------------------------------------------------------------
+Breitenballigkeit (C_beta)          8.0 μm +/- 2.0 μm           7.0 μm +/- 2.0 μm           Symmetrisch ballig
+Endrücknahme (End Relief)           12 μm auf 3 mm Randbreite   12 μm auf 3 mm Randbreite   Kantenentlastung
+Kopfrücknahme (C_alpha)             10.0 μm                     8.0 μm                      Eingriffsstoßminderung
+----------------------------------------------------------------------------------------------------
+[Wärmebehandlung & Randschichthärtung]
+----------------------------------------------------------------------------------------------------
+Werkstoff                           18CrNiMo7-6 (EN 10084)      18CrNiMo7-6 (EN 10084)      Vakuum-entgaster Stahl
+Wärmebehandlungsverfahren           Vakuum-Einsatzhärten        Vakuum-Einsatzhärten        Niedertemperaturanlassen
+Oberflächenhärte                    HRC 58 ~ 62 (700 ~ 750 HV1) HRC 58 ~ 62 (700 ~ 750 HV1) Grübchenschutz hoch
+Kernhärte                           HRC 32 ~ 40 (320 ~ 380 HV)  HRC 32 ~ 40 (320 ~ 380 HV)  Zähigkeitsgewährleistung
+Einsatzhärtungstiefe (Eht 550 HV1)  0.80 ~ 1.20 mm              0.80 ~ 1.20 mm              Eht >= 2 * z_tau_max
+Kugelstrahlen (Shot Peening)        Vorschrift (0.20A Almen)    Vorschrift (0.20A Almen)    Druckeigenspannungen
+Restaustenitgehalt                  <= 15%                      <= 15%                      Maßstabilität
+====================================================================================================
+````
+
+**Zwingende Fertigungsvorschriften**:
+1. **Einsatzhärtetiefe (Eht 550 HV1) vs Schubspannungsmaximum**: Die maximale Schubspannung $\tau_{\max} = 313\,\text{MPa}$ liegt in einer Tiefe von $z = 0.101\,\text{mm}$. Die spezifizierte Härtetiefe von $Eht = 0.80 \sim 1.20\,\text{mm}$ überdeckt die Schubspannungszone um mehr als das Achtfache mit hochfestem Martensit ($\ge 550\,\text{HV1}$), wodurch Flankenabplatzungen (Case Crushing) sicher unterbunden werden.
+2. **Breitenballigkeit ($C_\beta$) gegen Kantenüberlastung**: Wellendurchbiegung und Lagerluft bewirken Kantenpressungen, die lokale Spannungsspitzen verdoppeln können. Eine symmetrische Breitenballigkeit von $C_\beta = 8\,\mu\text{m}$ stellt die Begrenzung des Breitenlastfaktors auf $K_{H\beta} \le 1.15$ sicher.
+
+---
+
+## 7.6 Biaxiale Kräfte, Gleitgeschwindigkeit und Ermüdungsschädigungsmechanismen
+
+Während des Zahneingriffs wälzen die Flanken nicht rein aufeinander ab, sondern durchlaufen mit Ausnahme des Wälzpunkts $P$ einen kombinierten Wälz-Gleit-Vorgang. Bei einer Wälzkreisgeschwindigkeit von $v = \pi d_1 n_1 / 60000 = 4.005\,\text{m/s}$ betragen die lokalen Flankengeschwindigkeiten $v_1, v_2$ und die Gleitgeschwindigkeit $v_s$:
+
+$$
+v_1(s) = \omega_1 \rho_1(s), \quad v_2(s) = \omega_2 \rho_2(s), \quad v_s(s) = |v_1(s) - v_2(s)|
+$$
+
+- **Eingriffsviertel ($A \to P$)**: Am treibenden Ritzel wirkt die Reibkraft entgegen der Wälzrichtung, wodurch an der Oberfläche **Zugspannungen** entstehen.
+- **Wälzpunkt ($P$)**: Reines Rollen mit $v_s = 0$.
+- **Austrittsviertel ($P \to E$)**: Gleit- und Wälzrichtung sind gleichsinnig, wodurch an der Oberfläche **Druckspannungen** herrschen.
+
+Der ritzelseitige Einzeleingriffspunkt $B$ liegt am Ende des Eingriffsviertels unter negativer spezifischer Gleitung. Hier überlagern sich **die innere Schubspannung aus dem Normalkontakt und die äußere Reibungszugspannung**, wodurch die Werkstoffermüdungsgrenze am Ritzel unterhalb des Wälzkreises zuerst überschritten wird.
+
+---
+
+## 7.7 Internationaler Normenvergleich und Fachliteratur
+
+### 7.7.1 Gegenüberstellung: ISO 6336-2:2019 und AGMA 2001-D04
+
+| Prüfkriterium | ISO 6336-2:2019 (Methode B) | AGMA 2001-D04 (Grübchentragfähigkeit) | Ingenieurtechnischer Kommentar |
+|:---|:---|:---|:---|
+| **Berechnungsgleichung** | $\sigma_H = Z_B Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u} K_H}$ | $s_c = C_p \sqrt{\frac{W_t}{F d I} K_o K_v K_s K_m C_f}$ | ISO trennt physikalische Mechanismen streng; AGMA fasst Geometrie in Faktor $I$ zusammen |
+| **Elastizitätsbeiwert** | $Z_E = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | $C_p = \sqrt{\frac{1}{\pi [(1-\nu_1^2)/E_1 + (1-\nu_2^2)/E_2]}}$ | Physikalisch identisch ($Z_E = C_p$), abweichende Einheiten |
+| **Geometriefaktoren** | Zonenfaktor $Z_H$, Überdeckungsfaktor $Z_\epsilon$, Einzelfaktor $Z_B$ | Geometriefaktor $I = \frac{\cos\phi_t \sin\phi_t}{2 m_N} \frac{m_G}{m_G+1}$ | ISO korrigiert die Krümmung in Punkt B über $Z_B$; AGMA mittelt über die Wälzlinie |
+| **Zulässige Pressung** | $\sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT}}{S_{H\min}} Z_L Z_v Z_R Z_W Z_X$ | $s_{ac} C_L C_H / (S_H K_T C_R)$ | ISO berechnet Viskosität ($Z_L$), Geschwindigkeit ($Z_v$) und Rauheit ($Z_R$) explizit |
+| **Dauerfestigkeitsgrenze** | $N_L = 5 \times 10^7$ Lastspiele (Wöhlerknick) | $N_L = 1 \times 10^7$ Lastspiele (AGMA Schwelle) | ISO verlangt eine 5-mal längere Schwelle für die Einstufung als dauerfest |
+| **Mindestsicherheit** | Standard $1.20 \sim 1.30$, Hochzuverlässig $1.30 \sim 1.50$ | $1.00 \sim 1.50$ (Inklusive Betriebsfaktor) | Präzisionsgetriebe fordern einheitlich $S_H \ge 1.30$ |
+
+### 7.7.2 Maßgebliche Fachliteratur
+1. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*.
+2. ISO 6336-2:2019, *Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*.
+3. DIN 3990 Teil 2:1987, *Tragfähigkeitsberechnung von Stirnrädern; Berechnung der Grübchentragfähigkeit*.
+4. Heinrich Hertz, *Ueber die Berührung fester elastischer Körper*, Journal für die reine und angewandte Mathematik, Band 92, S. 156–171, 1881.
+5. K. L. Johnson, *Contact Mechanics*, Cambridge University Press, 1985 (Kapitel 4: Hertzian Contact of Cylinders).
+6. AGMA 2001-D04, *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+7. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Kapitel 24: Limiting Loads for Wear on Gears).
+8. KS B ISO 6336-2:2021, *Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*.

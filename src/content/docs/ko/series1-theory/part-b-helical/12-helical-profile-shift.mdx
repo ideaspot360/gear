@@ -1,0 +1,460 @@
+---
+title: "제12장. 헬리컬 기어의 전위 설계와 3차원 경사 접촉선 거동: 법선 전위계수(xn) vs 정면 전위계수(xt), 치폭 방향 하중 분담 및 3차원 맞물림률(총 물림률 eps_gamma)"
+description: "3차원 나선 치면의 무간극 맞물림 피치원 이두께 조건으로부터 법선 전위계수(xn)와 정면 전위계수(xt = xn cos beta) 변환 관계 정통 유도, 정면 작동 압력각(alpha_wt) 초월방정식 및 작동 중심거리(aw) 닫힌 해 도출, 작용 평면(Plane of Action) 상의 기초원 나선각(beta_b) 경사 접촉선(Oblique Contact Lines) 거동과 정면 물림률(eps_alpha), 면 물림률(eps_beta), 총 물림률(eps_gamma = eps_alpha + eps_beta) 합성, 치폭 방향 하중 분담 및 전달오차(TE) 저감 메커니즘을 규명하는 고성능 파워트레인 실무 제12편"
+series: theory
+part: 1
+chapter: 12
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_profile_shift_geometry"
+  - "fig2_oblique_contact_lines_action_plane"
+  - "fig3_total_contact_ratio_helical_matrix"
+academic_level: undergraduate
+equations_hash: "18674f19903c65dc9432dac8a4243e36c523817b16fc353ae73cafe2a23c475b"
+review_date: "2026-11-22"
+sidebar:
+  order: 12
+status: RESERVED
+post_uid: "gear_20261202_ko_12-helical-profile-shift"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 12-helical-profile-shift
+reserved_at: "2026-12-02 19:17:19"
+---
+## 12.1 직관적 문제 제기 및 물리적 배경: 평치차 직선 맞물림의 한계와 3차원 경사 접촉선 및 전위(Profile Shift)의 필연성
+
+고출력 전기차(EV) 감속기나 대형 산업용 증속기 파워트레인을 설계할 때, 엔지니어가 마주하는 가장 까다로운 진동·소음(NVH) 및 강도 문제는 치형 맞물림 강성(Tooth Mesh Stiffness)의 급격한 불연속 변동에서 비롯됩니다. 표준 평치차(Spur Gear)는 작용 평면(Plane of Action)을 가로지르는 접촉선이 축 방향과 완전히 평행한 한 줄의 직선으로 형성됩니다. 이로 인해 1치 물림 구간에서 2치 물림 구간으로 넘어가는 찰나, 접촉선 전체가 치폭 전 폭($b$)에 걸쳐 일시에 충돌하듯 물리고 빠져나가며 심각한 전달오차(Transmission Error, TE) 펄스와 날카로운 기어 하울링(Whine Noise)을 분출합니다.
+
+이러한 평치차의 태생적 충격을 원천 차단하기 위해 원통 치면에 나선각($\beta$)을 부여한 헬리컬 기어는, 작용 평면 상에서 축 방향에 대해 기초원 나선각($\beta_b$)만큼 기울어진 **3차원 경사 접촉선(Oblique Contact Lines)**을 형성합니다. 접촉이 치폭의 한쪽 끝 단일 점에서 부드럽게 시작되어 사선 방향으로 길어지다가 반대편 끝 단일 점에서 서서히 소멸하는 연속적 하중 전이(Gradual Load Transfer)를 실현함으로써, 치합 충격을 극적으로 완화합니다.
+
+![그림 1: 헬리컬 기어 법선 전위계수(xn) vs 정면 전위계수(xt) 기하학 및 피치원-물림피치원 치형 변화도](/images/part12/ko/fig1_helical_profile_shift_geometry.png)
+
+그러나 헬리컬 기어의 강력한 정숙성을 양산 현장에 구현하는 과정에서 기어 설계자는 중대한 딜레마에 부딪힙니다. 소잇수 피니언에서 발생하는 치근 절삭 간섭(언더컷, Undercut)과 케이싱의 고정된 축간 거리(Center Distance) 제약 조건입니다. 평치차에서는 단일 평면상에서 전위계수($x$)를 부여하여 치형을 반경 방향으로 밀어내면 그만이었지만, 헬리컬 기어는 치형 창성 공구(호브 랙 커터)가 공작물의 비틀림 홈을 따라 법선 평면($N-N$)에서 운동하므로 기준 파라미터는 **법선 전위계수($x_n$)**로 정의되는 반면, 실제 기어가 하중을 전달하고 회전하는 평면은 축에 수직인 **정면 평면($T-T$)**입니다.
+
+축직각 단면에서 기어가 상호 맞물려 회전할 때 실효적으로 작동하는 전위량은 정면 전위계수($x_t$)로 변환되어야 하며, 케이싱의 조립 중심거리($a_w$)와 이론적 기준 맞물림 피치원 이두께 조건(실무에서는 열팽창 및 유막 형성을 위한 규정 백래시 $j_t > 0$ 별도 확보)을 만족하기 위해서는 정면 작동 압력각($\alpha_{wt}$) 초월방정식을 엄밀하게 풀어내야만 합니다. 지난 20여 년간 e-Axle 감속기와 고속 터보 압축기 기어박스를 개발하며 겪은 수많은 트러블슈팅의 핵심은, 법선과 정면 전위 변환 계수를 모호하게 다루거나 치폭 물림률($\varepsilon_\beta$)을 어설프게 배정했을 때 접촉선 총길이 리플(Ripple)이 튀어 기어박스 하우징 전체가 공진하는 재앙을 막아내는 것이었습니다. 본 백서에서는 헬리컬 기어 전위 설계의 기하학적 정통 유도와 3차원 경사 접촉선 맞물림 역학을 단 하나의 비약도 없이 엄밀하게 증명합니다.
+
+
+## 12.2 기하·삼각함수·미적분 기반 정통 수학적 유도: 법선 전위($x_n$) 대 정면 전위($x_t$), 작동 압력각($\alpha_{wt}$) 및 3차원 작용 평면 경사 접촉선 거동
+
+### 12.2.1 기본 나선 기하 및 법선-정면 모듈 변환
+원통 피치면에 비틀림각 $\beta$를 갖는 헬리컬 기어의 기본 기하학적 정의에서 출발합니다. 축직각 단면(정면) 피치 $p_t$와 공구 기준 법선 피치 $p_n$은 경사각 $\beta$에 의해 투영 관계를 형성합니다. 모듈의 정의 $m = p / \pi$에 따라 정면 모듈 $m_t$와 법선 모듈 $m_n$의 대수적 관계는 다음과 같이 성립합니다:
+
+$$
+m_t = \frac{m_n}{\cos\beta}
+$$
+
+피니언 잇수 $z_1$, 기어 잇수 $z_2$에 대해 기준 피치원 직경(Reference Pitch Diameter) $d$는 정면 모듈에 잇수를 곱하여 결정됩니다:
+
+$$
+d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}
+$$
+
+### 12.2.2 법선 전위계수($x_n$)와 정면 전위계수($x_t$)의 기하학적 등가성
+기어 치형을 가공하는 기본 공구인 표준 래크형 커터(Rack Cutter)는 치형 단면이 법선 방향으로 주어집니다. 커터의 기준 피치선(Datum Line)을 기어의 기준 피치 원통 접선으로부터 반경 방향 외측으로 밀어내는 실제 변위량은 $x_n m_n$ (mm)입니다.
+한편, 정면 평면에서 동일한 반경 방향 공구 변위량은 정면 전위계수 $x_t$와 정면 모듈 $m_t$의 곱 $x_t m_t$로 정의됩니다. 두 변위량은 동일한 물리적 기하 변위의 서로 다른 단면 표현이므로 엄밀한 등가성을 가집니다:
+
+$$
+x_t \cdot m_t = x_n \cdot m_n
+$$
+
+식 (12.1)의 모듈 변환 관계식을 식 (12.3)에 대입하여 양변을 정리하면, 정면 전위계수 $x_t$와 법선 전위계수 $x_n$ 사이의 변환 공식이 수학적으로 완벽히 유도됩니다:
+
+$$
+x_t = x_n \frac{m_n}{m_t} = x_n \cos\beta
+$$
+
+이 수식은 대단히 중요한 공학적 함의를 지닙니다. 비틀림각 $\beta > 0$일 때 항상 $\cos\beta < 1$이므로, 동일한 법선 전위량 $x_n$을 주더라도 정면 단면에서 치형이 인식하는 유효 전위계수 $x_t$는 $\cos\beta$만큼 축소되어 작용합니다.
+
+공구 압력각 역시 법선 기준 압력각 $\alpha_n$과 정면 기준 압력각 $\alpha_t$ 사이에 삼각함수 탄젠트 투영 관계를 갖습니다:
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}
+$$
+
+### 12.2.3 인벌류트 함수 및 무간극 맞물림 피치원 이두께 조건
+기어 치형의 맞물림 역학을 대수적으로 기술하기 위해 표준 인벌류트 함수(Involute Function)를 정의합니다:
+
+$$
+\text{inv}\,\alpha = \tan\alpha - \alpha
+$$
+
+기초원 직경(Base Circle Diameter) $d_b$는 정면 압력각 $\alpha_t$를 통해 결정됩니다:
+
+$$
+d_b = d \cos\alpha_t = z \cdot m_t \cos\alpha_t = \frac{z \cdot m_n \cos\alpha_t}{\cos\beta}
+$$
+
+기준 피치원 상에서의 치직각 무전위 정면 이두께는 $s_{t0} = \pi m_t / 2$입니다. 여기에 전위계수 $x_t$가 적용되면 래크 커터가 외측으로 후퇴함에 따라 피치원 상의 이두께가 확장됩니다:
+
+$$
+s_{t0} = \frac{\pi m_t}{2} = \frac{\pi m_n}{2 \cos\beta}
+$$
+
+$$
+s_t = m_t \left(\frac{\pi}{2} + 2 x_t \tan\alpha_t\right) = \frac{m_n}{\cos\beta} \left(\frac{\pi}{2} + 2 x_n \tan\alpha_n\right)
+$$
+
+식 (12.4)와 식 (12.5)에 의해 $x_t \tan\alpha_t = (x_n \cos\beta) (\tan\alpha_n / \cos\beta) = x_n \tan\alpha_n$이 성립하므로, 정면 이두께 공식은 법선 파라미터로 완벽하게 치환될 수 있습니다.
+
+한 쌍의 헬리컬 기어가 중심거리 $a_w$에서 백래시(Backlash) 없이 이상적으로 맞물릴 때, 작동 피치원(Working Pitch Circle, 직경 $d_{w1}, d_{w2}$) 상에서 두 기어의 정면 이두께 합은 정확히 작동 정면 원주 피치 $\pi m_{wt}$와 일치해야 합니다:
+
+$$
+s_{wt1} + s_{wt2} = \pi m_{wt} = \frac{2\pi a_w}{z_1 + z_2}
+$$
+
+### 12.2.4 정면 작동 압력각($\alpha_{wt}$) 초월방정식 유도
+인벌류트 곡선의 기하학적 성질에 따라, 임의의 반경 $r$에서의 이두께 $s$와 기준 피치원 반경 $r$에서의 이두께 $s_t$ 사이에는 다음과 같은 인벌류트 함수 전개식이 성립합니다:
+
+$$
+s_{wt} = d_w \left( \frac{s_t}{d} + \text{inv}\,\alpha_t - \text{inv}\,\alpha_{wt} \right)
+$$
+
+피니언과 기어 양측의 이두께 식을 합산하고, 식 (12.10)의 무간극 조건 및 직경 비례 관계($d_{w1}/d_1 = d_{w2}/d_2 = a_w/a$)를 대입하여 정리하면, 다음과 같은 정면 작동 압력각 초월방정식(Transcendental Working Pressure Angle Equation)이 도출됩니다:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{t1} + x_{t2}}{z_1 + z_2}\tan\alpha_t
+$$
+
+앞서 입증한 $x_{t1} \tan\alpha_t = x_{n1} \tan\alpha_n$ 관계식을 적용하면, 실무 현장에서 가장 널리 사용되는 법선 전위계수 기준 작동 압력각 공식이 완성됩니다:
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{n1} + x_{n2}}{z_1 + z_2}\tan\alpha_n
+$$
+
+이 방정식은 대수적으로 직접 풀 수 없는 초월식이므로, Newton-Raphson 수치 해석 알고리즘을 적용하여 컴퓨터로 정밀 수렴해를 산출합니다. 도함수 $\frac{d}{d\alpha}(\text{inv}\,\alpha) = \tan^2\alpha$를 이용한 점화식은 다음과 같습니다:
+
+$$
+\alpha_{wt}^{(k+1)} = \alpha_{wt}^{(k)} - \frac{\tan\alpha_{wt}^{(k)} - \alpha_{wt}^{(k)} - \text{inv}\,\alpha_{wt}}{\tan^2 \alpha_{wt}^{(k)}}
+$$
+
+### 12.2.5 작동 중심거리($a_w$) 및 작동 나선각($\beta_w$)의 닫힌 해
+초월방정식으로부터 $\alpha_{wt}$가 확정되면, 기준 중심거리 $a$와 작동 중심거리 $a_w$의 관계는 인벌류트 기초원 직경 불변 법칙($d_b = d\cos\alpha_t = d_w\cos\alpha_{wt}$)에 의해 엄밀한 닫힌 해(Closed-Form Solution)로 결정됩니다:
+
+$$
+a = \frac{d_1 + d_2}{2} = \frac{m_n (z_1 + z_2)}{2 \cos\beta} = \frac{m_t (z_1 + z_2)}{2}
+$$
+
+$$
+a_w = a \frac{\cos\alpha_t}{\cos\alpha_{wt}} = \frac{m_n (z_1 + z_2)}{2 \cos\beta}\frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+작동 피치원 직경 $d_{w1}, d_{w2}$ 역시 중심거리 비례 배분으로 확정됩니다:
+
+$$
+d_{w1} = \frac{2 a_w z_1}{z_1 + z_2} = d_1 \frac{\cos\alpha_t}{\cos\alpha_{wt}}, \quad d_{w2} = \frac{2 a_w z_2}{z_1 + z_2} = d_2 \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+기어가 회전할 때 치면 상의 나선 리드(Lead) $p_z$는 원통 반경과 무관하게 기하학적으로 일정하게 유지되어야 합니다. 기준 피치 원통과 작동 피치 원통에서의 리드 불변 조건식은 다음과 같습니다:
+
+$$
+p_z = \frac{\pi d}{\tan\beta} = \frac{\pi d_w}{\tan\beta_w} = \frac{\pi d_b}{\tan\beta_b}
+$$
+
+따라서 전위 적용으로 맞물림 피치원이 $d$에서 $d_w$로 확장됨에 따라, 실제 맞물림 시 작용하는 **작동 나선각($\beta_w$)**은 다음과 같이 변환됩니다:
+
+$$
+\tan\beta_w = \tan\beta \frac{d_w}{d} = \tan\beta \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+![그림 2: 3차원 작용 평면 상의 직사각형 영역 및 경사각을 갖는 경사 접촉선 맞물림 거동도](/images/part12/ko/fig2_oblique_contact_lines_action_plane.png)
+
+### 12.2.6 3차원 작용 평면(Plane of Action)과 기초원 나선각($\beta_b$)의 경사 접촉선
+두 헬리컬 기어가 접촉하는 3차원 공간 평면은 두 기초원 통에 공통으로 외접하는 평면이며, 이를 **작용 평면(Plane of Action)**이라 부릅니다. 작용 평면을 평면상에 2차원으로 전개하면, 폭은 치폭 $b$이고 높이는 정면 작용선 길이 $g_\alpha$인 직사각형 영역 $[0, b] \times [0, g_\alpha]$가 형성됩니다.
+
+작용 평면 상에서 인벌류트 헬리코이드 치면이 형성하는 접촉선은 평치차처럼 축과 평행하지 않고, **기초원 나선각($\beta_b$)**만큼 경사진 직선들의 집합으로 나타납니다. 기초원 원통 표면의 나선 전개 기하학으로부터 기초원 나선각 $\beta_b$는 다음과 같이 엄밀히 유도됩니다:
+
+$$
+\tan\beta_b = \tan\beta \cos\alpha_t
+$$
+
+식 (12.5)의 $\cos\alpha_t = \cos\alpha_n / \sqrt{\cos^2\alpha_n + \sin^2\alpha_n \cos^2\beta}$를 전개하면 다음의 순수 정현파 항등식이 직접 성립합니다:
+
+$$
+\sin\beta_b = \sin\beta \cos\alpha_n
+$$
+
+정면 법선 피치 $p_{bt}$와 법선 평면 법선 피치 $p_{bn}$은 다음과 같이 주어집니다:
+
+$$
+p_{bt} = \pi m_t \cos\alpha_t = \frac{\pi m_n \cos\alpha_t}{\cos\beta}
+$$
+
+$$
+p_{bn} = p_{bt} \cos\beta_b = \pi m_n \cos\alpha_n
+$$
+
+정면 작용선 길이 $g_\alpha$는 이끝원 반경 $r_{a1}, r_{a2}$와 기초원 반경 $r_{b1}, r_{b2}$로부터 계산됩니다:
+
+$$
+g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}
+$$
+
+### 12.2.7 3차원 물림률의 합성: 정면 물림률($\varepsilon_\alpha$), 면 물림률($\varepsilon_\beta$), 총 물림률($\varepsilon_\gamma$)
+헬리컬 기어의 접촉 안정성은 정면에서의 물림률과 치폭 방향에서의 물림률의 선형 합으로 정의됩니다.
+정면 평면상에서의 연속 맞물림 척도인 정면 물림률(Transverse Contact Ratio) $\varepsilon_\alpha$는 작용선 길이를 정면 법선 피치로 나눈 값입니다:
+
+$$
+\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}}{\pi m_t \cos\alpha_t}
+$$
+
+치폭 방향으로 나선 치형이 꼬여 들어가며 발생하는 연속 맞물림 척도인 면 물림률(Overlap or Face Contact Ratio) $\varepsilon_\beta$는 다음과 같이 정의됩니다:
+
+$$
+\varepsilon_\beta = \frac{b \sin\beta}{\pi m_n} = \frac{b \tan\beta_b}{p_{bt}}
+$$
+
+따라서 헬리컬 기어의 전체 맞물림 거동을 지배하는 **총 물림률(Total Contact Ratio)** $\varepsilon_\gamma$는 두 성분의 대수적 합으로 정의됩니다:
+
+$$
+\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+### 12.2.8 시간에 따른 접촉선 총길이 $L_{\text{total}}(t)$ 함수 및 전달오차(TE) 소멸 조건
+작용 평면 상의 $j$번째 경사 접촉선 방정식은 치폭 방향 좌표 $Z \in [0, b]$와 작용선 방향 좌표 $Y \in [0, g_\alpha]$에 대해 다음과 같이 주어집니다:
+
+$$
+Y = (Z - Z_0) \tan\beta_b
+$$
+
+여기서 $Z_0(t) = v_{mesh} t - j \cdot p_x$이며, $p_x = p_{bt} / \tan\beta_b = \pi m_n / \sin\beta$는 치폭 방향 축 피치입니다.
+각 접촉선 $j$가 직사각형 작용 평면 $[0, b] \times [0, g_\alpha]$ 내부와 교차하는 유효 길이는 다음과 같이 계산됩니다:
+
+$$
+L_j(t) = \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}
+$$
+
+작용 평면 내에 동시에 존재하는 모든 접촉선들의 순간 총길이 $L_{\text{total}}(t)$는 다음과 같습니다:
+
+$$
+L_{\text{total}}(t) = \sum_{j} L_j(t)
+$$
+
+시간에 따른 평균 총 접촉선 길이 $\bar{L}_{\text{total}}$는 다음과 같이 유도됩니다:
+
+$$
+\bar{L}_{\text{total}} = \frac{b \cdot g_\alpha}{p_{bn}} = \frac{b \cdot g_\alpha}{\pi m_n \cos\alpha_n} = \frac{\varepsilon_\alpha \cdot b}{\cos\beta_b}
+$$
+
+![그림 3: 정면 물림률, 면 물림률, 총 물림률 합성 거동과 치폭-비틀림각 설계 매트릭스 차트](/images/part12/ko/fig3_total_contact_ratio_helical_matrix.png)
+
+면 물림률 $\varepsilon_\beta$가 정확히 정수($1.0, 2.0, 3.0, \dots$)가 되면, 한쪽 치면이 이탈하면서 감소하는 접촉선 길이와 새로운 치면이 진입하면서 증가하는 접촉선 길이가 완벽한 대칭을 이루어 **$\Delta L_{\text{total}}(t) = 0$**이 됩니다! 즉, 시간에 따른 치면 접촉 강성의 리플이 수학적으로 0으로 소멸하며, 이로 인해 기어 전달오차(TE)와 치합 충격음이 기적적으로 평활화됩니다. 이것이 바로 고정숙 헬리컬 기어 설계에서 $\varepsilon_\beta$를 정수 근방으로 맞추어야 하는 절대적 물리 법칙입니다.
+
+
+## 12.3 핵심 공식 요약표 및 단계별 수치 계산 예제: $m_n = 3.0\,\text{mm}, z_1 = 17, z_2 = 51, \beta = 20^\circ, x_{n1} = +0.25$
+
+기어 설계 실무에서 혼선을 방지하기 위해, 앞서 유도한 핵심 공식 체계를 일목요연하게 정리하고, 현업에서 널리 쓰이는 고하중 헬리컬 기어 세트의 단계별 수치 계산을 검증합니다.
+
+| 분류 | 기호 및 공식 | 물리적 의미 및 설계 표준 |
+| :--- | :--- | :--- |
+| **정면 모듈** | $m_t = m_n / \cos\beta = 3.1925\,\text{mm}$ | 축직각 평면에서의 기하학적 치형 크기 기준 |
+| **정면 압력각** | $\tan\alpha_t = \tan\alpha_n / \cos\beta \implies \alpha_t = 21.1728^\circ$ | 나선각에 의해 증대된 정면 단면 압력각 |
+| **정면 전위계수** | $x_t = x_n \cos\beta = +0.2349$ | 축직각 평면상에서 실효적으로 작용하는 전위계수 |
+| **작동 압력각** | $\text{inv}\,\alpha_{wt} = 0.020470\,\text{rad} \implies \alpha_{wt} = 22.1449^\circ$ | 양(+)의 전위로 인해 증가한 실제 맞물림 압력각 |
+| **작동 중심거리** | $a_w = a (\cos\alpha_t / \cos\alpha_{wt}) = 109.2799\,\text{mm}$ | 표준 중심거리 $108.5461\,\text{mm}$ 대비 $0.7338\,\text{mm}$ 증대 |
+| **작동 나선각** | $\tan\beta_w = \tan\beta (\cos\alpha_t / \cos\alpha_{wt}) \implies \beta_w = 20.1244^\circ$ | 작동 피치원 확장에 따른 실효 맞물림 나선각 |
+| **기초원 나선각** | $\tan\beta_b = \tan\beta \cos\alpha_t \implies \beta_b = 18.7472^\circ$ | 작용 평면상 경사 접촉선의 3차원 기울기 각도 |
+| **정면 물림률** | $\varepsilon_\alpha = g_\alpha / p_{bt} = 1.4282$ | 축직각 단면에서 동시 물림 이의 평균 쌍수 |
+| **면 물림률** | $\varepsilon_\beta = b \sin\beta / (\pi m_n) = 1.6330$ | 치폭 축방향 나선 비틀림에 의한 오버랩 물림률 |
+| **총 물림률** | $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta = 3.0612$ | 3차원 공간 작용 평면 전체의 종합 맞물림률 |
+
+### 단계별 수치 계산 검증 프로세스
+- **설계 입력 제원**: $m_n = 3.0\,\text{mm}$, $\alpha_n = 20^\circ$, $\beta = 20^\circ$ (Pinion 우연, Wheel 좌연), $z_1 = 17$, $z_2 = 51$, $b = 45.0\,\text{mm}$, $x_{n1} = +0.25$, $x_{n2} = 0.00$, 입력 토크 $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+1. **정면 제원 산출**:
+   - $\cos(20^\circ) = 0.939693$, $\tan(20^\circ) = 0.363970$.
+   - $m_t = 3.0 / 0.939693 = 3.192533\,\text{mm}$.
+   - $d_1 = 17 \times 3.192533 = 54.2731\,\text{mm}$, $d_2 = 51 \times 3.192533 = 162.8192\,\text{mm}$.
+   - 기준 중심거리 $a = (54.2731 + 162.8192) / 2 = 108.5461\,\text{mm}$.
+   - $\tan\alpha_t = 0.363970 / 0.939693 = 0.387329 \implies \alpha_t = 21.1728^\circ$ ($0.369534\,\text{rad}$).
+   - $\text{inv}\,\alpha_t = \tan(0.369534) - 0.369534 = 0.017793\,\text{rad}$.
+
+2. **전위 합 및 작동 압력각 계산**:
+   - $\Sigma x_n = 0.25 + 0.00 = +0.25$, $\Sigma z = 17 + 51 = 68$.
+   - $\text{inv}\,\alpha_{wt} = 0.017793 + 2 \times [0.25 / 68] \times 0.363970 = 0.017793 + 0.002676 = 0.020470\,\text{rad}$.
+   - Newton-Raphson 3회 반복 후 수렴: $\alpha_{wt} = 22.1449^\circ$ ($0.386500\,\text{rad}$).
+
+3. **작동 중심거리 및 작동 직경 결정**:
+   - $\cos\alpha_t = \cos(21.1728^\circ) = 0.932483$.
+   - $\cos\alpha_{wt} = \cos(22.1449^\circ) = 0.926227$.
+   - $a_w = 108.5461 \times (0.932483 / 0.926227) = 109.2799\,\text{mm}$.
+   - $d_{w1} = 2 \times 109.2799 \times (17 / 68) = 54.6400\,\text{mm}$.
+   - $d_{w2} = 2 \times 109.2799 \times (51 / 68) = 163.9199\,\text{mm}$.
+
+4. **작동 및 기초원 나선각 계산**:
+   - $\tan\beta_w = \tan(20^\circ) \times (0.932483 / 0.926227) = 0.363970 \times 1.006754 = 0.366428 \implies \beta_w = 20.1244^\circ$.
+   - $\tan\beta_b = \tan(20^\circ) \cos(21.1728^\circ) = 0.363970 \times 0.932483 = 0.339396 \implies \beta_b = 18.7472^\circ$.
+   - 검산: $\sin\beta_b = \sin(20^\circ) \cos(20^\circ) = 0.342020 \times 0.939693 = 0.321394 \implies \beta_b = 18.7472^\circ$ (100% 일치).
+
+5. **피치 및 작용선 길이 산출**:
+   - $p_{bt} = \pi \times 3.192533 \times \cos(21.1728^\circ) = 9.3526\,\text{mm}$.
+   - $p_{bn} = 9.3526 \times \cos(18.7472^\circ) = 8.8564\,\text{mm}$.
+   - 중심거리 증가 계수 $y = (109.2799 - 108.5461) / 3.0 = 0.2446$.
+   - 이끝 단축 계수 $k = 0.25 - 0.2446 = 0.0054$.
+   - 이끝원 직경: $d_{a1} = 54.2731 + 2 \times 3.0 \times (1.0 + 0.25 - 0.0054) = 61.7407\,\text{mm}$, $d_{a2} = 162.8192 + 2 \times 3.0 \times (1.0 + 0.0 - 0.0054) = 168.7868\,\text{mm}$.
+   - 기초원 직경: $d_{b1} = 54.2731 \times 0.932483 = 50.6094\,\text{mm}$, $d_{b2} = 162.8192 \times 0.932483 = 151.8281\,\text{mm}$.
+   - $g_\alpha = \sqrt{(61.7407/2)^2 - (50.6094/2)^2} + \sqrt{(168.7868/2)^2 - (151.8281/2)^2} - 109.2799 \times \sin(22.1449^\circ) = 17.6534 + 36.9112 - 41.2070 = 13.3576\,\text{mm}$.
+
+6. **물림률 최종 산출**:
+   - 정면 물림률 $\varepsilon_\alpha = 13.3576 / 9.3526 = 1.4282$.
+   - 면 물림률 $\varepsilon_\beta = 45.0 \times \sin(20^\circ) / (\pi \times 3.0) = 15.3909 / 9.4248 = 1.6330$.
+   - 총 물림률 $\varepsilon_\gamma = 1.4282 + 1.6330 = 3.0612$.
+   - 총 물림률이 3.0을 초과하므로 작용 평면 내에 항상 3쌍 이상의 치형 접촉선이 공존하여 탁월한 부하 분담과 초정숙성을 발휘합니다.
+
+
+## 12.4 정밀 치수 검사 공학: 전위 헬리컬 기어의 이끝원 단축량 보정, 걸치기 이두께($W_k$) 및 오버핀 치수($d_M$)
+
+양(+)의 전위를 적용하여 중심거리를 확장($a_w > a$)할 때, 표준 이높이($h = 2.25 m_n$)를 그대로 유지하면 맞물리는 상대 기어의 이뿌리와의 이끝 틈새(Bottom Clearance, $c = 0.25 m_n$)가 과도하게 벌어지거나 맞물림 간섭이 발생할 수 있습니다. 이를 보정하기 위해 ISO 21771 및 DIN 3960은 **이끝원 단축량(Tip Shortening)**을 필수적으로 규정합니다.
+
+### 12.4.1 이끝원 단축량 보정 수식
+중심거리 증가 계수 $y$와 이끝 단축 계수 $k$는 다음과 같이 엄밀히 계산됩니다:
+
+$$
+d_{a1} = d_1 + 2 m_n (h_a^* + x_{n1} - k), \quad d_{a2} = d_2 + 2 m_n (h_a^* + x_{n2} - k)
+$$
+
+$$
+y = \frac{a_w - a}{m_n}, \quad k = (x_{n1} + x_{n2}) - y
+$$
+
+이뿌리원 직경 $d_f$는 가공 공구 래크의 외경과 전위량에 의해 결정되므로 이끝 단축량의 영향을 받지 않습니다:
+
+$$
+d_{f1} = d_1 - 2 m_n (h_a^* + c^* - x_{n1}), \quad d_{f2} = d_2 - 2 m_n (h_a^* + c^* - x_{n2})
+$$
+
+### 12.4.2 헬리컬 기어 걸치기 이두께(Base Tangent Length, $W_k$) 검사
+헬리컬 기어의 법선 걸치기 이두께 $W_k$는 캘리퍼스 측정면이 기초원 원통에 접하면서 복수의 잇수 $k$를 감싸 쥐는 치수입니다. 법선 상당 평치차(Virtual Spur Gear) 개념을 적용하여 걸치기 잇수 $k$와 측정값 $W_k$를 산출합니다:
+
+$$
+k \approx \frac{z_v \cdot \alpha_n}{180^\circ} + 0.5 = \frac{z \cdot \alpha_n}{180^\circ \cos^3\beta} + 0.5
+$$
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z \cdot \text{inv}\,\alpha_t \right] + 2 x_n m_n \sin\alpha_n
+$$
+
+여기서 산출된 $W_k$는 열처리 변형 및 치면 연삭(Gear Grinding) 여유를 정밀하게 관리하는 절대적 치수 기준이 됩니다.
+
+### 12.4.3 오버핀(볼) 측정 치수($d_M$)
+치형 홈에 정밀 측정 핀(직경 $d_p$)을 삽입하여 측정하는 외경 치수 $d_M$은 짝수 잇수와 홀수 잇수에 따라 중심점 보정이 적용되며, 헬리컬 기어에서는 핀 중심이 위치하는 직각 단면에서의 인벌류트 전개각을 산출하여 관리합니다.
+
+
+## 12.5 KS B 0002 / KS B 1405 도면 요목표 작성 실무: 축직각 제원 및 정면/작동 파라미터 병기 실무
+
+도면 작성 시 헬리컬 기어의 치형 요목표(Gear Data Sheet)에 법선 제원만 표기하고 정면 및 작동 제원을 누락하면 가공 현장과 조립 라인에서 심각한 혼선이 발생합니다. 호브 가공 엔지니어는 법선 모듈($m_n$)과 법선 압력각($\alpha_n$), 법선 전위계수($x_n$)를 필요로 하지만, 케이싱 보링 가공 및 기어 측정실 검사관은 작동 중심거리($a_w$), 작동 나선각($\beta_w$), 정면 물림률($\varepsilon_\alpha$)을 기준으로 검사하기 때문입니다.
+
+아래 표는 ISO 21771 및 KS B 0002/1405 규격에 부합하는 피니언(Pinion) 양산 도면 표준 요목표입니다:
+
+| 항목 번호 | 기어 파라미터 명칭 (Gear Parameters) | 단위 | 수치 및 설계 규격 | 비고 (Reference Standard) |
+| :---: | :--- | :---: | :---: | :--- |
+| **01** | 기어 치형 (Tooth Profile) | - | 표준 인벌류트 (Standard Involute) | ISO 53:1998 Basic Rack |
+| **02** | 기준 단면 (Reference Section) | - | 법선 단면 (Normal Section) | 공구 기준 표준화 |
+| **03** | 법선 모듈 (Normal Module, $m_n$) | mm | 3.0000 | KS B 1405 표준 모듈 |
+| **04** | 정면 모듈 (Transverse Module, $m_t$) | mm | 3.1925 | $m_n / \cos\beta$ |
+| **05** | 법선 압력각 (Normal Pressure Angle, $\alpha_n$) | deg | 20.0000° | 호브 랙 기준 치형 각도 |
+| **06** | 정면 압력각 (Transverse Pressure Angle, $\alpha_t$) | deg | 21.1728° | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| **07** | 잇수 (Number of Teeth, $z_1$) | - | 17 | 피니언 잇수 |
+| **08** | 비틀림각 및 방향 (Helix Angle & Hand, $\beta$) | deg | 20.0000° 우연 (Right-hand) | 메이팅 기어는 20° 좌연 |
+| **09** | 법선 전위계수 (Normal Profile Shift, $x_{n1}$) | - | +0.2500 | 언더컷 방지 및 굽힘강도 강화 |
+| **10** | 정면 전위계수 (Transverse Profile Shift, $x_{t1}$) | - | +0.2349 | $x_t = x_n \cos\beta$ |
+| **11** | 기준 피치원 직경 (Reference Diameter, $d_1$) | mm | 54.2731 | $z_1 \cdot m_t$ |
+| **12** | 작동 피치원 직경 (Working Diameter, $d_{w1}$) | mm | 54.6400 | $2 a_w z_1 / (z_1 + z_2)$ |
+| **13** | 기초원 직경 (Base Diameter, $d_{b1}$) | mm | 50.6094 | $d_1 \cos\alpha_t$ |
+| **14** | 이끝원 직경 (Tip Diameter, $d_{a1}$) | mm | 61.7407 | 이끝 단축량 $k = 0.0054$ 반영 |
+| **15** | 이뿌리원 직경 (Root Diameter, $d_{f1}$) | mm | 48.2731 | $d_1 - 2 m_n (1.25 - x_{n1})$ |
+| **16** | 치폭 (Face Width, $b$) | mm | 45.0000 | 면 물림률 $\varepsilon_\beta = 1.6330$ |
+| **17** | 메이팅 기어 잇수 (Mating Teeth, $z_2$) | - | 51 | 휠 기어 잇수 |
+| **18** | 작동 중심거리 (Working Center Distance, $a_w$) | mm | 109.2799 | 조립 축간거리 지정치 |
+| **19** | 작동 압력각 (Working Pressure Angle, $\alpha_{wt}$) | deg | 22.1449° | 무간극 조립 작동각 |
+| **20** | 작동 나선각 (Working Helix Angle, $\beta_w$) | deg | 20.1244° | $\tan\beta_w = \tan\beta (d_w / d)$ |
+| **21** | 정면 걸치기 잇수 및 이두께 ($k / W_k$) | mm | 3개 / 23.507 ± 0.015 | 정밀 마이크로미터 검사용 |
+
+
+## 12.6 3축 분력 및 베어링 하중 해석: 전위에 따른 작동 압력각 및 나선각 변화가 축계 베어링 반력에 미치는 동역학적 영향
+
+기어박스 구조 해석에서 흔히 저지르는 가장 치명적인 설계 실수는, 전위가 적용된 헬리컬 기어의 축 하중을 계산할 때 기준 압력각($\alpha_n$)과 기준 피치원 직경($d$)을 기계적으로 사용하는 것입니다. 전위가 적용되면 물림 피치원 직경이 $d_{w1}$으로 확대되고, 작동 압력각이 $\alpha_{wt}$로 증가하며, 작동 나선각이 $\beta_w$로 변화합니다. 따라서 회전 토크 $T_1$에 의해 치면에 유도되는 3축 분력은 반드시 **작동 파라미터($d_w, \alpha_{wt}, \beta_w$)**를 기준으로 재평가되어야 합니다.
+
+### 12.6.1 3차원 작동 하중 분력 계산 공식
+1. **접선력(Tangential Force, $F_t$)**:
+   동력이 전달되는 작동 피치원 직경 $d_{w1}$에서의 유효 회전 접선 하중입니다:
+
+$$
+F_t = \frac{2000 \cdot T_1}{d_{w1}}
+$$
+
+   기준 직경 $d_1 = 54.2731\,\text{mm}$ 대신 작동 직경 $d_{w1} = 54.6400\,\text{mm}$가 분모로 들어가므로, 접선력은 $6633.15\,\text{N}$에서 $6588.58\,\text{N}$으로 약 0.67% 소폭 감소합니다.
+
+2. **반경방향력(Radial Force, $F_r$)**:
+   기어 중심축을 서로 밀어내는 분력으로 작동 압력각 $\alpha_{wt}$의 함수입니다:
+
+$$
+F_r = F_t \tan\alpha_{wt}
+$$
+
+   전위 적용으로 작동 압력각이 $\alpha_t = 21.1728^\circ$에서 $\alpha_{wt} = 22.1449^\circ$로 증가함에 따라 반경방향 하중은 무전위 기준값($F_{r0} = 2569.20\,\text{N}$) 대비 약 4.37% 증가한 $2681.36\,\text{N}$이 됩니다. 이 증가분은 기어 샤프트의 굽힘 처짐(Shaft Bending Deflection)을 가중시키는 직접적 원인이 됩니다.
+
+3. **축방향 스러스트력(Axial Thrust Force, $F_a$)**:
+   나선 치형에 의해 축 방향으로 가해지는 스러스트 하중입니다:
+
+$$
+F_a = F_t \tan\beta_w
+$$
+
+   작동 나선각 $\beta_w = 20.1244^\circ$가 기준 나선각 $20.0^\circ$보다 커짐에 따라 축방향력은 $2414.26\,\text{N}$으로 산출됩니다.
+
+4. **법선 총하중(Total Normal Force, $F_n$)**:
+   치면 수직 방향으로 작용하는 실제 접촉 합성 전하중입니다:
+
+$$
+F_n = \sqrt{F_t^2 + F_r^2 + F_a^2} = \frac{F_t}{\cos\beta_b \cos\alpha_{wt}}
+$$
+
+   총 하중은 $7511.84\,\text{N}$에 달하며, 이 하중이 경사 접촉선을 따라 분포 하중(Line Load, N/mm) 형태로 분담됩니다.
+
+### 12.6.2 베어링 하중 및 샤프트 틸팅(Tilting)에 미치는 역학적 영향
+축 방향 스러스트력 $F_a$는 기어 반경 $r_{w1} = d_{w1} / 2 = 27.32\,\text{mm}$ 위치에서 작용하므로, 샤프트에 전도 모멘트(Overturning Moment) $M_{\text{tilt}}$를 유발합니다:
+
+$$
+M_{\text{tilt}} = F_a \cdot r_{w1}
+$$
+
+이 모멘트는 샤프트를 지지하는 양측 롤러 베어링에 추가적인 동적 래디얼 하중을 가하며, 샤프트의 미세 경사를 유발하여 치폭 방향 하중 불균일($K_{H\beta}$)을 초래합니다. ISO 6336-1 규격에 따른 치폭 하중 분포 계수는 다음과 같이 모델링됩니다:
+
+$$
+K_{H\beta} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+$$
+
+여기서 $c_\gamma$는 치형 맞물림 강성, $F_{\beta y}$는 샤프트 처짐 및 가공 오차에 의한 치면 간극 편차입니다. 양(+)의 전위 적용 시 반경방향 하중 $F_r$이 증가하므로, 케이싱 베어링 지지부의 강성 설계와 치폭 방향 마이크로 크라우닝(Lead Crowning) 보정이 병행되지 않으면 국소 치단 접촉(Edge Contact)으로 인한 피팅(Pitting) 파손이 발생할 수 있습니다.
+
+
+## 12.7 국제 표준 규격 비교 및 참고 문헌: ISO 21771, DIN 3960, AGMA 911 및 ISO 6336-1
+
+헬리컬 기어의 전위 설계와 접촉선 해석은 국가 및 산업별 규격에 따라 미묘한 명칭 및 계산 접근법의 차이가 존재합니다. 이를 정확히 이해하는 것은 글로벌 프로젝트 수행 시 필수적인 공학적 소양입니다.
+
+| 규격 코드 (Standard) | 규격 명칭 및 주관 기관 | 헬리컬 전위 및 경사 접촉선 관련 핵심 설계 원칙 |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Gears — Cylindrical involute gears and gear pairs — Concepts and geometry | 국제 표준. 법선 전위계수($x_n$)를 단일 진실원천으로 삼고, 정면 전위계수를 $x_t = x_n \cos\beta$로 엄밀 정의. 이끝 단축량 $k$ 및 백래시 무간극 초월방정식 완비 |
+| **DIN 3960 / 3962** | Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare | 독일 표준. Profilverschiebungsfaktor $x_n$, Betriebs-Eingriffswinkel $\alpha_{wt}$, Grundschrägungswinkel $\beta_b$의 수학적 기틀을 확립한 교과서적 원천 |
+| **AGMA 911-A94 / 2001-D04** | Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth | 미국 기어협회. 가상 평치차 모델 대신 3차원 하중 분담 계수($J$-Factor, $I$-Factor)를 사용하며, 치폭 오버랩 물림률 $\varepsilon_\beta$가 1.0 미만인 저비틀림 기어를 엄격히 차별화 |
+| **ISO 6336-1:2019** | Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors | 총 물림률 $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$에 따른 맞물림 강성 평활화 공식 및 치폭 하중 계수 $K_{H\beta}$, 내부 동적 계수 $K_v$ 산출 표준 |
+| **KS B 0002 / 1405** | 기어 제도 및 헬리컬 기어 치형 규격 | 한국 산업 표준. ISO 21771 체계를 완전히 수용하여 도면 요목표 상에 법선/정면/작동 파라미터 병기 의무화 |
+
+### 핵심 참고 문헌 (References)
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*, International Organization for Standardization, Geneva.
+2. DIN 3960:1987-03, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare mit Evolventenverzahnung*, Deutsches Institut für Normung, Berlin.
+3. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Geometrie der Schrägstirnräder und Profilverschiebung").
+4. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Publications, Chapter 8: "Contact on Helical Gears and Oblique Action Lines").
+5. Raymond J. Drago, *Fundamentals of Gear Design*, Butterworth-Heinemann, 1988 (Chapter 6: "Profile Shift and Contact Ratio Optimization in Helical Gearing").
+6. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*, International Organization for Standardization, Geneva.

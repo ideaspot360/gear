@@ -1,0 +1,400 @@
+---
+title: "第8章. 平歯車の精密寸法検査工学：またぎ歯厚(Wk)およびオーバーピン寸法(Md)の数学的導出とISO/DIN公差実務"
+description: "基準ピッチ円歯厚の非接触測定限界、基礎円展開平面不変性に基づくまたぎ歯厚(Wk)の厳密な導出、推奨またぎ歯数(k)選定ウィンドウ、オーバーピン寸法(Md)の超越方程式ニュートン・ラフソン法数値解析、偶数/奇数歯数幾何補正、1/sin α測定感度力学、DIN 3967バックラッシ換算および図面要目表実務 — 第8編"
+series: theory
+part: 1
+chapter: 8
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3967"
+  - "ISO 1328-1:2013"
+  - "AGMA 2002-B88"
+required_diagrams:
+  - "fig1_base_tangent_span_measurement"
+  - "fig2_over_pin_dimension_geometry"
+  - "fig3_metrology_sensitivity_tolerances"
+academic_level: undergraduate
+equations_hash: "446917b82abbf0a47b4aed56add9f8454be0a7b56441b29a7eb4c4dfa11e7b51"
+review_date: "2026-11-21"
+sidebar:
+  order: 8
+status: PUBLISHED
+published_at: "2026-11-21 21:50:14"
+post_uid: "gear_20261121_ja_08-inspection-measurement"
+tags:
+  - gear
+  - engineering
+  - 08-inspection-measurement
+---
+## 8.1 直観的問題提起および物理的背景：ピッチ円歯厚測定の物理的不可能性と現場計測のジレンマ
+
+高精度歯車の加工現場において、CNCホブ盤や歯研削盤のセットアップ完了直後、生産技術エンジニアが直面する本質的な幾何学的命題は、**「基準ピッチ円上の円弧歯厚（$s$）を直接測定できる物理的接触ゲージは存在しない」**という厳然たる事実です。ピッチ円直径 $d = z \cdot m$ は2つの歯車が噛み合って回転する際に運動学的に定義される仮想円に過ぎず、鋼製歯車の表面に物理的な線や段差として刻まれているわけではありません。
+
+かつて一部の現場では、歯厚マイクロメータを用いて歯先円外径（$d_a$）を基準に歯丈を測り、**弦歯厚（Chordal Tooth Thickness, $s_c$）**を測定する手法が用いられていました。しかし、この方式は旋盤加工段階で生じる歯先円外径公差、偏心振れ（Radial Runout, $F_r$）、そして歯先面取り（Tip Chamfer）の加工誤差がそのまま歯厚測定誤差として累積し、$10 \sim 30\,\mu\text{m}$ もの測定不確かさをもたらします。歯形誤差を数マイクロメートル単位で管理する現代のロボット用減速機や航空宇宙用ギヤボックスにおいて、弦歯厚測定は品質保証手段として成立しません。
+
+過去20年以上にわたる精密トランスミッションの量産立ち上げやトラブルシューティングの現場において、歯車損傷事故の少なからぬ割合が寸法検査方式の不整合から生じていました。浸炭焼入れによる熱処理歪みに対して誤った寸法検査基準を適用すると、組立後の歯面間バックラッシ（$j_t$）が過小となって熱カジリや焼き付きを誘発するか、過大となって噛み合い打撃音（Rattle Noise）や衝撃破損を引き起こします。
+
+![図1. 平歯車のまたぎ歯厚（Base Tangent Length, Wk）幾何学および測定接触メカニズム](/images/part8/ja/fig1_base_tangent_span_measurement.png)
+
+歯車幾何学は、この測定ジレンマを解決するために2大非破壊精密計測工学体系を確立しました。
+1. **またぎ歯厚（Base Tangent Length / Span Measurement / Wildhaber Method / またぎ歯厚, $W_k$）**：平形測定面（ディスクマイクロメータ）で $k$ 個の歯を挟み込み、インボリュート基礎円接線平面の幾何学的不変性を利用する絶対的測定法。
+2. **オーバーピン/ボール寸法（Measurement Over Pins or Balls / DOP / MOP / 跨ぎピン寸法, $M_d$）**：対向する歯溝に高精度ゲージピンまたはボールを挿入し、歯厚の微小変位を約3倍（$1/\sin \alpha$）に幾何学的に増幅して検出する超高感度機上計測法。
+
+---
+
+## 8.2 またぎ歯厚（$W_k$）の厳密な数学的導出および不変性の証明
+
+### 8.2.1 インボリュート基礎円接面の幾何学的不変性（Wildhaberの原理）
+
+インボリュート曲線の定義は、直径 $d_b = d \cos \alpha$ の基礎円に巻き付けた糸を弛まないように解くとき、糸の先端が描く軌跡です。したがって、基礎円に接する任意の直線（接線）は、インボリュート曲線と交差するすべての点において**常に歯面の法線（Normal）**と一致します。
+
+互いに反対側を向いた2つのインボリュート歯面を平行な平形測定面で挟持するとき、両測定面が基礎円に接している限り、**マイクロメータの測定深さや傾きが多少変動しても、2つの平行面間の最短距離は完全に同一**を保ちます。これがまたぎ歯厚測定法が誇る「平行接面距離の不変性の原理（Wildhaber Principle）」です。
+
+### 8.2.2 またぎ歯厚（$W_k$）の厳密な数式導出
+
+$k$ 個の歯をまたいで測定する場合、測定区間内には $(k - 1)$ 個の歯溝・歯ペアと、測定面が接触する両端歯の基礎円歯厚が含まれます。
+
+基礎円ピッチ（Base Pitch, $p_b$）と基準円ピッチ（$p = \pi m$）の関係は次の通りです。
+
+$$
+p_b = p \cos \alpha = \pi m \cos \alpha
+$$
+
+転位係数 $x$ を有する歯車の基準ピッチ円上の円弧歯厚 $s$ は次式で定義されます。
+
+$$
+s = m \left( \frac{\pi}{2} + 2 x \tan \alpha \right)
+$$
+
+インボリュート関数展開により、基礎円円弧歯厚 $s_b$ は次のように導出されます。
+
+$$
+s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+ここでインボリュート関数は $\operatorname{inv} \alpha = \tan \alpha - \alpha$ （単位：rad、ラジアン）です。
+
+幾何学的に、またぎ歯厚 $W_k$ は $(k - 1)$ 個の基礎円ピッチ $p_b$ と1個の基礎円歯厚 $s_b$ の厳密な和となります。
+
+$$
+W_k = (k - 1) p_b + s_b
+$$
+
+上式に $p_b$ および $s_b$ を代入します。
+
+$$
+W_k = (k - 1) \pi m \cos \alpha + m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+共通項 $m \cos \alpha$ で整理すると、ISO 21771およびDIN 3960に準拠した標準またぎ歯厚方程式が得られます。
+
+$$
+W_k = m \cos \alpha \left[ \pi \left( k - \frac{1}{2} \right) + z \operatorname{inv} \alpha \right] + 2 x m \sin \alpha
+$$
+
+この式は、転位係数 $x$ により歯厚が増加した際、またぎ歯厚の増加量が厳密に $2 x m \sin \alpha$ であることを明示しています。
+
+---
+
+### 8.2.3 推奨またぎ歯数（$k$）選定ウィンドウ（$k_{\min} \le k \le k_{\max}$）および接触限界検証
+
+測定値が有効であるためには、測定面の接触点 $C_1, C_2$ が**基礎円直下のアンダーカットやすみ肉曲線（$d_{Ff}$）を回避し、かつ歯先面取りや歯先円（$d_a$）から脱落しない純粋インボリュート領域**に位置しなければなりません。接触点の直径 $d_c$ は厳密に次の限界条件を満たす必要があります。
+
+$$
+d_{Ff} < d_c < d_a
+$$
+
+ISO 53 標準歯形（$h_a^* = 1.0$）に対する歯先円圧力角 $\alpha_a$ は次式で求められます。
+
+$$
+\cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
+$$
+
+ISO 21771 および DIN 3960 による推奨またぎ歯数の理論的近似式は以下の通りです。
+
+$$
+k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
+$$
+
+実際の選定歯数 $k$ は四捨五入により整数として決定します。
+
+$$
+k = \operatorname{round}(k_{\text{approx}})
+$$
+
+はすば歯車（Helical Gears）においては、測定面が歯幅から脱落しないよう、最小歯幅条件 $b > W_k \sin \beta_b$ を満たす必要があります。
+一方、内歯車（Internal Gears）では歯溝に向かって歯面が凹状に湾曲するため、平行な2平面測定ジョーが基礎円の共通接平面上で両側歯面に同時に接触することが幾何学的に不可能です。したがって内歯車はまたぎ歯厚で測定できず、後述のオーバーピン寸法（ピン間寸法 $M_i$）を適用します。
+
+---
+
+## 8.3 オーバーピン/ボール寸法（$M_d$）の運動学および超越方程式数値解析
+
+またぎ歯厚測定は優れた作業性を持ちますが、内歯車（Internal Gears）や極端に狭いスプラインではジョーの挿入が不可能です。このような場合に絶対的基準となるのが、歯溝に高精度ピンを配置して外側寸法を測定する**オーバーピン寸法（Measurement Over Pins, $M_d$）**です。
+
+![図2. オーバーピン/ボール寸法（Measurement Over Pins, Md）運動学および偶数/奇数歯数幾何学](/images/part8/ja/fig2_over_pin_dimension_geometry.png)
+
+### 8.3.1 ピン中心圧力角（$\alpha_M$）のインボリュート超越方程式の導出
+
+直径 $d_p$（半径 $r_p = d_p / 2$）の精密ピンが対向する2つのインボリュート歯面に干渉なく着座した幾何学的条件を導出します。
+
+ピン中心 $M$ の中心半径を $r_M$、ピン中心円上の圧力角を $\alpha_M$ と定義します。ピン中心から歯面接触点までの法線距離はピン半径 $r_p$ に等しく、この法線は基礎円に接します。
+
+歯溝中心線に対する角度関係を展開すると、ISO 21771 および DIN 3960 に準拠する基本関係式が成立します。
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{s}{d} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+$s = m(\pi/2 + 2 x \tan \alpha)$ および $d = z m$ を代入します。
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{\pi/2 + 2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+整理すると次式が得られます。
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{2 z}
+$$
+
+この方程式は代数的に解けない非線形超越方程式であるため、ニュートン・ラフソン（Newton-Raphson）法またはデッカー法を用いて残差 $10^{-12}$ 以下まで高精度に逆算します。
+
+$$
+f(\alpha_M) = \tan \alpha_M - \alpha_M - \operatorname{inv} \alpha_M^{\text{target}} = 0
+$$
+
+$$
+f'(\alpha_M) = \sec^2 \alpha_M - 1 = \tan^2 \alpha_M
+$$
+
+$$
+\alpha_M^{(n+1)} = \alpha_M^{(n)} - \frac{\tan \alpha_M^{(n)} - \alpha_M^{(n)} - \operatorname{inv} \alpha_M^{\text{target}}}{\tan^2 \alpha_M^{(n)}}
+$$
+
+初期値 $\alpha_M^{(0)} = \alpha$ から出発すると、通常3〜4回の反復計算で機械倍精度（Float64）限界まで完全に収束します。
+
+$\alpha_M$ が確定すると、ピン中心半径 $r_M$ およびピン中心円直径 $d_M$ は基礎円直径 $d_b = z m \cos \alpha$ より直接求められます。
+
+$$
+r_M = \frac{r_b}{\cos \alpha_M} = \frac{z m \cos \alpha}{2 \cos \alpha_M}, \quad d_M = 2 r_M = \frac{d_b}{\cos \alpha_M}
+$$
+
+---
+
+### 8.3.2 偶数/奇数歯数（Even vs Odd）による幾何学的補正
+
+1. **偶数歯数（$z$ Even）**：
+   対向する歯溝が円周上で正確に $180^\circ$ 反対側に位置するため、2本のピン中心と歯車中心は同一直線（Collinear）上に並びます。
+   $$
+   M_d = d_M + d_p = \frac{d_b}{\cos \alpha_M} + d_p = 2 r_M + d_p
+   $$
+
+2. **奇数歯数（$z$ Odd）**：
+   奇数歯車では歯溝の真反対に歯先が位置します。したがって、最も近い対向歯溝の中心線は $\theta = \frac{90^\circ}{z} = \frac{\pi}{2z}$ だけ偏向します。弦長を測定軸に投影することにより次式となります。
+   $$
+   M_d = d_M \cos\left(\frac{90^\circ}{z}\right) + d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{90^\circ}{z}\right) + d_p = 2 r_M \cos\left(\frac{\pi}{2 z}\right) + d_p
+   $$
+
+3. **内歯車のピン間寸法（$M_i$, Between Pins）**：
+   内歯車ではピン間の内側隙間寸法を計測するため、ピン径 $d_p$ を減算します。
+   $$
+   M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
+   $$
+
+---
+
+### 8.3.3 最適ピン径（$d_p$）の選定基準および測定誤差感度
+
+ピンの接触位置がピッチ円付近（$\alpha_M \approx \alpha$）にあるとき、歯形誤差に対する測定安定性が最大化されます。理論的推奨ピン径 $d_{p,\text{opt}}$ は次式で表されます。
+
+$$
+d_{p,\text{opt}} \approx \frac{\pi m}{2 \cos \alpha}
+$$
+
+$\alpha = 20^\circ$ の場合、$d_{p,\text{opt}} \approx 1.6716 \cdot m \approx 1.68 \cdot m$ となります。実務上は、ピンが歯先円より突出し（$r_M + r_p > r_a$）、歯底に干渉しない（$r_M - r_p > r_f$）標準ピンゲージを選定します。
+オーバーピン測定は単一ピッチ誤差（$f_p$）や偏心振れ（$F_r$）に敏感であるため、品質保証にあたっては円周上で最低3〜4箇所の歯溝ペアをサンプリング測定して平均値を管理する必要があります。
+
+---
+
+## 8.4 精密寸法測定感度（Sensitivity）およびDIN 3967公差換算力学
+
+歯厚公差（$T_{sn}$）をまたぎ歯厚公差（$T_{Wk}$）およびオーバーピン公差（$T_{Md}$）へ正確に換算することは、加工と検査の整合性を担保する核心技術です。
+
+![図3. 精密寸法測定感度（Sensitivity）およびISO 1328 / DIN 3967公差換算体系](/images/part8/ja/fig3_metrology_sensitivity_tolerances.png)
+
+### 8.4.1 測定感度変換比の微分導出
+
+円弧歯厚が微小量 $\Delta s$ だけ変化した際の測定値変位を微分解析します。
+
+1. **またぎ歯厚の感度**：
+   $$
+   \frac{\partial W_k}{\partial s} = \cos \alpha
+   $$
+   $\alpha = 20^\circ$ では $\cos 20^\circ = 0.9397$ です。歯厚が $10\,\mu\text{m}$ 減少するとまたぎ歯厚は約 $9.4\,\mu\text{m}$ 減少し、感度比はほぼ 1:1 です。
+
+2. **オーバーピン寸法の感度**：
+   $$
+   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   $$
+   $\alpha \approx 20^\circ$ では $\frac{1}{\sin 20^\circ} \approx 2.924$ です。
+   **円弧歯厚が $10\,\mu\text{m}$ 変化すると、オーバーピン寸法は約 $29.2\,\mu\text{m}$ も大きく変化**します。この約3倍の幾何学的増幅効果により、ホブ盤加工中の機上計測においてオーバーピン寸法がグローバルスタンダードとして重用されています。
+
+---
+
+### 8.4.2 DIN 3967 バックラッシおよび寸法公差体系
+
+DIN 3967 では、最小組立バックラッシを確保するために基準歯厚に対して負の許容差（Allowance）を付与します。
+
+- 上限歯厚許容差（$A_{sne}$）：最小必要バックラッシを保証
+- 下限歯厚許容差（$A_{sni}$）：最大許容加工取り代を規定
+- 歯厚公差：$T_{sn} = |A_{sni} - A_{sne}|$
+
+換算式は以下の通りです。
+
+$$
+A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk} = T_{sn} \cos \alpha
+$$
+
+$$
+A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+$$
+
+---
+
+## 8.5 産業用ロボット減速機ギヤ対の完全数値ベンチマークおよび図面要目表実務
+
+理論の妥当性を検証するため、産業用減速機の実機仕様に基づき全諸元をFloat64倍精度にて数値計算します。
+
+### 8.5.1 設計仕様
+- モジュール（$m$）：$3.000\,\text{mm}$
+- 基準圧力角（$\alpha$）：$20.0000^\circ$ （$\operatorname{inv} \alpha = 0.01490438\,\text{rad}$）
+- 基本ラック歯形係数：$h_a^* = 1.000, c^* = 0.250$（頂隙 $c = c^* m = 0.750\,\text{mm}$）
+- ピニオン（1）：歯数 $z_1 = 19$（奇数 Odd）、転位係数 $x_1 = +0.3500$、歯幅 $b_1 = 38.0\,\text{mm}$
+- 大歯車（2）：歯数 $z_2 = 52$（偶数 Even）、転位係数 $x_2 = -0.1000$、歯幅 $b_2 = 36.0\,\text{mm}$
+- 歯数比（Gear Ratio）：$u = z_2 / z_1 = 52 / 19 = 2.7368 \approx 2.737$
+- 精度等級：ISO 1328-1:2013 6級 / DIN 3967 `e25`
+  - ピニオン歯厚許容差：$A_{sne1} = -32\,\mu\text{m}$、$A_{sni1} = -68\,\mu\text{m}$（$T_{sn1} = 36\,\mu\text{m}$）
+  - 大歯車歯厚許容差：$A_{sne2} = -40\,\mu\text{m}$、$A_{sni2} = -85\,\mu\text{m}$（$T_{sn2} = 45\,\mu\text{m}$）
+
+---
+
+### 8.5.2 ステップ別数値計算結果
+
+#### [ステップ1] ピニオン（$z_1 = 19$、奇数）
+1. **直径諸元**：
+   - $d_1 = 19 \times 3.0 = 57.000\,\text{mm}$
+   - $d_{b1} = 57.000 \times \cos(20^\circ) = 53.5625\,\text{mm}$
+   - $d_{a1} = 57.000 + 2 \times 3.0 \times (1.0 + 0.35) = 65.100\,\text{mm}$
+   - $d_{f1} = 57.000 - 2 \times 3.0 \times (1.0 + 0.25 - 0.35) = 51.600\,\text{mm}$
+2. **またぎ歯厚 $W_{k1}$**：
+   - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
+   - 選定またぎ歯数：$k_1 = \operatorname{round}(2.692) = 3$
+   - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - 公差：$A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$、$A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
+   - **ピニオンまたぎ歯厚：$W_3 = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
+3. **オーバーピン寸法 $M_{d1}$**：
+   - 推奨ピン径：$d_{p,\text{opt}} \approx \frac{\pi \times 3.0}{2 \cos(20^\circ)} = 5.015\,\text{mm} \implies$ 選定ピン径 $d_{p1} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M1} = 0.01490438 + \frac{2(0.35)\tan(20^\circ)}{19} + \frac{5.250}{19 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 19} = 0.04365670\,\text{rad}$
+   - Newton-Raphson：$\alpha_{M1} = 28.1289^\circ$（$\cos \alpha_{M1} = 0.881889$）
+   - ピン中心半径：$r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
+   - 奇数歯補正：$\theta_1 = 90^\circ / 19 = 4.7368^\circ$、$\cos(4.7368^\circ) = 0.996584$
+   - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
+   - 感度係数：$\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
+   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$、$A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
+   - **ピニオンオーバーピン寸法：$M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+
+---
+
+#### [ステップ2] 大歯車（$z_2 = 52$、偶数）
+1. **直径諸元**：
+   - $d_2 = 52 \times 3.0 = 156.000\,\text{mm}$
+   - $d_{b2} = 156.000 \times \cos(20^\circ) = 146.5921\,\text{mm}$
+   - $d_{a2} = 156.000 + 2 \times 3.0 \times (1.0 - 0.10) = 161.400\,\text{mm}$
+   - $d_{f2} = 156.000 - 2 \times 3.0 \times (1.0 + 0.25 + 0.10) = 147.900\,\text{mm}$
+2. **またぎ歯厚 $W_{k2}$**：
+   - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
+   - 推奨またぎ歯数：$k_2 = \operatorname{round}(6.255) = 6$
+   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ) = 50.690\,\text{mm}$
+   - 公差：$A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$、$A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
+   - **大歯車またぎ歯厚：$W_6 = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
+3. **オーバーピン寸法 $M_{d2}$**：
+   - 選定ピン径：$d_{p2} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M2} = 0.01490438 + \frac{2(-0.10)\tan(20^\circ)}{52} + \frac{5.250}{52 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 52} = 0.01911055\,\text{rad}$
+   - Newton-Raphson：$\alpha_{M2} = 21.6633^\circ$（$\cos \alpha_{M2} = 0.929369$）
+   - ピン中心半径：$r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
+   - 直径線整列（$z_2 = 52$）：$\theta_2 = 0^\circ$
+   - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
+   - 感度係数：$1 / \sin(21.6633^\circ) = 2.7089$
+   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$、$A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
+   - **大歯車オーバーピン寸法：$M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+
+---
+
+### 8.5.3 歯車図面要目表ブロック（JIS B 1702 / DIN 3967）
+
+````text
+====================================================================================================
+H-GEAR STUDIO 高精度歯車図面要目表 — 検査および寸法公差仕様ブロック (DIN 3967 / ISO 1328)
+====================================================================================================
+項目                                 ピニオン (1)                大歯車 (2)                  備考
+----------------------------------------------------------------------------------------------------
+モジュール (m)                       3.000 mm                    3.000 mm                    標準工具規格
+歯数 (z)                             19 (奇数 Odd)               52 (偶数 Even)              歯数比 u = 2.737
+基準圧力角 (alpha)                   20.0000°                    20.0000°                    標準インボリュート
+基本ラック歯形係数 (ha*, c*)         ha* = 1.000, c* = 0.250     ha* = 1.000, c* = 0.250     ISO 53 標準歯形
+転位係数 (x)                         +0.3500                     -0.1000                     転位総和 x_Sigma = +0.250
+歯幅 (b)                             38.00 mm                    36.00 mm                    ピニオン側 +2 mm
+基準円直径 (d)                       57.000 mm                   156.000 mm                  d = z * m
+基礎円直径 (d_b)                     53.562 mm                   146.592 mm                  d_b = d * cos(alpha)
+歯先円直径 (d_a)                     65.100 mm (-0.03)           161.400 mm (-0.04)          外径加工公差
+歯底円直径 (d_f)                     51.600 mm                   147.900 mm                  頂隙 c = c* * m = 0.750 mm
+----------------------------------------------------------------------------------------------------
+[またぎ歯厚検査仕様 (Wk)]
+----------------------------------------------------------------------------------------------------
+またぎ歯数 (k)                       3                           6                           k_min <= k <= k_max
+基準またぎ歯厚 (Wk)                  23.658 mm                   50.690 mm                   Wk = (k-1)pb + sb
+歯厚許容差                           -0.032 ~ -0.068 mm          -0.040 ~ -0.085 mm          DIN 3967 e25 等級
+またぎ歯厚上限 (Wk_max)              23.628 mm                   50.652 mm                   Wk + Asne * cos(alpha)
+またぎ歯厚下限 (Wk_min)              23.594 mm                   50.610 mm                   Wk + Asni * cos(alpha)
+図面指示寸法                         23.658 (-0.030 / -0.064)    50.690 (-0.038 / -0.080)    ミリメートル
+----------------------------------------------------------------------------------------------------
+[オーバーピン寸法検査仕様 (Md)]
+----------------------------------------------------------------------------------------------------
+測定ピン径 (d_p)                     5.250 mm (0級)              5.250 mm (0級)              精密測定用ピンゲージ
+ピン中心圧力角 (alpha_M)             28.1289°                    21.6633°                    Newton-Raphson解
+奇数歯偏向角 (th)                    4.7368° (cos = 0.996584)    0.0000° (Collinear)         奇数歯弦長補正
+基準オーバーピン寸法 (Md)            65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
+オーバーピン上限 (Md_max)            65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
+オーバーピン下限 (Md_min)            65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
+図面指示寸法                         65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   機上計測標準
+====================================================================================================
+````
+
+---
+
+## 8.6 国際規格比較および参考文献
+
+### 8.6.1 ISO 21771 / DIN 3960 vs AGMA 2002-B88 検査体系比較
+
+| 比較項目 | ISO 21771:2007 / DIN 3960 | AGMA 2002-B88 (Tooth Thickness) | 工学的解釈および実務指針 |
+|:---|:---|:---|:---|
+| **またぎ歯厚の呼称** | $W_k$ (またぎ歯厚 / Zahnweite) | $W$ (Base Tangent Length) | 数学方程式は完全一致、歯数 $k$ の選定規則も共通 |
+| **ピン寸法の呼称** | $M_d$ (Rollenmaß) | $M$ (Measurement Over Wires/Pins) | DINはピン径を厳密に数式化、AGMAはワイヤ表を併用 |
+| **奇数歯数補正** | $\cos(90^\circ/z)$ 厳密幾何補正 | 補正係数表および近似三角補正 | 現代のCNC歯車測定機はすべて幾何三角補正を適用 |
+| **バックラッシ体系** | DIN 3967（英数記号：e25など） | AGMA 2000-A88 / 2015-1 | DIN規格が加工公差とバックラッシを明確に分離 |
+| **内歯車ピン測定** | $M_i$（Between Pins）標準化 | Internal Wire Measurement | ピンが歯溝底に干渉しないピン径選定が必須 |
+
+### 8.6.2 参考文献
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*.
+2. DIN 3960:1987, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare (Zylinderradpaare) mit Evolventenverzahnung*.
+3. DIN 3967:1978, *Getriebe-Passystem; Getriebe-Passauswahl, Abmaße, Flankenspiele*.
+4. ISO 1328-1:2013, *Cylindrical gears — ISO system of flank tolerance classification — Part 1: Definitions and allowable values of deviations relevant to flanks of gear teeth*.
+5. AGMA 2002-B88, *Tooth Thickness and Backlash Measurement of Cylindrical Involute Gearing*.
+6. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 18: Inspection of Gear Teeth).
+7. G. Niemann, H. Winter, *Maschinenelemente Band 2: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003.
+8. KS B 0102:2021 / JIS B 0102:2013, *歯車用語（幾何学および寸法）*.
+9. KS B 1405:2021 / JIS B 1702, *平歯車およびはすば歯車の図面要目表*.

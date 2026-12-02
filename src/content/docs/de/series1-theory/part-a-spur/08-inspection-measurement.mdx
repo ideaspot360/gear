@@ -1,0 +1,400 @@
+---
+title: "Kapitel 8. Präzisionsmesstechnik an Stirnrädern: Zahnweite (Wk) und Rollenmaß (Md) — Mathematische Herleitung und DIN/ISO-Toleranzpraxis"
+description: "Grenzen der berührungslosen Teilkreis-Zahndickenmessung, strenge Herleitung der Zahnweite (Wk) aus der Invarianz der Grundzylinder-Tangentialebene, zulässiges Messzähnezahl-Fenster (k), transzendenter Newton-Raphson-Löser für das Rollenmaß (Md), geometrische Korrektur ungerader Zähnezahlen, 1/sin α Verstärkungsmechanik, Flankenspielumrechnung nach DIN 3967 und Zeichnungsangaben — Kapitel 8"
+series: theory
+part: 1
+chapter: 8
+gear_type: spur
+standards:
+  - "KS B 0102"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3967"
+  - "ISO 1328-1:2013"
+  - "AGMA 2002-B88"
+required_diagrams:
+  - "fig1_base_tangent_span_measurement"
+  - "fig2_over_pin_dimension_geometry"
+  - "fig3_metrology_sensitivity_tolerances"
+academic_level: undergraduate
+equations_hash: "446917b82abbf0a47b4aed56add9f8454be0a7b56441b29a7eb4c4dfa11e7b51"
+review_date: "2026-11-21"
+sidebar:
+  order: 8
+status: PUBLISHED
+published_at: "2026-11-21 21:50:14"
+post_uid: "gear_20261121_de_08-inspection-measurement"
+tags:
+  - gear
+  - engineering
+  - 08-inspection-measurement
+---
+## 8.1 Physikalische Problemstellung und messtechnischer Hintergrund: Die Unmessbarkeit der Teilkreis-Zahndicke
+
+In der industriellen Verzahnungsproduktion, unmittelbar nach dem Rüsten einer CNC-Wälzfräs- oder Zahnflankenschleifmaschine, stößt der Fertigungsingenieur auf eine fundamentale geometrische Gesetzmäßigkeit: **"Die Bogenzahndicke ($s$) auf dem Bezugsteilkreis kann durch kein taktiles Messverfahren direkt erfasst werden."** Der Teilkreisdurchmesser $d = z \cdot m$ ist eine rein kinematisch definierte, imaginäre Bezugslinie zweier abrollender Zahnräder; er besitzt keine physische Kante oder Materialgrenze auf dem Radkörper.
+
+Historisch versuchte man, diese Lücke mit Zahnweiten- oder Zahndickenmessschiebern zu schließen, die das **Sehnenzahndickenmaß ($s_c$)** bezogen auf den Kopfkreisdurchmesser ($d_a$) erfassen. Dieser Ansatz leidet jedoch unter erheblichen Messunsicherheiten: Der Rundlauffehler des Drehteils ($F_r$), die Kopfkreisdurchmessertoleranz und eventuelle Kopffasen gehen ungefiltert in das Messergebnis ein und verursachen Fehler im Bereich von $10 \sim 30\,\mu\text{m}$. Im modernen Präzisionsgetriebebau, in dem Flankenformabweichungen im Submikrometerbereich überwacht werden, ist die Sehnenzahndickenmessung als Prüfmerkmal ungeeignet.
+
+Aus zwei Jahrzehnten praktischer Schadensanalyse im Schwermaschinen- und Turbogetriebebau zeigt sich, dass fehlerhafte Zahndickenmessungen häufig Ursache katastrophaler Ausfälle sind. Wird das Flankenspiel ($j_t$) infolge fehlerhafter Messungen zu gering eingestellt, führt thermische Dehnung zum Klemmen der Verzahnung. Ist das Spiel hingegen zu groß, entstehen massive Drehschwingungen, Rasselgeräusche und Stoßbrüche unter Lastwechseln.
+
+![Abb. 1. Geometrie und Invarianzkinematik der Zahnweite (Wk) bei Stirnrädern](/images/part8/de/fig1_base_tangent_span_measurement.png)
+
+Um diese messtechnischen Hürden zu überwinden, etablierte die Getriebetechnik zwei zerstörungsfreie, hochpräzise Standardprüfverfahren:
+1. **Zahnweitenmessung ($W_k$ / Wildhaber-Messung / Base Tangent Length)**: Das Umfassen von $k$ Zähnen mit parallelen Tellermessflächen unter Ausnutzung der absoluten geometrischen Invarianz von Grundzylinder-Tangentialebenen.
+2. **Rollenmaß / Zapfenmaß ($M_d$ / Measurement Over Pins / DOP / MOP)**: Das Einlegen kalibrierter Messrollen oder -kugeln in gegenüberliegende Zahnlücken, wodurch Flankendickenabweichungen um das rund Dreifache ($1/\sin \alpha$) vergrößert abgebildet werden.
+
+---
+
+## 8.2 Zahnweite ($W_k$): Mathematische Herleitung und Invarianzbeweis
+
+### 8.2.1 Das Invarianzprinzip der Grundzylinder-Tangentialebenen (Wildhaber-Prinzip)
+
+Eine Evolvente entsteht durch das tangentiale Abwickeln einer Geraden von einem Grundzylinder mit dem Durchmesser $d_b = d \cos \alpha$. Daher steht jede Tangente an den Grundkreis **in jedem Schnittpunkt exakt senkrecht auf der Evolventenflanke**.
+
+Werden zwei entgegengesetzte Flanken über $k$ Zähne hinweg zwischen zwei planparallelen Messflächen (Tellermikrometer) eingespannt, so gilt: Solange beide Messflächen den Grundzylinder tangieren, **ist der gemessene Abstand völlig unabhängig von der Eintauchtiefe und einer leichten manuellen Verkippung des Messgeräts**. Dies begründet die herausragende Robustheit der Zahnweitenmessung nach DIN 3960 (Wildhaber-Prinzip).
+
+### 8.2.2 Exakte mathematische Ableitung der Zahnweite $W_k$
+
+Über $k$ Zähne erstreckt sich die Messstrecke über $(k - 1)$ Grundteilungen zuzüglich der Grundschichtdicke eines Zahnes.
+
+Die Grundteilung $p_b$ steht mit der Teilung $p = \pi m$ im Verhältnis:
+
+$$
+p_b = p \cos \alpha = \pi m \cos \alpha
+$$
+
+Für ein Zahnrad mit Profilverschiebungsfaktor $x$ beträgt die Bogenzahndicke $s$ auf dem Teilkreis:
+
+$$
+s = m \left( \frac{\pi}{2} + 2 x \tan \alpha \right)
+$$
+
+Die Zahndicke auf dem Grundkreis $s_b$ ergibt sich über die Evolventenfunktion:
+
+$$
+s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+mit der Evolventenfunktion $\operatorname{inv} \alpha = \tan \alpha - \alpha$ (im Bogenmaß, rad).
+
+Geometrisch entspricht die Zahnweite $W_k$ exakt der Summe aus $(k - 1)$ Grundteilungen und der Grundzahndicke $s_b$:
+
+$$
+W_k = (k - 1) p_b + s_b
+$$
+
+Einsetzen der Terme liefert:
+
+$$
+W_k = (k - 1) \pi m \cos \alpha + m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+$$
+
+Durch Ausklammern von $m \cos \alpha$ erhält man die universelle Zahnweitenformel nach ISO 21771 und DIN 3960:
+
+$$
+W_k = m \cos \alpha \left[ \pi \left( k - \frac{1}{2} \right) + z \operatorname{inv} \alpha \right] + 2 x m \sin \alpha
+$$
+
+Hieraus wird ersichtlich, dass eine positive Profilverschiebung $x$ die Zahnweite um genau $2 x m \sin \alpha$ vergrößert.
+
+---
+
+### 8.2.3 Zulässiges Messzähnezahl-Fenster ($k_{\min} \le k \le k_{\max}$) und Flankeneingriffsgrenzen
+
+Damit die Zahnweitenmessung fehlerfrei arbeitet, müssen die Berührungspunkte $C_1, C_2$ der Tellermessflächen zwingend auf der aktiven, unmodifizierten Evolvente liegen. Sie dürfen weder in die trochoidale Fußausrundung ($d_{Ff}$) eintauchen noch über die Kopfkante ($d_a$) abrutschen. Der Berührkreisdurchmesser $d_c$ muss strikt genügen:
+
+$$
+d_{Ff} < d_c < d_a
+$$
+
+Der Eingriffswinkel am Kopfkreis $\alpha_a$, bezogen auf das Bezugsprofil nach ISO 53 ($h_a^* = 1.0$), lautet:
+
+$$
+\cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
+$$
+
+Die kontinuierliche theoretische Messzähnezahl nach DIN 3960 errechnet sich über:
+
+$$
+k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
+$$
+
+Die ganzzahlige Messzähnezahl $k$ wird durch kaufmännische Rundung festgelegt:
+
+$$
+k = \operatorname{round}(k_{\text{approx}})
+$$
+
+Für Schrägzahnräder gilt die Mindestzahnbreitenbedingung $b > W_k \sin \beta_b$, um das seitliche Abgleiten der Messflächen zu verhindern.
+Bei Innenverzahnungen (Hohlrädern) krümmen sich die Zahnflanken zur Zahnlücke hin hohl, weshalb zwei parallele Tangentialebenen an den Grundzylinder geometrisch nicht gleichzeitig an gegenüberliegende Flanken angelegt werden können. Die Zahnweitenmessung ist für Innenverzahnungen daher unmöglich; hier ist das Rollenmaß (bzw. Kugelmaß zwischen den Rollen $M_i$) zwingend vorgeschrieben.
+
+---
+
+## 8.3 Rollenmaß / Zapfenmaß ($M_d$): Kinematik und transzendenter Löser
+
+Während die Zahnweite im Werkstattbetrieb unübertroffen handlich ist, versagt sie bei Innenverzahnungen, schmalen Keilwellen oder Wellenabsätzen mit engen Bauräumen. In diesen Fällen bildet das **Rollenmaß / Zapfenmaß ($M_d$)** durch Einlegen kalibrierter Prüfzylinder die absolute Referenz.
+
+![Abb. 2. Kinematik des Rollenmaßes (Md) und Geometriekorrektur für ungerade Zähnezahlen](/images/part8/de/fig2_over_pin_dimension_geometry.png)
+
+### 8.3.1 Transzendente Evolventengleichung für den Rollenzentrums-Eingriffswinkel ($\alpha_M$)
+
+Ein hochpräziser Messzylinder mit dem Durchmesser $d_p$ (Radius $r_p = d_p / 2$) liege spielfrei in der Zahnlücke zwischen zwei symmetrischen Evolventenflanken.
+
+Der Mittelpunkt $M$ der Rolle befinde sich auf dem Radius $r_M$, und der zugehörige Profilwinkel auf diesem Radius sei $\alpha_M$. Das Lot vom Rollenmittelpunkt auf die Flanke entspricht exakt $r_p$ und tangiert den Grundkreis.
+
+Über die Lückenhalbierende ergibt sich nach ISO 21771 und DIN 3960 die grundlegende geometrische Beziehung:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{s}{d} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+Durch Einsetzen von $s = m(\pi/2 + 2 x \tan \alpha)$ und $d = z m$:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{\pi/2 + 2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{z}
+$$
+
+Zusammengefasst:
+
+$$
+\operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{2 z}
+$$
+
+Da $\operatorname{inv} \alpha_M = \tan \alpha_M - \alpha_M$ eine nichtlineare transzendente Gleichung darstellt, wird sie mit dem Newton-Raphson-Verfahren auf Maschinengenauigkeit (Fehler $< 10^{-12}$) gelöst:
+
+$$
+f(\alpha_M) = \tan \alpha_M - \alpha_M - \operatorname{inv} \alpha_M^{\text{target}} = 0
+$$
+
+$$
+f'(\alpha_M) = \sec^2 \alpha_M - 1 = \tan^2 \alpha_M
+$$
+
+$$
+\alpha_M^{(n+1)} = \alpha_M^{(n)} - \frac{\tan \alpha_M^{(n)} - \alpha_M^{(n)} - \operatorname{inv} \alpha_M^{\text{target}}}{\tan^2 \alpha_M^{(n)}}
+$$
+
+Mit dem Startwert $\alpha_M^{(0)} = \alpha$ konvergiert das Verfahren in Float64-Genauigkeit stabil nach 3 bis 4 Schritten.
+
+Nach Bestimmung von $\alpha_M$ folgt der Rollenschwerpunktradius $r_M$ und der Rollenzentrumskreisdurchmesser $d_M$ aus dem Grundkreisdurchmesser $d_b = z m \cos \alpha$:
+
+$$
+r_M = \frac{r_b}{\cos \alpha_M} = \frac{z m \cos \alpha}{2 \cos \alpha_M}, \quad d_M = 2 r_M = \frac{d_b}{\cos \alpha_M}
+$$
+
+---
+
+### 8.3.2 Geometrische Korrekturen für gerade und ungerade Zähnezahlen ($z$)
+
+1. **Gerade Zähnezahl ($z$ gerade / Even)**:
+   Gegenüberliegende Lücken stehen sich um exakt $180^\circ$ gegenüber. Die Rollenmittelpunkte liegen kollinear auf einer Durchmesserlinie:
+   $$
+   M_d = d_M + d_p = \frac{d_b}{\cos \alpha_M} + d_p = 2 r_M + d_p
+   $$
+
+2. **Ungerade Zähnezahl ($z$ ungerade / Odd)**:
+   Bei ungerader Zähnezahl liegt einer Lücke ein Zahnkopf gegenüber. Die nächstgelegene Lücke ist um den Winkel $\theta = \frac{90^\circ}{z} = \frac{\pi}{2z}$ versetzt. Die Projektion der Sehne auf die Messachse ergibt:
+   $$
+   M_d = d_M \cos\left(\frac{90^\circ}{z}\right) + d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{90^\circ}{z}\right) + d_p = 2 r_M \cos\left(\frac{\pi}{2 z}\right) + d_p
+   $$
+
+3. **Innenverzahnung ($M_i$, Maß zwischen den Rollen)**:
+   Bei Hohlrädern wird das lichte Innenmaß erfasst, weshalb der Rollendurchmesser abgezogen wird:
+   $$
+   M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
+   $$
+
+---
+
+### 8.3.3 Kriterien für den optimalen Rollendurchmesser ($d_p$) und Fehlereinflüsse
+
+Die Messstabilität ist am höchsten, wenn die Berührung nahe dem Teilkreis erfolgt ($\alpha_M \approx \alpha$). Der theoretische Optimaldurchmesser $d_{p,\text{opt}}$ lautet:
+
+$$
+d_{p,\text{opt}} \approx \frac{\pi m}{2 \cos \alpha}
+$$
+
+Für $\alpha = 20^\circ$ ergibt sich $d_{p,\text{opt}} \approx 1.6716 \cdot m \approx 1.68 \cdot m$. Praktisch werden Normrollen gewählt, die über den Kopfkreis hinausragen ($r_M + r_p > r_a$), ohne auf dem Zahnlückengrund aufzusitzen ($r_M - r_p > r_f$).
+Da das Rollenmaß Einzellücken abtastet, reagiert es hochempfindlich auf Teilungs-Einzelabweichungen ($f_p$) und Rundlauffehler ($F_r$), weshalb am Umfang stets mehrere Lückenpaare stichprobenartig gemessen werden müssen.
+
+---
+
+## 8.4 Messtechnische Empfindlichkeit und Toleranzumrechnung nach DIN 3967
+
+Die exakte Umrechnung der Zahndickentoleranz ($T_{sn}$) in die Zahnweitentoleranz ($T_{Wk}$) und das Rollenmaß ($T_{Md}$) sichert die Übereinstimmung zwischen Zeichnung und Qualitätsprüfung.
+
+![Abb. 3. Empfindlichkeit der Prüfmaße und Toleranztransformation nach DIN 3967 / ISO 1328](/images/part8/de/fig3_metrology_sensitivity_tolerances.png)
+
+### 8.4.1 Differentiale Übertragungsverhältnisse
+
+Die partielle Ableitung nach der Bogenzahndickenänderung $\Delta s$ veranschaulicht die Empfindlichkeitsmechanik:
+
+1. **Empfindlichkeit der Zahnweite**:
+   $$
+   \frac{\partial W_k}{\partial s} = \cos \alpha
+   $$
+   Bei $\alpha = 20^\circ$ ist $\cos 20^\circ = 0.9397$. Eine Zahndickenänderung von $10\,\mu\text{m}$ führt zu einer Zahnweitenänderung von ca. $9.4\,\mu\text{m}$ (nahezu 1:1).
+
+2. **Empfindlichkeit des Rollenmaßes**:
+   $$
+   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   $$
+   Für $\alpha \approx 20^\circ$ beträgt $\frac{1}{\sin 20^\circ} \approx 2.924$.
+   **Eine Zahndickenänderung von $10\,\mu\text{m}$ bewirkt eine Rollenmaßänderung von rund $29.2\,\mu\text{m}$**. Diese dreifache geometrische Signalverstärkung macht das Rollenmaß zum bevorzugten In-Process-Messverfahren an Verzahnungsmaschinen.
+
+---
+
+### 8.4.2 Flankenspiel und Toleranzsystem nach DIN 3967
+
+Nach DIN 3967 erhält die Zahndicke negative Abmaße bezogen auf das Nennmaß, um das Flankenspiel sicherzustellen:
+
+- Oberes Zahndickenabmaß ($A_{sne}$): Garantiert das Mindestflankenspiel.
+- Unteres Zahndickenabmaß ($A_{sni}$): Begrenzt den maximalen Zerspanungsabtrag.
+- Zahndickentoleranz: $T_{sn} = |A_{sni} - A_{sne}|$.
+
+Die Umrechnungsformeln lauten:
+
+$$
+A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk} = T_{sn} \cos \alpha
+$$
+
+$$
+A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+$$
+
+---
+
+## 8.5 Vollständiges numerisches Benchmark-Beispiel und Verzahnungs-Zeichnungsangaben
+
+Zur praktischen Validierung werden alle Prüfmaße einer Stirnradstufe für einen Industrie-Roboterantrieb mit Float64-Genauigkeit durchgerechnet.
+
+### 8.5.1 Entwurfsparameter (Gear Specifications)
+- Normalmodul ($m$): $3.000\,\text{mm}$
+- Eingriffswinkel ($\alpha$): $20.0000^\circ$ ($\operatorname{inv} \alpha = 0.01490438\,\text{rad}$)
+- Bezugsprofil nach ISO 53: $h_a^* = 1.000, c^* = 0.250$ (Kopfspiel $c = c^* m = 0.750\,\text{mm}$)
+- Ritzel (1): $z_1 = 19$ (ungerade), $x_1 = +0.3500$, $b_1 = 38.0\,\text{mm}$
+- Rad (2): $z_2 = 52$ (gerade), $x_2 = -0.1000$, $b_2 = 36.0\,\text{mm}$
+- Zähnezahlverhältnis (Gear Ratio): $u = z_2 / z_1 = 52 / 19 = 2.7368 \approx 2.737$
+- Genauigkeitsklasse: ISO 1328-1:2013 Grade 6 / DIN 3967 Toleranzklasse `e25`
+  - Ritzelabmaße: $A_{sne1} = -32\,\mu\text{m}$, $A_{sni1} = -68\,\mu\text{m}$ ($T_{sn1} = 36\,\mu\text{m}$)
+  - Radabmaße: $A_{sne2} = -40\,\mu\text{m}$, $A_{sni2} = -85\,\mu\text{m}$ ($T_{sn2} = 45\,\mu\text{m}$)
+
+---
+
+### 8.5.2 Schrittweise numerische Berechnung
+
+#### [Schritt 1] Ritzel ($z_1 = 19$, ungerade)
+1. **Durchmesserabmessungen**:
+   - $d_1 = 19 \times 3.0 = 57.000\,\text{mm}$
+   - $d_{b1} = 57.000 \times \cos(20^\circ) = 53.5625\,\text{mm}$
+   - $d_{a1} = 57.000 + 2 \times 3.0 \times (1.0 + 0.35) = 65.100\,\text{mm}$
+   - $d_{f1} = 57.000 - 2 \times 3.0 \times (1.0 + 0.25 - 0.35) = 51.600\,\text{mm}$
+2. **Messzähnezahl $k_1$ und Zahnweite $W_{k1}$**:
+   - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
+   - Gewählte Messzähnezahl: $k_1 = \operatorname{round}(2.692) = 3$
+   - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - Abmaße: $A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$, $A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
+   - **Ritzel-Zahnweite: $W_{3} = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
+3. **Rollenmaß $M_{d1}$**:
+   - Theoretische Optimalrolle: $d_{p,\text{opt}} \approx \frac{\pi \times 3.0}{2 \cos(20^\circ)} = 5.015\,\text{mm} \implies$ Normrolle $d_{p1} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M1} = 0.01490438 + \frac{2(0.35)\tan(20^\circ)}{19} + \frac{5.250}{19 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 19} = 0.04365670\,\text{rad}$
+   - Newton-Raphson: $\alpha_{M1} = 28.1289^\circ$ ($\cos \alpha_{M1} = 0.881889$)
+   - Rollenschwerpunktradius: $r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
+   - Korrektur ungerade Zähnezahl: $\theta_1 = 90^\circ / 19 = 4.7368^\circ$, $\cos(4.7368^\circ) = 0.996584$
+   - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
+   - Empfindlichkeit: $\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
+   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$, $A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
+   - **Ritzel-Rollenmaß: $M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+
+---
+
+#### [Schritt 2] Rad ($z_2 = 52$, gerade)
+1. **Durchmesserabmessungen**:
+   - $d_2 = 52 \times 3.0 = 156.000\,\text{mm}$
+   - $d_{b2} = 156.000 \times \cos(20^\circ) = 146.5921\,\text{mm}$
+   - $d_{a2} = 156.000 + 2 \times 3.0 \times (1.0 - 0.10) = 161.400\,\text{mm}$
+   - $d_{f2} = 156.000 - 2 \times 3.0 \times (1.0 + 0.25 + 0.10) = 147.900\,\text{mm}$
+2. **Messzähnezahl $k_2$ und Zahnweite $W_{k2}$**:
+   - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
+   - Gewählte Messzähnezahl: $k_2 = \operatorname{round}(6.255) = 6$
+   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ) = 50.690\,\text{mm}$
+   - Abmaße: $A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$, $A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
+   - **Rad-Zahnweite: $W_{6} = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
+3. **Rollenmaß $M_{d2}$**:
+   - Normrolle $d_{p2} = 5.250\,\text{mm}$
+   - $\operatorname{inv} \alpha_{M2} = 0.01490438 + \frac{2(-0.10)\tan(20^\circ)}{52} + \frac{5.250}{52 \times 3.0 \cos(20^\circ)} - \frac{\pi}{2 \times 52} = 0.01911055\,\text{rad}$
+   - Newton-Raphson: $\alpha_{M2} = 21.6633^\circ$ ($\cos \alpha_{M2} = 0.929369$)
+   - Rollenschwerpunktradius: $r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
+   - Kollineare Anordnung ($z_2 = 52$): $\theta_2 = 0^\circ$
+   - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
+   - Empfindlichkeit: $1 / \sin(21.6633^\circ) = 2.7089$
+   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
+   - **Rad-Rollenmaß: $M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+
+---
+
+### 8.5.3 Tabelle der Verzahnungs-Zeichnungsangaben nach DIN 3966 / DIN 3967
+
+````text
+====================================================================================================
+H-GEAR STUDIO Präzisionsverzahnungs-Zeichnungsangabe — Prüfmaße und Passungen (DIN 3967 / ISO 1328)
+====================================================================================================
+Bestimmungsgröße                     Ritzel (1)                  Rad (2)                     Bemerkung
+----------------------------------------------------------------------------------------------------
+Modul (m)                            3.000 mm                    3.000 mm                    Normwerkzeug
+Zähnezahl (z)                        19 (ungerade)               52 (gerade)                 Zähnezahlverhältnis u = 2.737
+Eingriffswinkel (alpha)              20.0000°                    20.0000°                    Evolventen-Normprofil
+Bezugsprofil nach ISO 53             ha* = 1.000, c* = 0.250     ha* = 1.000, c* = 0.250     Standardprofil
+Profilverschiebungsfaktor (x)        +0.3500                     -0.1000                     Summe x_Sigma = +0.250
+Zahnbreite (b)                       38.00 mm                    36.00 mm                    Ritzelüberstand +2 mm
+Teilkreisdurchmesser (d)             57.000 mm                   156.000 mm                  d = z * m
+Grundkreisdurchmesser (d_b)          53.562 mm                   146.592 mm                  d_b = d * cos(alpha)
+Kopfkreisdurchmesser (d_a)           65.100 mm (-0.03)           161.400 mm (-0.04)          Drehtoleranz
+Fußkreisdurchmesser (d_f)            51.600 mm                   147.900 mm                  Kopfspiel c = c* * m = 0.750 mm
+----------------------------------------------------------------------------------------------------
+[Zahnweitenprüfung (Wk)]
+----------------------------------------------------------------------------------------------------
+Messzähnezahl (k)                    3                           6                           k_min <= k <= k_max
+Nenn-Zahnweite (Wk)                  23.658 mm                   50.690 mm                   Wk = (k-1)pb + sb
+Zahndickenabmaße                     -0.032 bis -0.068 mm        -0.040 bis -0.085 mm        DIN 3967 e25
+Oberes Zahnweitenabmaß (Wk_max)      23.628 mm                   50.652 mm                   Wk + Asne * cos(alpha)
+Unteres Zahnweitenabmaß (Wk_min)     23.594 mm                   50.610 mm                   Wk + Asni * cos(alpha)
+Zeichnungsangabe                     23.658 (-0.030 / -0.064)    50.690 (-0.038 / -0.080)    Millimeter
+----------------------------------------------------------------------------------------------------
+[Rollenmaßprüfung (Md)]
+----------------------------------------------------------------------------------------------------
+Messrollendurchmesser (d_p)          5.250 mm (Güte 0)           5.250 mm (Güte 0)           Präzisions-Messrollen
+Profilwinkel im Zentrum (alpha_M)    28.1289°                    21.6633°                    Newton-Raphson-Lösung
+Versatzwinkel ungerade (th)          4.7368° (cos = 0.996584)    0.0000° (kollinear)         Ungerade Zähnezahl
+Nenn-Rollenmaß (Md)                  65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
+Oberes Rollenmaß (Md_max)            65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
+Unteres Rollenmaß (Md_min)           65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
+Zeichnungsangabe                     65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   In-Process-Prüfmaß
+====================================================================================================
+````
+
+---
+
+## 8.6 Internationaler Normenvergleich und Referenzen
+
+### 8.6.1 Gegenüberstellung DIN 3960 / ISO 21771 und AGMA 2002-B88
+
+| Prüfmerkmal | ISO 21771:2007 / DIN 3960 | AGMA 2002-B88 (Tooth Thickness) | Technische Leitlinien |
+|:---|:---|:---|:---|
+| **Zahnweitenbezeichnung** | $W_k$ (Zahnweite) | $W$ (Base Tangent Length) | Mathematisch identisch; gleiche Rundungsregeln |
+| **Rollenmaßbezeichnung** | $M_d$ (Rollenmaß / Zapfenmaß) | $M$ (Measurement Over Wires/Pins) | DIN integriert Rollendurchmesser streng mathematisch; AGMA nutzt Tabellen |
+| **Korrektur ungerader Zähnezahlen** | $\cos(90^\circ/z)$ analytischer Kreissehnenfaktor | Näherungstabellen und trigonometrische Formeln | Moderne KMG-Software nutzt ausnahmslos analytische Sehnenformeln |
+| **Flankenspielsystem** | DIN 3967 (z. B. e25) | AGMA 2000-A88 / 2015-1 | DIN trennt Fertigungstoleranz und Passungsspiel vorbildlich |
+| **Innenverzahnung** | Standardisiertes $M_i$ (zwischen Rollen) | Internal Measurement Over Pins | Prüfung der freien Zugänglichkeit im Zahnlückengrund zwingend |
+
+### 8.6.2 Weiterführende Literatur und Normenverzeichnis (References)
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*.
+2. DIN 3960:1987, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare (Zylinderradpaare) mit Evolventenverzahnung*.
+3. DIN 3967:1978, *Getriebe-Passystem; Getriebe-Passauswahl, Abmaße, Flankenspiele*.
+4. ISO 1328-1:2013, *Cylindrical gears — ISO system of flank tolerance classification — Part 1: Definitions and allowable values of deviations relevant to flanks of gear teeth*.
+5. AGMA 2002-B88, *Tooth Thickness and Backlash Measurement of Cylindrical Involute Gearing*.
+6. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Chapter 18: Inspection of Gear Teeth).
+7. G. Niemann, H. Winter, *Maschinenelemente Band 2: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003.
+8. KS B 0102:2021, *Glossary of Terms for Gears (Geometry and Dimensions)*.
+9. KS B 1405:2021, *Information on Gear Drawings for Spur and Helical Gears*.

@@ -1,0 +1,382 @@
+---
+title: "제11장. 상당 평치차(Virtual Spur Gear) 이론의 수학적 엄밀 유도: 타원 곡률 반경(rho_n), Tredgold 근사 한계 및 ISO 6336 강도 계산 등가 모델"
+description: "3차원 나선 치면의 기구학적 복잡성을 극복하기 위한 미분기하학적 투영 원리, 피치 원통의 법선 경사 절단 타원 방정식 및 단축 정점 곡률 반경(rho_n = r / cos^2 beta) 유도, 상당 평치차 가상 잇수 zv = z / cos^3 beta 3승 법칙 닫힌 해 증명, 소잇수 피니언 언더컷 소멸 메커니즘, Tredgold 등가 원뿔 근사의 오차 한계 분석 및 ISO 6336 굽힘(YF, YS)·면압(ZH) 강도 계산 표준 등가 모델 실무 제11편"
+series: theory
+part: 1
+chapter: 11
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_normal_cutting_ellipse_geometry"
+  - "fig2_virtual_spur_gear_mapping"
+  - "fig3_tredgold_iso6336_strength_model"
+academic_level: undergraduate
+equations_hash: "607a387854200614f34152cae0d1eb4e8da449323977cf0837e77d8e187bc1d1"
+review_date: "2026-11-21"
+sidebar:
+  order: 11
+status: PUBLISHED
+published_at: "2026-11-30 21:24:22"
+post_uid: "gear_20261130_ko_11-virtual-spur-theory"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 11-virtual-spur-theory
+---
+## 11.1 직관적 문제 제기 및 물리적 배경: 3차원 나선 치형의 2차원 등가 모델 필요성과 공학적 도전
+
+고출력 풍력 발전기 증속기(Wind Turbine Gearbox)나 전기차(EV) 2단 감속기, 대형 건설기계의 종감속 유성치차 세트에서 헬리컬 기어는 정숙성과 고토크 전달 성능을 동시에 담보하는 핵심 기계요소입니다. 그러나 3차원 공간 나선(Spatial Involute Helicoid)으로 비틀려 있는 헬리컬 기어 치면은 CAE 해석 엔지니어와 기어 설계자에게 극심한 계산적 부담을 전가합니다.
+
+지난 20여 년간 현업 파워트레인 개발 및 기어 트러블슈팅 현장에서 맞닥뜨린 가장 가혹한 순간은, 3차원 연속 곡면으로 정의되는 헬리컬 기어의 이두께, 치근 응력 집중, 그리고 절삭 시의 치형 간섭(언더컷)을 해석할 때 3차원 편미분 탄성역학 방정식을 직접 해석하려다가 발생하는 계산 발산과 양산 지연이었습니다. 특히 호빙(Hobbing) 가공 공구인 호브 랙 커터를 선정할 때나, 제작된 기어의 물림 치형 오차를 2차원 투영 측정기로 검사할 때, 3차원 나선면 전체를 실시간으로 스캔하고 검증하는 것은 과거는 물론 현대의 스마트 팩토리 환경에서도 엄청난 시간과 비용을 요구합니다.
+
+여기서 기계공학 선구자들의 탁월한 직관이 빛을 발합니다. "3차원 공간에서 비틀려 회전하는 헬리컬 기어의 물림 거동을, 치면에 수직한 법선 단면 상에서 국소 곡률 반경이 동일한 **'가상의 2차원 평치차(Virtual Spur Gear, 상당 평치차)'**로 등가 환산할 수 없는가?"라는 근원적인 물음입니다. 
+
+헬리컬 기어의 이두께와 치근 굽힘 강도는 기어 축에 수직한 정면 단면이 아니라, 치면에 직접 하중이 작용하고 공구가 절삭하는 법선 단면(Normal Plane)에서 결정됩니다. 만약 피치 원통 표면의 국소 곡률과 치형 단면을 완벽히 모사하는 가상의 상당 평치차 모델을 수학적으로 엄밀하게 구축할 수 있다면, 지난 150년간 평치차를 대상으로 완벽하게 정립된 인벌류트 함수 체계, 루이스(Lewis) 굽힘 강도식, 30도 접선법 치형 계수, 그리고 ISO 6336 국제 표준 하중 계산 매트릭스를 헬리컬 기어에 즉각적이고 정확하게 적용할 수 있습니다.
+
+본 백서에서는 피치 원통을 법선 평면으로 경사 절단했을 때 출현하는 타원(Ellipse)의 미분기하학적 성질로부터 출발하여, 단축 정점의 곡률 반경 $\rho_n = r / \cos^2\beta$를 정통 해석학으로 증명하고, 상당 평치차의 가상 잇수 공식 $z_v = z / \cos^3\beta$라는 유명한 **'3승 법칙(Cubic Cosine Law)'**의 닫힌 해를 유도합니다. 아울러 베벨 및 헬리컬 기어 해석의 고전적 기법인 트레드골드(Tredgold) 근사의 역사적 배경과 수치적 한계를 규명하고, ISO 6336 규격의 치근 굽힘 강도($Y_F, Y_S$) 및 치면 면압 강도($Z_H, \rho_{red}$)에 이 상당 모델이 어떻게 기계적으로 결합되어 오차 없는 신뢰성을 보장하는지 규명합니다.
+
+![그림 1. 헬리컬 기어 원통 법선 경사 절단면 타원 기하학 및 단축 정점 곡률원(ρn = r / cos²β) 미분기하학 해석도](/images/part11/ko/fig1_normal_cutting_ellipse_geometry.png)
+
+## 11.2 기하·미분기하학 기반 정통 수학적 유도
+
+헬리컬 기어의 기하학적 기준선은 기준 피치 원통(Reference Pitch Cylinder)과 치면 나선(Helix)으로부터 출발합니다. 기준 직경 $d$, 비틀림각 $\beta$에 대하여 나선 리드 $p_z$와 법선 피치 $p_n$ 및 정면 모듈 $m_t$의 기초 관계는 다음과 같습니다:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+$$p_n = p_t \cdot \cos\beta$$
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+### 11.2.1 피치 원통과 법선 경사 절단면의 교선 타원 방정식
+
+3차원 데카르트 좌표계 $(X, Y, Z)$에서 $Z$축을 기어의 회전 중심축으로 두고, 반경 $r = d/2$인 기준 피치 원통면을 정의합니다. 원통면의 횡단면 방정식은 다음과 같습니다:
+
+$$x^2 + y^2 = r^2$$
+
+피치 원통 상의 임의의 점 $P(0, r, 0)$을 지나고, 치면 나선에 직각인 법선 평면(Normal Plane) $\Pi_n$을 설정합니다. 점 $P(0, r, 0)$에서 원통 표면의 접선 방향은 $X$축과 평행하고, 나선선이 원통 표면에서 원주 방향($X$축 접선)에 대해 각도 $\beta$만큼 기울어져 있으므로, 법선 평면은 $Y$축을 회전축으로 하여 $XY$ 평면에 대해 각도 $\beta$만큼 경사지게 절단하게 됩니다. 이 경사 절단 평면의 방정식은 다음과 같이 표현됩니다:
+
+$$z = x \tan\beta$$
+
+이제 절단 평면 $\Pi_n$ 상에 고유의 직교 좌표계 $(\xi, \eta)$를 도입합니다. 절단면 내에서 $\eta$축은 원래의 $Y$축과 일치하고($\eta = y$), $\xi$축은 $XZ$ 경사면을 따라 올라가는 방향축으로 정의합니다. 경사각이 $\beta$이므로 평면 내의 거리 $\xi$와 3차원 좌표 $(x, z)$ 사이에는 $x = \xi \cos\beta$, $z = \xi \sin\beta$의 관계가 성립합니다:
+
+$$\xi = \frac{x}{\cos\beta}, \quad \eta = y$$
+
+이 관계식을 피치 원통의 단면 방정식 $x^2 + y^2 = r^2$에 대입하면, 법선 절단면 $\Pi_n$ 상에 투영된 교선 궤적의 2차 곡선 방정식이 도출됩니다:
+
+$$\frac{\xi^2}{a^2} + \frac{\eta^2}{b^2} = 1$$
+
+여기서 장반경(Semi-major axis) $a$와 단반경(Semi-minor axis) $b$는 다음과 같이 명확히 확정됩니다:
+
+$$a = \frac{r}{\cos\beta}, \quad b = r$$
+
+경사 절단면 상에 나타나는 형상은 완벽한 타원(Ellipse)이며, 기어 축과 직교하는 방향의 단반경은 원래 피치 원통의 반경 $r$을 그대로 유지하지만, 경사 절단 방향의 장반경은 $1/\cos\beta$의 비율로 신장됩니다.
+
+### 11.2.2 단축 정점(피치점 P)에서의 미분 곡률 반경 $\rho_n$ 유도
+
+기어 치면이 실제로 맞물리고 공구가 절삭 작용을 수행하는 피치점 $P$는 타원 곡선 상에서 어디에 위치하는가? 피치점 $P$는 피치 원통 표면의 정중앙에 위치하므로, $\xi = 0, \eta = b = r$인 **타원의 단축 정점(Minor Axis Vertex)**에 정확히 위치합니다.
+
+타원의 매개변수 방정식(Parametric Form)을 도입하여 단축 정점에서의 2계 미분 곡률(Curvature)을 구합니다. 매개변수 $\theta$에 대하여 타원 곡선은 다음과 같이 표현됩니다:
+
+$$\xi(\theta) = a \sin\theta, \quad \eta(\theta) = b \cos\theta$$
+
+미분기하학에서 평면 곡선의 국소 곡률 $\kappa$는 1계 및 2계 도함수에 의해 다음과 같이 엄밀하게 정의됩니다:
+
+$$\kappa = \frac{|\xi' \eta'' - \xi'' \eta'|}{(\xi'^2 + \eta'^2)^{3/2}}$$
+
+매개변수 도함수들을 1계 및 2계로 차례로 전개합니다:
+
+$$\xi' = a \cos\theta, \quad \eta' = -b \sin\theta$$
+
+$$\xi'' = -a \sin\theta, \quad \eta'' = -b \cos\theta$$
+
+피치점 $P$는 $\theta = 0$에 대응하므로, $\theta = 0$을 대입하면 $\xi' = a, \eta' = 0, \xi'' = 0, \eta'' = -b$가 됩니다. 이를 곡률 공식에 대입하면 정점 곡률 $\kappa_0$가 산출됩니다:
+
+$$\kappa_0 = \frac{|a(-b) - 0|}{(a^2 + 0)^{3/2}} = \frac{a \cdot b}{a^3} = \frac{b}{a^2}$$
+
+곡률 반경(Radius of Curvature) $\rho_n$은 곡률의 역수($\rho_n = 1/\kappa_0$)이므로, 장반경 $a = r/\cos\beta$와 단반경 $b = r$을 대입하여 정리하면 다음과 같은 대단히 아름다운 미분기하학적 정점 곡률 반경 공식이 완벽하게 증명됩니다:
+
+$$\rho_n = \frac{1}{\kappa_0} = \frac{a^2}{b} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+이 수식은 기계공학적으로 심오한 의미를 내포합니다. 원통을 경사지게 잘랐을 때, 가장 완만하게 휘어지는 단축 정점에서의 국소 곡률 반경 $\rho_n$은 원래 원통의 피치 반경 $r$보다 정확히 $1/\cos^2\beta$ 배만큼 비약적으로 커진다는 사실입니다.
+
+### 11.2.3 상당 평치차 피치 직경($d_v$) 및 가상 잇수($z_v$) 3승 법칙 닫힌 해
+
+상당 평치차(Virtual Spur Gear / Equivalent Spur Gear)의 핵심 정의는 다음과 같습니다:
+"법선 단면에서 피치점 $P$의 국소 접촉원(Osculating Circle) 반경 $\rho_n$을 피치 반경($r_v$)으로 취하고, 표준 공구 모듈인 법선 모듈 $m_n$을 피치 사양으로 갖는 가상의 평치차."
+
+따라서 상당 평치차의 가상 피치원 직경 $d_v$는 곡률 반경 $\rho_n$의 2배가 됩니다:
+
+$$d_v = 2 \rho_n = \frac{2r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+이제 상당 평치차의 가상 잇수 $z_v$(문헌에 따라 $z_n$으로도 표기)를 유도합니다. 평치차의 기본 정의식 $d = z \cdot m$에 따라, 상당 평치차의 잇수는 가상 피치 직경 $d_v$를 법선 모듈 $m_n$으로 나눈 값으로 정의됩니다. 여기에 $d = z \cdot m_t$ 및 $m_t = m_n / \cos\beta$ 관계를 대입합니다:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d / \cos^2\beta}{m_n} = \frac{z \cdot m_t}{m_n \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+이것이 바로 기계설계 공학에서 널리 알려진 **"상당 잇수 $\cos^3\beta$ 3승 법칙(Cubic Cosine Law)"**의 정통 수학적 닫힌 해 유도입니다. 분모의 $\cos^3\beta$ 중 **$\cos^2\beta$는 타원 절단면의 미분 곡률 반경 확대**에서 비롯되고, 나머지 **$\cos\beta$ 1승은 정면 모듈에서 법선 모듈로의 변환 비율**에서 비롯됩니다. 이 두 가지 독립적인 기하학적 팽창 효과가 결합되어 정확히 3승의 반비례 관계를 형성하는 것입니다.
+
+나아가 인벌류트 곡선이 실제로 생성되는 기초원통(Base Cylinder)을 기준으로 할 때, 기저 나선각 $\beta_b$는 다음과 같이 정의됩니다:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+따라서 기초원 상에서 인벌류트 곡면의 접촉선 길이와 유효 치형 곡률을 산출할 때 적용되는 기초원 기준 상당 잇수 $z_{vb}$는 다음과 같이 확정됩니다:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+### 11.2.4 언더컷 방지 메커니즘과 최소 한계 잇수 대폭 감소 원리
+
+평치차(Spur Gear)에서 전고 치형(Full-depth tooth, $h_a^* = 1.0$)과 표준 압력각 $\alpha = 20^\circ$를 적용할 때, 호브 공구의 직선 날 간섭으로 인해 이뿌리가 파먹히는 언더컷(Undercutting)이 발생하지 않기 위한 최소 잇수 $z_{\min}$ 공식은 다음과 같습니다:
+
+$$z \ge \frac{2 h_a^*}{\sin^2\alpha}$$
+
+압력각 $\alpha = 20^\circ$를 대입하면 $z_{\min} = 2 / \sin^2(20^\circ) = 2 / (0.34202)^2 = 17.097 \approx 17$개입니다. 즉, 평치차에서는 잇수가 16개 이하인 피니언을 설계하면 치근 언더컷이 필연적으로 발생하여 이뿌리 단면이 잘려나가고 굽힘 강도가 급락합니다.
+
+그러나 헬리컬 기어는 호브 공구가 법선 단면을 따라 치형을創成(창성)하므로, 언더컷 방지 판정 기준은 실 잇수 $z$가 아니라 **법선 상당 평치차의 잇수 $z_v$**에 지배됩니다:
+
+$$z_v \ge \frac{2 h_a^*}{\sin^2\alpha_n} \implies z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$$
+
+예를 들어 법선 압력각 $\alpha_n = 20^\circ$, 표준 이높이 계수 $h_a^* = 1.0$, 비틀림각 $\beta = 25^\circ$인 고하중 헬리컬 피니언을 설계하는 경우를 분석합니다:
+
+$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744432}{0.116978} = 12.728 \approx 13$$
+
+평치차였다면 17개 이상이어야 했던 한계 잇수가, 단지 $25^\circ$의 비틀림각을 적용함으로써 **13개로 대폭 낮아집니다.** 실제 잇수 $z = 14$개인 헬리컬 피니언은 상당 잇수가 $z_v = 14 / 0.744432 = 18.81$개로 평치차 한계인 17개를 여유 있게 초과하므로, 전위(Profile shift)를 전혀 주지 않고도 치근 언더컷이 완전히 소멸합니다. 이것이 소형 감속기 설계에서 헬리컬 기어가 필수적으로 선택되는 기하학적 근거입니다.
+
+![그림 2. 실제 헬리컬 기어 치형과 상당 평치차(dv = d/cos²β, zv = z/cos³β) 치형 비교 및 언더컷 방지 메커니즘](/images/part11/ko/fig2_virtual_spur_gear_mapping.png)
+
+### 11.2.5 Tredgold 근사의 한계와 현대 치형 오차 보정 메커니즘
+
+19세기 초 영국의 기계 엔지니어 토머스 트레드골드(Thomas Tredgold, 1788~1829)는 베벨 기어(Bevel Gear)의 구면 치형을 평면 평치차로 근사 해석하기 위해 '배면 원뿔(Back Cone)'의 모선을 피치 반경으로 취하는 유명한 **트레드골드 근사법(Tredgold's Approximation)**을 제안했습니다. 초기 헬리컬 기어 연구자들 역시 나선형 치면을 등가 원뿔면으로 치환하여 해석하려는 시도를 이어갔습니다.
+
+그러나 엄밀한 3차원 미분기하학 관점에서 트레드골드 근사는 치명적인 기하학적 단순화 오차를 내포합니다. 원통을 경사 절단한 단면의 정확한 궤적은 타원이며, 타원의 곡률 반경은 피치점(단축 정점)에서만 $\rho_n = r/\cos^2\beta$를 만족할 뿐, 피치점을 벗어나 이끝(Tip)이나 이뿌리(Root)로 갈수록 곡률 반경이 급격하게 변화합니다. 
+
+단순 등가 원뿔에 기반한 고전적 근사($z_{v,\text{approx}} = z/\cos^2\beta$)와 엄밀 미분기하학의 3승 법칙($z_v = z/\cos^3\beta$) 사이의 상대 기하 편차율 $\varepsilon$은 다음과 같이 정식화됩니다:
+
+$$\varepsilon = \left| \frac{z_{v,\text{approx}} - z_v}{z_v} \right| = 1 - \cos\beta$$
+
+이 상대 오차는 극저나선각($\beta \le 8^\circ$)에서만 1.0% 미만으로 억제될 뿐, 일반적인 파워트레인 설계 영역인 $\beta = 20^\circ \sim 30^\circ$에서는 오차가 $6.0\% \sim 13.4\%$까지 급증하며, $\beta \ge 35^\circ$의 고비틀림각에서는 편차가 18%를 돌파하여 강도 평가에 치명적인 오판을 야기합니다. 따라서 과거의 2승 근사는 완전히 배제되어야 하며, 현대 정밀 기어 공학(ISO 21771 / DIN 3960 / ISO 6336)에서는 엄밀한 $\cos^3\beta$ 3승 법칙 및 3차원 접촉선 적분 해석을 통해 치형 성형 오차($f_{f\alpha}$)와 치선 수정(Lead Modification)을 마이크로미터 단위로 정밀 보정합니다.
+
+### 11.2.6 ISO 6336 강도 계산 규격에서의 $z_v$ 등가 모델 응용
+
+국제 기어 강도 계산 표준인 **ISO 6336:2019**는 헬리컬 기어의 굽힘 강도와 면압 강도를 산출할 때, 상당 평치차 모델을 핵심 매개변수로 공식 채택하고 있습니다.
+
+#### (1) ISO 6336-3 치근 굽힘 강도 계산 (Tooth Bending Strength)
+헬리컬 기어의 공칭 치근 굽힘 응력 $\sigma_F$는 다음과 같이 계산됩니다:
+
+$$\sigma_F = \frac{F_t}{b \cdot m_n} \cdot Y_F \cdot Y_S \cdot Y_\beta \cdot Y_B \cdot Y_{DT} \le \sigma_{FP}$$
+
+여기서 가장 중요한 핵심 계수인 **치형 계수(Tooth Form Factor, $Y_F$)**와 **응력 수정 계수(Stress Correction Factor, $Y_S$)**는 기어의 실 잇수 $z$가 아니라, **기저 가상 잇수 $z_n$ ($z_{vb} = z / \cos^3\beta_b$)**를 기준으로 30도 접선법(30° Tangent Method)을 적용하여 산출됩니다:
+
+$$Y_F = f(z_n, x_n, \alpha_n), \quad Y_S = f(z_n, s_{Fn}, h_{Fe})$$
+
+가상 잇수 $z_n$이 $z$보다 훨씬 크기 때문에, 헬리컬 기어의 치형 계수 $Y_F$는 동일 잇수의 평치차 대비 현저히 낮아지며, 이는 헬리컬 기어가 동일 치수에서 월등히 높은 굽힘 하중을 견딜 수 있는 물리적 이유가 됩니다.
+
+#### (2) ISO 6336-2 치면 면압 강도 계산 (Surface Durability / Pitting)
+치면 피팅 한계를 결정하는 헤르츠 접촉 응력 $\sigma_H$ 계산식은 다음과 같습니다:
+
+$$\sigma_H = Z_B \cdot Z_H \cdot Z_E \cdot Z_\epsilon \cdot Z_\beta \sqrt{\frac{F_t}{d_1 \cdot b} \frac{u+1}{u}} \le \sigma_{HP}$$
+
+여기서 **구역 계수(Zone Factor, $Z_H$)**는 피치점에서의 치형 곡률을 표준화하는 계수로서, 법선 상당 피치 직경 $d_v$와 기저 나선각 $\beta_b$로부터 다음과 같이 유도됩니다:
+
+$$Z_H = \sqrt{\frac{2 \cos\beta_b}{\cos^2\alpha_t \cdot \tan\alpha_{tw}}}$$
+
+한편 피치점에서의 3차원 치면 법선 곡률 반경 $\rho_{Cn1}, \rho_{Cn2}$는 기초원 나선각 $\beta_b$를 반영한 $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$로 주어지며, 두 치면의 상대 유효 곡률 반경 $\rho_{red}$는 이들의 조화 평균으로 산출됩니다:
+
+$$\rho_{red} = \frac{\rho_{Cn1} \cdot \rho_{Cn2}}{\rho_{Cn1} + \rho_{Cn2}} = \frac{d_1 \cdot d_2 \sin\alpha_t}{2(d_1 + d_2) \cos\beta_b}$$
+
+![그림 3. Tredgold 근사식 vs 엄밀 기하 오차율 벤치마크 및 ISO 6336 강도 계산 파라미터 매핑 차트](/images/part11/ko/fig3_tredgold_iso6336_strength_model.png)
+
+## 11.3 핵심 공식 요약표 및 단계별 수치 계산 예제
+
+헬리컬 기어 상당 평치차 유도에 적용되는 핵심 기하학 수식을 아래 표에 일목요연하게 정리합니다:
+
+| 파라미터 명칭 | 기호 및 정의식 | 물리적 의미 및 영향 |
+| :--- | :--- | :--- |
+| **타원 장반경** | $a = r / \cos\beta$ | 법선 경사 절단면의 최대 신장 반경 |
+| **타원 단반경** | $b = r$ | 원통 반경과 동일하게 불변 유지 |
+| **단축 정점 곡률 반경** | $\rho_n = r / \cos^2\beta$ | 피치점 $P$에서의 국소 등가 원 곡률 |
+| **상당 피치원 직경** | $d_v = d / \cos^2\beta$ | 가상 평치차의 기준 피치 직경 |
+| **상당 가상 잇수** | $z_v = z / \cos^3\beta$ | 호브 공구 선정 및 언더컷 지배 잇수 |
+| **기저 상당 잇수** | $z_{vb} = z / \cos^3\beta_b$ | ISO 6336 치근 굽힘 강도($Y_F, Y_S$) 산출 기준 |
+| **최소 언더컷 잇수** | $z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$ | 비틀림각 $\beta$에 의한 언더컷 방지 한계 |
+
+### 11.3.1 단계별 엔지니어링 수치 계산 예제
+
+실제 EV 감속기 1단 기어 세트의 제원을 바탕으로 전체 파라미터를 단계별로 정밀 계산합니다:
+- **기본 제원**: 피니언 잇수 $z_1 = 14$, 기어 휠 잇수 $z_2 = 42$, 법선 모듈 $m_n = 2.5\,\text{mm}$, 법선 압력각 $\alpha_n = 20.0^\circ$, 비틀림각 $\beta = 25.0^\circ$, 치폭 $b = 35.0\,\text{mm}$, 전달 토크 $T_1 = 180.0\,\text{N}\cdot\text{m}$.
+
+**[Step 1] 삼각함수 기본값 산출**:
+- $\cos(25^\circ) = 0.906308$
+- $\cos^2(25^\circ) = 0.821394$
+- $\cos^3(25^\circ) = 0.744432$
+
+**[Step 2] 정면 모듈 및 기준 피치 직경 산출**:
+- 정면 모듈: $m_t = 2.5 / 0.906308 = 2.75844\,\text{mm}$
+- 피니언 피치 직경: $d_1 = 14 \times 2.75844 = 38.618\,\text{mm}$ ($r_1 = 19.309\,\text{mm}$)
+- 휠 피치 직경: $d_2 = 42 \times 2.75844 = 115.855\,\text{mm}$ ($r_2 = 57.927\,\text{mm}$)
+
+**[Step 3] 상당 평치차 잇수 및 직경 산출**:
+- 피니언 상당 잇수:
+$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744432} = 18.806 \approx 19$$
+- 휠 상당 잇수:
+$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744432} = 56.419 \approx 56$$
+- 피니언 상당 피치 직경:
+$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.618}{(0.906308)^2} = \frac{38.618}{0.821394} = 47.015\,\text{mm}$$
+
+**[Step 4] 정면 압력각 및 기저 나선각 변환**:
+$$ \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta} = \frac{\tan(20^\circ)}{\cos(25^\circ)} = \frac{0.363970}{0.906308} = 0.401597 \implies \alpha_t = 21.880^\circ$$
+$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927964} = 0.917765 \implies \beta_b = 23.399^\circ$$
+
+**[Step 5] 기저 상당 잇수 산출**:
+$$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.773010} = 18.111$$
+
+**[Step 6] 언더컷 발생 여부 및 안전성 검증**:
+- 최소 한계 잇수: $z_{\min} = 17.097 \times 0.744432 = 12.728$개.
+- 피니언 실 잇수 $z_1 = 14 \ge 12.728$ 이므로 언더컷이 전혀 발생하지 않음을 수학적으로 입증!
+
+### 11.3.2 Python 기반 자동 계산 검증 코드
+
+```python
+# H-GEAR STUDIO 헬리컬 기어 상당 평치차(Virtual Spur Gear) 계산 하네스
+# ISO 21771 / DIN 3960 / ISO 6336 기준 정밀 기하 및 강도 인자 계산
+import math
+
+def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0):
+    beta = math.radians(beta_deg)
+    alpha_n = math.radians(alpha_n_deg)
+
+    # 1. Transverse module and reference pitch diameter
+    cos_b = math.cos(beta)
+    mt = mn / cos_b
+    d = z * mt
+    r = d / 2.0
+
+    # 2. Transverse pressure angle and base helix angle
+    tan_at = math.tan(alpha_n) / cos_b
+    alpha_t = math.atan(tan_at)
+    tan_bb = math.tan(beta) * math.cos(alpha_t)
+    beta_b = math.atan(tan_bb)
+    cos_bb = math.cos(beta_b)
+
+    # 3. Virtual spur gear parameters (Differential geometry)
+    rho_n = r / (cos_b ** 2)
+    dv = 2.0 * rho_n
+    zv = z / (cos_b ** 3)
+    zv_base = z / (cos_bb ** 3)
+
+    # 4. Undercut threshold tooth count (ha* = 1.0)
+    z_min = 2.0 * 1.0 * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
+
+    # 5. Tredgold approximation error rate
+    zv_tredgold = z / (cos_b ** 2)
+    tredgold_error = abs(zv_tredgold - zv) / zv * 100.0
+
+    return {
+        "mn": mn, "z": z, "beta_deg": beta_deg, "mt": mt, "d": d,
+        "alpha_t_deg": math.degrees(alpha_t), "beta_b_deg": math.degrees(beta_b),
+        "rho_n": rho_n, "dv": dv, "zv": zv, "zv_base": zv_base,
+        "z_min": z_min, "tredgold_error_pct": tredgold_error
+    }
+
+# Calculation Example: z=14, mn=2.5 mm, beta=25.0 deg, alpha_n=20.0 deg
+res = calculate_virtual_spur_gear(mn=2.5, z=14, beta_deg=25.0, alpha_n_deg=20.0)
+print(f"Ref Pitch Diameter d = {res['d']:.4f} mm")
+print(f"Virtual Pitch Diameter dv = {res['dv']:.4f} mm")
+print(f"Virtual Teeth zv = {res['zv']:.4f} (Actual: {res['z']})")
+print(f"Base Virtual Teeth zv_base = {res['zv_base']:.4f}")
+print(f"Undercut Limit z_min = {res['z_min']:.4f} (Undercut SAFE: {res['z'] >= res['z_min']})")
+print(f"Tredgold Approx Error = {res['tredgold_error_pct']:.3f} %")
+```
+
+## 11.4 정밀 치수 검사 공학
+
+### 11.4.1 호빙 가공 시 기준 호브 및 랙 커터 선정 실무
+
+인벌류트 헬리컬 기어를 호빙 머신이나 셰이핑 머신으로 절삭할 때, 사용하는 호브(Hob) 절삭 공구의 번호(Cutter Number)는 실 잇수 $z$가 아니라 반드시 **상당 평치차 잇수 $z_v$**를 기준으로 선정해야 합니다. 표준 8개 조 인벌류트 밀링 커터 선정 기준은 다음과 같습니다:
+
+| 커터 번호 | 가공 대상 상당 잇수 범위 ($z_v$) | 본 예제 피니언 ($z_1=14, z_{v1}=18.8$) 적용 |
+| :---: | :---: | :---: |
+| **#1** | 135개 ~ 랙(Rack) | 미적용 |
+| **#2** | 55개 ~ 134개 | 기어 휠 ($z_{v2} = 56.4$) 선정! |
+| **#3** | 35개 ~ 54개 | 미적용 |
+| **#4** | 26개 ~ 34개 | 미적용 |
+| **#5** | 21개 ~ 25개 | 미적용 |
+| **#6** | 17개 ~ 20개 | **피니언 ($z_{v1} = 18.8$) 선정!** |
+| **#7** | 14개 ~ 16개 | (실 잇수 $z=14$ 기준 오선정 위험!) |
+| **#8** | 12개 ~ 13개 | 미적용 |
+
+만약 현장 가공자가 실 잇수 $z_1 = 14$만 보고 #7번 커터를 장착하여 가공한다면, 이뿌리 곡률 오차로 인해 치형 두께가 과도하게 얇아지고 맞물림 시 극심한 편마모와 피로 파손이 유발됩니다. 반드시 상당 잇수 $z_v = 18.8$에 부합하는 **#6번 커터**를 장착해야만 정확한 표준 인벌류트 치형이 생성됩니다.
+
+### 11.4.2 오버핀(Over-pin) 측정 시 법선 상당 평치차의 한계와 3차원 볼 접촉
+
+양산 품질 검사에서 이두께를 검사하기 위해 핀(Pin)이나 볼(Ball)을 치홈 사이에 삽입하고 외측 치수($d_M$)를 측정하는 오버핀 측정법(Measurement Over Balls/Pins)을 사용합니다.
+
+초기 공정에서는 법선 상당 평치차($d_v, z_v$)의 2차원 피치원과 인벌류트 함수식 $\text{inv}(\alpha)$를 적용하여 간이로 오버핀 직경을 추정하지만, 정밀 등급(ISO 1328 Grade 5 이상)의 전동차 감속 기어에서는 이 방식이 약 5~15 $\mu\text{m}$의 계통 오차를 발생시킵니다. 핀이 치면에 접촉하는 실제 위치는 3차원 인벌류트 헬리코이드 곡면 상에서 축방향으로 나선 진행하며 접촉하므로, 접촉점의 법선 벡터가 기어 중심축과 꼬인 위치(Skew line)를 형성하기 때문입니다. 따라서 최종 양산 검사 지그 설계 시에는 상당 평치차 모델에 3차원 공간 나선 접촉 방정식의 축방향 투영 보정각을 필수적으로 가산해야 합니다.
+
+## 11.5 KS B 0002 / KS B 1405 도면 요목표 작성 실무
+
+헬리컬 기어의 제작 승인 도면에는 기어의 모든 기하학적 정보와 가공 기준이 표준 기어 요목표(Gear Data Table)에 누락 없이 기재되어야 합니다. 아래 표는 KS B 0002 및 KS B 1405에 준거한 본 예제 피니언의 표준 요목표 양식입니다:
+
+| 항목 (Item) | 제원 및 수치 (Specification) | 비고 (Remarks) |
+| :--- | :--- | :--- |
+| **기어 형식 (Gear Type)** | 인벌류트 헬리컬 기어 (Involute Helical) | 표준 외치차 |
+| **치형 기준 (Standard)** | KS B 1405 / ISO 53 기본 랙 | 전고 치형 ($h_a^* = 1.0, c^* = 0.25$) |
+| **법선 모듈 (Normal Module, $m_n$)** | $2.500\,\text{mm}$ | 호브 공구 기준 규격 |
+| **정면 모듈 (Transverse Module, $m_t$)** | $2.758\,\text{mm}$ | $m_t = m_n / \cos\beta$ |
+| **법선 압력각 (Normal Pressure Angle, $\alpha_n$)** | $20.000^\circ$ ($20^\circ 00' 00"$) | 공구 기준 압력각 |
+| **정면 압력각 (Transverse Pressure Angle, $\alpha_t$)** | $21.880^\circ$ ($21^\circ 52' 48"$) | 조립 맞물림 작용 압력각 |
+| **비틀림각 및 방향 (Helix Angle & Hand)** | $25.000^\circ$ 우연 (Right Hand, RH) | 기준 피치 원통면 기준 |
+| **잇수 (Number of Teeth, $z$)** | $14$ | 실제 기계 잇수 |
+| **상당 평치차 잇수 (Virtual Teeth, $z_v$)** | $18.806$ ($\approx 19$) | 공구 선정 및 강도 계산용 |
+| **기준 피치원 직경 (Pitch Diameter, $d$)** | $38.618\,\text{mm}$ | $d = z \cdot m_t$ |
+| **상당 피치원 직경 (Virtual Diameter, $d_v$)** | $47.015\,\text{mm}$ | $d_v = d / \cos^2\beta$ |
+| **기초원 직경 (Base Diameter, $d_b$)** | $35.836\,\text{mm}$ | $d_b = d \cdot \cos\alpha_t$ |
+| **이끝원 직경 (Tip Diameter, $d_a$)** | $43.618\,\text{mm}$ | $d_a = d + 2 m_n$ |
+| **이뿌리원 직경 (Root Diameter, $d_f$)** | $32.368\,\text{mm}$ | $d_f = d - 2.5 m_n$ |
+| **치폭 (Face Width, $b$)** | $35.000\,\text{mm}$ | 전폭 가공 |
+| **정밀도 등급 (Accuracy Class)** | ISO 1328-1 Grade 6 | 침탄 담금질 및 연삭 |
+
+## 11.6 3축 분력 및 베어링 하중 해석
+
+헬리컬 기어가 토크 $T$를 전달할 때 치면에 작용하는 합성 법선력 $F_n$은 3차원 공간에서 세 가지 직교 분력으로 완벽히 분해됩니다:
+
+$$F_t = \frac{2 \times 10^3 \cdot T}{d}$$
+
+$$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta}$$
+
+$$F_a = F_t \cdot \tan\beta$$
+
+본 수치 예제($T_1 = 180\,\text{N}\cdot\text{m}, d_1 = 38.618\,\text{mm}$)에 대한 3축 분력의 구체적인 크기는 다음과 같습니다:
+1. **접선력 (Tangential Force, $F_t$)**:
+   $$F_t = \frac{2000 \times 180}{38.618} = 9,322.08\,\text{N} \approx 9.32\,\text{kN}$$
+2. **반경력 (Radial Force, $F_r$)**:
+   $$F_r = 9322.08 \times \tan(21.880^\circ) = 9322.08 \times 0.401597 = 3,743.72\,\text{N} \approx 3.74\,\text{kN}$$
+3. **축방향 스러스트력 (Axial Thrust Force, $F_a$)**:
+   $$F_a = 9322.08 \times \tan(25.0^\circ) = 9322.08 \times 0.466308 = 4,346.96\,\text{N} \approx 4.35\,\text{kN}$$
+
+이 해석 결과는 파워트레인 하우징 및 베어링 설계에 결정적인 통찰을 제공합니다. 접선력의 46.6%에 달하는 4.35 kN의 거대한 축방향 스러스트력이 발생하므로, 단순 깊은홈 볼베어링 대신 반드시 **테이퍼 롤러 베어링(Tapered Roller Bearing)**이나 **앵귤러 콘택트 볼베어링(Angular Contact Ball Bearing)**을 대향 배치(Back-to-Back 또는 Face-to-Face)해야 합니다. 나아가 치근 굽힘 강도 평가 시 이 3축 하중이 가상 평치차 치형 단면에 어떻게 부가 휨 모멘트를 생성하는지 ISO 6336 계수를 통해 유기적으로 통합 평가해야 합니다.
+
+## 11.7 국제 표준 규격 비교 및 참고 문헌
+
+| 표준 규격 코드 | 규격 공식 명칭 | 상당 평치차($z_v$) 및 헬리컬 기하 규정 핵심 차이점 |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Gears - Cylindrical involute gears and gear pairs - Concepts and geometry | 기준 피치원통 및 타원 단면 곡률 반경 $\rho_n = r/\cos^2\beta$를 정통 좌표변환으로 정의 |
+| **ISO 6336:2019** | Calculation of load capacity of spur and helical gears (Parts 1, 2, 3) | 굽힘 강도 치형계수 $Y_F, Y_S$ 계산 시 가상 잇수 $z_n = z/\cos^3\beta_b$를 단일 진실원천으로 채택 |
+| **DIN 3960** | Begriffsbestimmungen und Bestimmungsgrößen für Stirnräder und Stirnradpaare | 독일 공업 규격. Ersatzzahnrad(상당 평치차) 기하학과 법선 단면 치형 파라미터 체계의 원조 |
+| **KS B 0002 / 1405** | 기어 제도 및 헬리컬 기어 치형 규격 | 한국 산업 표준. 법선 모듈($m_n$) 기준 치형과 제작 요목표 표기 규칙 준용 |
+| **AGMA 911-A94** | Guidelines for Carburized and Ground Gears | 미국 기어협회. 가상 평치차 대신 법선 단면 횡방향 하중 공유 계수($J$-Factor) 직접 매핑 |
+
+### 핵심 참고 문헌 (References)
+1. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Publications 재판, Ch 7: "Helical Gears and Equivalent Tooth Numbers").
+2. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Schrägstirnräder und Ersatzzahnrad-Geometrie").
+3. Richard G. Budynas & J. Keith Nisbett, *Shigley's Mechanical Engineering Design*, 11th Edition, McGraw-Hill, 2020 (Chapter 13: "Gears - General, Section 13-6: Parallel Helical Gears").
+4. Darle W. Dudley, *Handbook of Practical Gear Design*, CRC Press, 1994 (Chapter 3: "Gear Geometry and Virtual Numbers of Teeth").
+5. ISO 6336-3:2019, *Calculation of load capacity of spur and helical gears — Part 3: Calculation of tooth bending strength*, International Organization for Standardization, Geneva.

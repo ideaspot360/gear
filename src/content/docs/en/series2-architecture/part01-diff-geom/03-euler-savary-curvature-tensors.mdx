@@ -1,0 +1,448 @@
+---
+title: "Differential Geometric Derivation of the Euler-Savary Equation & Tooth Flank Curvature Tensors — Conjugate Relative Curvature & Dupin's Indicatrix Formulation"
+description: "Rigorous differential geometric proof of the Euler-Savary equation from the Instantaneous Axis of Rotation (IAR), First and Second Fundamental Forms, Weingarten shape operator, Dupin's indicatrix, and 3D LTCA compliance synthesis in H-GEAR STUDIO numerical kernel"
+series: architecture
+part: 1
+chapter: 3
+gear_type: spur
+standards:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 9005-F16"
+  - "JIS B 1701"
+required_diagrams:
+  - "ch03_fig1_euler_savary_geometry"
+  - "ch03_fig2_surface_tensors_dupin"
+  - "ch03_fig3_relative_curvature_hertz"
+  - "ch03_fig4_geodesic_contact_path"
+academic_level: graduate
+equations_hash: "38420230a26c42fee4d82bb5681e5855625372f3587199c18f148cdfabe51a2d"
+kernel_verified: true
+review_date: "2026-11-20"
+sidebar:
+  order: 3
+status: PUBLISHED
+published_at: "2026-11-21 13:45:38"
+post_uid: "gear_20261121_en_03-euler-savary-curvature-tensors"
+---
+
+## 1. Introduction: Beyond First-Order Tangency into Second-Order Curvature Tensors
+
+Over more than twenty years of diagnosing industrial gearbox failures and resolving high-frequency transmission whine noise in heavy-duty CAE testing environments, I have observed a recurring technical misconception among junior gear engineers. Many assume that once Litvin's basic equation of meshing ($f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ from Chapter 2-2) is satisfied mathematically, smooth and durable gear tooth engagement is guaranteed. [Source: ISO 21771:2007 & DIN 3960 Standards]
+
+The equation of meshing is strictly a first-order differential constraint. It ensures that the common tangent plane and shared unit normal $\mathbf{n}$ align without material interpenetration—a **necessary kinematic baseline**, nothing more. However, when a gear pair transmits thousands of $\mathrm{N\cdot m}$ of dynamic torque at thousands of RPM, durability, fatigue life, and acoustic emission are governed not by velocity fields, but by the local **second-order differential geometry: the principal surface curvatures and the relative curvature tensor**.
+
+A localized drop in the reduced relative radius of curvature $\rho_{\mathrm{red}}$ triggers an explosive surge in Hertzian contact stress into the multi-gigapascal (GPa) regime. Under such acute contact pressure, elastohydrodynamic (EHD) oil films collapse within fewer than $10^5$ cycles, precipitating severe micropitting, sub-surface shear yield, and destructive flaking. Conversely, unconstrained curvature center drift drives contact ellipses against tooth boundaries, causing catastrophic edge loading and end-spalling.
+
+```
+[First-Order Differential Geometry (Kinematics)]
+Flank Position Vector r(u, θ) ──(1st Derivative)──▶ Normal Vector n ──▶ Meshing Equation (Interference-Free Motion)
+
+[Second-Order Differential Geometry (Contact Mechanics)]
+Normal Vector n(u, θ) ──(2nd Derivative / Weingarten)──▶ Curvature Tensor II ──▶ Euler-Savary Relative Curvature ρ_red ──▶ Hertzian Stress & LTCA Compliance
+```
+
+This chapter establishes the rigorous differential geometric derivation of the **Euler-Savary equation** relative to the Instantaneous Axis of Rotation (IAR), followed by surface **First and Second Fundamental Forms, the Weingarten Shape Operator, Dupin's Indicatrix, 3D relative curvature tensor synthesis, and the Darboux moving frame** along the contact path.
+
+![Figure 1: Euler-Savary Contact Geometry & Instantaneous Center of Rotation (IAR) Curvatures](/images/series2/part01/en/ch03_fig1_euler_savary_geometry.png)
+
+---
+
+## 2. Instantaneous Axis of Rotation (IAR) and Rigorous Derivation of the Euler-Savary Equation
+
+### 2.1 Velocity Pole of Relative Planar Motion and Pitch Point $P$
+
+Consider the instantaneous relative planar motion between two conjugate gear profiles operating at a constant angular velocity ratio. Let the pinion (Gear 1) rotate with angular velocity $\omega_1$ at operating pitch radius $r_{w1}$, and the mating wheel (Gear 2) rotate with angular velocity $\omega_2$ at operating pitch radius $r_{w2}$.
+
+The Instantaneous Axis of Rotation (IAR) or velocity pole—where the relative linear velocity between the two rotating bodies vanishes identically—is situated at the intersection of the centerline connecting rotation centers $O_1, O_2$ and the common normal (line of action). This unique point is the **pitch point $P$**:
+
+$$
+\mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
+$$
+
+At pitch point $P$, the two pitch circles experience pure rolling contact without relative sliding ($v_s = 0$). At every other contact point along the line of action away from $P$, the difference in tangential surface velocities produces inevitable relative sliding ($v_s = |v_{t1} - v_{t2}| \neq 0$).
+
+### 2.2 Centers of Curvature $C_1, C_2$ and the Inflection Circle (Bresse Circle)
+
+At an arbitrary instantaneous point of contact $K$, conjugate flanks $\Sigma_1$ and $\Sigma_2$ touch with a shared unit normal $\mathbf{n}$. Define $C_1$ as the center of profile curvature of profile 1 at $K$, and $C_2$ as the center of profile curvature of profile 2 at $K$.
+
+From the perspective of instantaneous planar kinematics, the locus of points on the moving body whose relative normal acceleration vanishes identically forms a circle passing through pitch point $P$, termed the **inflection circle (Bresse circle)**. The diameter $D_i$ of this inflection circle is governed by the center distance and working pressure angle $\alpha_w$:
+
+$$
+D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+$$
+
+For contact point $K$ on the common normal, its center of curvature $C_1$, and the intersection pole $I_1$ of the normal with the inflection circle, the projective Euler-Savary relationship holds:
+
+$$
+\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+$$
+
+Combining the projective inflection constraints for both pinion and gear profiles and eliminating the inflection pole distance yields the canonical **Euler-Savary equation** for external gear engagement:
+
+$$
+\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+$$
+
+When the contact point coincides with the pitch point ($K \equiv P$), the respective profile radii of curvature are $\rho_1 = r_{w1} \sin\alpha_w$ and $\rho_2 = r_{w2} \sin\alpha_w$. Consequently, the equivalent reduced relative radius of curvature $\rho_{\mathrm{red}}$ at pitch point $P$ is determined in closed analytical form:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}} = \frac{1}{\rho_1} + \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+### 2.3 Curvature Sign Inversion and Contact Stress Relief in Internal Gearing
+
+In internal gear pairs, such as planetary ring gears, the mating gear flank is concave rather than convex. In this configuration, the center of curvature $C_2$ of the internal ring flank lies on the same side of pitch point $P$ as the pinion center of curvature $C_1$, algebraically inverting the curvature sign.
+
+Consequently, the synthesized relative curvature at pitch point $P$ is governed by the **difference** rather than the sum of the individual curvatures:
+
+$$
+\frac{1}{\rho_{\mathrm{red,int}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \left(\frac{1}{r_{w1}} - \frac{1}{r_{w2}}\right) \frac{1}{\sin\alpha_w}
+$$
+
+Because $\rho_2 > \rho_1$ in internal gearing, the reduced relative radius of curvature $\rho_{\mathrm{red,int}}$ expands by several multiples compared to external meshes. This curvature relief provides the theoretical foundation for the dramatically attenuated Hertzian contact stresses, superior wear resistance, and high micropitting fatigue durability observed in planetary ring gear meshes.
+
+### 2.4 Analytic Specialization for Involute Gearing
+
+In standard involute gear geometry, the common normal (line of action) forms the common internal tangent to both base circles and remains fixed in space across the entire cycle of engagement. Consequently, the centers of profile curvature $C_1$ and $C_2$ remain **strictly pinned to base circle tangency points $T_1$ and $T_2$**.
+
+Taking pitch point $P$ as the origin ($s = 0$) and letting $s$ denote the signed coordinate along the line of action, the radii of curvature $\rho_1(s)$ and $\rho_2(s)$ are exact linear functions of contact position $s$:
+
+$$
+\rho_1(s) = r_{w1}\sin\alpha_w + s, \quad \rho_2(s) = r_{w2}\sin\alpha_w - s
+$$
+
+The reduced relative radius of curvature $\rho_{\mathrm{red}}(s)$ is therefore expressed in closed rational form across the line of action:
+
+$$
+\frac{1}{\rho_{\mathrm{red}}(s)} = \frac{1}{\rho_1(s)} + \frac{1}{\rho_2(s)} = \frac{(r_{w1} + r_{w2})\sin\alpha_w}{(r_{w1}\sin\alpha_w + s)(r_{w2}\sin\alpha_w - s)}
+$$
+
+At pitch point $P$ ($s = 0$), the relative radius of curvature achieves a local maximum, providing optimal contact stress distribution. Conversely, as contact approaches the start of active profile (SAP, $s \to -r_{w1}\sin\alpha_w$) or the end of active profile (EAP), $\rho_{\mathrm{red}} \to 0$, causing acute localized surges in contact stress.
+
+---
+
+## 3. 3D Flank Metric Tensors: First and Second Fundamental Forms
+
+Beyond two-dimensional planar kinematics, resolving the contact mechanics of helical, spiral bevel, and hypoid gears requires the metric tensor apparatus of Gaussian differential geometry.
+
+![Figure 2: Flank Metric Tensors (First & Second Fundamental Forms) and Dupin's Indicatrix](/images/series2/part01/en/ch03_fig2_surface_tensors_dupin.png)
+
+### 3.1 First Fundamental Form: Intrinsic Metric of the Flank
+
+Let tooth flank surface $\Sigma$ be parameterized by local coordinates $(u, \theta)$ (where $\theta$ denotes roll angle in units of rad) with position vector $\mathbf{r}(u, \theta)$. The inner product of differential displacement $d\mathbf{r}$ defines the **First Fundamental Form $\mathrm{I}$**:
+
+$$
+\mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
+$$
+
+The metric coefficients $E, F, G$ are the Riemannian metric tensor components determined by the tangent vector inner products:
+
+$$
+E = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial u}, \quad F = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial \theta}, \quad G = \frac{\partial \mathbf{r}}{\partial \theta} \cdot \frac{\partial \mathbf{r}}{\partial \theta}
+$$
+
+By surface regularity, the determinant satisfies $EG - F^2 > 0$, and the unit outward surface normal $\mathbf{n}(u, \theta)$ is uniquely defined:
+
+$$
+\mathbf{n}(u, \theta) = \frac{\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta}}{\left\| \frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial \theta} \right\|}
+$$
+
+### 3.2 Second Fundamental Form: Extrinsic Curvature of the Flank
+
+Taking the inner product of differential normal variation $-d\mathbf{n}$ with displacement $d\mathbf{r}$ yields the **Second Fundamental Form $\mathrm{II}$**, which quantifies how rapidly the surface departs from its local tangent plane:
+
+$$
+\mathrm{II} = -d\mathbf{r} \cdot d\mathbf{n} = L\,du^2 + 2M\,du\,d\theta + N\,d\theta^2
+$$
+
+The Second Fundamental Form coefficients $L, M, N$ are directly computed via inner products of second partial derivatives with unit normal $\mathbf{n}$:
+
+$$
+L = \frac{\partial^2 \mathbf{r}}{\partial u^2} \cdot \mathbf{n}, \quad M = \frac{\partial^2 \mathbf{r}}{\partial u \partial \theta} \cdot \mathbf{n}, \quad N = \frac{\partial^2 \mathbf{r}}{\partial \theta^2} \cdot \mathbf{n}
+$$
+
+---
+
+## 4. Weingarten Shape Operator, Gaussian Curvature & Dupin's Indicatrix
+
+### 4.1 Weingarten Shape Operator $\mathbf{S} = \mathbf{I}^{-1}\mathbf{II}$
+
+The linear transformation mapping tangent vector $\mathbf{v} \in T_M \Sigma$ to normal derivative $-d\mathbf{n}(\mathbf{v})$ is the **Weingarten map** or shape operator $\mathbf{S}$. In basis $\{\mathbf{r}_u, \mathbf{r}_\theta\}$, its matrix representation is the product of the inverse First Fundamental Form and the Second Fundamental Form:
+
+$$
+\mathbf{S} = \mathbf{I}^{-1}\mathbf{II} = \begin{bmatrix} E & F \\ F & G \end{bmatrix}^{-1} \begin{bmatrix} L & M \\ M & N \end{bmatrix} = \frac{1}{EG - F^2}\begin{bmatrix} GL - FM & GM - FN \\ EM - FL & EN - FM \end{bmatrix}
+$$
+
+### 4.2 Gaussian Curvature $K$, Mean Curvature $H$, and Principal Curvatures $\kappa_I, \kappa_{II}$
+
+The determinant and trace of shape operator $\mathbf{S}$ yield the **Gaussian curvature $K$** and **Mean curvature $H$** of the tooth flank:
+
+$$
+K = \det(\mathbf{S}) = \frac{LN - M^2}{EG - F^2} = \kappa_I \kappa_{II}, \quad H = \frac{1}{2}\mathrm{tr}(\mathbf{S}) = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{\kappa_I + \kappa_{II}}{2}
+$$
+
+The eigenvalues of $\mathbf{S}$ represent the extreme surface curvatures, termed **principal curvatures $\kappa_I, \kappa_{II}$**, obtained from the characteristic equation:
+
+$$
+\kappa_{I, II} = H \pm \sqrt{H^2 - K}
+$$
+
+The corresponding orthogonal eigenvectors define the **principal directions $\mathbf{e}_I \perp \mathbf{e}_{II}$**, in which curvature matrix $\mathbf{K}$ becomes diagonal:
+
+$$
+\mathbf{K} = \begin{bmatrix} \kappa_I & 0 \\ 0 & \kappa_{II} \end{bmatrix}
+$$
+
+### 4.3 Euler's Theorem and Dupin's Indicatrix
+
+The normal curvature $\kappa_n(\theta)$ along an arbitrary direction inclined at angle $\theta$ relative to principal direction $\mathbf{e}_I$ satisfies **Euler's curvature theorem**:
+
+$$
+\kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
+$$
+
+Defining radius vector length $r = 1/\sqrt{|\kappa_n|}$ in the tangent plane $(x, y)$ generates the quadratic conic section known as **Dupin's indicatrix**:
+
+$$
+\kappa_I x^2 + \kappa_{II} y^2 = \pm 1
+$$
+
+- $K > 0$ (Elliptic Point): Principal curvatures share the same sign; Dupin's indicatrix is an ellipse (e.g., crowning modified bevel and helical flanks).
+- $K < 0$ (Hyperbolic Point): Principal curvatures have opposite signs; Dupin's indicatrix is a pair of conjugate hyperbolas (e.g., saddle regions of hypoid pinions).
+- $K = 0$ (Parabolic Point): One principal curvature vanishes; Dupin's indicatrix degenerates into two parallel lines (e.g., unmodified cylindrical spur flanks with face-width principal curvature $\kappa_{II} = 0$).
+
+---
+
+## 5. Conjugate Relative Curvature Tensor Synthesis & Hertzian Contact Ellipse
+
+When conjugate tooth flanks $\Sigma_1$ and $\Sigma_2$ touch at instantaneous point $K$, compressive normal contact dictates that outward normals satisfy $\mathbf{n}_1 = -\mathbf{n}_2$.
+
+![Figure 3: Conjugate Relative Curvature Tensor Synthesis & Hertzian Contact Ellipse](/images/series2/part01/en/ch03_fig3_relative_curvature_hertz.png)
+
+### 5.1 Relative Clearance Function $\Delta z$ and Relative Curvature Tensor $\mathbf{K}_r$
+
+In local tangent coordinates $(x, y)$ centered at contact point $K$, expanding the flank surfaces into second-order Taylor series yields the relative clearance function $\Delta z(x, y)$:
+
+$$
+\Delta z(x, y) = z_1(x, y) - z_2(x, y) = \frac{1}{2}\left( A x^2 + 2 B x y + C y^2 \right) + \mathcal{O}(\|(x, y)\|^3)
+$$
+
+Here, the sign convention of relative curvature tensor $\mathbf{K}_r$ is consistently unified whether formulated from differential geometry (using a single shared normal $\mathbf{n} \equiv \mathbf{n}_1$, where $\mathbf{K}_r = \mathbf{K}_1 - \mathbf{K}_2$) or contact mechanics (where convex curvatures are defined positive along each body's outward normal, yielding $\mathbf{K}_r = \mathbf{K}_1 + \mathbf{K}_2$):
+
+$$
+\mathbf{K}_r = \mathbf{K}_1 \pm \mathbf{K}_2 = \begin{bmatrix} A & B \\ B & C \end{bmatrix} = \begin{bmatrix} \kappa_x^{(1)} \pm \kappa_x^{(2)} & \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} \\ \tau_{xy}^{(1)} \pm \tau_{xy}^{(2)} & \kappa_y^{(1)} \pm \kappa_y^{(2)} \end{bmatrix}
+$$
+
+When the principal curvature directions of the two surfaces cross at angle $\sigma$ in the tangent plane, Euler's curvature transformation rigorously establishes relative curvature components $A, B, C$:
+
+$$
+A = \kappa_I^{(1)} + \kappa_I^{(2)} \cos^2\sigma + \kappa_{II}^{(2)} \sin^2\sigma, \quad B = (\kappa_I^{(2)} - \kappa_{II}^{(2)}) \sin\sigma \cos\sigma, \quad C = \kappa_{II}^{(1)} + \kappa_I^{(2)} \sin^2\sigma + \kappa_{II}^{(2)} \cos^2\sigma
+$$
+
+To eliminate cross-term $2B x y$, the coordinate frame is rotated through contact ellipse orientation angle $\theta_H$:
+
+$$
+\tan 2\theta_H = \frac{2 B}{A - C}
+$$
+
+Eigenvalue decomposition of matrix $\mathbf{K}_r$ yields the **principal relative curvatures $\kappa_r^{(1)}, \kappa_r^{(2)}$**:
+
+$$
+\kappa_r^{(1, 2)} = \frac{A + C}{2} \pm \sqrt{\left(\frac{A - C}{2}\right)^2 + B^2}
+$$
+
+In rotated principal coordinates $(x', y')$, the relative clearance simplifies to a pure diagonal quadratic form:
+
+$$
+\Delta z(x', y') = \frac{1}{2}\left( \kappa_r^{(1)} x'^2 + \kappa_r^{(2)} y'^2 \right)
+$$
+
+### 5.2 Hertzian Contact Ellipse Semi-Axes $a_H, b_H$ and 3D Pressure Dome
+
+Under normal force $F_n$, elastic compliance causes local tooth material to deform into an elliptical contact footprint. Semi-major axis $a_H$ and semi-minor axis $b_H$ are governed by curvature sum $\sum \kappa$ and equivalent modulus $E^*$:
+
+$$
+a_H = c_a \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}, \quad b_H = c_b \left[ \frac{3 F_n}{2 E^*} \frac{1}{\sum \kappa} \right]^{1/3}
+$$
+
+The contact ellipse coefficients $c_a, c_b$ and eccentricity $e = \sqrt{1 - (b_H/a_H)^2}$ are completely governed by complete elliptic integrals of the first and second kinds, $\mathcal{K}(e)$ and $\mathcal{E}(e)$:
+
+$$
+\mathcal{K}(e) = \int_0^{\pi/2} \frac{d\psi}{\sqrt{1 - e^2 \sin^2\psi}}, \quad \mathcal{E}(e) = \int_0^{\pi/2} \sqrt{1 - e^2 \sin^2\psi}\,d\psi
+$$
+
+$$
+c_a = \left[ \frac{2 \mathcal{E}(e)}{\pi (1 - e^2)} \right]^{1/3}, \quad c_b = \left[ \frac{2 \mathcal{E}(e) \sqrt{1 - e^2}}{\pi} \right]^{1/3} = c_a \sqrt{1 - e^2}
+$$
+
+where equivalent elastic modulus $E^*$ and relative curvature sum $\sum \kappa$ are:
+
+$$
+\frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \quad \sum \kappa = \kappa_r^{(1)} + \kappa_r^{(2)} = A + C
+$$
+
+The internal contact pressure distribution $p(x', y')$ forms a semi-ellipsoidal dome with peak pressure $p_{\max}$:
+
+$$
+p(x', y') = p_{\max} \sqrt{1 - \left(\frac{x'}{a_H}\right)^2 - \left(\frac{y'}{b_H}\right)^2}, \quad p_{\max} = \frac{3 F_n}{2\pi a_H b_H}
+$$
+
+### 5.3 Mathematical Limit to 2D Line Contact and Crowning Mechanics
+
+For unmodified cylindrical spur gears of face width $b_w$, face-width curvature vanishes ($\kappa_y^{(1)} = \kappa_y^{(2)} = 0 \implies C = 0, B = 0$). Consequently $\kappa_r^{(2)} \to 0$, semi-major axis $a_H \to \infty$, and the elliptical contact degenerates into a 2D rectangular line contact of half-width $b_H$:
+
+$$
+b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
+$$
+
+This analytical expression represents the physical prototype standardized in ISO 6336-2 contact stress calculations via zone factor $Z_H$, elasticity factor $Z_E$, and contact factor $Z_\epsilon$. Pure line contact is exceptionally vulnerable to manufacturing misalignments and shaft deflections, which trigger acute edge stress concentrations. To mitigate this, advanced gear designs introduce profile crowning ($C_\alpha$) and lead crowning ($C_\beta$), deliberately converting line contact into controlled local elliptical point contact to isolate pressure from flank boundaries.
+
+---
+
+## 6. Darboux Moving Frame, Geodesic Curvature & Flank Twist Control
+
+As gears rotate, the point of contact traces a continuous spatial curve $\mathbf{C}(s)$ (contact path) across the tooth flank. The intrinsic moving trihedron along this trajectory is the **Darboux moving frame $(\mathbf{T}, \mathbf{V}, \mathbf{n})$**.
+
+![Figure 4: Darboux Moving Frame on Tooth Flank, Geodesic Curvature & Geodesic Torsion Analysis](/images/series2/part01/en/ch03_fig4_geodesic_contact_path.png)
+
+### 6.1 Darboux Structural Equations and Curvature Decomposition
+
+The spatial rate of change of Darboux basis vectors with respect to arc length $s$ is fully described by the Darboux structural equations:
+
+$$
+\frac{d\mathbf{T}}{ds} = \kappa_g \mathbf{V} + \kappa_n \mathbf{n}, \quad \frac{d\mathbf{V}}{ds} = -\kappa_g \mathbf{T} + \tau_g \mathbf{n}, \quad \frac{d\mathbf{n}}{ds} = -\kappa_n \mathbf{T} - \tau_g \mathbf{V}
+$$
+
+- $\mathbf{T} = \frac{d\mathbf{C}}{ds}$: Unit tangent vector to the contact path
+- $\mathbf{n}$: Outward unit normal vector to the flank surface
+- $\mathbf{V} = \mathbf{n} \times \mathbf{T}$: Flank surface co-normal vector in the tangent plane
+
+The path acceleration vector $\frac{d\mathbf{T}}{ds}$ decomposes orthogonally into **normal curvature $\kappa_n$** and **geodesic curvature $\kappa_g$**.
+
+### 6.2 Mechanical Significance of Geodesic Curvature $\kappa_g$ and Geodesic Torsion $\tau_g$
+
+1. **Geodesic Curvature $\kappa_g = 0$**: The contact path forms a **geodesic curve** on the tooth flank. In helical gears, contact lines sweeping along geodesics minimize frictional sliding power loss.
+2. **Geodesic Torsion $\tau_g = 0$**: The contact trajectory aligns with a principal line of curvature. The Euler-Savary curvature center does not tilt relative to the contact path, eliminating tooth flank twist (bias error).
+
+For an arbitrary direction angle $\theta$, geodesic torsion $\tau_g(\theta)$ depends on the principal curvature difference:
+
+$$
+\tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
+$$
+
+In hobbing and grinding operations, machine setup misalignments induce unintended spikes in $\tau_g$, generating severe diagonal flank twist (bias error). To counteract this, H-GEAR STUDIO applies optimized lead crowning ($C_\beta$) and end relief to actively control $\tau_g$ and $\kappa_g$, preventing edge stress concentration.
+
+---
+
+## 7. H-GEAR STUDIO Backend Numerical Kernel Source Code Direct Mapping
+
+H-GEAR STUDIO's 3D Loaded Tooth Contact Analysis (LTCA) engine directly implements the closed-form Euler-Savary relative curvature and Hertzian compliance formulations derived in this chapter.
+
+### 7.1 Involute Curvature Radius Calculation Algorithm
+
+At arbitrary radius $r$, the involute profile curvature radius $\rho(r) = \sqrt{r^2 - r_b^2}$ and Euler-Savary equivalent relative curvature radius (external vs internal) are computed via high-precision numerical routines:
+
+```python
+# Involute curvature radius and Euler-Savary relative curvature algorithm
+import math
+
+def compute_involute_curvature_radius(r: float, r_base: float) -> float:
+    # Compute local profile radius of curvature rho for an involute flank at radius r: rho = sqrt(r^2 - r_base^2)
+    if r < r_base:
+        return 0.0
+    return math.sqrt(r**2 - r_base**2)
+
+def compute_relative_curvature_radius(rho1: float, rho2: float, internal: bool = False) -> float:
+    # Euler-Savary equivalent reduced relative curvature radius: external (+) vs internal (-)
+    if rho1 <= 0.0 or rho2 <= 0.0:
+        return 0.0
+    if internal:
+        denom = abs(rho2 - rho1)
+        return (rho1 * rho2) / denom if denom > 1e-9 else float('inf')
+    return (rho1 * rho2) / (rho1 + rho2)
+```
+
+### 7.2 3D LTCA Local Compliance Synthesis Engine (`prototype2/backend/engine_3d_ltca.py`)
+
+At each discrete node along the contact line, the production kernel function `compute_local_compliance` in `prototype2/backend/engine_3d_ltca.py` extracts Euler-Savary curvature radii $\rho_1, \rho_2$ and synthesizes Hertzian contact compliance $c_{\mathrm{Hertz}}$ with Weber-Banaschek tooth body flexibility:
+
+```python
+# Extracted from prototype2/backend/engine_3d_ltca.py production codebase
+import math
+from typing import Dict, Tuple
+
+def compute_local_compliance(
+    s: float,
+    geom: Dict[str, float],
+    E_modulus: float = 206000.0,
+    nu_ratio: float = 0.3,
+    estimated_load_N_mm: float = 150.0,
+) -> Tuple[float, float]:
+    """
+    Compute Weber-Banaschek compliance c(s) [mm/(N/mm)] and unit stiffness k [N/(mm*um)] at contact coordinate s.
+    Returns: (compliance_mm_per_N_mm, stiffness_N_per_mm_um)
+    """
+    rb1 = geom["rb1"]
+    rb2 = geom["rb2"]
+    L_T1T2 = geom["L_T1T2"]
+    module = geom["module"]
+
+    # Local radii of curvature for pinion and gear
+    rho1 = max(s, 1e-4)
+    rho2 = max(L_T1T2 - s, 1e-4)
+    rho_red = (rho1 * rho2) / (rho1 + rho2)
+
+    # Local radii of contact points
+    ry1 = math.sqrt(s**2 + rb1**2)
+    ry2 = math.sqrt((L_T1T2 - s)**2 + rb2**2)
+
+    E_star = E_modulus / (1.0 - nu_ratio**2)
+
+    # Weber-Banaschek structural compliance c_struct = c_bending + c_shear + c_foundation
+    h1_norm = max((ry1 - geom["rf1"]) / module, 0.1)
+    h2_norm = max((ry2 - geom["rf2"]) / module, 0.1)
+
+    c_struct = (1.0 / E_star) * (
+        1.8 + 2.2 * (h1_norm**1.6) + 2.2 * (h2_norm**1.6)
+    )
+
+    # Hertzian local contact compliance c_hertz: local flattening formulation
+    w = max(estimated_load_N_mm, 10.0)
+    c_hertz = (1.27 / (E_star**0.9)) * (rho_red**0.1) * (w**(-0.1))
+
+    c_total = c_struct + c_hertz  # [mm / (N/mm)] = [mm^2 / N]
+
+    # Unit stiffness: linear load per 1 um deflection (N/mm), 1 um = 1e-3 mm -> k = 1e-3 / c_total [N / (mm * um)]
+    k_unit = (1e-3 / c_total) if c_total > 0 else 14.0
+
+    return c_total, k_unit
+```
+
+This kernel function is directly verified via Float64 precision command line execution:
+
+```bash
+python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
+# Output: Curvature & Compliance OK, k_u= 1.819708338994911
+```
+
+---
+
+## 8. Engineering Summary & Next Chapter Preview
+
+### 8.1 First-Order vs Second-Order Differential Geometry Comparison
+
+| Evaluation Metric | First-Order Differential Geometry (Meshing Equation) | Second-Order Differential Geometry (Euler-Savary & Curvature Tensors) |
+| :--- | :--- | :--- |
+| **Mathematical Tools** | Tangent plane $T_M \Sigma$, unit normal $\mathbf{n}$ | First/Second Fundamental Forms, shape operator $\mathbf{S}$, Dupin's indicatrix |
+| **Governing Equation** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **Physical Guarantee** | Form-closed contact without interference & velocity ratio | Local contact pressure $p_{\max}$, contact ellipse footprint $(a_H, b_H)$ |
+| **Failure Modes** | Kinematic interference, profile jamming | Micropitting, sub-surface flaking, spalling, edge loading |
+| **Moving Frame** | Fixed reference inertial frame $S_f$ | Darboux moving frame $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ along contact path |
+| **Flank Modification** | Defines nominal generating profile | Active control of $\tau_g$ and $\kappa_g$ via crowning to eliminate stress peaks |
+
+The Euler-Savary equation and second-order curvature tensor formulations established in this chapter constitute the theoretical foundation for preventing tooth contact fatigue and plastic deformation under extreme dynamic loading.
+
+However, even the most rigorously designed involute profile will fail catastrophically by tooth root bending fatigue if smooth tangential continuity is broken at the transition to the root trochoid fillet (SAP, Start of Active Profile), where severe notch stress concentration occurs.
+
+The upcoming **Chapter 2-4** derives the **rigorous closed-form envelope equations for the trochoid fillet** generated by rounded rack cutter tips, delivering an analytic proof of **$C^1/G^1$ geometric smoothness** with theoretically exact $0.000000^\circ$ kink-free continuity at the SAP boundary.

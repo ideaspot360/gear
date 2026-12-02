@@ -1,0 +1,289 @@
+---
+title: "Kapitel 10. 3D-Geometrie von Schrägrädern und Koordinatentransformation Stirn-/Normalschnitt: Schrägungswinkel (beta), Stirnmodul (mt) vs Normalmodul (mn), mathematische Herleitung des Ersatzzahnrads (zv) und Grundlagen der 3-Achs-Kräfte"
+description: "Überwindung der Eingriffsstoß-Grenzen von Geradstirnrädern durch räumliche Schraubenflanken; mathematisch strenge Transformation zwischen Stirn- (Kinematik) und Normalschnittebene (Werkzeugbezug); Herleitung des Scheitelkrümmungsradius (rho_n) der Normalschnitt-Ellipse und Ersatzzähnezahl (zv = z / cos^3 beta) nach DIN 3960; drastische Verringerung der Unterschnittgrenzzähnezahl; 3-Achs-Kraftzerlegung (Ft, Fr, Fa) und Auslegung von Kegelrollenlagern."
+series: theory
+part: 1
+chapter: 10
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_lead_sections_projection"
+  - "fig2_normal_ellipse_virtual_spur"
+  - "fig3_transverse_vs_normal_hobbing_standards"
+academic_level: undergraduate
+equations_hash: "5a454d1d0f0439d19766fa83c8d8d3bfbb80a69376a63124b2c763ece5fb4184"
+review_date: "2026-11-21"
+sidebar:
+  order: 10
+status: PUBLISHED
+published_at: "2026-11-25 14:53:24"
+post_uid: "gear_20261125_de_10-helical-3d-geometry"
+tags:
+  - gear
+  - engineering
+  - 10-helical-3d-geometry
+---
+## 10.1 Intuitive Problemstellung & physikalischer Hintergrund: Das akustische Limit der Geradverzahnung und die Notwendigkeit schraubenförmiger Flanken
+
+In den Akustikprüfständen für Hochgeschwindigkeitsgetriebe und moderne E-Mobilitäts-Antriebsstränge (E-Axles) zeigt das NVH-Spektrum eine unerbittliche Realität. Selbst wenn Geradstirnräder (Spur Gears) mit hochpräzisen, mikrogeometrisch korrigierten Evolventenflanken gefertigt werden, treten bei Drehzahlen von mehreren tausend Umdrehungen pro Minute und Drehmomenten von hunderten Newtonmetern ohrenbetäubende tonale Spitzen bei der Zahneingriffsfrequenz (Tooth Meshing Frequency, TMF) auf.
+
+In mehr als zwei Jahrzehnten Getriebeentwicklung und Schadensfallanalyse an Hochleistungsprüfständen hat sich die grundlegende kinematische Ursache dieser Geräuschemissionen stets unmissverständlich bestätigt. Bei einem Geradstirnrad verläuft die Berührungslinie (Line of Contact) über die gesamte Zahnbreite ($b$) streng parallel zur Rotationsachse. Tritt ein Zahn in die Eingriffszone ein, **trifft die mehrere Kilonewton starke Flankennormalkraft schlagartig und unstetig von 0 auf 100% über die gesamte Zahnbreite auf**. Beim Verlassen des Eingriffs bricht die Berührungslinie ebenso abrupt ab. Dieser periodische Stoßimpuls regt die Struktureigenformen der Radkörper an, verformt die Wellen elastisch, erschüttert die Lagerstellen und strahlt über die Getriebegehäuse massiven Luft- und Körperschall ab.
+
+Die physikalisch konsequente Lösung zur vollständigen Beseitigung dieses Stoßmechanismus ist das **schrägverzahnte Stirnrad (Schrägrad, Helical Gear)**, dessen Zahnflanke zu einer räumlichen Schraubenlinie (Helix) um die Radachse verdreht ist. Durch die Einführung des Schrägungswinkels ($\beta$) verläuft die Berührungslinie auf der Eingriffsebene nicht mehr achsparallel, sondern unter dem Grundschrägungswinkel ($\beta_b$) räumlich geneigt als schräge Berührungslinie (Slanted Contact Line). Der Zahneingriff beginnt punktförmig an der Stirnkante (Leading Edge), wandert kontinuierlich und schraubenförmig über die Zahnbreite und klingt an der gegenüberliegenden Kante (Trailing Edge) sanft ab. Der Eingriffsstoß wird somit über der Zeitachse gleichmäßig verschmiert. Durch die Überlagerung von Profilüberdeckung ($\epsilon_\alpha$) und Sprungüberdeckung ($\epsilon_\beta$) zur Gesamtüberdeckung ($\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta \ge 2.0$) werden überragende Laufruhe, reduzierte Schwingungsamplituden und maximale Leistungsdichte erzielt.
+
+Dieser Schritt von der zweidimensionalen Geradverzahnung zur räumlichen Schrägverzahnung stellt Getriebekonstrukteure jedoch vor anspruchsvolle differentialgeometrische Aufgaben. Während bei der Geradverzahnung ein einziger Schnitt alle Geometrien und Festigkeiten vollständig beschreibt, spaltet sich das Koordinatensystem bei der Schrägverzahnung in zwei räumlich getrennte Bezugsebenen auf: **die Stirnschnittebene (Transverse Plane, senkrecht zur Radachse, maßgebend für Kinematik, Drehung und Achsabstand)** und **die Normalschnittebene (Normal Plane, senkrecht zur Schraubenlinie, maßgebend für Wälzfräswerkzeuge und Zahnfußspannung)**. Wer die exakten mathematischen Zusammenhänge und die geschlossene Herleitung des Ersatzzahnrads ($z_v$) nach DIN 3960 nicht verinnerlicht hat, riskiert folgenschwere Werkzeugauswahlfehler, Unterschnitt bei kleinen Zähnezahlen, Lagerschäden durch unbeherrschte Axialkräfte und katastrophale Flankenfresser in der Serienproduktion.
+
+![Abbildung 1. 3D-Schraubenlinie der Schrägverzahnung mit Steigung (pz) und orthogonale Projektion von Stirn- (t) und Normalschnitt (n)](/images/part10/de/fig1_helical_lead_sections_projection.png)
+
+## 10.2 3D-Differentialgeometrie von Schrägrädern und Koordinatentransformation Stirn-/Normalschnitt
+
+Die dreidimensionale Verzahnungsgeometrie von Schrägrädern basiert auf den differentialgeometrischen Eigenschaften einer kontinuierlichen Raumschraubenlinie auf dem Referenz-Teilzylinder. Sämtliche Beziehungen zwischen Stirnschnittsystem (Index $t$) und Normalschnittsystem (Index $n$) lassen sich streng aus dem rechtwinkligen Teilungsdreieck ableiten, das durch die Abwicklung des Teilzylinders in die euklidische Ebene entsteht.
+
+### 10.2.1 Geometrie der Schraubenlinie: Schrägungswinkel ($\beta$), Ganghöhe ($p_z$) und Teilungen
+
+Bezeichnet $d$ den Teilkreisdurchmesser und $\beta$ den Schrägungswinkel auf dem Teilzylinder, so ist die axiale Wegstrecke, die eine Schraubenlinie bei einer vollen $360^\circ$-Drehung ($2\pi\,\text{rad}$) zurücklegt, als **Ganghöhe (Steigung, Lead, $p_z$)** definiert. In der rechteckigen Abwicklung des Teilzylindermantels bildet der Umfang $\pi d$ die Grundlinie, die Ganghöhe $p_z$ die Höhe und die Schraubenlinie die Diagonale. Daraus resultiert die grundlegende Beziehung:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta}$$
+
+Auf der Zahnflanke unterscheidet man drei orthogonale Teilungsmaße (Pitches):
+1. **Stirnteilung ($p_t$)**: Bogenlänge auf dem Teilkreis in der Stirnebene senkrecht zur Drehachse.
+2. **Normalteilung ($p_n$)**: Kürzester Abstand zwischen benachbarten Zähnen in der Normalebene senkrecht zur Flankenlinie.
+3. **Axialteilung ($p_x$)**: Zahnteilung gemessen parallel zur Getriebeachse.
+
+Projiziert man die Stirnteilung ($p_t$) orthogonal auf die Normalschnittebene, so ergibt sich über den Schrägungswinkel $\beta$ unmittelbar die Normalteilung:
+
+$$p_n = p_t \cdot \cos\beta$$
+
+### 10.2.2 Modultransformation: Stirnmodul ($m_t$) vs Normalmodul ($m_n$)
+
+Aus der Definition des Verzahnungsmoduls ($m = p / \pi$) folgt mit Stirnmodul $m_t = p_t / \pi$ und Normalmodul $m_n = p_n / \pi$ durch Division der Teilungsgleichung durch $\pi$ die fundamentale Modulbeziehung:
+
+$$m_t = \frac{m_n}{\cos\beta}, \quad d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}$$
+
+Diese Gleichung ist von überragender Bedeutung für die Getriebekonstruktion. Da $\cos\beta < 1$ gilt, vergrößern sich der Stirnmodul $m_t$ und der Teilkreisdurchmesser $d$ bei konstantem Werkzeugmodul ($m_n$) proportional zu $1/\cos\beta$. Dies eröffnet Konstrukteuren eine unschätzbare Flexibilität: Bei vorgegebenen ganzzahligen Zähnezahlen ($z_1, z_2$) kann der Achsabstand $a = (d_1 + d_2)/2$ durch kontinuierliche Variation des Schrägungswinkels $\beta$ exakt auf jedes beliebige ganzzahlige Gehäusemaß ohne Profilverschiebung eingestellt werden.
+
+### 10.2.3 Transformation des Eingriffswinkels: Normaleingriffswinkel ($\alpha_n$) vs Stirneingriffswinkel ($\alpha_t$)
+
+Genormte Wälzfräser und Schneidräder besitzen im Normalschnitt das Standard-Bezugsprofil nach DIN 867 bzw. ISO 53 mit einem Normaleingriffswinkel von $\alpha_n = 20^\circ$. Wenn die Räder jedoch auf parallelen Wellen kämmen, liegt die Eingriffslinie, entlang derer die Kraftübertragung stattfindet, rein in der Stirnebene.
+
+Da die Zahnhöhe ($h$) in beiden Schnitten senkrecht zur Welle orientiert ist und unverändert bleibt, verkürzt sich die Flankenneigung in der Horizontalen um $\cos\beta$. Aus dem Tangensverhältnis der Flankenneigungen folgt die exakte Transformationsgleichung:
+
+$$\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}$$
+
+Wegen $\cos\beta < 1$ ist der Stirneingriffswinkel $\alpha_t$ stets größer als der Normaleingriffswinkel $\alpha_n$. Bei $\alpha_n = 20^\circ$ und $\beta = 21.5^\circ$ weitet sich der Stirneingriffswinkel auf $\alpha_t = 21.3644^\circ$ auf. Ein größerer Stirneingriffswinkel verkleinert den Grundkreisdurchmesser ($d_b = d\cos\alpha_t$) und steilt die Eingriffslinie auf, was die Zahnfußbiegefestigkeit erhöht, aber auch die radiale Abdrängkraft auf die Wellenlager vergrößert.
+
+### 10.2.4 Grundschrägungswinkel ($\beta_b$) und Grundkreisdurchmesser ($d_b$)
+
+Die Evolventenflanke entspringt dem Grundzylinder mit Durchmesser $d_b$. Die auf diesem Grundzylinder verlaufende Flankenlinie besitzt einen modifizierten Schrägungswinkel, den **Grundschrägungswinkel ($\beta_b$)**. Da die axiale Ganghöhe $p_z$ eine räumliche Invariante der Schraubenfläche darstellt, muss die Steigung auf dem Grundzylinder identisch mit der auf dem Teilzylinder sein:
+
+$$p_z = \frac{\pi \cdot d}{\tan\beta} = \frac{\pi \cdot d_b}{\tan\beta_b}$$
+
+Mit der Grundkreisbeziehung $d_b = d \cos\alpha_t$ folgt die exakte Verknüpfung zwischen Grund- und Teilschrägungswinkel:
+
+$$\tan\beta_b = \tan\beta \cdot \cos\alpha_t$$
+
+Unter Anwendung trigonometrischer Identitäten lässt sich dieser Zusammenhang auch über das Verhältnis der Kosinuswerte darstellen:
+
+$$\cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t}$$
+
+Die räumliche 3D-Geometrie der schraubenförmigen Zahnflanke entsteht als Regelfläche, die als **Evolventenschraubenfläche (Involute Helicoid)** bezeichnet wird. Sie wird erzeugt, wenn eine Tangentialebene schlupffrei auf dem Grundzylinder (Durchmesser $d_b$) abrollt und eine auf dieser Ebene unter dem Grundschrägungswinkel ($\beta_b$) geneigte Erzeugungsgerade den dreidimensionalen Raum überstreicht. Jeder Stirnschnitt senkrecht zur Drehachse schneidet diese 3D-Fläche in einer mathematisch exakten 2D-Evolvente. Jeder Schnitt mit einem koaxialen Zylinder erzeugt eine Raumschraubenlinie, und jeder Schnitt mit einer Tangentialebene an den Grundzylinder bildet eine gerade Berührungslinie.
+
+Der Grundschrägungswinkel $\beta_b$ bildet das mathematische Fundament für die Bestimmung der Berührungslinien auf der Eingriffsebene. Die Axialteilung $p_x$ und der Grundkreisdurchmesser $d_b$ sind damit eindeutig bestimmt:
+
+$$p_x = \frac{p_t}{\tan\beta} = \frac{\pi \cdot m_n}{\sin\beta}$$
+
+$$d_b = d \cdot \cos\alpha_t = m_t \cdot z \cdot \cos\alpha_t$$
+
+![Abbildung 2. Krümmungsradius der Normalschnitt-Ellipse rho_n = r / cos^2 beta und geometrische Herleitung des Ersatzzahnrads (zv = z / cos^3 beta)](/images/part10/de/fig2_normal_ellipse_virtual_spur.png)
+
+### 10.2.5 Normalschnitt-Ellipse und geschlossene Herleitung des Ersatzzahnrads ($z_v = z / \cos^3\beta$)
+
+Die Berechnung von Zahndicke, Zahnfußspannung (Lewis-Formfaktor), Zahnkopfspitzung und Unterschnittgrenzen an einer dreidimensional verwundenen Flanke mittels räumlicher Elastizitätsgleichungen ist in der Konstruktionspraxis unzweckmäßig. Daher etablierte die klassische Getriebelehre das Konzept des **Ersatzzahnrads (Virtual Spur Gear, $z_v$)**, bei dem die Geometrie im Normalschnitt auf ein äquivalentes geradverzahntes Zahnrad abgebildet wird.
+
+Wird ein Zylinder mit Radius $r = d / 2$ von einer Ebene geschnitten, die um den Schrägungswinkel $\beta$ gegen die Stirnebene geneigt ist, entsteht als Schnittkurve eine **Ellipse**. Die kleine Halbachse ($b_e$) dieser Ellipse entspricht dem ursprünglichen Zylinderradius $r$, während die große Halbachse ($a_e$) durch die Schnittneigung gestreckt wird:
+
+$$a_e = \frac{r}{\cos\beta}, \quad b_e = r$$
+
+In der Ellipsengleichung $\frac{x^2}{a_e^2} + \frac{y^2}{b_e^2} = 1$ befindet sich der Wälzpunkt $P$, an dem der Zahneingriff stattfindet, im Scheitelpunkt der kleinen Halbachse. Nach dem Eulerschen Krümmungssatz und dem Meusnierschen Satz der Differentialgeometrie für schräge Zylinderschnitte ist der Normalkrümmungsradius ($R_n = \rho_n$, mit Zylinderradius $R = r = d/2$) im Scheitelpunkt einer Ellipse durch das Verhältnis der Halbachsen definiert:
+
+$$\rho_n = \frac{a_e^2}{b_e} = \frac{(r / \cos\beta)^2}{r} = \frac{r}{\cos^2\beta}$$
+
+Wählt man diesen Scheitelkrümmungsradius $\rho_n$ als Wälzkreisradius ($r_v$) eines fiktiven geradverzahnten Ersatzzahnrads, so beträgt dessen Ersatzteilkreisdurchmesser $d_v$:
+
+$$d_v = 2 \cdot \rho_n = \frac{2 \cdot r}{\cos^2\beta} = \frac{d}{\cos^2\beta}$$
+
+Da das verzahnende Wälzfräswerkzeug im Normalschnitt den Normalmodul $m_n$ aufweist, ergibt sich die **Ersatzzähnezahl ($z_v$ oder $z_n$)** durch Division des Ersatzdurchmessers $d_v$ durch den Normalmodul $m_n$. Durch Einsetzen von $d = z m_t$ und $m_t = m_n / \cos\beta$ entsteht das berühmte **kubische Kosinusgesetz ($\cos^3\beta$)**:
+
+$$z_v = \frac{d_v}{m_n} = \frac{d}{m_n \cdot \cos^2\beta} = \frac{z \cdot m_t}{m_n \cdot \cos^2\beta} = \frac{z}{\cos^3\beta}$$
+
+Für den Grundzylinder gilt mit dem Grundschrägungswinkel $\beta_b$ die analoge Formulierung:
+
+$$z_{vb} = \frac{z}{\cos^3\beta_b}$$
+
+Dieses Gesetz $z_v = z / \cos^3\beta$ besitzt einen enormen praktischen Nutzen. Bei Geradstirnrädern mit Standardprofil ($\alpha = 20^\circ, h_a^* = 1.0$) liegt die Mindestzähnezahl zur Vermeidung von Unterschnitt bei $z_{\min} = 2 / \sin^2(20^\circ) = 17.1 \approx 17$. Bei Schrägrädern hingegen bestimmt die Ersatzzähnezahl $z_v$ das Entstehen von Unterschnitt. Folglich sinkt die reale Mindestzähnezahl drastisch:
+
+$$z_{\min} = \frac{2 \cdot h_a^* \cdot \cos^3\beta}{\sin^2\alpha_n}$$
+
+Bei einem Schrägungswinkel von $\beta = 25^\circ$ beträgt $\cos^3(25^\circ) = 0.7444$. Selbst bei einer Zähnezahl von lediglich $z = 13$ ergibt sich eine Ersatzzähnezahl von $z_v = 13 / 0.7444 = 17.46 > 17$, wodurch **jeglicher Unterschnitt vollständig eliminiert wird**. Dies ist der primäre geometrische Grund, warum Schrägverzahnungen in Kraftfahrzeug- und Robotergetrieben bevorzugt eingesetzt werden.
+
+![Abbildung 3. Vergleich der Zahnradgeometrie zwischen Stirnschnitt- und Normalschnittsystem sowie Wälzfräsnormen-Zuordnung (ISO 53)](/images/part10/de/fig3_transverse_vs_normal_hobbing_standards.png)
+
+## 10.3 Formelübersicht & schrittweises numerisches Berechnungsbeispiel
+
+Zur lückenlosen Verifikation der theoretischen Herleitungen führen wir eine schrittweise Berechnung anhand einer industriellen Seriengetriebe-Spezifikation durch.
+
+### 10.3.1 Eingabeparameter
+- Normalmodul ($m_n$): $3.0000\,\text{mm}$ (ISO 54 Normmodul)
+- Zähnezahl ($z$): $23$ (Antriebsritzel)
+- Radzähnezahl Gegenrad ($z_2$): $47$ (Linkssteigend LH, $\beta = 21.5000^\circ$)
+- Zähnezahlverhältnis ($u$): $u = z_2 / z = 47 / 23 = 2.0435 \ge 1.0$ (Strikte Einhaltung der ISO 6336 / DIN 3960 Zähnezahlverhältnis-Definition, getrennt von der kinematischen Übersetzung $i$)
+- Schrägungswinkel ($\beta$): $21.5000^\circ$ (Rechtssteigend RH, $\cos\beta = 0.930418, \tan\beta = 0.393911, \sin\beta = 0.366501$)
+- Normaleingriffswinkel ($\alpha_n$): $20.0000^\circ$ ($\tan\alpha_n = 0.363970, \cos\alpha_n = 0.939693$)
+- Zahnbreite ($b$): $35.0000\,\text{mm}$
+- Antriebsdrehmoment ($T_1$): $150.0000\,\text{N}\cdot\text{m}$
+
+### 10.3.2 10-stufiger Berechnungsablauf
+
+1. **Stirnmodul ($m_t$)**:
+   $$m_t = \frac{3.0000}{0.930418} = 3.22436\,\text{mm}$$
+2. **Teilkreisdurchmesser ($d$)**:
+   $$d = 23 \times 3.22436 = 74.1603\,\text{mm}$$
+3. **Stirneingriffswinkel ($\alpha_t$)**:
+   $$\tan\alpha_t = \frac{\tan(20^\circ)}{\cos(21.5^\circ)} = \frac{0.363970}{0.930418} = 0.391190 \implies \alpha_t = 21.3644^\circ$$
+   $$\cos\alpha_t = \cos(21.3644^\circ) = 0.931268$$
+4. **Grundschrägungswinkel ($\beta_b$)**:
+   $$\tan\beta_b = \tan(21.5^\circ) \cdot \cos(21.3644^\circ) = 0.393911 \times 0.931268 = 0.366837 \implies \beta_b = 20.1447^\circ$$
+5. **Grundkreisdurchmesser ($d_b$)**:
+   $$d_b = 74.1603 \times \cos(21.3644^\circ) = 74.1603 \times 0.931268 = 69.0631\,\text{mm}$$
+6. **Teilungen ($p_t, p_n, p_x$) und Ganghöhe ($p_z$)**:
+   $$p_t = \pi \times 3.22436 = 10.1296\,\text{mm}$$
+   $$p_n = \pi \times 3.0000 = 9.4248\,\text{mm} \quad (10.1296 \times \cos(21.5^\circ) = 9.4248\,\text{mm})$$
+   $$p_x = \frac{10.1296}{\tan(21.5^\circ)} = \frac{10.1296}{0.393911} = 25.7155\,\text{mm}$$
+   $$p_z = \frac{\pi \times 74.1603}{\tan(21.5^\circ)} = \frac{232.9818}{0.393911} = 591.4560\,\text{mm} \quad (z \cdot p_x = 23 \times 25.7155 = 591.4565\,\text{mm})$$
+7. **Scheitelkrümmungsradius ($\rho_n$) und Ersatzdurchmesser ($d_v$)**:
+   $$\rho_n = \frac{74.1603 / 2}{(0.930418)^2} = \frac{37.0801}{0.865677} = 42.8337\,\text{mm}$$
+   $$d_v = 2 \times 42.8337 = 85.6673\,\text{mm}$$
+8. **Ersatzzähnezahl ($z_v$)**:
+   $$z_v = \frac{23}{(0.930418)^3} = \frac{23}{0.805441} = 28.5558 \approx 28.56$$
+9. **Unterschnitt-Grenzzähnezahl ($z_{\min}$)**:
+   $$z_{\min} = \frac{2 \times 1.0 \times 0.805441}{\sin^2(20^\circ)} = \frac{1.610882}{0.116978} = 13.77 \approx 14$$
+   Da $z = 23 > 14$ ist, besteht reichliche Sicherheit gegen Unterschnitt.
+10. **Sprungüberdeckung ($\epsilon_\beta$)**:
+    $$\epsilon_\beta = \frac{b}{p_x} = \frac{35.0000}{25.7155} = 1.3610$$
+    Mit $\epsilon_\beta > 1.0$ ist ein vollwertiger kontinuierlicher Schrägungseingriff sichergestellt.
+
+| Geometrieparameter | Symbol | Wert | Einheit | Norm & Berechnungsformel |
+| :--- | :---: | :---: | :---: | :--- |
+| Normalmodul | $m_n$ | 3.0000 | mm | ISO 54 Standardwert |
+| Stirnmodul | $m_t$ | 3.2244 | mm | $m_t = m_n / \cos\beta$ |
+| Schrägungswinkel | $\beta$ | 21.5000 | deg | Rechtssteigend (RH), DIN 3960 |
+| Normaleingriffswinkel | $\alpha_n$ | 20.0000 | deg | ISO 53 Bezugsprofil |
+| Stirneingriffswinkel | $\alpha_t$ | 21.3644 | deg | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| Grundschrägungswinkel | $\beta_b$ | 20.1447 | deg | $\tan\beta_b = \tan\beta \cos\alpha_t$ |
+| Teilkreisdurchmesser | $d$ | 74.1603 | mm | $d = z \cdot m_t$ |
+| Grundkreisdurchmesser | $d_b$ | 69.0631 | mm | $d_b = d \cdot \cos\alpha_t$ |
+| Stirnteilung | $p_t$ | 10.1296 | mm | $p_t = \pi \cdot m_t$ |
+| Normalteilung | $p_n$ | 9.4248 | mm | $p_n = \pi \cdot m_n$ |
+| Axialteilung | $p_x$ | 25.7155 | mm | $p_x = p_t / \tan\beta$ |
+| Ganghöhe | $p_z$ | 591.4560 | mm | $p_z = \pi d / \tan\beta$ |
+| Ersatzzähnezahl | $z_v$ | 28.5558 | - | $z_v = z / \cos^3\beta$ |
+| Grenzzähnezahl Unterschnitt | $z_{\min}$ | 13.77 | - | $\cos^3\beta$-korrigiert |
+| Sprungüberdeckung | $\epsilon_\beta$ | 1.3610 | - | $b / p_x > 1.0$ (Schraubwirkung) |
+| Zähnezahlverhältnis (Tooth Ratio) | $u$ | 2.0435 | - | $u = z_2 / z \ge 1.0$ (ISO 6336 Definition) |
+
+## 10.4 Messtechnik & Flankenlinienabweichungen nach DIN 3962 / ISO 1328-1
+
+In der Serienfertigung stellt die dreidimensionale Schraubengeometrie höchste Anforderungen an die Qualitätssicherung. Eine minimale Schrägungswinkelabweichung von lediglich $\Delta\beta = 0.05^\circ$ verursacht massives Breitenträgermuster (Lead Misalignment), wodurch Drehmomente ungleichmäßig an die Kanten gedrängt werden und vorzeitige Graufleckigkeit sowie Pitting entstehen.
+
+### 10.4.1 Steigungsrichtung (Hand of Helix) und Paarungsregeln
+Nach DIN 3960 und ISO 21771 ist die Steigungsrichtung streng geregelt:
+- Steigt die Flankenlinie bei vertikaler Achse von links unten nach rechts oben an, liegt ein **rechtssteigendes Rad (Right-Hand, RH)** vor.
+- Steigt sie von rechts unten nach links oben an, ist es ein **linkssteigendes Rad (Left-Hand, LH)**.
+- **Paarungsgesetz für Außenradpaare auf parallelen Wellen**: Ein Ritzel und ein Rad **müssen entgegengesetzte Steigungsrichtungen aufweisen** (z. B. Ritzel RH, Rad LH), und ihre Beträge müssen bis auf die vierte Nachkommastelle übereinstimmen ($|\beta_1| = |\beta_2|$). Eine Abweichung von nur $0.0500^\circ$ über eine Breite von $35\,\text{mm}$ erzeugt eine Kantenklaffung von $\Delta = 35 \times \tan(0.05^\circ) \approx 30.5\,\mu\text{m}$, wodurch das Tragbild auf unter 40% einbricht.
+
+### 10.4.2 Flankenlinienprüfung auf CNC-Verzahnungsmesszentren (GMM)
+Auf modernen Verzahnungsmessmaschinen wird die Flankenlinie entlang der theoretischen Schraubenlinie abgetastet, um drei Kernkenngrößen nach DIN 3962 und ISO 1328-1 zu erfassen:
+1. **Flankenlinien-Gesamtabweichung ($F_\beta$)**: Maximaler Abstand zwischen Ist- und Soll-Flankenlinie über die Messbreite.
+2. **Flankenlinien-Formabweichung ($f_{f\beta}$)**: Welligkeit nach Abzug der mittleren Geradenneigung.
+3. **Flankenlinien-Winkelabweichung ($f_{H\beta}$)**: Systematische Neigungsabweichung, hervorgerufen durch Einstellfehler des Fräskopfes oder thermischen Härteverzug.
+
+## 10.5 Ausführung von Verzahnungsangaben auf Zeichnungen (DIN 3966 / ISO 21771)
+
+Der verhängnisvollste Fertigungsfehler bei Schrägrädern entsteht, wenn auf der Zeichnung nicht eindeutig definiert ist, ob die Kenngrößen im Normal- oder Stirnschnitt gelten. Nach DIN 3966 und ISO 21771 ist ein standardisierter Tabellenblock obligatorisch.
+
+### 10.5.1 Genormte Verzahnungsangaben-Tabelle (Normalschnittsystem)
+
+| Zeile | Kenngröße (Bezeichnung) | Zeichen | Nennmaß und Toleranz | Fertigungs- und Prüfhinweis |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | Verzahnungs-Bezugssystem | - | Normalschnitt (ISO 53) | Bezugsprofil DIN 867 |
+| 2 | Normalmodul | $m_n$ | 3.0000 mm | Werkzeugmodul |
+| 3 | Normaleingriffswinkel | $\alpha_n$ | 20.0000° | Werkzeug-Flankenwinkel |
+| 4 | Schrägungswinkel | $\beta$ | 21.5000° | Fräskopf-Schwenkwinkel |
+| 5 | Steigungsrichtung | - | Rechtssteigend (RH) | Gegenrad: Linkssteigend (LH) |
+| 6 | Zähnezahl | $z$ | 23 | Ganzzahlige Zähnezahl |
+| 7 | Stirnmodul | $m_t$ | [3.2244 mm] | Hilfsmaß (Berechnung) |
+| 8 | Stirneingriffswinkel | $\alpha_t$ | [21.3644°] | Hilfsmaß (Berechnung) |
+| 9 | Profilverschiebungsfaktor | $x_n$ | +0.1500 | Normalschnitt-Verschiebung |
+| 10 | Teilkreisdurchmesser | $d$ | [74.1603 mm] | Fiktives Nennmaß |
+| 11 | Kopfkreisdurchmesser | $d_a$ | 81.060 mm (+0 / -0.045) | Drehdurchmesser (h7) |
+| 12 | Fußkreisdurchmesser | $d_f$ | 66.060 mm | Frästiefe-Bezug |
+| 13 | Zahnweite | $W_k$ | 32.145 mm (-0.018 / -0.042) | Über $k=4$ Zähne, DIN 3967 |
+| 14 | Verzahnungsqualität | - | ISO 1328-1 Grade 6 | Geschliffene Getriebestufe |
+| 15 | Zähnezahl des Gegenrades | $z_2$ | 47 (LH, $\beta=21.5^\circ$) | Paarungsangabe verbindlich ($u = 2.0435$) |
+| 16 | Achsabstand | $a$ | 112.852 mm ($\pm 0.015$) | Gehäusebohrungs-Toleranz |
+
+## 10.6 3-Achs-Kraftzerlegung & Lagerreaktionen: Die Physik der Axialkraft ($F_a$)
+
+Der dynamisch entscheidende Unterschied zwischen Schräg- und Geradverzahnung ist das unvermeidliche Auftreten einer **erheblichen Axialkraft ($F_a$)**, die aus der Schrägstellung der Flanke resultiert. Schrägräder bilden ein echtes räumliches 3-Achs-Kräftesystem ($F_t, F_r, F_a$).
+
+### 10.6.1 Kinetische Grundgleichungen der 3-Achs-Kräfte
+
+Aus Antriebsdrehmoment $T_1$ [$\text{N}\cdot\text{m}$] und Teilkreisdurchmesser $d$ [$\text{mm}$] berechnen sich die Kraftkomponenten und die resultierende Flankennormalkraft ($F_n$):
+
+1. **Umfangskraft ($F_t$, Tangentialkraft)**:
+   $$F_t = \frac{2 \cdot T_1}{d_w} = \frac{2000 \cdot T_1}{d} \quad [\text{N}]$$
+2. **Radiale Abdrängkraft ($F_r$)**:
+   $$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta} \quad [\text{N}]$$
+3. **Axialkraft (Axialschub, Thrust Force, $F_x = F_a$)**:
+   $$F_x = F_a = F_t \cdot \tan\beta \quad [\text{N}]$$
+4. **Flankennormalkraft ($F_n$)**:
+   $$F_n = \frac{F_t}{\cos\alpha_n \cdot \cos\beta} = \frac{F_t}{\cos\alpha_t \cdot \cos\beta_b} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]$$
+
+Für unsere Auslegung ($T_1 = 150\,\text{N}\cdot\text{m}, d = 74.1603\,\text{mm}, \beta = 21.5^\circ, \alpha_n = 20^\circ$):
+- $F_t = 2000 \times 150.0 / 74.1603 = 4045.30\,\text{N}$
+- $F_r = 4045.30 \times \tan(21.3644^\circ) = 1582.48\,\text{N}$
+- $F_a = 4045.30 \times \tan(21.5^\circ) = 1593.49\,\text{N}$
+- $F_n = 4045.30 / (\cos(20^\circ)\cos(21.5^\circ)) = 4626.87\,\text{N}$
+
+### 10.6.2 Lagerungsauslegung und Wellenbiegung
+
+Die Axialkraft ($F_a = 1593.5\,\text{N}$) beträgt beachtliche 39.4% der reinen Antriebsumfangskraft ($F_t$). Wird diese Kraft nicht steif abgestützt, verschiebt sich die Welle axial, zerstört das Flankentragbild und reibt am Getriebegehäuse.
+- **Lagerungspraxis**: Reine Rillenkugellager sind für hochbelastete Schrägradwellen ungeeignet. Konstruktiv sind **gepaarte Kegelrollenlager in O- oder X-Anordnung** oder spielfrei angestellte **Schrägkugellager** vorzusehen.
+- **Pfeilverzahnung (Doppelschrägverzahnung)**: Bei Hochleistungs-Schiffsgetrieben oder Turbinen werden symmetrische Pfeilverzahnungen eingesetzt, bei denen sich die Axialkräfte beider Flankenhälften intern gegenseitig aufheben ($+F_a - F_a = 0$).
+- **Mindest-Zahnbreite & Gesamtüberdeckung**: Um die akustischen Vorzüge voll auszuschöpfen, muss die Sprungüberdeckung $\epsilon_\beta \ge 1.0$ betragen (empfohlen $\epsilon_\beta \ge 1.2$ für hochdynamische NVH-kritische Getriebestufen):
+  $$\epsilon_\beta = \frac{b \cdot \sin\beta}{\pi \cdot m_n} = \frac{b}{p_x}$$
+  $$p_{bt} = p_t \cdot \cos\alpha_t = \pi \cdot m_t \cdot \cos\alpha_t$$
+  $$\epsilon_\gamma = \epsilon_\alpha + \epsilon_\beta = \frac{g_\alpha}{p_{bt}} + \frac{b \cdot \sin\beta}{\pi \cdot m_n}$$
+  Daher gilt $b \ge p_x = \frac{\pi m_n}{\sin\beta}$ als erste Grundregel jeder Schrägradkonstruktion. Wenn die Sprungüberdeckung nahe an einer ganzen Zahl liegt ($\epsilon_\beta \approx 1.0$ oder $2.0$), bleibt die Summe der momentanen Berührungslinienlängen ($\sum L_{\text{contact}}$) über den gesamten Drehwinkel praktisch konstant. Dies minimiert die periodische Schwankung der Zahnfedersteifigkeit ($\Delta k_\gamma \approx 0$) und eliminiert die fundamentale Erregungsquelle des dynamischen Übertragungsfehlers (DTE) und Getriebeheulens.
+
+## 10.7 Internationale Normen & Literaturverzeichnis
+
+Die dreidimensionale Schrägradgeometrie und Koordinatentransformation ist in weltweiten Industrienormen verankert:
+- **ISO 21771:2007**: *Gears - Cylindrical involute gears and gear pairs - Concepts and geometry* (Kapitel 4: Transformation Stirn- zu Normalschnitt).
+- **ISO 53:1998**: *Cylindrical gears for general and heavy engineering - Standard basic rack tooth profile* (Normalschnitt-Bezugsprofil).
+- **DIN 3960**: *Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare mit Evolventenverzahnung* (Umfassende Geometriebestimmung und Ersatzzahnradherleitung).
+- **DIN 3962 / ISO 1328-1**: *Toleranzen für Stirnradverzahnungen* (Flankenlinienabweichungen und Toleranzklassen).
+- **DIN 3966**: *Angaben für Verzahnungen in Zeichnungen*.
+- **AGMA 2001-D04 / AGMA 917**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **G. Niemann, H. Winter**: *Maschinenelemente Band 2: Getriebe allgemein, Zahnradgetriebe - Grundlagen*, Springer-Verlag.
+- **Earle Buckingham**: *Analytical Mechanics of Gears*, McGraw-Hill (Kapitel 7 & 8: *Involutometry of Helical Gears*).
+
+Die in Kapitel 10 etablierten 3D-Geometriebeziehungen bilden das fundamentale mathematische Rüstzeug für Kapitel 11, in dem Profilverschiebungsoptimierungen ($x_n, x_t$) und dreidimensionale Zahnkontaktanalysen (LTCA) tiefgehend behandelt werden.

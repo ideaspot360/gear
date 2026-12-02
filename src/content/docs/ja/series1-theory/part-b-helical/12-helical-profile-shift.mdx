@@ -1,0 +1,448 @@
+---
+title: "第12章. はすば歯車の転位設計と3次元傾斜接触線の挙動：法線転位係数(xn) vs 正面転位係数(xt)、歯幅方向荷重分担および3次元かみ合い率（全かみ合い率 eps_gamma）"
+description: "3次元はすば歯車の無バックラッシ噛合いピッチ円歯厚条件に基づく法線転位係数(xn)と正面転位係数(xt = xn cos beta)の厳密変換導出、正面噛合い圧力角(alpha_wt)超越方程式および噛合い中心距離(aw)の閉形式解、作用平面（Plane of Action）上での基礎円ねじれ角(beta_b)傾斜接触線の運動学、正面かみ合い率(eps_alpha)、重なりかみ合い率(eps_beta)、全かみ合い率(eps_gamma)の合成、歯幅方向荷重分担および伝達誤差（TE）低減メカニズムを解明する高性能パワートレイン工学実務第12章"
+series: theory
+part: 1
+chapter: 12
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 0102"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "ISO 53:1998"
+  - "ISO 6336:2019"
+  - "DIN 3960"
+  - "DIN 3962"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_helical_profile_shift_geometry"
+  - "fig2_oblique_contact_lines_action_plane"
+  - "fig3_total_contact_ratio_helical_matrix"
+academic_level: undergraduate
+equations_hash: "18674f19903c65dc9432dac8a4243e36c523817b16fc353ae73cafe2a23c475b"
+review_date: "2026-11-22"
+sidebar:
+  order: 12
+status: RESERVED
+post_uid: "gear_20261202_ja_12-helical-profile-shift"
+category: "歯車工学理論 (Series 1: Theory)"
+tags:
+  - gear
+  - engineering
+  - 12-helical-profile-shift
+reserved_at: "2026-12-02 19:17:19"
+---
+## 12.1 直観的問題提起と物理的背景：平歯車の直線噛合いの限界と3次元傾斜接触線および転位（Profile Shift）の必然性
+
+高出力電気自動車（EV）用減速機や過酷な産業用増速機のパワートレインを設計する際、エンジニアが直面する最も深刻な振動・騒音（NVH）および強度課題は、噛合い剛性（Tooth Mesh Stiffness）の不連続な周期的変動に起因します。標準平歯車（Spur Gear）では、作用平面（Plane of Action）を横切る接触線が回転軸と完全に平行な一本の直線として形成されます。そのため、単一歯噛合い領域から複数歯噛合い領域へと移行する瞬間、接触線全体が歯幅全域（$b$）にわたって一度に衝突するように噛み合い、抜け出します。これにより急峻な伝達誤差（Transmission Error, TE）パルスが生じ、キャビン内に鋭いギアホワイニング音（Whine Noise）を放射します。
+
+この平歯車特有の衝撃を物理的根源から遮断するため、円筒歯面にねじれ角（$\beta$）を与えたはすば歯車は、作用平面上で軸方向に対して基礎円ねじれ角（$\beta_b$）だけ傾斜した**3次元傾斜接触線（Oblique Contact Lines）**を形成します。噛合いは歯幅の前端の単一点から滑らかに始まり、斜め方向に徐々に長くなり、後端の単一点で静かに離脱します。この連続的な荷重移行（Gradual Load Transfer）により、噛合い衝撃が劇的に緩和されます。
+
+![図1: はすば歯車 法線転位係数 vs 正面転位係数の幾何学](/images/part12/ja/fig1_helical_profile_shift_geometry.png)
+
+しかし、はすば歯車の静粛性を量産製品に実装する過程で、ギア設計者は重大な幾何学的ジレンマに直面します。小歯数ピニオンにおける歯元切り下げ（アンダーカット、Undercut）の発生と、ケーシングの固定された軸間中心距離（Center Distance）の制約です。平歯車では単一断面内で転位係数（$x$）を与えて工具を径方向に移動させるだけで済みましたが、はすば歯車では歯形創成工具（ホブカッタ）がねじれ溝に沿って法線断面（$N-N$）で運動するため、工具基準は**法線転位係数（$x_n$）**で定義されます。一方、実際の動力伝達と噛合い運動が行われるのは軸に直角な**正面断面（$T-T$）**です。
+
+正面断面で歯車が相互に噛み合って回転する際の実効的な転位量は正面転位係数（$x_t$）へと変換される必要があり、ケーシングの組立中心距離（$a_w$）と無バックラッシ噛合いピッチ円歯厚条件を満たすためには、正面噛合い圧力角（$\alpha_{wt}$）超越方程式を厳密に解かなければなりません。過去20年余りにわたるe-Axle減速機や高速ターボ機械用ギアボックスの開発経験において、法線と正面の転位変換を曖昧に扱ったり、重なりかみ合い率（$\varepsilon_\beta$）の配分を誤った結果、接触線総長さのリプル（Ripple）が励起され、ハウジング全体が共鳴するトラブルを数多く目撃してきました。本白書では、はすば歯車の転位幾何学の数学的厳密導出と3次元傾斜接触線の噛合い力学を完全に証明します。
+
+
+## 12.2 幾何学・三角関数・微積分に基づく厳密な数学的導出：法線転位($x_n$) vs 正面転位($x_t$)、噛合い圧力角($\alpha_{wt}$)および3次元作用平面傾斜接触線挙動
+
+### 12.2.1 基本ねじれ幾何学および法線-正面モジュール変換
+円筒ピッチ面上に基準ねじれ角 $\beta$ を持つはすば歯車の幾何学的定義から展開します。正面ピッチ $p_t$ と法線ピッチ $p_n$ はねじれ角 $\beta$ による幾何学的投影関係 $p_n = p_t \cos\beta$ を持ちます。モジュールの定義 $m = p / \pi$ より、正面モジュール $m_t$ と法線モジュール $m_n$ の関係式が導かれます：
+
+$$
+m_t = \frac{m_n}{\cos\beta}
+$$
+
+ピニオン歯数 $z_1$、ギヤ歯数 $z_2$ に対し、基準ピッチ円直径 $d$ は正面モジュールを用いて定まります：
+
+$$
+d = z \cdot m_t = \frac{z \cdot m_n}{\cos\beta}
+$$
+
+### 12.2.2 法線転位係数（$x_n$）と正面転位係数（$x_t$）の幾何学的等価性
+歯形を創成する標準ラック工具は法線断面基準で規格化されています。ラック工具の基準ピッチ線を素材の基準ピッチ円筒から径方向外側に後退させる実際の変位量は $x_n m_n$（mm）です。
+一方、正面断面において同一の径方向工具変位量は正面転位係数 $x_t$ と正面モジュール $m_t$ の積 $x_t m_t$ で表されます。これら二つの表現は同一の物理的径方向変位を指すため、厳密な等価関係が成立します：
+
+$$
+x_t \cdot m_t = x_n \cdot m_n
+$$
+
+式 (12.1) のモジュール関係式を式 (12.3) に代入すると、正面転位係数 $x_t$ と法線転位係数 $x_n$ の変換公式が導出されます：
+
+$$
+x_t = x_n \frac{m_n}{m_t} = x_n \cos\beta
+$$
+
+この関係式は、$\beta > 0$ において常に $\cos\beta < 1$ であるため、同一の法線転位量 $x_n$ を与えても正面断面で歯形が受ける有効転位係数 $x_t$ は $\cos\beta$ 倍に縮小して作用することを意味します。
+
+また、圧力角も法線基準 $\alpha_n$ と正面基準 $\alpha_t$ の間で以下の正接投影関係を持ちます：
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}
+$$
+
+### 12.2.3 インボリュート関数および無バックラッシ噛合いピッチ円歯厚条件
+歯形の噛合い幾何学を記述するため、標準インボリュート関数（Involute Function）を定義します：
+
+$$
+\text{inv}\,\alpha = \tan\alpha - \alpha
+$$
+
+正面断面における基礎円直径 $d_b$ は正面圧力角 $\alpha_t$ により決定されます：
+
+$$
+d_b = d \cos\alpha_t = z \cdot m_t \cos\alpha_t = \frac{z \cdot m_n \cos\alpha_t}{\cos\beta}
+$$
+
+基準ピッチ円上の無転位正面歯厚は $s_{t0} = \pi m_t / 2$ です。転位係数 $x_t$ が適用されると、ラック工具の後退によりピッチ円歯厚が太くなります：
+
+$$
+s_{t0} = \frac{\pi m_t}{2} = \frac{\pi m_n}{2 \cos\beta}
+$$
+
+$$
+s_t = m_t \left(\frac{\pi}{2} + 2 x_t \tan\alpha_t\right) = \frac{m_n}{\cos\beta} \left(\frac{\pi}{2} + 2 x_n \tan\alpha_n\right)
+$$
+
+式 (12.4) と式 (12.5) より $x_t \tan\alpha_t = (x_n \cos\beta) (\tan\alpha_n / \cos\beta) = x_n \tan\alpha_n$ が成立するため、正面歯厚の表式は法線諸元を用いて完全に同一に記述できます。
+
+一対のはすば歯車が中心距離 $a_w$ において理論上の基準状態（実機では熱膨張・油膜確保のため規定バックラッシ $j_t > 0$ を別途確保）で噛み合う場合、噛合いピッチ円（直径 $d_{w1}, d_{w2}$）上における両歯車の正面歯厚の和は、噛合い正面ピッチ $\pi m_{wt}$ と厳密に一致する必要があります：
+
+$$
+s_{wt1} + s_{wt2} = \pi m_{wt} = \frac{2\pi a_w}{z_1 + z_2}
+$$
+
+### 12.2.4 正面噛合い圧力角（$\alpha_{wt}$）超越方程式の導出
+インボリュート曲線の幾何学的性質に基づき、任意の噛合い半径 $r_w$ における歯厚 $s_{wt}$ と基準ピッチ円半径 $r$ における歯厚 $s_t$ の間には以下の展開式が成り立ちます：
+
+$$
+s_{wt} = d_w \left( \frac{s_t}{d} + \text{inv}\,\alpha_t - \text{inv}\,\alpha_{wt} \right)
+$$
+
+ピニオンおよびギヤ双方の歯厚式を加算し、式 (12.10) の無バックラッシ条件および直径比例関係（$d_{w1}/d_1 = d_{w2}/d_2 = a_w/a$）を代入して整理すると、正面噛合い圧力角超越方程式が得られます：
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{t1} + x_{t2}}{z_1 + z_2}\tan\alpha_t
+$$
+
+法線諸元の恒等関係を代入すると、ISO 21771 および JIS B 1701 で広く用いられる標準公式が完成します：
+
+$$
+\text{inv}\,\alpha_{wt} = \text{inv}\,\alpha_t + 2\frac{x_{n1} + x_{n2}}{z_1 + z_2}\tan\alpha_n
+$$
+
+この方程式は Newton-Raphson 法を用いて計算機上で収束計算されます。導関数 $\frac{d}{d\alpha}(\text{inv}\,\alpha) = \tan^2\alpha$ を用いた漸化式は以下の通りです：
+
+$$
+\alpha_{wt}^{(k+1)} = \alpha_{wt}^{(k)} - \frac{\tan\alpha_{wt}^{(k)} - \alpha_{wt}^{(k)} - \text{inv}\,\alpha_{wt}}{\tan^2 \alpha_{wt}^{(k)}}
+$$
+
+### 12.2.5 噛合い中心距離（$a_w$）および噛合いねじれ角（$\beta_w$）の閉形式解
+$\alpha_{wt}$ が確定すると、基礎円直径の不変性（$d_b = d \cos\alpha_t = d_w \cos\alpha_{wt}$）に基づき、噛合い中心距離 $a_w$ が厳密な閉形式解として求まります：
+
+$$
+a = \frac{d_1 + d_2}{2} = \frac{m_n (z_1 + z_2)}{2 \cos\beta} = \frac{m_t (z_1 + z_2)}{2}
+$$
+
+$$
+a_w = a \frac{\cos\alpha_t}{\cos\alpha_{wt}} = \frac{m_n (z_1 + z_2)}{2 \cos\beta}\frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+噛合いピッチ円直径 $d_{w1}, d_{w2}$ も中心距離比率により配分されます：
+
+$$
+d_{w1} = \frac{2 a_w z_1}{z_1 + z_2} = d_1 \frac{\cos\alpha_t}{\cos\alpha_{wt}}, \quad d_{w2} = \frac{2 a_w z_2}{z_1 + z_2} = d_2 \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+さらに、円筒歯車におけるねじれリード $p_z$ は同心円筒間で不変であるため、以下の等式が成り立ちます：
+
+$$
+p_z = \frac{\pi d}{\tan\beta} = \frac{\pi d_w}{\tan\beta_w} = \frac{\pi d_b}{\tan\beta_b}
+$$
+
+基準ピッチ円筒から噛合いピッチ円筒への拡大に伴い、実際に作用する**噛合いねじれ角（$\beta_w$）**は以下のように変化します：
+
+$$
+\tan\beta_w = \tan\beta \frac{d_w}{d} = \tan\beta \frac{\cos\alpha_t}{\cos\alpha_{wt}}
+$$
+
+![図2: 3次元作用平面矩形領域と傾斜接触線の噛合い挙動図](/images/part12/ja/fig2_oblique_contact_lines_action_plane.png)
+
+### 12.2.6 3次元作用平面（Plane of Action）と基礎円ねじれ角（$\beta_b$）の傾斜接触線
+一対のはすば歯車が接触する空間平面は両基礎円筒の共通接平面であり、これを**作用平面**と呼びます。作用平面を2次元に展開すると、歯幅 $b$（$Z$軸）と正面作用線長さ $g_\alpha$（$Y$軸）で囲まれた矩形領域 $[0, b] \times [0, g_\alpha]$ となります。
+
+作用平面上でインボリュートヘリコイド歯面が形成する接触線は、平歯車のように軸と平行ではなく、**基礎円ねじれ角（$\beta_b$）**だけ傾斜した直線群として現れます。基礎円筒表面の展開幾何学より、基礎円ねじれ角 $\beta_b$ は以下のように導出されます：
+
+$$
+\tan\beta_b = \tan\beta \cos\alpha_t
+$$
+
+正面圧力角の定義を代入すると、以下の正弦三角恒等式が得られます：
+
+$$
+\sin\beta_b = \sin\beta \cos\alpha_n
+$$
+
+正面基礎ピッチ $p_{bt}$ および法線基礎ピッチ $p_{bn}$ は以下の通りです：
+
+$$
+p_{bt} = \pi m_t \cos\alpha_t = \frac{\pi m_n \cos\alpha_t}{\cos\beta}
+$$
+
+$$
+p_{bn} = p_{bt} \cos\beta_b = \pi m_n \cos\alpha_n
+$$
+
+正面作用線長さ $g_\alpha$ は歯先円半径（$r_{a1}, r_{a2}$）と基礎円半径（$r_{b1}, r_{b2}$）から算出されます：
+
+$$
+g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}
+$$
+
+### 12.2.7 かみ合い率の合成：正面かみ合い率（$\varepsilon_\alpha$）、重なりかみ合い率（$\varepsilon_\beta$）、全かみ合い率（$\varepsilon_\gamma$）
+はすば歯車の噛合い連続性は正面かみ合い率と歯幅方向の重なりかみ合い率の和で定義されます。
+正面かみ合い率 $\varepsilon_\alpha$ は正面断面における同時接触歯対の平均数です：
+
+$$
+\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}}{\pi m_t \cos\alpha_t}
+$$
+
+重なりかみ合い率（歯幅かみ合い率） $\varepsilon_\beta$ は歯幅方向のねじれによる噛合い連続性を表します：
+
+$$
+\varepsilon_\beta = \frac{b \sin\beta}{\pi m_n} = \frac{b \tan\beta_b}{p_{bt}}
+$$
+
+総合的な噛合い連続性を決定する**全かみ合い率（$\varepsilon_\gamma$）**は両者の代数和となります：
+
+$$
+\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+### 12.2.8 瞬間接触線総長さ $L_{\text{total}}(t)$ と伝達誤差（TE）の消滅条件
+作用平面上における $j$ 番目の傾斜接触線の方程式は以下のように表されます：
+
+$$
+Y = (Z - Z_0) \tan\beta_b
+$$
+
+ここで $Z_0(t) = v_{mesh} t - j \cdot p_x$ であり、$p_x = p_{bt} / \tan\beta_b = \pi m_n / \sin\beta$ は軸方向ピッチです。
+矩形領域 $[0, b] \times [0, g_\alpha]$ 内に存在する接触線 $j$ の有効長さは以下の通りです：
+
+$$
+L_j(t) = \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}
+$$
+
+作用平面内に同時に存在するすべての傾斜接触線の瞬間総長さ $L_{\text{total}}(t)$ は以下となります：
+
+$$
+L_{\text{total}}(t) = \sum_{j} L_j(t)
+$$
+
+平均接触線長さ $\bar{L}_{\text{total}}$ は閉形式で求まります：
+
+$$
+\bar{L}_{\text{total}} = \frac{b \cdot g_\alpha}{p_{bn}} = \frac{b \cdot g_\alpha}{\pi m_n \cos\alpha_n} = \frac{\varepsilon_\alpha \cdot b}{\cos\beta_b}
+$$
+
+![図3: かみ合い率の合成挙動と歯幅-ねじれ角設計マトリクス](/images/part12/ja/fig3_total_contact_ratio_helical_matrix.png)
+
+重なりかみ合い率 $\varepsilon_\beta$ が整数値（$1.0, 2.0, 3.0, \dots$）に設計されると、離脱する接触線の減少率と新しく進入する接触線の増加率が完全に相殺し、**$\Delta L_{\text{total}}(t) = 0$** となります。噛合い剛性の変動が数学的にゼロとなり、伝達誤差（TE）とホワイニング音が劇的に抑制されます。
+
+
+## 12.3 核心公式総括表および段階別数値計算例：$m_n = 3.0\,\text{mm}, z_1 = 17, z_2 = 51, \beta = 20^\circ, x_{n1} = +0.25$
+
+実務設計における混乱を防ぐため、核心計算式を総括し、実機の数値計算プロセスを検証します：
+
+| パラメータ | 記号および計算式 | 数値および工学的意義 |
+| :--- | :--- | :--- |
+| **正面モジュール** | $m_t = m_n / \cos\beta = 3.1925\,\text{mm}$ | 正面断面における幾何学的寸法基準 |
+| **正面圧力角** | $\tan\alpha_t = \tan\alpha_n / \cos\beta \implies \alpha_t = 21.1728^\circ$ | 正面断面における基準圧力角 |
+| **正面転位係数** | $x_t = x_n \cos\beta = +0.2349$ | 正面断面で実効的に作用する転位係数 |
+| **噛合い圧力角** | $\text{inv}\,\alpha_{wt} = 0.020470\,\text{rad} \implies \alpha_{wt} = 22.1449^\circ$ | 正転位適用により増大した噛合い角 |
+| **噛合い中心距離** | $a_w = a (\cos\alpha_t / \cos\alpha_{wt}) = 109.2799\,\text{mm}$ | 実際の組立軸間距離（基準比 $+0.7338\,\text{mm}$） |
+| **噛合いねじれ角** | $\tan\beta_w = \tan\beta (\cos\alpha_t / \cos\alpha_{wt}) \implies \beta_w = 20.1244^\circ$ | 噛合いピッチ円筒における実効ねじれ角 |
+| **基礎円ねじれ角** | $\tan\beta_b = \tan\beta \cos\alpha_t \implies \beta_b = 18.7472^\circ$ | 作用平面上における傾斜接触線の傾き角 |
+| **正面かみ合い率** | $\varepsilon_\alpha = g_\alpha / p_{bt} = 1.4282$ | 正面断面における連続噛合い歯数 |
+| **重なりかみ合い率** | $\varepsilon_\beta = b \sin\beta / (\pi m_n) = 1.6330$ | 歯幅ねじれによるオーバーラップ率 |
+| **全かみ合い率** | $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta = 3.0612$ | 3次元総合かみ合い率（3.0超、高静粛仕様） |
+
+### 段階別数値計算プロセス
+- **仕様諸元**: $m_n = 3.0\,\text{mm}$, $\alpha_n = 20^\circ$, $\beta = 20^\circ$（ピニオン右ねじれ、ギヤ左ねじれ）, $z_1 = 17$, $z_2 = 51$, $b = 45.0\,\text{mm}$, $x_{n1} = +0.25$, $x_{n2} = 0.00$, 入力トルク $T_1 = 180.0\,\text{N}\cdot\text{m}$。
+
+1. **正面諸元算出**:
+   - $\cos(20^\circ) = 0.939693$, $\tan(20^\circ) = 0.363970$。
+   - $m_t = 3.0 / 0.939693 = 3.192533\,\text{mm}$。
+   - $d_1 = 17 \times 3.192533 = 54.2731\,\text{mm}$, $d_2 = 51 \times 3.192533 = 162.8192\,\text{mm}$。
+   - 基準中心距離 $a = (54.2731 + 162.8192) / 2 = 108.5461\,\text{mm}$。
+   - $\tan\alpha_t = 0.363970 / 0.939693 = 0.387329 \implies \alpha_t = 21.1728^\circ$。
+   - $\text{inv}\,\alpha_t = 0.017793\,\text{rad}$。
+
+2. **転位総和および噛合い圧力角**:
+   - $\Sigma x_n = 0.25$, $\Sigma z = 68$。
+   - $\text{inv}\,\alpha_{wt} = 0.017793 + 2 \times [0.25 / 68] \times 0.363970 = 0.020470\,\text{rad}$。
+   - Newton-Raphson 法により $\alpha_{wt} = 22.1449^\circ$ に収束。
+
+3. **噛合い中心距離およびピッチ円直径**:
+   - $\cos\alpha_t = 0.932483$, $\cos\alpha_{wt} = 0.926227$。
+   - $a_w = 108.5461 \times (0.932483 / 0.926227) = 109.2799\,\text{mm}$。
+   - $d_{w1} = 54.6400\,\text{mm}$, $d_{w2} = 163.9199\,\text{mm}$。
+
+4. **ねじれ角諸元**:
+   - $\beta_w = 20.1244^\circ$, $\beta_b = 18.7472^\circ$。
+
+5. **ピッチおよび作用線長さ**:
+   - $p_{bt} = 9.3526\,\text{mm}$, $p_{bn} = 8.8564\,\text{mm}$。
+   - 中心距離変更係数 $y = (109.2799 - 108.5461) / 3.0 = 0.2446$。
+   - 歯先短縮係数 $k = 0.25 - 0.2446 = 0.0054$。
+   - 歯先円直径: $d_{a1} = 61.7407\,\text{mm}$, $d_{a2} = 168.7868\,\text{mm}$。
+   - 基礎円直径: $d_{b1} = 50.6094\,\text{mm}$, $d_{b2} = 151.8281\,\text{mm}$。
+   - 正面作用線長さ $g_\alpha = 13.3576\,\text{mm}$。
+
+6. **かみ合い率の確定**:
+   - $\varepsilon_\alpha = 13.3576 / 9.3526 = 1.4282$。
+   - $\varepsilon_\beta = 45.0 \times \sin(20^\circ) / (\pi \times 3.0) = 1.6330$。
+   - $\varepsilon_\gamma = 1.4282 + 1.6330 = 3.0612$。
+
+
+## 12.4 精密寸法検査工学：転位はすば歯車の歯先円短縮量補正、またぎ歯厚（$W_k$）およびオーバーピン径（$d_M$）測定
+
+正転位を適用して中心距離を拡大（$a_w > a$）する際、標準全歯丈（$h = 2.25 m_n$）を維持すると頂隙（$c = 0.25 m_n$）が過大になったり干渉を招く恐れがあります。そのため、ISO 21771 および JIS B 1701 では**歯先短縮量**の補正を規定しています。
+
+### 12.4.1 歯先円短縮量補正計算式
+中心距離変更係数 $y$ および歯先短縮係数 $k$：
+
+$$
+d_{a1} = d_1 + 2 m_n (h_a^* + x_{n1} - k), \quad d_{a2} = d_2 + 2 m_n (h_a^* + x_{n2} - k)
+$$
+
+$$
+y = \frac{a_w - a}{m_n}, \quad k = (x_{n1} + x_{n2}) - y
+$$
+
+歯底円直径 $d_f$ は歯先短縮の影響を受けません：
+
+$$
+d_{f1} = d_1 - 2 m_n (h_a^* + c^* - x_{n1}), \quad d_{f2} = d_2 - 2 m_n (h_a^* + c^* - x_{n2})
+$$
+
+### 12.4.2 またぎ歯厚（Base Tangent Length, $W_k$）測定
+はすば歯車の法線またぎ歯厚 $W_k$ は基礎円筒に接する平面マイクロメータで測定します：
+
+$$
+k \approx \frac{z_v \cdot \alpha_n}{180^\circ} + 0.5 = \frac{z \cdot \alpha_n}{180^\circ \cos^3\beta} + 0.5
+$$
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z \cdot \text{inv}\,\alpha_t \right] + 2 x_n m_n \sin\alpha_n
+$$
+
+### 12.4.3 オーバーピン（ボール）測定（$d_M$）
+歯溝に配置した測定ピン外側寸法 $d_M$ により、仕上げ歯厚を精密に管理します。
+
+
+## 12.5 KS B 0002 / JIS B 1702 歯車図面要目表作成実務：軸直角諸元および正面／噛合いパラメータ併記実務
+
+図面要目表には、工作機械加工用（法線諸元）と検査・組立て用（正面および噛合い諸元）を漏れなく併記することが不可欠です：
+
+| 項番 | 歯車諸元名称 | 単位 | 設定数値および仕様 | 準拠規格 |
+| :---: | :--- | :---: | :---: | :--- |
+| **01** | 歯形 | - | 標準インボリュート | ISO 53 基本ラック |
+| **02** | 基準断面 | - | 法線断面 | 工具基準 |
+| **03** | 法線モジュール（$m_n$） | mm | 3.0000 | JIS B 1701 標準モジュール |
+| **04** | 正面モジュール（$m_t$） | mm | 3.1925 | $m_n / \cos\beta$ |
+| **05** | 法線圧力角（$\alpha_n$） | deg | 20.0000° | ホブ基準圧力角 |
+| **06** | 正面圧力角（$\alpha_t$） | deg | 21.1728° | $\tan\alpha_t = \tan\alpha_n / \cos\beta$ |
+| **07** | 歯数（$z_1$） | - | 17 | ピニオン歯数 |
+| **08** | ねじれ角および方向（$\beta$） | deg | 20.0000° 右ねじれ | 相手歯車は 20° 左ねじれ |
+| **09** | 法線転位係数（$x_{n1}$） | - | +0.2500 | アンダーカット防止 |
+| **10** | 正面転位係数（$x_{t1}$） | - | +0.2349 | $x_t = x_n \cos\beta$ |
+| **11** | 基準ピッチ円直径（$d_1$） | mm | 54.2731 | $z_1 \cdot m_t$ |
+| **12** | 噛合いピッチ円直径（$d_{w1}$） | mm | 54.6400 | $2 a_w z_1 / (z_1 + z_2)$ |
+| **13** | 基礎円直径（$d_{b1}$） | mm | 50.6094 | $d_1 \cos\alpha_t$ |
+| **14** | 歯先円直径（$d_{a1}$） | mm | 61.7407 | 歯先短縮 $k=0.0054$ 適用 |
+| **15** | 歯底円直径（$d_{f1}$） | mm | 48.2731 | $d_1 - 2 m_n (1.25 - x_{n1})$ |
+| **16** | 歯幅（$b$） | mm | 45.0000 | 重なりかみ合い率 $\varepsilon_\beta = 1.6330$ |
+| **17** | 相手歯車歯数（$z_2$） | - | 51 | ギヤ歯数 |
+| **18** | 噛合い中心距離（$a_w$） | mm | 109.2799 | ケーシング要求中心距離 |
+| **19** | 噛合い圧力角（$\alpha_{wt}$） | deg | 22.1449° | 実噛合い圧力角 |
+| **20** | 噛合いねじれ角（$\beta_w$） | deg | 20.1244° | 実効ねじれ角 |
+| **21** | またぎ歯数・歯厚（$k / W_k$） | mm | 3枚 / 23.507 ± 0.015 | マイクロメータ検査基準 |
+
+
+## 12.6 3軸分力および軸受荷重解析：転位に伴う噛合い圧力角および噛合いねじれ角の変化が軸受反力に及ぼす動的影響
+
+歯車軸系の強度設計では、必ず噛合いピッチ円上の実効パラメータに基づいて3軸分力を算出する必要があります。
+
+### 12.6.1 3軸噛合い分力計算式
+1. **周方向力（接線力 $F_t$）**:
+   動力が伝達される噛合いピッチ円直径 $d_{w1}$ 上の分力です：
+
+$$
+F_t = \frac{2000 \cdot T_1}{d_{w1}}
+$$
+
+   $d_{w1} = 54.6400\,\text{mm}$ を用いるため、基準比で $6588.58\,\text{N}$ へとわずかに低下します。
+
+2. **径方向力（ラジアル力 $F_r$）**:
+   軸間を押し広げる分離力であり、噛合い正面圧力角 $\alpha_{wt}$ の関数として次式で定まります：
+
+$$
+F_r = F_t \tan\alpha_{wt}
+$$
+
+   噛合い圧力角が $\alpha_{wt} = 22.1449^\circ$ に増加するため、径方向荷重は無転位基準値（$F_{r0} = 2569.20\,\text{N}$）比で 4.37% 増加して $2681.36\,\text{N}$ となり、軸の曲げたわみを増大させます。
+
+3. **軸方向力（スラスト力 $F_a$）**:
+   ねじれ歯形により生じるスラスト荷重です：
+
+$$
+F_a = F_t \tan\beta_w
+$$
+
+   噛合いねじれ角 $\beta_w = 20.1244^\circ$ により、$F_a = 2414.26\,\text{N}$ が軸受に加わります。
+
+4. **法線総荷重（$F_n$）**:
+   歯面に垂直に作用する合成荷重です：
+
+$$
+F_n = \sqrt{F_t^2 + F_r^2 + F_a^2} = \frac{F_t}{\cos\beta_b \cos\alpha_{wt}}
+$$
+
+   総荷重 $7511.84\,\text{N}$ が傾斜接触線全体に分散して負荷されます。
+
+### 12.6.2 軸の傾きモーメントと ISO 6336 歯幅荷重係数（$K_{H\beta}$）
+スラスト力 $F_a$ は噛合い半径 $r_{w1} = 27.32\,\text{mm}$ で作用するため、軸に対して以下の転倒モーメント $M_{\text{tilt}}$ を及ぼします：
+
+$$
+M_{\text{tilt}} = F_a \cdot r_{w1}
+$$
+
+このモーメントは軸受に不均等な荷重を与え、歯幅方向の偏当たり（$K_{H\beta}$）を助長します：
+
+$$
+K_{H\beta} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+$$
+
+高転位設計では、ハウジング剛性の確保とともに適切な歯幅クラウニング（Lead Crowning）が必須です。
+
+
+## 12.7 国際標準規格比較および参考文献：ISO 21771, DIN 3960, AGMA 911 および ISO 6336-1
+
+| 規格コード | 規格名称および発行機関 | 転位および傾斜接触線に関する主要規定 |
+| :--- | :--- | :--- |
+| **ISO 21771:2007** | Cylindrical involute gears and gear pairs — Concepts and geometry | 国際標準。法線転位係数（$x_n$）を単一基準とし、正面転位 $x_t = x_n \cos\beta$、歯先短縮 $k$、無バックラッシ計算式を体系化 |
+| **DIN 3960 / 3962** | Begriffe und Bestimmungsgrößen für Stirnräder und Stirnradpaare | ドイツ工業規格。Profilverschiebungsfaktor $x_n$、Betriebseingriffswinkel $\alpha_{wt}$ 等の理論的基礎を構築 |
+| **AGMA 911-A94 / 2001-D04** | Fundamental Rating Factors and Calculation Methods for Involute Helical Teeth | 米国規格。3次元形状係数（$J, I$）を用い、重なりかみ合い率 $\varepsilon_\beta < 1.0$ の低ねじれ歯車を厳格に制限 |
+| **ISO 6336-1:2019** | Calculation of load capacity of spur and helical gears — Part 1 | 全かみ合い率 $\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta$ に基づく噛合い剛性平滑化および歯幅荷重係数 $K_{H\beta}$ を標準化 |
+| **KS B 0002 / 1405** | 製図およびはすば歯車幾何学規格 | 韓国規格。ISO 21771 を全面採用し、図面要目表への法線・正面・噛合い諸元の併記を義務付け |
+
+### 参考文献
+1. ISO 21771:2007, *Gears — Cylindrical involute gears and gear pairs — Concepts and geometry*, International Organization for Standardization, Geneva.
+2. DIN 3960:1987-03, *Begriffe und Bestimmungsgrößen für Stirnräder (Zylinderräder) und Stirnradpaare mit Evolventenverzahnung*, Deutsches Institut für Normung, Berlin.
+3. Gustav Niemann & Hans Winter, *Maschinenelemente Band II: Getriebe allgemein, Zahnradgetriebe - Grundlagen, Stirnradgetriebe*, Springer-Verlag, 2003 (Kapitel 21: "Geometrie der Schrägstirnräder und Profilverschiebung").
+4. Earle Buckingham, *Analytical Mechanics of Gears*, McGraw-Hill, 1949 (Dover Publications, Chapter 8: "Contact on Helical Gears and Oblique Action Lines").
+5. Raymond J. Drago, *Fundamentals of Gear Design*, Butterworth-Heinemann, 1988 (Chapter 6: "Profile Shift and Contact Ratio Optimization in Helical Gearing").
+6. ISO 6336-1:2019, *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors*, International Organization for Standardization, Geneva.

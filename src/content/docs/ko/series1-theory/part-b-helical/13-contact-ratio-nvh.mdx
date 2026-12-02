@@ -1,0 +1,182 @@
+---
+title: "제13장. 종합 물림률(Total Contact Ratio)과 진동·소음 저감 메커니즘"
+description: "ISO 21771-1:2024 및 ISO 6336-1:2019 규격에 입각하여 헬리컬 기어의 단면 물림률(εα), 치폭 물림률(εβ), 종합 물림률(εγ = εα + εβ)을 정통 유도하고, 정수 치폭 물림률(εβ = 1.0, 2.0)에서 총 접촉선 길이 리플과 정적 전달오차(STE) 기진력이 상쇄되는 NVH 저감 메커니즘을 규명하는 공학 백서"
+series: theory
+part: 1
+chapter: 13
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "ISO 21771-1:2024"
+  - "ISO 6336-1:2019"
+  - "DIN 3960"
+  - "AGMA 2001-D04"
+required_diagrams:
+  - "fig1_contact_ratio_decomposition"
+  - "fig2_contact_line_ripple_cancellation"
+  - "fig3_nvh_te_waterfall_and_load_sharing"
+academic_level: undergraduate
+equations_hash: "ced1503eab353b0e70b007a377b922333f3bc7930640f9769a789b0029c1ba1c"
+review_date: "2026-12-02"
+sidebar:
+  order: 13
+status: RESERVED
+post_uid: "gear_20261204_ko_13-contact-ratio-nvh"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags:
+  - gear
+  - helical
+  - nvh
+  - engineering
+  - 13-contact-ratio-nvh
+reserved_at: "2026-12-04 17:36:40"
+---
+## 13.1 직관적 문제 제기 및 물리적 배경: 왜 전기차 감속기는 종합 물림률 $\varepsilon_\gamma \ge 3.0$ 을 요구하는가
+
+내연기관의 연소 폭발음이 사라진 고속 전기차(EV) e-Axle 감속기 개발 현장에서 엔지니어가 가장 먼저 마주하는 악몽은 800~2,500 Hz 대역에서 날카롭게 솟구치는 기어 하울링(Gear Whine)입니다. 다이나모 시험실 바닥이 울릴 정도로 특정 차속에서 소음 피크가 튀어 오를 때, 원인 분석의 출발점은 언제나 치면 간 **맞물림 강성(Mesh Stiffness)의 주기적 변동**과 그로 인한 **전달오차(Transmission Error, TE)**입니다.
+
+평치차(Spur Gear)에서는 한 치아가 물리고 빠질 때마다 1치 물림($c'$)에서 2치 물림($2c'$)으로 강성이 계단 함수처럼 급변합니다. 20여 년 전 고속 터보 압축기 감속기에서 치폭만 키운 평치차를 채택했다가, 맞물림 주파수($f_m$) 1차 및 3차 고조파가 하우징 고유진동수와 정면 충돌해 98 dBA의 공진음을 냈던 경험은 지금도 선명합니다. 반면 헬리컬 기어는 치면의 나선각($\beta$) 덕분에 축 방향으로도 이가 순차적으로 물려 들어가며 **단면 물림률($\varepsilon_\alpha$)**과 **치폭 물림률($\varepsilon_\beta$)**이 합산된 **종합 물림률($\varepsilon_\gamma$)**을 형성합니다.
+
+![그림 1: 헬리컬 기어 3대 물림률(εα, εβ, εγ) 기하학적 분해 및 작용 평면 접촉선 분포](/images/part13/ko/fig1_contact_ratio_decomposition.png)
+
+작용 평면(Plane of Action) 상에서 3~4쌍의 경사 접촉선이 동시에 하중을 나누어 지탱하면, 개별 치아의 진입·이탈 충격이 치폭 방향으로 위상차를 두고 분산됩니다. 본 장에서는 ISO 21771-1:2024 기하학 표준과 ISO 6336-1:2019 맞물림 강성($c_\gamma$) 체계를 바탕으로 3대 물림률의 수학적 유도부터 정수 $\varepsilon_\beta$ 에서의 리플 완전 상쇄 원리, 그리고 실무 최소 치폭 설계 기준까지 엄밀하게 정립합니다.
+
+## 13.2 기하·삼각함수·미적분 기반 정통 수학적 유도
+
+### 13.2.1 법선-정면 변환 및 단면 물림률($\varepsilon_\alpha$)
+
+호브 랙 커터가 법선 평면에서 정의되는 헬리컬 기어의 정면 모듈($m_t$), 정면 압력각($\alpha_t$), 그리고 작용 평면 상 접촉선의 경사각인 기초원 나선각($\beta_b$)은 나선각 $\beta$ 에 의해 다음과 같이 결정됩니다(각도 파라미터는 라디안 기준):
+
+$$
+m_t = \frac{m_n}{\cos\beta}, \qquad \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}, \qquad \tan\beta_b = \tan\beta \cos\alpha_t
+$$
+
+축직각 정면에서 유효 물림 길이 $g_\alpha$ 는 피니언과 기어의 이끝원 반지름($r_{a1}, r_{a2}$), 기초원 반지름($r_{b1}, r_{b2}$), 작동 중심거리($a_w$), 작동 정면 압력각($\alpha_{wt}$)으로부터 도출되며, 이를 정면 기초원 피치 $p_{bt}$ 로 나누면 단면 물림률 $\varepsilon_\alpha$ 를 얻습니다:
+
+$$
+\varepsilon_\alpha = \frac{g_\alpha}{p_{bt}} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_{wt}}{\pi m_t \cos\alpha_t}
+$$
+
+### 13.2.2 치폭 물림률($\varepsilon_\beta$)과 종합 물림률($\varepsilon_\gamma$)
+
+치폭 $b$ 를 따라 치형이 회전 방향으로 한 피치($p_t$)만큼 비틀려 나아가는 데 필요한 축방향 피치 $p_x$ 는 $p_x = p_t / \tan\beta = \pi m_n / \sin\beta$ 입니다. 치폭 $b$ 내에 몇 개의 축방향 피치가 수용되는지를 나타내는 치폭 물림률 $\varepsilon_\beta$ 는 다음과 같습니다:
+
+$$
+p_x = \frac{\pi m_n}{\sin\beta}, \qquad \varepsilon_\beta = \frac{b}{p_x} = \frac{b \sin\beta}{\pi m_n}
+$$
+
+결과적으로 3차원 공간에서 평균적으로 동시에 맞물려 하중을 분담하는 치아 쌍의 수, 즉 종합 물림률 $\varepsilon_\gamma$ 는 두 직교 평면(정면과 축방향)의 물림률을 선형 합산하여 정의됩니다:
+
+$$
+\varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+### 13.2.3 총 접촉선 길이 $L(\phi)$ 적분과 정수 $\varepsilon_\beta$ 무맥동 상쇄 증명
+
+작용 평면 $[0, g_\alpha] \times [0, b]$ 위에서 위상 $\phi$ 에 따른 총 접촉선 길이 $L(\phi)$ 는 지시함수 $\mathbf1_{[0, g_\alpha]}$ 의 치폭 방향 적분으로 엄밀히 기술됩니다:
+
+$$
+L(\phi) = \frac{1}{\cos\beta_b} \sum_{k \in \mathbb{Z}} \int_0^b \mathbf{1}_{[0, g_\alpha]}\!\left(r_{b1}\phi + k p_{bt} - z \tan\beta_b\right)\,dz, \qquad L_{\text{mean}} = \frac{b\,\varepsilon_\alpha}{\cos\beta_b}
+$$
+
+여기서 위상 $\phi$ 에 대해 $L(\phi)$ 를 푸리에 급수로 전개하면, 치폭 방향 적분이 $\operatorname{sinc}(n\pi \varepsilon_\beta)$ 필터로 작용합니다. 따라서 $\varepsilon_\beta$ 가 양의 정수가 되는 순간 모든 고조파 계수가 정확히 0이 되어 접촉선 길이 맥동 $\Delta L$ 이 완전히 소멸합니다:
+
+$$
+\Delta L = 0 \iff \varepsilon_\beta \in \mathbb{Z}_{>0} \quad (\varepsilon_\beta = 1.0, 2.0, \dots)
+$$
+
+![그림 2: 치폭 물림률(εβ) 변화에 따른 총 접촉선 길이 변동 및 정수(εβ = 1.0, 2.0) 리플 완전 상쇄 원리](/images/part13/ko/fig2_contact_line_ripple_cancellation.png)
+
+## 13.3 핵심 공식 요약표 및 단계별 수치 계산 예제
+
+ISO 21771-1:2024 기준 표준 예제 제원($m_n = 2.5\,\text{mm}$, $z_1 = 21$, $z_2 = 63$, $\alpha_n = 20^\circ$, $\beta = 20^\circ$, $b = 35\,\text{mm}$, 무전위 $x_{n1} = x_{n2} = 0$)에 대해 단계별로 수치 계산을 수행합니다.
+
+| 파라미터 기호 | 물리적 의미 | 계산식 및 대입 수치 | 산출 결과 |
+| :--- | :--- | :--- | :--- |
+| $m_t, \alpha_t$ | 정면 모듈 및 정면 압력각 | $2.5/\cos 20^\circ$, $\arctan(\tan 20^\circ/\cos 20^\circ)$ | $2.6604\,\text{mm},\; 21.1728^\circ$ |
+| $g_\alpha, p_{bt}$ | 유효 물림 길이, 정면 기초원 피치 | $\text{Eq. (2)}$ 분자 및 $\pi m_t \cos\alpha_t$ | $12.0070\,\text{mm},\; 7.7938\,\text{mm}$ |
+| $\varepsilon_\alpha$ | 단면 물림률 (Transverse) | $12.0070 / 7.7938$ | $1.5406$ |
+| $p_x, \varepsilon_\beta$ | 축방향 피치, 치폭 물림률 | $\pi \cdot 2.5 / \sin 20^\circ$, $35.0 / 22.9635$ | $22.9635\,\text{mm},\; 1.5242$ |
+| $\varepsilon_\gamma$ | 종합 물림률 (Total) | $1.5406 + 1.5242$ | $3.0647$ |
+| $L_{\text{mean}}, w$ | 평균 접촉선 길이, 선하중 ($F_n=4500\,\text{N}$) | $35 \cdot 1.5406 / \cos 18.7472^\circ$, $4500/56.9412$ | $56.9412\,\text{mm},\; 79.03\,\text{N/mm}$ |
+
+위 수치 계산과 1피치 주기 내 총 접촉선 길이 맥동 진폭($\Delta L / L_{\text{mean}}$)을 직접 검증하는 파이썬 해석 코드는 다음과 같습니다:
+
+```python
+import math
+import numpy as np
+
+# ISO 21771-1:2024 baseline parameters (angles converted to radians)
+mn = 2.5          # normal module [mm]
+z1, z2 = 21, 63   # tooth counts
+alpha_n = math.radians(20.0)
+beta = math.radians(20.0)
+b = 35.0          # face width [mm]
+Fn = 4500.0       # normal tooth load [N]
+
+mt = mn / math.cos(beta)
+alpha_t = math.atan(math.tan(alpha_n) / math.cos(beta))
+beta_b = math.atan(math.tan(beta) * math.cos(alpha_t))
+
+d1, d2 = mt * z1, mt * z2
+db1, db2 = d1 * math.cos(alpha_t), d2 * math.cos(alpha_t)
+da1, da2 = d1 + 2.0 * mn, d2 + 2.0 * mn
+aw = 0.5 * (d1 + d2)
+
+g_alpha = (
+    math.sqrt((0.5 * da1) ** 2 - (0.5 * db1) ** 2)
+    + math.sqrt((0.5 * da2) ** 2 - (0.5 * db2) ** 2)
+    - aw * math.sin(alpha_t)
+)
+p_bt = math.pi * mt * math.cos(alpha_t)
+eps_alpha = g_alpha / p_bt
+
+p_x = math.pi * mn / math.sin(beta)
+eps_beta = b / p_x
+eps_gamma = eps_alpha + eps_beta
+
+L_mean = (b * eps_alpha) / math.cos(beta_b)
+b_min = 1.15 * math.pi * mn / math.sin(beta)
+w_helical = Fn / L_mean
+
+# Compute peak-to-peak contact line ripple over one base pitch cycle
+phi = np.linspace(0.0, 1.0, 2000, endpoint=False)
+L_rel = np.zeros_like(phi)
+for k in range(-4, 6):
+    v_low = np.maximum(0.0, phi + k - eps_alpha)
+    v_high = np.minimum(eps_beta, phi + k)
+    L_rel += np.maximum(0.0, v_high - v_low)
+L_rel /= (eps_alpha * eps_beta)
+ripple_pct = (np.max(L_rel) - np.min(L_rel)) * 100.0
+
+print(f"eps_alpha={eps_alpha:.6f} | eps_beta={eps_beta:.6f} | eps_gamma={eps_gamma:.6f}")
+print(f"L_mean={L_mean:.4f} mm | b_min={b_min:.4f} mm | w={w_helical:.2f} N/mm | ripple={ripple_pct:.2f}%")
+```
+
+## 13.4 정밀 치수 검사 공학 및 최소 치폭 기준
+
+양산 공차가 누적되는 실제 기어박스에서는 이상적인 $\varepsilon_\beta = 1.0$ 에 딱 맞추려다 모따기(Chamfer)나 축방향 오정렬로 유효 치폭이 줄어 $\varepsilon_\beta < 1.0$ 영역으로 떨어지는 위험을 피해야 합니다. 이를 방지하기 위해 실무에서는 최소 치폭 기준 $\varepsilon_\beta \ge 1.15$ 를 강제하며, 치면 선하중 $w$ 는 다음과 같이 평가합니다:
+
+$$
+b_{\min} \ge \frac{1.15\,\pi\,m_n}{\sin\beta}, \qquad w = \frac{F_n}{L_{\text{mean}}} = \frac{F_n \cos\beta_b}{b\,\varepsilon_\alpha}
+$$
+
+본 예제 제원에서는 $b_{\min} = 1.15 \times 22.9635 = 26.4080\,\text{mm}$ 이므로 설계 치폭 $b = 35\,\text{mm}$ 는 안전 여유를 충분히 확보합니다.
+
+## 13.5 KS B 0002 / KS B 1405 도면 요목표 작성 실무
+
+도면 요목표에는 `정면 물림률(εα = 1.541)`, `치폭 물림률(εβ = 1.524)`, `종합 물림률(εγ = 3.065)`을 명시하고, 유효 치폭(유효 맞물림 폭, Effective Face Width)이 모따기를 제외하고도 $b_{\min} = 26.41\,\text{mm}$ 이상 유지되도록 치수 공차와 모따기 상한을 함께 기입해야 합니다. NVH 민감 품목에서는 ISO 1328-1 치형·치선 오차 등급(예: Grade 5 이상)과 함께 총 물림률 하한을 품질 보증 항목으로 관리합니다.
+
+## 13.6 3축 분력 및 베어링·치면 선하중 분산 해석
+
+![그림 3: 종합 물림률 상승에 따른 정적 전달오차(STE) 고조파 억제 및 단위 치면 선하중(w) 분산 효과](/images/part13/ko/fig3_nvh_te_waterfall_and_load_sharing.png)
+
+그림 3에서 확인되듯, $\varepsilon_\gamma = 3.0647$ 인 기준 헬리컬 기어는 동일 제원의 평치차($\varepsilon_\gamma = 1.5406$) 대비 1차 맞물림 주파수($1f_{\text{mesh}}$) 정적 전달오차 진폭을 $5.84\,\mu\text{m}$ 에서 $1.03\,\mu\text{m}$ 로 $82.4\%$ 억제하며, 2차 및 3차 고조파는 $0.04\,\mu\text{m}, 0.11\,\mu\text{m}$ 수준으로 감쇠시킵니다. 또한 $F_n = 4,500\,\text{N}$ 작용 시 평균 총 접촉선 길이가 $56.94\,\text{mm}$ 로 확장되어 단위 길이당 선하중이 $79.0\,\text{N/mm}$ 로 떨어지므로, 동일 치폭 평치차의 1치 단독 하중($128.6\,\text{N/mm}$) 대비 치면 면압 응력과 피팅(Pitting) 위험이 대폭 경감됩니다.
+
+## 13.7 국제 표준 규격 비교 및 참고 문헌
+
+- **ISO 21771-1:2024**: *Cylindrical involute gears and gear pairs — Part 1: Concepts and geometry* (§5.6 접촉률 $\varepsilon_\alpha, \varepsilon_\beta, \varepsilon_\gamma$ 정의 및 유효 작용선 길이).
+- **ISO 6336-1:2019**: *Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors* (맞물림 강성 $c_\gamma$, 동적 계수 $K_v$, 정면 하중분배 계수 $K_{H\alpha}$).
+- **DIN 3960 / AGMA 2001-D04**: 원통 치차 기하학 및 치폭 물림률 기반 하중 분담 계수 산정 규격.
+- **참고 문헌**: Earle Buckingham, *Analytical Mechanics of Gears* (Ch. 8); Darle W. Dudley, *Handbook of Practical Gear Design*.

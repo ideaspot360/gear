@@ -1,0 +1,239 @@
+---
+title: "Kapitel 9. Zweiachsige Kraftzerlegung und Praxis der Zahnrad-Zeichnungsangaben: Flankenkräfte entlang der Eingriffslinie, Eingriffsgrenzen, Lagerreaktionen und DIN 3966 / KS B 1405 Tabellenstandards"
+description: "Mathematisch strenge Zerlegung der Flankennormalkraft (Fn) in Umfangskraft (Ft) und radiale Abdrängkraft (Fr); Ermittlung der Eingriffsgrenzen (A, E) und Lastaufteilungsdynamik im Einzel- und Doppeleingriff (HPSTC/LPSTC); Berechnung der zweiachsigen Wellen- und Lagerreaktionskräfte; Ausführung von Verzahnungsangaben nach DIN 3966 / KS B 1405 und ISO 21771 sowie Schadensfallanalysen aus der Getriebepraxis."
+series: theory
+part: 1
+chapter: 9
+gear_type: spur
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "DIN 3966"
+  - "ISO 6336-1:2019"
+required_diagrams:
+  - "fig1_line_of_action_forces"
+  - "fig2_contact_limits_load_sharing"
+  - "fig3_gear_drawing_datasheet_standards"
+academic_level: undergraduate
+equations_hash: "b83b195cb2e291cb33c03beed7cff9cc3d3aac10e4ecc48b892fb3a99d19b5f4"
+review_date: "2026-11-21"
+sidebar:
+  order: 9
+status: PUBLISHED
+published_at: "2026-11-23 16:23:28"
+post_uid: "gear_20261123_de_09-force-drawing-sheet"
+tags:
+  - gear
+  - engineering
+  - 09-force-drawing-sheet
+---
+## 9.1 Physikalische Grundlagen & Problemstellung: Kraftfluss vom Zahnflankenkontakt bis zum Gehäuse
+
+Wenn Zahnräder Drehmomente übertragen, beschränken sich die Reaktionskräfte keineswegs auf theoretische Berührungspunkte. Die an der Ritzelflanke wirkende Normalkraft von mehreren Kilonewton erzeugt elastische Zahnverformungen, induziert Biegemomente und Torsionsspannungen in den Antriebswellen und belastet die Wälzlager mit erheblichen dynamischen Reaktionskräften. Über die Lagersitze wird dieser Kraftfluss schließlich in das Getriebegehäuse abgeleitet.
+
+In zwanzig Jahren praktischer Getriebeauslegung und Schadensanalyse beruhten die gravierendsten Schadensfälle selten auf reiner Flankentragfähigkeitsunterschreitung, sondern auf der **Fehlkalkulation der zweiachsigen Kraftkomponenten ($F_t, F_r$) und der Vernachlässigung der Wellen-Lager-Interaktion**. Wird bei der Lagerauslegung nur die Umfangskraft ($F_t$) angesetzt und die abdrängende Radialkraft ($F_r$) unterschätzt, drohen Ermüdungsrisse an Lageraugen von Leichtmetallgehäusen. Werden Versteifungsrippen ohne Beachtung des resultierenden Kraftvektors angeordnet, weitet sich der Achsabstand elastisch auf ($\Delta a > 30\,\mu\text{m}$), was zwangsläufig zu Flankenlinienabweichungen und vorzeitigem Grübchenfraß (Pitting) führt.
+
+Zudem scheitert die beste analytische Verzahnungsgeometrie in der Fertigung, wenn das offizielle Dokument zur Fertigungsvorgabe – die **Verzahnungs-Zeichnungsangabe (DIN 3966 / KS B 1405, ISO 21771)** – unvollständig oder fehlerhaft erstellt ist. Von der unzulässigen Bemaßung imaginärer Teilkreisdurchmesser in der Konturansicht bis zum Weglassen des Flankenspiels ($j_t$) oder der Zahnweitenabmaße ($W_k$), was im Betrieb zur thermischen Fressneigung (Scuffing) führt, hängt der Fertigungserfolg direkt von der Präzision der Zeichnungstabelle ab.
+
+![Abbildung 1. Eingriffslinie der Stirnräder und zweiachsige Kraftzerlegung am Wälzpunkt](/images/part9/de/fig1_line_of_action_forces.png)
+
+## 9.2 Kinematik der Eingriffslinie und zweiachsige Kraftzerlegung
+
+Geradverzahnte Stirnräder besitzen keinen Schrägungswinkel ($\beta = 0^\circ$). Daher treten keine axialen Schubkräfte auf ($F_a = 0$), und das Kräftesystem beschränkt sich auf zwei orthogonale Komponenten in der Stirnebene: die tangentiale Umfangskraft ($F_t$) und die radiale Abdrängkraft ($F_r$).
+
+### 9.2.1 Kinematische Definition der Umfangskraft ($F_t$)
+
+Bei gegebenem Antriebsmoment $T_1$ [$\text{N}\cdot\text{m}$], Teilkreisdurchmesser $d_1 = z_1 \cdot m$ [$\text{mm}$] und Betriebswälzkreisdurchmesser $d_{w1}$ [$\text{mm}$] ergibt sich die am Wälzpunkt wirkende tangentiale Umfangskraft ($F_t$) zu:
+
+$$F_t = \frac{2 T_1}{d_{w1}} = \frac{2 T_2}{d_{w2}} = \frac{2000 \cdot T_1}{d_{w1}} \quad [\text{N}]$$
+
+Bei Null-Achsabstand ($\Sigma x = 0$) fällt der Betriebswälzkreis mit dem Teilkreis zusammen ($d_{w1} = d_1 = z_1 \cdot m$):
+
+$$F_t = \frac{2000 \cdot T_1}{z_1 \cdot m} \quad [\text{N}]$$
+
+Mit Nennleistung $P$ [$\text{kW}$] und Drehzahl $n_1$ [$\text{min}^{-1}$] folgt aus $P = T_1 \omega_1 = T_1 \frac{2\pi n_1}{60 \times 1000}$ das Drehmoment zu $T_1 = 9550 \cdot \frac{P}{n_1}\,\text{N}\cdot\text{m}$ (analytisch: $\frac{60 \times 1000}{2\pi} \approx 9549{,}3\,\text{N}\cdot\text{m}$). Die Umfangskraft ist somit direkt proportional zur Leistung und umgekehrt proportional zum Betriebswälzkreisdurchmesser und zur Drehzahl.
+
+### 9.2.2 Normalkraft ($F_n$) und Radialkraft ($F_r$)
+
+Nach dem Verzahnungsgesetz wirkt die Kraftübertragung reibungsfrei ausschließlich entlang der **Eingriffslinie**, welche die gemeinsame Tangente an die beiden Grundkreise bildet. Vernachlässigt man die Flankenreibung ($\mu \approx 0{,}04 \sim 0{,}08$), ergibt sich die Normalkraft ($F_n$) aus dem rechtwinkligen Kräftedreieck und dem Satz des Pythagoras:
+
+$$F_n = \frac{F_t}{\cos \alpha_w} = \sqrt{F_t^2 + F_r^2} \quad [\text{N}]$$
+
+Die senkrecht zur Wellenachse wirkende **radiale Abdrängkraft ($F_r$)** drückt die beiden Wellen auseinander:
+
+$$F_r = F_n \cdot \sin \alpha_w = F_t \cdot \tan \alpha_w \quad [\text{N}]$$
+
+Nach dem dritten Newtonschen Gesetz sind die Kräfte an Rad 2 und Ritzel 1 betragsgleich und entgegengesetzt gerichtet:
+
+$$F_{t2} = -F_{t1}, \quad F_{r2} = -F_{r1}, \quad F_{n2} = -F_{n1}$$
+
+Während das treibende Ritzel die tangentiale Umfangskraft $F_{t1}$ auf das Rad überträgt, wirkt die Reaktionskraft $F_{t2} = -F_{t1}$ als Drehwiderstand, und die radialen Abdrängkräfte $F_{r2} = -F_{r1}$ drücken beide Tragwellen in entgegengesetzte Richtungen auseinander.
+
+Beim Norm-Eingriffswinkel $\alpha_w = 20^\circ$ gilt $\tan 20^\circ \approx 0{,}3640$ und $\frac{1}{\cos 20^\circ} \approx 1{,}0642$. Die Radialkraft beträgt circa 36,4% der Umfangskraft, während die Normalkraft um 6,4% über $F_t$ liegt. Bei hoch belasteten Verzahnungen mit $\alpha = 25^\circ$ steigt dieser Radialkraftanteil auf 46,6% an.
+
+### 9.2.3 Achsabstandstoleranzen und Betriebseingriffswinkel
+
+Fertigungstoleranzen des Gehäuses, Lagerspiele und thermische Ausdehnungen verändern den Achsabstand um $\Delta a$. Aufgrund der Evolventeneigenschaft bleibt die Zähnezahlübersetzung $u = z_2 / z_1 \ge 1.0$ (in den Normen ISO 6336 und DIN 3960 wird die kinematische Übersetzung $i = n_1 / n_2 = \omega_1 / \omega_2$ streng von der geometrischen Zähnezahlübersetzung $u = z_2 / z_1 \ge 1.0$ getrennt, wobei für Außenradpaare stets $u \ge 1.0$ gilt) exakt konstant, jedoch ändert sich der Betriebseingriffswinkel $\alpha_w$:
+
+$$\cos \alpha_w = \frac{a \cdot \cos \alpha}{a + \Delta a}$$
+
+Bei Vergrößerung des Achsabstands ($\Delta a > 0$) nimmt $\alpha_w$ zu. Dadurch steigt die Radialkraft $F_r = F_t \tan \alpha_w$ merklich an, was bei der Lagerauslegung über das gesamte thermische Betriebskennfeld beachtet werden muss.
+
+![Abbildung 2. Eingriffsgrenzen, Einzeleingriffs- und Doppeleingriffsbereiche und Lastaufteilung](/images/part9/de/fig2_contact_limits_load_sharing.png)
+
+## 9.3 Eingriffsgrenzen ($A, E$) und dynamische Lastaufteilung
+
+Der Flankeneingriff erstreckt sich nicht unbegrenzt, sondern wird durch die Schnittpunkte der jeweiligen Kopfkreise ($r_a$) mit der Eingriffslinie begrenzt.
+
+### 9.3.1 Länge der Eingriffsstrecke ($g_\alpha$)
+
+Mit den Grundkreistangentenpunkten $T_1$ und $T_2$ beträgt der theoretische Abstand:
+
+$$\overline{T_1 T_2} = a \cdot \sin \alpha_w$$
+
+Der tatsächliche Eingriff beginnt im Punkt $A$ (Kopfkreis von Rad 2 schneidet die Eingriffslinie) und endet im Punkt $E$ (Kopfkreis von Ritzel 1 schneidet die Eingriffslinie):
+
+$$\overline{T_1 E} = \sqrt{r_{a1}^2 - r_{b1}^2}, \quad \overline{T_2 A} = \sqrt{r_{a2}^2 - r_{b2}^2}$$
+
+Die wirksame Eingriffsstrecke ($g_\alpha = \overline{AE}$) berechnet sich streng analytisch zu:
+
+$$g_\alpha = \overline{T_1 E} + \overline{T_2 A} - \overline{T_1 T_2} = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w$$
+
+Die **Profilüberdeckung ($\epsilon_\alpha$)** ergibt sich durch Division durch die Grundkreisteilung $p_b = \pi m \cos \alpha$:
+
+$$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w}{\pi \cdot m \cdot \cos \alpha}$$
+
+Für kontinuierliche Drehmomentübertragung ist $\epsilon_\alpha \ge 1.0$ zwingend erforderlich; übliche Industriegetriebe liegen bei $\epsilon_\alpha \approx 1{,}4 \sim 1{,}8$.
+
+### 9.3.2 Bestimmung der Eingriffsgrenzen LPSTC und HPSTC
+
+Liegt die Profilüberdeckung im Bereich $1{,}0 < \epsilon_\alpha < 2{,}0$, wechseln sich **Doppeleingriffsbereiche** und **Einzeleingriffsbereiche** periodisch ab:
+
+1. **Punkt $A$ (Eingriffsbeginn)**: Eintritt in den Doppeleingriff zusammen mit dem vorangehenden Zahnpaar.
+2. **Punkt $B$ (Beginn des Einzeleingriffs, LPSTC)**: Das vorangehende Zahnpaar tritt im Punkt $E$ aus. Ab Punkt $B$ trägt das verbleibende Zahnpaar 100% der Gesamtlast. Koordinate: $B = E - p_b$.
+3. **Punkt $P$ (Wälzpunkt)**: Punkt reinen Rollens innerhalb des Einzeleingriffsbereichs ($B \sim D$).
+4. **Punkt $D$ (Ende des Einzeleingriffs, HPSTC)**: Das nachfolgende Zahnpaar tritt im Punkt $A$ in den Eingriff ein. Koordinate: $D = A + p_b$.
+5. **Punkt $E$ (Eingriffsende)**: Endgültiger Austritt des Zahnpaares.
+
+### 9.3.3 Lastaufteilungsfaktor und ISO 6336 Zahnfußtragfähigkeit
+
+Im Doppeleingriff ($A \sim B$ und $D \sim E$) verteilt sich die Normalkraft $F_n$ infolge elastischer Zahnverformung auf zwei Zahnpaare (Zahnlastanteil ca. $0{,}5 \sim 0{,}6 \cdot F_n$).
+
+Im Einzeleingriff ($B \sim D$) steigt der Lastaufteilungsfaktor auf $X = 1{,}0$. **Die volle Normalkraft lastet auf genau einem Zahnpaar.**
+
+Nach der Balkentheorie ist das Biegemoment das Produkt aus Einzelkraft und Biegehebelarm ($h_{Fe}$):
+- Punkt $A$: Am Ritzelfuß (minimaler Hebelarm)
+- Punkt $E$: Am Ritzelkopf (maximaler Hebelarm, aber nur ca. 50% Last)
+- **Punkt $D$ (HPSTC)**: **Der am weitesten außen liegende Punkt mit 100% Einzellast!**
+
+Daher tritt die maximale Zahnfußspannung am **HPSTC (Punkt $D$)** auf. Aus diesem Grund schreibt die Norm **ISO 6336-3 (Methode B)** zwingend vor, die Zahnformfaktoren $Y_F$ und $Y_S$ für den Kraftangriff am äußeren Einzeleingriffspunkt HPSTC zu berechnen.
+
+## 9.4 Wellenreaktionen und Lagerkräfte
+
+Nach Bestimmung der Komponenten $F_t$ und $F_r$ erfolgt die Berechnung der Wellenbiegemomente und Lagerreaktionskräfte.
+
+### 9.4.1 Beidseitige Lagerung (Straddle Mount)
+
+Bei Anordnung des Zahnrades zwischen zwei Stützlagern mit Stützweite $L$ und Abständen $L_1, L_2$ ($L = L_1 + L_2$) ergibt das statische Gleichgewicht:
+
+1. **Horizontale Lagerkräfte (aus $F_t$)**:
+$$R_{Ay} = F_t \cdot \frac{L_2}{L}, \quad R_{By} = F_t \cdot \frac{L_1}{L}$$
+
+2. **Vertikale Lagerkräfte (aus $F_r$)**:
+$$R_{Ax} = F_r \cdot \frac{L_2}{L}, \quad R_{Bx} = F_r \cdot \frac{L_1}{L}$$
+
+3. **Resultierende Radialkräfte**:
+$$R_A = \sqrt{R_{Ax}^2 + R_{Ay}^2} = \frac{L_2}{L} \cdot \sqrt{F_r^2 + F_t^2} = F_n \cdot \frac{L_2}{L}$$
+$$R_B = \sqrt{R_{Bx}^2 + R_{By}^2} = \frac{L_1}{L} \cdot \sqrt{F_r^2 + F_t^2} = F_n \cdot \frac{L_1}{L}$$
+
+Der Kraftvektor schließt mit der Horizontalen den Winkel $\theta_R = \alpha_w$ ein, was die Richtung optimaler Gehäuseversteifungsrippen vorgibt.
+
+### 9.4.2 Fliegende Lagerung (Overhung Mount) und Flankenschiefstellung ($K_{H\beta}$)
+
+Bei fliegender Anordnung mit Überhang $L_c$ außerhalb von Lager A:
+
+$$R_A = F_n \cdot \frac{L + L_c}{L}, \quad R_B = F_n \cdot \frac{L_c}{L}$$
+
+Lager A erfährt eine Lastüberhöhung $\frac{L + L_c}{L} > 1{,}0$. Die elastische Wellenneigung $\theta$ am Zahneingriff:
+
+$$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
+
+Bereits ein Neigungswinkel von $1 \sim 2\,\text{mrad}$ führt bei Zahnbreite $b = 40\,\text{mm}$ zu einer Schiefstellung von $\Delta f_\Sigma = 40 \sim 80\,\mu\text{m}$. Dies übersteigt die Schmierfilmdicke ($0{,}5 \sim 2\,\mu\text{m}$) um ein Vielfaches und lässt die Breitenbeiwerte nach ISO 6336-1 für Flanken- ($K_{H\beta}$) und Zahnfußbeanspruchung ($K_{F\beta}$) auf über $2{,}0 \sim 3{,}0$ ansteigen, was zu Kantenträgern und Zahnbruch führt.
+
+![Abbildung 3. Zeichnungsangaben und Tabellenarchitektur für Stirnräder](/images/part9/de/fig3_gear_drawing_datasheet_standards.png)
+
+## 9.5 Richtlinien für Zahnrad-Zeichnungsangaben (DIN 3966 / KS B 1405 / ISO 21771)
+
+Die technische Zeichnung ist die verbindliche Grundlage der Fertigung. Für Verzahnungen gelten strenge Bemaßungsregeln.
+
+### 9.5.1 Trennung von Konturdarstellung und Verzahnungstabelle
+
+Internationale Normen (DIN 3966, ISO 21771, KS B 0002) fordern die strikte Trennung:
+
+1. **Maße in der Schnitt- und Konturansicht**:
+   - Drehbare Körpermaße: Kopfkreisdurchmesser ($d_a$) mit Toleranz (h8 oder h7), Zahnbreite ($b$), Bohrungsdurchmesser ($d_h$, H7), Passfedernuten, Kopffasen ($C$) und Rauheitsangaben.
+2. **Unzulässige Maße in der Kontur**:
+   - **Teilkreis ($d$)**: Reiner Funktionskreis; darf nicht bemaßt werden (nur Strichpunktlinie).
+   - **Grundkreis ($d_b$)**: Rein rechnerische Größe; Bemaßung in der Ansicht unzulässig.
+   - **Zahnflankenwinkel**: Evolventen entstehen durch Wälzbewegung; keine Winkelbemaßung an Flanken.
+
+### 9.5.2 Tabelle der Verzahnungsangaben nach DIN 3966 / KS B 1405
+
+Alle Funktions- und Prüfmaße werden in der Zeichnungstabelle zusammengefasst:
+
+| Nr | Merkmal | Symbol | Beispielangabe | Bemerkungen |
+|:---:|:---|:---:|:---|:---|
+| 01 | Zahnform | — | Norm-Evolvente | Bezugsprofil DIN 867 / ISO 53 |
+| 02 | Normalmodul | $m$ | 3.00 | mm (Normreihe 1) |
+| 03 | Eingriffswinkel | $\alpha$ | $20^\circ$ | Werkzeugeingriffswinkel |
+| 04 | Zähnezahl | $z$ | 19 | Ganzzahlige Zähnezahl (Ritzel, ungerade) |
+| 05 | Profilverschiebungsfaktor | $x$ | +0.350 | Vorzeichen zwingend (+ / -) |
+| 06 | Teilkreisdurchmesser | $d$ | 57.000 | $d = z \cdot m$ (3 Nachkommastellen) |
+| 07 | Kopfkreisdurchmesser | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, Toleranzklasse h7 |
+| 08 | Fußkreisdurchmesser | $d_f$ | 51.600 (Ref) | $d_f = d - 2m(h_a^* + c^* - x)$, Richtwert |
+| 09 | Prüfmaß 1: Zahnweite | $W_k$ ($k=3$) | $23.658_{-0.064}^{-0.030}$ | Mit DIN 3967 e25 Flankenspielabmaß |
+| 10 | Prüfmaß 2: Rollenmaß | $M_d$ ($d_p=5.250$) | $65.779_{-0.144}^{-0.068}$ | Messrollendurchmesser angegeben ($d_p=5{,}250\,\text{mm}$) |
+| 11 | Verzahnungsqualität | — | ISO 1328-1 Qualität 6 | Teilungs- und Flankenformtoleranzen (DIN 3962 / ISO 1328-1 / JIS B 1702-1) |
+| 12 | Gegenradangaben | $z_2, a$ | $z_2 = 52$, $a = 107.232\,\text{mm}$ | Zähnezahl, Achsabstand, Flankenspiel $j_t$ ($u = 2{,}737$) |
+
+### 9.5.3 Prüfmaße ($W_k, M_d$) und DIN 3967 Flankenspiele
+
+In der Fertigungskontrolle sind die **Prüfmaße ($W_k$ oder $M_d$)** entscheidend. Die Zahndickentoleranz wird über DIN 3967 festgelegt:
+- Buchstabe (z. B. `e`): Grundabmaß ($A_{se} < 0$) zur Sicherstellung des Betriebsflankenspiels.
+- Zahl (z. B. `25`): Toleranzfeldbreite ($T_s$).
+
+Das Flankenspiel darf keinesfalls der Werkstatt überlassen werden, sondern muss verbindlich als toleriertes Prüfmaß (z. B. $W_k = 23{,}658_{-0{,}064}^{-0{,}030}\,\text{mm}$) in der Tabelle stehen.
+
+## 9.6 Praxiserfahrungen und Schadensanalyse
+
+Praxisfälle verdeutlichen die gravierenden Folgen von Zeichnungsfehlern.
+
+### 9.6.1 Fall 1: Heißfressen durch fehlendes Zeichnungsflankenspiel
+
+Bei einem Hochgeschwindigkeitsverdichtergetriebe (12.000 min⁻¹) trat nach 35 Minuten Volllast thermisches Fressen über die gesamte Zahnbreite auf.
+- **Ursache**: Der Konstrukteur trug das theoretische spielfreie Nennmaß $W_k = 38{,}450\,\text{mm}$ mit Allgemeintoleranz $\pm 0{,}020$ ein. Bei Erwärmung auf $95^\circ\text{C}$ dehnte sich das Ritzel um $52\,\mu\text{m}$ aus. Das Kaltspiel von nur $15\,\mu\text{m}$ war nach 10 Minuten vollständig aufgezehrt, der Schmierfilm riss ab.
+- **Abhilfe**: Vorgabe eines Mindestspiels $j_{t,min} = 110\,\mu\text{m}$ nach DIN 3967 `8d25` mit $W_k = 38{,}320_{-0{,}045}^{-0{,}020}\,\text{mm}$ behob das Problem dauerhaft.
+
+### 9.6.2 Fall 2: Gehäuseriss durch Vernachlässigung der Radialkraftrichtung
+
+Bei einem Roboterantrieb traten nach 200 Stunden Ermüdungsrisse am Aluminiumgehäuse auf.
+- **Ursache**: Die FEM-Berechnung berücksichtigte nur $F_t$ und vernachlässigte $F_r = 0{,}364 F_t$. Die resultierende Normalkraft $F_n$ traf unter $20^\circ$ auf eine unberippte Gehäusezone (Spannungen $> 180\,\text{MPa}$).
+- **Abhilfe**: Gezielte Anordnung von Versteifungsrippen in Kraftrichtung ($\theta = 20^\circ$) senkte die Spitzenspannung auf unter $85\,\text{MPa}$.
+
+### 9.6.3 Fall 3: Rollenmaßfehler durch unkontrollierten Kopfkreisdurchmesser
+
+Eine Serie von Ritzeln zeigte trotz konformer Rollenmaß-Messprotokolle ($M_d$) Montageklemmer.
+- **Ursache**: Der Kopfkreisdurchmesser wurde ohne Präzisionstoleranz (h7: $0 / -0{,}030\,\text{mm}$) mit Allgemeintoleranz $\pm 0{,}2\,\text{mm}$ gefertigt. Die Drehwerkstatt lieferte Teile mit $+0{,}18\,\text{mm}$ Übermaß. Die Messvorrichtung stützte sich am Kopfkreis ab, wodurch fehlerhaft zu dicke Zähne akzeptiert wurden.
+- **Abhilfe**: Tolerierung des Kopfkreises mit $d_a = 65{,}100_{-0{,}030}^{0}$ (h7) und verbindliche Vorschrift der kopfkreisunabhängigen **Zahnweitenmessung ($W_k$)** in der Tabelle.
+
+## 9.7 Fazit zu Teil A und Ausblick auf Schrägzahnräder
+
+Mit den Kapiteln 1 bis 9 ist die Auslegung geradverzahnter Stirnräder in der Stirnebene vollständig erschlossen:
+1. **Kapitel 1~3**: Grundlagen, Evolventenkinematik, Eingriffsverhältnisse.
+2. **Kapitel 4~5**: Profilverschiebung, Unterschnittvermeidung, 6-Kriterien-Optimierung.
+3. **Kapitel 6~7**: ISO 6336 Festigkeitsnachweise für Zahnfuß und Zahnflanke.
+4. **Kapitel 8~9**: Messtechnik ($W_k, M_d$), zweiachsige Kraftzerlegung, Lagerreaktionen und DIN 3966 Zeichnungsstandards.
+
+In **Kapitel 10 (Teil B: Schrägzahnräder)** erweitern wir die Geometrie in den 3D-Raum. Der Schrägungswinkel $\beta$ trennt Stirn- und Normalschnitt und ermöglicht kontinuierliche schräge Berührungslinien für höchste Laufruhe.
