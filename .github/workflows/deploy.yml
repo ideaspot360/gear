@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build with Astro
-        run: npx astro build --verbose
+        run: npx astro build --verbose && node -e "require('fs').copyFileSync('dist/sitemap-0.xml','dist/sitemap.xml')"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
