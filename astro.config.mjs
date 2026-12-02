@@ -74,6 +74,31 @@ export default defineConfig({
 			],
 			head: [
 				{
+					tag: 'link',
+					attrs: {
+						rel: 'icon',
+						href: '/favicon.ico',
+						sizes: 'any',
+					},
+				},
+				{
+					tag: 'link',
+					attrs: {
+						rel: 'icon',
+						type: 'image/svg+xml',
+						href: '/favicon.svg',
+					},
+				},
+				{
+					tag: 'link',
+					attrs: {
+						rel: 'alternate',
+						type: 'application/rss+xml',
+						title: 'H-GEAR STUDIO Engineering RSS Feed',
+						href: '/feed.xml',
+					},
+				},
+				{
 					tag: 'script',
 					attrs: {
 						src: 'https://www.googletagmanager.com/gtag/js?id=G-B7NFDK1QFM',
