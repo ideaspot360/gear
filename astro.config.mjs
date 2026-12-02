@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -159,6 +160,22 @@ export default defineConfig({
 					],
 				},
 			],
+		}),
+		sitemap({
+			filter: (page) =>
+				!page.includes('/part1-kinematics/') &&
+				!page.includes('/part01-kinematics/') &&
+				!page.endsWith('/series1/') &&
+				!page.endsWith('/series2/'),
+			i18n: {
+				defaultLocale: 'en',
+				locales: {
+					en: 'en',
+					de: 'de',
+					ja: 'ja',
+					ko: 'ko',
+				},
+			},
 		}),
 	],
 });
