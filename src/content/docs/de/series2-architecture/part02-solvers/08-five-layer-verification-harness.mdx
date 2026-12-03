@@ -31,7 +31,7 @@ tags:
 ---
 ## 1. Einführung: Die Katastrophe stiller 1-Mikrometer-Regressionen
 
-In zwanzig Jahren Entwicklung von Zahnrad-CAE- und CAD-Kernen waren nicht Compilerfehler oder Abstürze die gefährlichsten Vorfälle. Weitaus kritischer ist die **stille numerische Regression**: Nach dem Refactoring einer Schrägverzahnungs-Transformation oder Trochoiden-Suche terminiert der Solver ohne Ausnahme, verschiebt jedoch Zahnflankenkoordinaten um lediglich 2 bis 3 Mikrometer ($\mu\text{m}$).
+Bei der Entwicklung von Zahnrad-CAE- und CAD-Kernen sind nicht Compilerfehler oder Abstürze die gefährlichsten Vorfälle. Weitaus kritischer ist die **stille numerische Regression**: Nach dem Refactoring einer Schrägverzahnungs-Transformation oder Trochoiden-Suche terminiert der Solver ohne Ausnahme, verschiebt jedoch Zahnflankenkoordinaten um lediglich 2 bis 3 Mikrometer ($\mu\text{m}$).
 
 Gelangt ein solcher Kern in die CNC-Profilschleifbearbeitung oder FEM-Kontaktanalyse, verstärken kleinste Normalenvektor-Schwankungen am Wälzpunkt lokale Hertzsche Spannungsspitzen und erzeugen unzulässige Drehwegfehler. Die im Oktober 2024 erschienene Norm **ISO 21771-1:2024** (Nachfolger von ISO 21771:2007) definiert zylindrische Evolventenflanken und Flankenmodifikationen noch präziser, worauf **ISO 6336-1:2019** unmittelbar aufbaut.
 

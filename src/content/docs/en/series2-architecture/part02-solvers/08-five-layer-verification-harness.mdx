@@ -31,7 +31,7 @@ tags:
 ---
 ## 1. Introduction: The Catastrophe of Silent 1-Micrometer Numerical Regression
 
-Across twenty years of architecting high-precision gear CAE and CAD kernels, the most dangerous failures were never compiler errors or sudden runtime crashes. Instead, the deadliest defect is **silent numerical regression**: the solver exits cleanly with zero exceptions after refactoring a helical coordinate transformation or trochoid bracketing routine, yet shifts tooth flank coordinates by merely 2 to 3 micrometers ($\mu\text{m}$).
+When architecting high-precision gear CAE and CAD kernels, the most dangerous failures are never compiler errors or sudden runtime crashes. Instead, the deadliest defect is **silent numerical regression**: the solver exits cleanly with zero exceptions after refactoring a helical coordinate transformation or trochoid bracketing routine, yet shifts tooth flank coordinates by merely 2 to 3 micrometers ($\mu\text{m}$).
 
 When a kernel carrying such micro-drift enters CNC profile grinding or finite element (FEM) contact analysis, tiny normal-vector oscillations near the pitch point amplify local Hertzian stress spikes and trigger abnormal Transmission Error harmonics. Under **ISO 21771-1:2024** (published in October 2024, superseding ISO 21771:2007), cylindrical involute flank geometry and flank modification definitions are strictly standardized, and **ISO 6336-1:2019** load capacity calculations depend directly on this geometric fidelity.
 

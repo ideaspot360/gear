@@ -30,7 +30,7 @@ tags:
 ---
 ## 1. 序論: 歯車CAD/CAEカーネルの致命的ボトルネック — フォーム径($d_{Ff}$)とSAP交点探索の工学的意義
 
-高精度減速機の設計および計算機構学カーネル開発における20年の実務経験において、最も深刻なカーネル崩壊事例は3次元ソリッドモデラーの位相演算破綻（`Topological Modeling Failure`）であった。歯車CADソフトウェアがインボリュート歯面とトロコイド歯元フィレットを結合して境界表現（B-Rep: Boundary Representation）ソリッドを構築する際、両曲線の厳密な物理的交点である**創成円直径（Form Circle Diameter, $d_{Ff}$）**においてわずか $0.000001\,\text{mm}$ の幾何学的誤差が生じただけで微小な幾何隙間（Geometry Gap）が形成され、OpenCASCADE等の産業用幾何カーネルは閉ループワイヤ構築に失敗し、面結合エラー（Sewing/Stitching Failure）の例外を送出する。
+高精度減速機の設計および計算機構学カーネル開発において、最も深刻なカーネル崩壊事例は3次元ソリッドモデラーの位相演算破綻（`Topological Modeling Failure`）である。歯車CADソフトウェアがインボリュート歯面とトロコイド歯元フィレットを結合して境界表現（B-Rep: Boundary Representation）ソリッドを構築する際、両曲線の厳密な物理的交点である**創成円直径（Form Circle Diameter, $d_{Ff}$）**においてわずか $0.000001\,\text{mm}$ の幾何学的誤差が生じただけで微小な幾何隙間（Geometry Gap）が形成され、OpenCASCADE等の産業用幾何カーネルは閉ループワイヤ構築に失敗し、面結合エラー（Sewing/Stitching Failure）の例外を送出する。
 
 さらに致命的な問題は、かみ合い干渉解析における数値的誤判定である。ISO 21771およびDIN 3960規格における有効歯形開始点**SAP（Start of Active Profile, $d_{Na}$）**は、相手歯車の歯先チップが作用線（Line of Action）に沿って最初に接触を開始する物理的境界である。歯車がかみ合い運動を行う際、相手歯車歯先がトロコイドフィレット領域に食い込んで発生する歯先-歯元干渉（Tip-to-Root Digging Interference）を防止するには、有効接触開始径 $d_{Na}$ と加工創成円径 $d_{Ff}$ の間に必ず正の安全余裕（$\Delta d > 0$）が確保されなければならない（$d_{Ff} \le d_{Na}$ または $d_{Ff} < d_A$）:
 
