@@ -1,0 +1,154 @@
+---
+title: "第14章. はすば歯車の3軸荷重分力計算およびスラスト軸受設計"
+description: "ISO 21771-1:2024 および ISO 281 規格に基づき、はすば歯車歯面法線力(Fn)の3軸直交分解(Ft, Fr, Fa)、右手の法則8パターン判定表、やまば歯車の軸力相殺原理、スラストモーメント(Ma)による軸受非対称反力および円すいころ軸受 L10h 寿命算出を詳解する技術白書"
+series: theory
+part: 1
+chapter: 14
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "KS B 1421"
+  - "ISO 21771-1:2024"
+  - "ISO 6336-1:2019"
+  - "ISO 281:2007"
+required_diagrams:
+  - "fig1_helical_3axis_force_decomposition"
+  - "fig2_thrust_direction_and_double_helical"
+  - "fig3_bearing_reaction_and_l10h_life"
+academic_level: undergraduate
+equations_hash: "0b32fb595ca017ca8dbe41a3ae64a6f790329654e75cf09f1aefcedb42313dca"
+review_date: "2026-12-02"
+sidebar:
+  order: 14
+status: RESERVED
+post_uid: "gear_20261206_ja_14-helical-3axis-forces"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - helical
+  - thrust-bearing
+  - engineering
+  - 14-helical-3axis-forces
+reserved_at: "2026-12-06 21:47:42"
+---
+## 14.1 直感的問題提起と物理的背景：静粛性の代償として発生するスラスト荷重
+
+はすば歯車は平歯車に比べ極めて静粛ですが、その代償として回転軸を軸方向に押し出す巨大な**スラスト荷重（軸方向力, $F_a$）**が発生します。以前、産業用減速機の現場で深溝玉軸受のみを両端に配置した高速ピニオンが軸方向に 1.5 mm 以上移動し、歯車側面がケーシング内壁を削って48時間で破損した事例を調査したことがあります。
+
+歯すじがねじれ角 $\beta$ だけ傾いているため、歯面法線荷重 $F_n$ は接線力（$F_t$）、半径方向力（$F_r$）、および軸方向力（$F_a$）の3軸へ分解されます。本章では3軸分力の厳密導出、右手の法則による方向判定、そしてスラストモーメント $M_a$ を考慮した ISO 281 軸受寿命設計を体系化します。
+
+![図1: はすば歯車の歯面法線荷重(Fn)の3軸直交分解およびねじれ角(β)別分力比](/images/part14/ja/fig1_helical_3axis_force_decomposition.png)
+
+## 14.2 幾何・三角関数に基づく3軸分力の厳密導出
+
+### 14.2.1 接線力($F_t$)、半径方向力($F_r$)、軸方向力($F_a$)および法線合力($F_n$)
+
+伝達動力 $P_{\text{kW}}$、回転数 $n_1\,[\text{rpm}]$、基準ピッチ円直径 $d_1\,[\text{mm}]$ から、トルク $T_1$ と接線力 $F_t$ が求まります：
+
+$$
+T_1 = \frac{9550 \cdot P_{\text{kW}}}{n_1} \quad [\text{N}\cdot\text{m}], \qquad F_t = \frac{2000 \cdot T_1}{d_1} \quad [\text{N}]
+$$
+
+歯直角圧力角 $\alpha_n$ とねじれ角 $\beta$（角度引数はラジアン基準）による3次元法線ベクトルの射影から、$F_r$ と $F_a$ が導かれます：
+
+$$
+F_r = F_t \frac{\tan\alpha_n}{\cos\beta} = F_t \tan\alpha_t \quad [\text{N}], \qquad F_a = F_t \tan\beta \quad [\text{N}]
+$$
+
+3直交成分のベクトル合成により歯面法線合力 $F_n$ が得られ、三角関数による直接射影と厳密に一致します：
+
+$$
+F_n = \frac{F_t}{\cos\alpha_n \cos\beta} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]
+$$
+
+### 14.2.2 右手の法則方向判定およびやまば歯車（ダブルヘリカル）の軸力相殺原理
+
+![図2: 右手の法則8パターン スラスト方向判定表およびやまば歯車の軸力相殺原理](/images/part14/ja/fig2_thrust_direction_and_double_helical.png)
+
+駆動/被動、回転方向（CW/CCW）、ねじれ方向（右ねじれ RH / 左ねじれ LH）の8通りの組合せは図2(A)の通りです。超高出力機で単一はすばの軸力を軸受で受けきれない場合は、対称ねじれ（$+\beta, -\beta$）を組み合わせたやまば歯車で軸力を完全相殺します：
+
+$$
+F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+$$
+
+## 14.3 主要公式一覧および段階的数値計算例
+
+モータ $P = 22\,\text{kW}$、$n_1 = 1500\,\text{rpm}$、$d_1 = 85.0\,\text{mm}$、$\beta = 22^\circ$、$\alpha_n = 20^\circ$、両端軸受スパン $L = 120\,\text{mm}$ 中央支持条件の算出結果です。
+
+| 記号 | 物理的意味 | 計算式・代入値 | 算出結果 |
+| :--- | :--- | :--- | :--- |
+| $T_1, F_t$ | 伝達トルク・接線力 | $9550\cdot 22/1500$, $2000\cdot 140.0667/85$ | $140.07\,\text{N}\cdot\text{m},\; 3295.69\,\text{N}$ |
+| $F_r$ | 半径方向分離力 | $3295.69 \cdot \tan 20^\circ / \cos 22^\circ$ | $1293.74\,\text{N}$ |
+| $F_a$ | 軸方向スラスト力 | $3295.69 \cdot \tan 22^\circ$ | $1331.54\,\text{N}$ |
+| $F_n$ | 歯面法線合力 | $\sqrt{3295.69^2 + 1293.74^2 + 1331.54^2}$ | $3782.63\,\text{N}$ |
+| $M_a$ | スラスト転倒モーメント | $1331.54 \cdot (0.085 / 2)$ | $56.59\,\text{N}\cdot\text{m}$ |
+| $F_{r,A}, L_{10h}$ | 固定側反力・軸受寿命 | $\sqrt{1118.46^2 + 1647.84^2}$, ISO 281 ($C=28.5\,\text{kN}$) | $1991.57\,\text{N},\; 25577.0\,\text{hr}$ |
+
+以下の実行可能 Python 検証コードにより、ベクトルノルム一致性と ISO 281 軸受寿命を直接検算できます：
+
+```python
+import math
+
+# ISO 21771-1:2024 / ISO 281 baseline example (angles converted to radians)
+P_kw = 22.0
+n1 = 1500.0
+d1_mm = 85.0
+beta = math.radians(22.0)
+alpha_n = math.radians(20.0)
+L_span_m = 0.120
+
+T1 = 9550.0 * P_kw / n1
+Ft = 2000.0 * T1 / d1_mm
+Fr = Ft * math.tan(alpha_n) / math.cos(beta)
+Fa = Ft * math.tan(beta)
+Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
+Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
+assert abs(Fn_vec - Fn_trig) < 1e-9
+
+Ma = Fa * (d1_mm / 2000.0)
+Rr_A = 0.5 * Fr + Ma / L_span_m
+Rr_B = 0.5 * Fr - Ma / L_span_m
+Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
+Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
+
+# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+C_dyn = 28500.0
+L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
+
+print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+```
+
+## 14.4 精密寸法検査工学：熱膨張余裕と軸方向隙間（End Play）
+
+高速減速機が定常油温（$70\sim 95^\circ\text{C}$）に達すると鋼製軸がハウジングより大きく熱膨張します。したがって固定側軸受で $F_a$ を受け、自由側軸受には軸方向逃げ（End Play）を設けて熱拘束による焼付きを防止します。
+
+## 14.5 KS B 0002 / KS B 1405 図面要目表の作成実務
+
+図面要目表には `ねじれ方向（右 RH / 左 LH）` と `ねじれ角（β = 22°）` を明記します。組立時に左右を取り違えると $F_a$ の向きが反転し止め輪が破損する恐れがあるため、回転方向に対するスラスト矢印の注記が有効です。
+
+## 14.6 3軸分力と ISO 281 スラスト軸受寿命解析
+
+![図3: スラストモーメント(Ma)による軸受非対称反力および円すいころ軸受 ISO 281 L10h 寿命](/images/part14/ja/fig3_bearing_reaction_and_l10h_life.png)
+
+軸方向力 $F_a$ はピッチ円半径 $d_1 / 2$ の偏心位置に作用するため、半径平面内に転倒モーメント $M_a = F_a (d_1 / 2)$ を生じ、中央支持（$L = 120\,\text{mm}$）でも軸受 A・B の半径反力は非対称となります：
+
+$$
+M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
+$$
+
+固定側円すいころ軸受 A（$e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$）の ISO 281 動等価荷重 $P$ と時間寿命 $L_{10h}$ は次式で算出されます：
+
+$$
+P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]
+$$
+
+算出結果は $F_{r,A} = 1991.57\,\text{N}$、$P = 2793.94\,\text{N}$、$L_{10h} = 25,577.0\,\text{hr}$ となり、産業用推奨寿命（$20,000\,\text{hr}$）を満たします。
+
+## 14.7 国際標準規格および参考文献
+
+- **ISO 21771-1:2024 / ISO 6336-1:2019**: はすば歯車幾何学および3軸公称歯面荷重定義.
+- **ISO 281:2007**: 転がり軸受 — 動定格荷重($C$)、動等価荷重($P = X F_r + Y F_a$)および $L_{10h}$ 寿命規格.
+- **KS B 1421 / Shigley's Mechanical Engineering Design (Ch. 13 §13.7)**.

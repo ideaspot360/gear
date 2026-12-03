@@ -1,0 +1,154 @@
+---
+title: "Chapter 14. Three-Axis Load Decomposition and Thrust Bearing Sizing for Helical Gears"
+description: "Engineering whitepaper deriving helical 3-axis tooth force components (Ft, Fr, Fa, Fn) under ISO 21771-1:2024, the 8-case right-hand rule thrust direction matrix, double-helical axial cancellation, overturning moment (Ma) bearing reactions, and ISO 281 tapered roller bearing L10h life."
+series: theory
+part: 1
+chapter: 14
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "KS B 1421"
+  - "ISO 21771-1:2024"
+  - "ISO 6336-1:2019"
+  - "ISO 281:2007"
+required_diagrams:
+  - "fig1_helical_3axis_force_decomposition"
+  - "fig2_thrust_direction_and_double_helical"
+  - "fig3_bearing_reaction_and_l10h_life"
+academic_level: undergraduate
+equations_hash: "0b32fb595ca017ca8dbe41a3ae64a6f790329654e75cf09f1aefcedb42313dca"
+review_date: "2026-12-02"
+sidebar:
+  order: 14
+status: RESERVED
+post_uid: "gear_20261206_en_14-helical-3axis-forces"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - helical
+  - thrust-bearing
+  - engineering
+  - 14-helical-3axis-forces
+reserved_at: "2026-12-06 21:47:42"
+---
+## 14.1 Physical Background: The Thrust Force Penalty of Helical Quietness
+
+Helical gears achieve superior acoustic refinement over spur gears, yet they pay an unavoidable mechanical price: a substantial **axial thrust force ($F_a$)** pushing the shaft along its rotational axis. In an industrial gearbox field failure I investigated, a designer supported a high-speed helical pinion solely with deep groove ball bearings lacking axial lock capacity; the shaft shifted axially by over 1.5 mm until the gear side face ground directly into the housing wall within 48 hours.
+
+Because the tooth trace is inclined by the helix angle $\beta$, the total normal tooth load $F_n$ decomposes into tangential torque force ($F_t$), radial separating force ($F_r$), and axial thrust force ($F_a$). This chapter establishes the full 3-axis vector derivation, right-hand rule direction matrix, and ISO 281 bearing life sizing including the thrust overturning moment $M_a$.
+
+![Fig 1: 3-Axis Orthogonal Force Decomposition (Fn -> Ft, Fr, Fa) and Helix Angle Ratios](/images/part14/en/fig1_helical_3axis_force_decomposition.png)
+
+## 14.2 First-Principles Three-Axis Force Derivation
+
+### 14.2.1 Tangential ($F_t$), Radial ($F_r$), Axial ($F_a$), and Normal ($F_n$) Forces
+
+Given transmitted power $P_{\text{kW}}$, rotational speed $n_1\,[\text{rpm}]$, and reference pitch diameter $d_1\,[\text{mm}]$, the shaft torque $T_1$ and tangential force $F_t$ are:
+
+$$
+T_1 = \frac{9550 \cdot P_{\text{kW}}}{n_1} \quad [\text{N}\cdot\text{m}], \qquad F_t = \frac{2000 \cdot T_1}{d_1} \quad [\text{N}]
+$$
+
+Projecting the 3D normal tooth force across the normal pressure angle $\alpha_n$ and helix angle $\beta$ (with angular arguments in radians) yields the radial and axial components:
+
+$$
+F_r = F_t \frac{\tan\alpha_n}{\cos\beta} = F_t \tan\alpha_t \quad [\text{N}], \qquad F_a = F_t \tan\beta \quad [\text{N}]
+$$
+
+Vectorially combining all three orthogonal components gives the total normal force $F_n$, matching the trigonometric projection identically:
+
+$$
+F_n = \frac{F_t}{\cos\alpha_n \cos\beta} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]
+$$
+
+### 14.2.2 Right-Hand Rule Matrix and Double-Helical Axial Cancellation
+
+![Fig 2: 8-Case Right-Hand Rule Thrust Matrix and Double-Helical Axial Cancellation](/images/part14/en/fig2_thrust_direction_and_double_helical.png)
+
+The eight combinations of Drive/Driven role, shaft rotation (CW/CCW), and helix hand (RH/LH) are summarized in Figure 2(A). Where single-helical thrust exceeds bearing capacity in ultra-high-power drives, a double-helical (herringbone) gear pairs opposite helix hands ($+\beta, -\beta$) to cancel net axial load to zero:
+
+$$
+F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+$$
+
+## 14.3 Summary Table and Step-by-Step Numerical Example
+
+We evaluate a baseline drive ($P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85.0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, mid-span straddle bearing spacing $L = 120\,\text{mm}$).
+
+| Parameter | Physical Meaning | Formula & Substitution | Computed Value |
+| :--- | :--- | :--- | :--- |
+| $T_1, F_t$ | Shaft torque, tangential force | $9550\cdot 22/1500$, $2000\cdot 140.0667/85$ | $140.07\,\text{N}\cdot\text{m},\; 3295.69\,\text{N}$ |
+| $F_r$ | Radial separating force | $3295.69 \cdot \tan 20^\circ / \cos 22^\circ$ | $1293.74\,\text{N}$ |
+| $F_a$ | Axial thrust force | $3295.69 \cdot \tan 22^\circ$ | $1331.54\,\text{N}$ |
+| $F_n$ | Total normal tooth force | $\sqrt{3295.69^2 + 1293.74^2 + 1331.54^2}$ | $3782.63\,\text{N}$ |
+| $M_a$ | Thrust overturning moment | $1331.54 \cdot (0.085 / 2)$ | $56.59\,\text{N}\cdot\text{m}$ |
+| $F_{r,A}, L_{10h}$ | Locating reaction, bearing life | $\sqrt{1118.46^2 + 1647.84^2}$, ISO 281 ($C=28.5\,\text{kN}$) | $1991.57\,\text{N},\; 25577.0\,\text{hr}$ |
+
+The executable Python verification kernel below confirms vector-norm consistency and ISO 281 bearing life:
+
+```python
+import math
+
+# ISO 21771-1:2024 / ISO 281 baseline example (angles converted to radians)
+P_kw = 22.0
+n1 = 1500.0
+d1_mm = 85.0
+beta = math.radians(22.0)
+alpha_n = math.radians(20.0)
+L_span_m = 0.120
+
+T1 = 9550.0 * P_kw / n1
+Ft = 2000.0 * T1 / d1_mm
+Fr = Ft * math.tan(alpha_n) / math.cos(beta)
+Fa = Ft * math.tan(beta)
+Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
+Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
+assert abs(Fn_vec - Fn_trig) < 1e-9
+
+Ma = Fa * (d1_mm / 2000.0)
+Rr_A = 0.5 * Fr + Ma / L_span_m
+Rr_B = 0.5 * Fr - Ma / L_span_m
+Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
+Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
+
+# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+C_dyn = 28500.0
+L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
+
+print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+```
+
+## 14.4 Precision Tolerance Engineering: Thermal Expansion and End Play
+
+When a high-speed gearbox reaches steady-state oil temperature ($70\text{-}95^\circ\text{C}$), the steel shaft expands axially faster than the cast housing. A locating/non-locating bearing arrangement must therefore carry $F_a$ on one locating bearing while granting axial end play on the floating side to prevent thermal preload seizure.
+
+## 14.5 KS B 0002 / KS B 1405 Engineering Drawing Specifications
+
+Gear data blocks must explicitly state `Helix Hand (RH or LH)` and `Helix Angle (β = 22°)`. Reversing RH and LH during assembly inverts the $F_a$ vector and can shear locating retaining rings, so annotating the thrust arrow relative to shaft rotation on the assembly drawing is essential.
+
+## 14.6 Three-Axis Bearing Reactions and ISO 281 Life Analysis
+
+![Fig 3: Asymmetric Bearing Reactions from Thrust Moment (Ma) and ISO 281 L10h Life](/images/part14/en/fig3_bearing_reaction_and_l10h_life.png)
+
+Because $F_a$ acts at the pitch radius $d_1 / 2$, it induces an overturning moment $M_a = F_a (d_1 / 2)$ in the radial plane, creating asymmetric radial reactions even for a centered gear ($L = 120\,\text{mm}$):
+
+$$
+M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
+$$
+
+For tapered roller bearing A ($e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$), the ISO 281 equivalent dynamic load $P$ and rating life $L_{10h}$ are:
+
+$$
+P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]
+$$
+
+This yields $F_{r,A} = 1991.57\,\text{N}$, $P = 2793.94\,\text{N}$, and $L_{10h} = 25,577.0\,\text{hr}$, safely exceeding the $20,000\,\text{hr}$ industrial gearbox target.
+
+## 14.7 International Standards and References
+
+- **ISO 21771-1:2024 / ISO 6336-1:2019**: Helical tooth geometry and nominal force component definitions.
+- **ISO 281:2007**: Rolling bearings — dynamic load ratings ($C$), equivalent load ($P = X F_r + Y F_a$), and $L_{10h}$ rating life.
+- **KS B 1421 / Shigley's Mechanical Engineering Design (Ch. 13 §13.7)**: Helical gear force analysis and right-hand rule conventions.

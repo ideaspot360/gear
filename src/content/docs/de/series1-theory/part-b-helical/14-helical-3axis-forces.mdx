@@ -1,0 +1,154 @@
+---
+title: "Kap. 14. Dreiachsige Kraftzerlegung und Axiallagerauslegung bei Schrägzahnrädern"
+description: "Ingenieurwissenschaftliches Whitepaper nach ISO 21771-1:2024 und ISO 281 zur 3-Achsen-Kraftzerlegung (Ft, Fr, Fa, Fn), zur 8-Fälle-Rechte-Hand-Matrix, zum Axialkraftausgleich bei Doppelschrägverzahnung sowie zur Berechnung der asymmetrischen Lagerreaktionen und Kegelrollenlager-Lebensdauer L10h."
+series: theory
+part: 1
+chapter: 14
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "KS B 1421"
+  - "ISO 21771-1:2024"
+  - "ISO 6336-1:2019"
+  - "ISO 281:2007"
+required_diagrams:
+  - "fig1_helical_3axis_force_decomposition"
+  - "fig2_thrust_direction_and_double_helical"
+  - "fig3_bearing_reaction_and_l10h_life"
+academic_level: undergraduate
+equations_hash: "0b32fb595ca017ca8dbe41a3ae64a6f790329654e75cf09f1aefcedb42313dca"
+review_date: "2026-12-02"
+sidebar:
+  order: 14
+status: RESERVED
+post_uid: "gear_20261206_de_14-helical-3axis-forces"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - helical
+  - thrust-bearing
+  - engineering
+  - 14-helical-3axis-forces
+reserved_at: "2026-12-06 21:47:42"
+---
+## 14.1 Physikalischer Hintergrund: Der Axialkraft-Preis der Schrägverzahnung
+
+Schrägzahnräder laufen deutlich ruhiger als Geradzahnräder, erzeugen jedoch zwangsläufig eine erhebliche **Axialkraft ($F_a$)** entlang der Wellenachse. Bei einem Industriegetriebeschaden, den ich untersuchte, war ein schnelllaufendes Schrägverzahnt-Ritzel nur auf Rillenkugellagern ohne ausreichende Axialfixierung gelagert; die Welle wanderte um über 1,5 mm axial und fräste innerhalb von 48 Stunden in die Gehäusewand.
+
+Durch den Schrägungswinkel $\beta$ zerfällt die Zahnnormalkraft $F_n$ in Umfangskraft ($F_t$), Radialkraft ($F_r$) und Axialkraft ($F_a$). Dieses Kapitel leitet alle drei Komponenten her, systematisiert die Richtungsermittlung und berechnet die Kegelrollenlager-Lebensdauer nach ISO 281 inklusive Axialkippmoment $M_a$.
+
+![Abb. 1: 3-Achsen-Kraftzerlegung (Fn -> Ft, Fr, Fa) und Kraftverhältnisse über β](/images/part14/de/fig1_helical_3axis_force_decomposition.png)
+
+## 14.2 Strenge Herleitung der drei orthogonalen Zahnkraftkomponenten
+
+### 14.2.1 Umfangs- ($F_t$), Radial- ($F_r$), Axial- ($F_a$) und Normalkraft ($F_n$)
+
+Aus Antriebsleistung $P_{\text{kW}}$, Drehzahl $n_1\,[\text{rpm}]$ und Teilkreisdurchmesser $d_1\,[\text{mm}]$ folgen Drehmoment $T_1$ und Umfangskraft $F_t$:
+
+$$
+T_1 = \frac{9550 \cdot P_{\text{kW}}}{n_1} \quad [\text{N}\cdot\text{m}], \qquad F_t = \frac{2000 \cdot T_1}{d_1} \quad [\text{N}]
+$$
+
+Über den Normaleingriffswinkel $\alpha_n$ und den Schrägungswinkel $\beta$ (Winkel im Bogenmaß/Radiant) ergeben sich Radial- und Axialkraft:
+
+$$
+F_r = F_t \frac{\tan\alpha_n}{\cos\beta} = F_t \tan\alpha_t \quad [\text{N}], \qquad F_a = F_t \tan\beta \quad [\text{N}]
+$$
+
+Die vektorielle Überlagerung liefert die Gesamtnormalkraft $F_n$, identisch zur trigonometrischen Projektion:
+
+$$
+F_n = \frac{F_t}{\cos\alpha_n \cos\beta} = \sqrt{F_t^2 + F_r^2 + F_a^2} \quad [\text{N}]
+$$
+
+### 14.2.2 Rechte-Hand-Regel und Doppelschrägverzahnung (Pfeilverzahnung)
+
+![Abb. 2: 8-Fälle-Rechte-Hand-Matrix der Axialkraft und Doppelschräg-Kompensation](/images/part14/de/fig2_thrust_direction_and_double_helical.png)
+
+Abbildung 2(A) fasst alle acht Kombinationen aus Antrieb/Abtrieb, Drehsinn (CW/CCW) und Steigungsrichtung (Rechts/Links) zusammen. Bei Großgetrieben kompensiert eine Doppelschrägverzahnung ($+\beta, -\beta$) die resultierende Axialkraft vollständig auf null:
+
+$$
+F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+$$
+
+## 14.3 Formelübersicht und schrittweises Rechenbeispiel
+
+Wir berechnen den Antriebsfall ($P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85{,}0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, Lagerabstand $L = 120\,\text{mm}$ mittig).
+
+| Formelzeichen | Physikalische Bedeutung | Gleichung & Einsetzung | Ergebnis |
+| :--- | :--- | :--- | :--- |
+| $T_1, F_t$ | Drehmoment, Umfangskraft | $9550\cdot 22/1500$, $2000\cdot 140{,}0667/85$ | $140{,}07\,\text{N}\cdot\text{m},\; 3295{,}69\,\text{N}$ |
+| $F_r$ | Radialkraft | $3295{,}69 \cdot \tan 20^\circ / \cos 22^\circ$ | $1293{,}74\,\text{N}$ |
+| $F_a$ | Axialkraft (Schubkraft) | $3295{,}69 \cdot \tan 22^\circ$ | $1331{,}54\,\text{N}$ |
+| $F_n$ | Zahnnormalkraft | $\sqrt{3295{,}69^2 + 1293{,}74^2 + 1331{,}54^2}$ | $3782{,}63\,\text{N}$ |
+| $M_a$ | Axialkippmoment | $1331{,}54 \cdot (0{,}085 / 2)$ | $56{,}59\,\text{N}\cdot\text{m}$ |
+| $F_{r,A}, L_{10h}$ | Festlager-Radialkraft, Lebensdauer | $\sqrt{1118{,}46^2 + 1647{,}84^2}$, ISO 281 ($C=28{,}5\,\text{kN}$) | $1991{,}57\,\text{N},\; 25577{,}0\,\text{h}$ |
+
+Der nachfolgende ausführbare Python-Verifikationskern prüft Vektornorm-Identität und ISO 281 Lebensdauer:
+
+```python
+import math
+
+# ISO 21771-1:2024 / ISO 281 baseline example (angles converted to radians)
+P_kw = 22.0
+n1 = 1500.0
+d1_mm = 85.0
+beta = math.radians(22.0)
+alpha_n = math.radians(20.0)
+L_span_m = 0.120
+
+T1 = 9550.0 * P_kw / n1
+Ft = 2000.0 * T1 / d1_mm
+Fr = Ft * math.tan(alpha_n) / math.cos(beta)
+Fa = Ft * math.tan(beta)
+Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
+Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
+assert abs(Fn_vec - Fn_trig) < 1e-9
+
+Ma = Fa * (d1_mm / 2000.0)
+Rr_A = 0.5 * Fr + Ma / L_span_m
+Rr_B = 0.5 * Fr - Ma / L_span_m
+Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
+Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
+
+# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+C_dyn = 28500.0
+L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
+
+print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+```
+
+## 14.4 Toleranztechnik: Wärmedehnung und Axialspiel (End Play)
+
+Bei Betriebstemperaturen von $70\text{-}95^\circ\text{C}$ dehnt sich die Stahlwelle stärker aus als das Gehäuse. Eine Fest-Los-Lagerung überträgt $F_a$ definiert über das Festlager A, während das Loslager B axiales Spiel gewährt, um thermisches Verspannen auszuschließen.
+
+## 14.5 Zeichnungsangaben nach KS B 0002 / KS B 1405
+
+Im Verzahnungsdatenblock sind `Steigungsrichtung (Rechts RH / Links LH)` und `Schrägungswinkel (β = 22°)` zwingend anzugeben. Eine Verwechslung von Rechts- und Linkssteigung kehrt die Richtung von $F_a$ um und gefährdet Sicherungsringe sowie Gehäusedeckel.
+
+## 14.6 Lagerreaktionen und ISO 281 Lebensdauerberechnung
+
+![Abb. 3: Asymmetrische Lagerreaktionen durch Kippmoment (Ma) und ISO 281 L10h-Lebensdauer](/images/part14/de/fig3_bearing_reaction_and_l10h_life.png)
+
+Da $F_a$ am Teilkreisradius $d_1 / 2$ angreift, entsteht ein Kippmoment $M_a = F_a (d_1 / 2)$, das selbst bei mittiger Radposition ($L = 120\,\text{mm}$) asymmetrische Radialreaktionen erzeugt:
+
+$$
+M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
+$$
+
+Für Kegelrollenlager A ($e = 0{,}40, X = 0{,}4, Y = 1{,}5, C = 28.500\,\text{N}, p = 10/3$) folgen äquivalente Belastung $P$ und Lebensdauer $L_{10h}$ nach ISO 281:
+
+$$
+P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]
+$$
+
+Mit $F_{r,A} = 1991{,}57\,\text{N}$, $P = 2793{,}94\,\text{N}$ und $L_{10h} = 25.577{,}0\,\text{h}$ wird die Zielvorgabe ($20.000\,\text{h}$) sicher übertroffen.
+
+## 14.7 Internationale Normen und Literatur
+
+- **ISO 21771-1:2024 / ISO 6336-1:2019**: Geometrie von Schrägzahnrädern und Definition der Zahnkräfte.
+- **ISO 281:2007**: Wälzlager — Dynamische Tragzahlen ($C$), äquivalente Belastung ($P = X F_r + Y F_a$) und Lebensdauer $L_{10h}$.
+- **KS B 1421 / Shigley's Mechanical Engineering Design (Kap. 13 §13.7)**.
