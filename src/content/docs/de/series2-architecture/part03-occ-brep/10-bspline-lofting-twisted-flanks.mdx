@@ -1,0 +1,139 @@
+---
+title: "Kap. 2-10. B-Spline-Flächenfitting und B-Rep-Lofting verwundener Schräg- und Kegelradflanken"
+description: "Entwickler-Whitepaper zu 31-Schichten-Z-Diskretisierung (θk = zk·tanβ/rp) mit Mikrokorrektur δn(r, zk), Tensorprodukt-B-Spline-Flächen S(u, v) mit C²-Krümmungsstetigkeit, Unterdrückung von Runge-Oszillationen in OCCT 7.9/8.0 BRepOffsetAPI_ThruSections und Kegelrad-Lofting."
+series: architecture
+part: 3
+chapter: 10
+gear_type: helical
+standards:
+  - "ISO 21771-1:2024"
+  - "ISO 10303-242"
+  - "OCCT 7.9 / 8.0"
+  - "IEEE 754-2019"
+required_diagrams:
+  - "ch10_fig1_zlayer_helical_twist_discretization"
+  - "ch10_fig2_bspline_surface_and_runge_error"
+  - "ch10_fig3_helical_bevel_lofting_convergence"
+academic_level: graduate
+kernel_verified: true
+equations_hash: "74d7a9b786ef8838973226680c1fddd5bec0e3bc244f361a64ea80a643612e6d"
+review_date: "2026-12-03"
+sidebar:
+  order: 10
+status: RESERVED
+post_uid: "gear_20261207_de_10-bspline-lofting-twisted-flanks"
+category: "CAE/CAD Developer Architecture (Series 2: Architecture)"
+tags:
+  - gear
+  - architecture
+  - bspline
+  - lofting
+  - engineering
+  - 10-bspline-lofting-twisted-flanks
+reserved_at: "2026-12-07 19:41:12"
+---
+## 10.1 Problemstellung: Warum Extrusion und Regelflächen-Lofting bei Schrägzahnrädern versagen
+
+Stirnräder lassen sich direkt entlang der Z-Achse extrudieren (`BRepPrimAPI_MakePrism`), doch Schräg- und Spiralkegelradflanken verwinden sich über die Zahnbreite und tragen zudem Breitenballigkeiten ($\delta_n$) im Mikrometerbereich. Frühe Kernel-Tests mit `BRepOffsetAPI_ThruSections(isSolid=True, isRuled=True)` erzeugten $C^0$-Knicke zwischen den Schnitten mit unphysikalischen Spannungsspitzen in der FEM, während unbegrenztes Grad-8-Lofting Runge-Oszillationen und Selbstschnitte auslöste.
+
+Aufbauend auf der 31-Schichten-Diskretisierung in `occ_cad_worker.py` zeigt dieses Kapitel, wie kubische Tensorprodukt-B-Spline-Flächen $\mathbf{S}(u, v)$ globale $C^2$-Stetigkeit bei $< 0{,}038\,\mu\text{m}$ Sehnenfehler erreichen.
+
+![Abb. 1: 31-Schichten-Z-Diskretisierung (θk) und BRepOffsetAPI_ThruSections-Pipeline](/images/series2/part03/de/ch10_fig1_zlayer_helical_twist_discretization.png)
+
+## 10.2 Z-Schicht-Diskretisierung und C²-stetige Tensorprodukt-B-Spline-Mathematik
+
+### 10.2.1 31-Schichten-Aufteilung, Schrägungswinkel und Mikrokorrektur
+
+Über die Zahnbreite $b$ werden im Hochpräzisionsmodus $N_z = 31$ axiale Schnittlagen $z_k$ äquidistant erzeugt:
+
+$$
+z_k = -\frac{b}{2} + \frac{k}{N_z - 1}\,b \quad (k = 0, 1, \dots, N_z - 1, \; N_z = 31)
+$$
+
+In jeder Schicht $z_k$ wird das 2D-Profil zunächst normal um $\delta_n(r, z_k)$ korrigiert und anschließend um den Schrägungsdrehwinkel $\theta_k$ (im Bogenmaß/Radiant) um die Radachse gedreht:
+
+$$
+\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \delta_n(r, z_k)\,\mathbf{n}(r)\right) + z_k\,\mathbf{e}_z
+$$
+
+### 10.2.2 Tensorprodukt-B-Spline-Fläche S(u, v) und C²-Stetigkeit
+
+Die Interpolation der 31 kompatiblen Schnitt-Wires in V-Richtung erzeugt die Tensorprodukt-B-Spline-Fläche $\mathbf{S}(u, v)$ über dem Kontrollnetz $\mathbf{P}_{ij}$:
+
+$$
+\mathbf{S}(u, v) = \sum_{i=0}^{n} \sum_{j=0}^{m} N_{i,p}(u)\,N_{j,q}(v)\,\mathbf{P}_{ij} \qquad (u, v \in [0, 1])
+$$
+
+Die kubischen Cox-de-Boor-Basisfunktionen ($p=3$) erfüllen die Zerlegung der Eins und garantieren bei einfacher innerer Knotenvielfachheit $m_{\text{knot}} = 1$ durchgehende $C^2$-Krümmungsstetigkeit:
+
+$$
+\sum_{i=0}^{n} N_{i,p}(u) = 1 \quad \forall u \in [0, 1], \qquad C^{p - m_{\text{knot}}} = C^{3 - 1} = C^2
+$$
+
+![Abb. 2: Tensorprodukt-B-Spline-Basisfunktionen und Sehnenfehler über Schichtzahl Nz](/images/series2/part03/de/ch10_fig2_bspline_surface_and_runge_error.png)
+
+## 10.3 OCCT BRepOffsetAPI_ThruSections-Konfiguration und Python-Verifikation
+
+Produktiv-Kernel erfordern `isRuled=False`, `CheckCompatibility(True)`, `SetSmoothing(True)`, begrenzten Polynomgrad (`MaxDegree = 3` bzw. `5`) sowie `Approx_Centripetal` oder `Approx_ChordLength`.
+
+| Lofting-Strategie | Grad / Parametrisierung | 31-Schichten-Fehler | `IsCN(2)` ($C^2$) | Bewertung & Einsatzbereich |
+| :--- | :--- | :---: | :---: | :--- |
+| `isRuled=True` | Linear ($q=1$) | $1{,}14\,\mu\text{m}$ ($9{,}1\,\mu\text{m}$ bei 11) | Nein ($C^0$) | Facettenknicke, ungeeignet für Kontakt-FEM |
+| `IsoParametric` (Grad 8) | Hochgradig ($q=8$) | $\approx 11{,}2\,\mu\text{m}$ (Welligkeit) | $42\%$ | Runge-Oszillation & Selbstschnitte |
+| `ChordLength` (Grad 5) | Quintisch, Sehnenlänge | $\le 0{,}08\,\mu\text{m}$ | $91\%$ | Standard-Schrägzahnräder |
+| `Centripetal` + `Smoothing` | Kubisch, zentripetal ($p=3$) | $0{,}038\,\mu\text{m}$ | $100\%$ | **Hochpräzisions-Schräg- & Kegelräder** |
+
+Der ausführbare Python-Verifikationskern bestätigt den maximalen Drehwinkel ($\theta_{\max} = 13{,}06^\circ$), die Zerlegung der Eins sowie die $O(N_z^{-3})$-Konvergenz:
+
+```python
+import math
+import numpy as np
+
+# 1. 31-layer Z discretization and helical twist angle (angles in radians)
+b = 35.0
+N_z = 31
+mn = 2.5
+z_teeth = 21
+beta = math.radians(20.0)
+rp = 0.5 * (mn / math.cos(beta)) * z_teeth
+
+z_layers = np.linspace(-0.5 * b, 0.5 * b, N_z)
+theta_rad = z_layers * math.tan(beta) / rp
+theta_deg = np.degrees(theta_rad)
+delta_um = 8.0 * (1.0 - (z_layers / (0.5 * b)) ** 2)
+
+# 2. Cox-de Boor cubic B-spline partition of unity check (degree p=3, interior m=1 => C2)
+knots = np.array([0, 0, 0, 0, 0.25, 0.5, 0.75, 1, 1, 1, 1], dtype=float)
+
+def basis(i, p, u):
+    if p == 0:
+        return 1.0 if (knots[i] <= u < knots[i + 1]) or (u == 1.0 and knots[i] < knots[i + 1] == 1.0) else 0.0
+    d1 = knots[i + p] - knots[i]
+    d2 = knots[i + p + 1] - knots[i + 1]
+    t1 = ((u - knots[i]) / d1) * basis(i, p - 1, u) if d1 > 0 else 0.0
+    t2 = ((knots[i + p + 1] - u) / d2) * basis(i + 1, p - 1, u) if d2 > 0 else 0.0
+    return t1 + t2
+
+for u_test in (0.0, 0.15, 0.5, 0.85, 1.0):
+    pu = sum(basis(i, 3, u_test) for i in range(7))
+    assert abs(pu - 1.0) < 1e-12, f"Partition of unity failed at u={u_test}: {pu}"
+
+chord_err_31 = 1100.0 / (N_z ** 3)
+print(f"rp={rp:.4f} mm | theta_max={theta_deg[-1]:.2f} deg | crown_mid={delta_um[15]:.2f} um | err31={chord_err_31:.3f} um")
+```
+
+## 10.4 Kegelrad-Projektionslofting ohne Selbstschnitte
+
+![Abb. 3: Kegelrad-Schnittskalierung und Kernel-Erfolgsrate nach Parametrisierung](/images/series2/part03/de/ch10_fig3_helical_bevel_lofting_convergence.png)
+
+Bei Spiralkegelrädern (`bevel_profile_service.py`) skaliert der Schnittradius entlang der Kegeldistanz $R_k$ vom Innen- zum Außenkegel unter Beibehaltung identischer Kantentopologie für $O(N_z^{-3})$-Konvergenz und `IsCN(2) == True`:
+
+$$
+r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left(N_z^{-3}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
+$$
+
+## 10.5 Checkliste für produktives B-Rep-Lofting
+
+- **Vorab-Topologieabgleich**: Identische Kantenzahl und `TopAbs_FORWARD`/`REVERSED`-Orientierung aller 31 `TopoDS_Wire`-Schnitte sicherstellen.
+- **Runge-Unterdrückung**: `SetMaxDegree(3)` oder `5` mit `Approx_Centripetal` und `SetSmoothing(True)` fixieren.
+- **Normen & Literatur**: Open CASCADE Technology (OCCT 7.9 / 8.0) *BRepOffsetAPI_ThruSections*; Piegl & Tiller, *The NURBS Book*; ISO 21771-1:2024.

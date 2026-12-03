@@ -1,0 +1,118 @@
+---
+title: "Chapter 16. Helical Gear Metrology (Span, Over-Ball, Roll) and Drawing Data Table"
+description: "Engineering whitepaper on helical gear base tangent length (Wk), minimum facewidth constraint (b > Wk sin beta_b), 3D normal spherical over-ball measurement (MdK), ISO 1328-1:2013 inspection, and drawing gear data tables"
+sidebar:
+  order: 16
+  label: "16. Helical Metrology & Drawing"
+post_uid: "gear_20261210_en_16-helical-inspection-drawing"
+pair_id: "gear_series1-theory_part-b-helical_16-helical-inspection-drawing"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags: ["gear", "helical", "metrology", "ISO 1328-1:2013", "ISO 21771", "DIN 3960", "span-measurement", "over-ball", "16-helical-inspection-drawing"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "KS B 1405"
+verification_date: "2026-12-03"
+required_diagrams:
+  - "/images/series1/part-b/en/ch16_fig1_helical_span_wk.png"
+  - "/images/series1/part-b/en/ch16_fig2_helical_over_ball_mdk.png"
+  - "/images/series1/part-b/en/ch16_fig3_helical_inspection_and_drawing.png"
+series: theory
+reserved_at: "2026-12-10 20:35:37"
+---
+The first shop-floor metrology failure I ever debugged on a ground helical pinion was caused by cylindrical measuring pins. When an inspector drops straight cylindrical pins into helical tooth spaces, the pin twists across the helix and binds on edge contact, reading tens of micrometers oversize. Conversely, when using a disc micrometer for base tangent span measurement ($W_k$), the anvil planes tilt by the base helix angle $\beta_b$, so on narrow gears one anvil slips right off the end face.
+
+Filling out a drawing gear data table is therefore not clerical paperwork; it locks down the physical reference frame between manufacturing and CMM inspection. Below is the closed-form 3D derivation linking helical span length ($W_k$), spherical over-ball measurement ($M_{dK}$), and ISO 1328-1:2013 profile, helix, and roll tolerances.
+
+## 1. Base Tangent Length ($W_k$) and Minimum Facewidth Constraint
+
+On the helical base cylinder ($d_b = d\cos\alpha_t$), the normal base tangent length $W_k$ equals the transverse span $W_{kt}$ projected by $\cos\beta_b$. Because the exact trigonometric identity $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ holds identically, $W_k$ takes an exact closed form using the actual tooth count $z$ and transverse involute function $\operatorname{inv}\alpha_t$:
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
+$$
+
+![Helical Span Measurement (W_k) & Minimum Facewidth Constraint](/images/series1/part-b/en/ch16_fig1_helical_span_wk.png)
+
+To ensure the micrometer discs contact the active involute flanks near the pitch cylinder without hitting root fillets or tip chamfers, and without sliding off the gear end faces, both the span tooth count $k$ and minimum facewidth $b_{\min}$ must be enforced:
+
+$$
+k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+$$
+
+For a right-hand helical pinion with $m_n = 3.0\,\text{mm}$, $z = 23$, $\alpha_n = 20^\circ$, $\beta = 18^\circ$, and $x_n = +0.25$, we obtain $\alpha_t = 20.9419^\circ$, $\beta_b = 16.8808^\circ$, $k = 3$, $W_k = 23.7690\,\text{mm}$, and $b_{\min} = 6.9021\,\text{mm}$. A design facewidth of $b = 28\,\text{mm}$ provides ample margin for span measurement.
+
+## 2. 3D Normal Contact Over-Ball Measurement ($M_{dK}$)
+
+Whenever facewidth is narrower than $b_{\min}$ or span anvils cannot enter, **spherical balls** ($d_K$) are mandatory. The contact normal between a spherical ball and an involute helicoid lies along the true 3D flank normal inclined by $\beta_b$ to the transverse plane.
+
+Projecting the ball radius onto the transverse base-circle tangent yields $\frac{d_K}{2\cos\beta_b}$. Substituting $d_b\cos\beta_b = z\,m_n\cos\alpha_n$ gives the exact involute equation for the ball-center pressure angle $\alpha_M$:
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha_t + \frac{2\,x_n \tan\alpha_n}{z} + \frac{d_K}{z\,m_n \cos\alpha_n} - \frac{\pi}{2\,z}
+$$
+
+![Helical Over-Ball Measurement (M_dK) 3D Normal Contact](/images/series1/part-b/en/ch16_fig2_helical_over_ball_mdk.png)
+
+Solving $\alpha_M$ via Newton-Raphson determines the ball-center diameter $d_M$, from which $M_{dK}$ follows for even or odd tooth counts:
+
+$$
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+$$
+
+The Python verification kernel below computes $W_k$, $b_{\min}$, and $M_{dK}$ for the $z = 23$ helical gear:
+
+```python
+import math
+
+z = 23
+mn = 3.0
+alpha_n_deg = 20.0
+beta_deg = 18.0
+xn = 0.25
+dK = 5.5
+
+an = math.radians(alpha_n_deg)
+beta = math.radians(beta_deg)
+at = math.atan(math.tan(an) / math.cos(beta))
+bb = math.atan(math.tan(beta) * math.cos(at))
+
+inv = lambda a: math.tan(a) - a
+
+z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
+k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
+b_min = Wk * math.sin(bb)
+
+d = z * mn / math.cos(beta)
+db = d * math.cos(at)
+inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+
+aM = at
+for _ in range(25):
+    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+
+dM = db / math.cos(aM)
+MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
+
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+```
+
+## 3. ISO 1328-1:2013 Inspection and Drawing Gear Data Table
+
+Tooth thickness ($W_k$ or $M_{dK}$) alone cannot catch profile slope errors ($f_{H\alpha}$) or helix twist ($F_\beta$) that trigger gear whine under load. In production, double-flank roll testing against a master gear screens total composite deviation ($F_i''$) and nicks at high speed, while CMM gear inspection audits $F_\alpha$, $F_\beta$, and $F_p$ against ISO 1328-1:2013.
+
+![ISO 1328-1 Inspection Traces & Helical Drawing Gear Data Table](/images/series1/part-b/en/ch16_fig3_helical_inspection_and_drawing.png)
+
+Every production helical gear drawing must lock down these mandatory gear data table entries:
+
+| Drawing Table Field | Symbol / Standard | Example ($z=23$) | Engineering Verification Point |
+| :--- | :--- | :--- | :--- |
+| **Basic Tooth Geometry** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | Normal system (hob reference) |
+| **Helix Angle & Hand** | $\beta$ / Hand | $18^\circ$ (Right Hand) | Wrong hand prevents assembly |
+| **Span Measurement** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | Enforce $b > W_k\sin\beta_b$ |
+| **Over-Ball Measurement** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | Spherical balls only, no pins |
+| **Accuracy Grade** | ISO 1328-1:2013 | Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | Links profile, helix, pitch limits |

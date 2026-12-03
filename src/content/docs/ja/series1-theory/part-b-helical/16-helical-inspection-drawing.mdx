@@ -1,0 +1,118 @@
+---
+title: "第16章. はすば歯車の精密測定（法線またぎ歯厚・オーバボール・かみあい試験）と図面要目表実務"
+description: "はすば歯車の法線またぎ歯厚(Wk)、最小歯幅条件(b > Wk sin beta_b)、3D法線接触に基づくオーバボール径(MdK)、ISO 1328-1:2013 歯車誤差検査および図面要目表作成の技術白書"
+sidebar:
+  order: 16
+  label: "16. 精密測定と図面要目表"
+post_uid: "gear_20261210_ja_16-helical-inspection-drawing"
+pair_id: "gear_series1-theory_part-b-helical_16-helical-inspection-drawing"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags: ["gear", "helical", "metrology", "ISO 1328-1:2013", "ISO 21771", "DIN 3960", "span-measurement", "over-ball", "16-helical-inspection-drawing"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "KS B 1405"
+verification_date: "2026-12-03"
+required_diagrams:
+  - "/images/series1/part-b/ja/ch16_fig1_helical_span_wk.png"
+  - "/images/series1/part-b/ja/ch16_fig2_helical_over_ball_mdk.png"
+  - "/images/series1/part-b/ja/ch16_fig3_helical_inspection_and_drawing.png"
+series: theory
+reserved_at: "2026-12-10 20:35:37"
+---
+研削盤から上がったばかりのはすば歯車を測定室へ送った際、最初に起きやすいトラブルが測定ピンの幾何拘束（Binding）と測定子の端面逸脱である。平歯車の感覚で円筒ピンをねじれ歯溝に挿入すると、ピンがねじれ面に沿って傾き片当たりを起こすため、実歯厚より数十マイクロメートル大きく計測される。一方、歯厚マイクロメータによる法線またぎ歯厚（$W_k$）測定では、測定子平面が基礎円ねじれ角 $\beta_b$ だけ傾くため、歯幅 $b$ が狭い歯車では測定子が端面から外れてしまう。
+
+図面の歯車要目表に歯厚公差と測定基準を記載する作業は、加工工程と三次元測定（CMM）の物理的基準系を一致させる重要な設計行為である。本稿では法線またぎ歯厚（$W_k$）、鋼球を用いたオーバボール径（$M_{dK}$）、および ISO 1328-1:2013 の誤差検査・要目表実務を数式で体系化する。
+
+## 1. 法線またぎ歯厚（$W_k$）と最小歯幅の制約
+
+はすば歯車の基礎円筒（$d_b = d\cos\alpha_t$）上で歯面法線方向に測る法線またぎ歯厚 $W_k$ は、正面またぎ長さ $W_{kt}$ に $\cos\beta_b$ を乗じて求められる。厳密恒等式 $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ が成立するため、仮想平歯車近似を用いずに実歯数 $z$ と正面インボリュート関数 $\operatorname{inv}\alpha_t$ の閉じた式で表される：
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
+$$
+
+![はすば歯車の法線またぎ歯厚 (W_k) と最小歯幅条件](/images/series1/part-b/ja/ch16_fig1_helical_span_wk.png)
+
+測定子が歯元フィレットや歯先面取りを避け、かつ歯幅端面から外れないようにするには、またぎ歯数 $k$ と最小歯幅 $b_{\min}$ の両条件を満たす必要がある：
+
+$$
+k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+$$
+
+$m_n = 3.0\,\text{mm}$、$z = 23$、$\alpha_n = 20^\circ$、$\beta = 18^\circ$、$x_n = +0.25$ の右ねじれ歯車では、$\alpha_t = 20.9419^\circ$、$\beta_b = 16.8808^\circ$、$k = 3$ に対して $W_k = 23.7690\,\text{mm}$、$b_{\min} = 6.9021\,\text{mm}$ となる。実歯幅 $b = 28\,\text{mm}$ であれば安全に $W_k$ を測定できる。
+
+## 2. 3D 法線接触に基づくオーバボール径（$M_{dK}$）
+
+歯幅が $b_{\min}$ 以下でまたぎ歯厚測定が不能な場合は、必ず **測定鋼球**（$d_K$）によるオーバボール径（$M_{dK}$）を採用する。鋼球とインボリュートヘリコイド歯面の接触法線は正面ではなく、$\beta_b$ だけ傾いた 3次元歯面法線方向を向く。
+
+鋼球半径を正面基礎円接線方向へ投影した長さは $\frac{d_K}{2\cos\beta_b}$ であり、$d_b\cos\beta_b = z\,m_n\cos\alpha_n$ を代入するとボール中心圧力角 $\alpha_M$ の方程式が得られる：
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha_t + \frac{2\,x_n \tan\alpha_n}{z} + \frac{d_K}{z\,m_n \cos\alpha_n} - \frac{\pi}{2\,z}
+$$
+
+![はすば歯車オーバボール径 (M_dK) 3D法線接触幾何](/images/series1/part-b/ja/ch16_fig2_helical_over_ball_mdk.png)
+
+ニュートン・ラフソン法で $\alpha_M$ を求め、ボール中心径 $d_M$ を算出した後、偶数歯と奇数歯に応じて最終値 $M_{dK}$ が決まる：
+
+$$
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+$$
+
+以下の Python 検証カーネルは $z = 23$ のはすば歯車に対する $W_k$、$b_{\min}$、$M_{dK}$ を検算する：
+
+```python
+import math
+
+z = 23
+mn = 3.0
+alpha_n_deg = 20.0
+beta_deg = 18.0
+xn = 0.25
+dK = 5.5
+
+an = math.radians(alpha_n_deg)
+beta = math.radians(beta_deg)
+at = math.atan(math.tan(an) / math.cos(beta))
+bb = math.atan(math.tan(beta) * math.cos(at))
+
+inv = lambda a: math.tan(a) - a
+
+z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
+k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
+b_min = Wk * math.sin(bb)
+
+d = z * mn / math.cos(beta)
+db = d * math.cos(at)
+inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+
+aM = at
+for _ in range(25):
+    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+
+dM = db / math.cos(aM)
+MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
+
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+```
+
+## 3. ISO 1328-1:2013 誤差検査および図面要目表の実務
+
+歯厚（$W_k$ または $M_{dK}$）が公差内であっても、歯形全誤差（$F_\alpha$）や歯すじ全誤差（$F_\beta$）が悪化すれば負荷時に高周波のギヤ鳴り（Gear Whine）が発生する。量産ラインではマスタ歯車との両歯面かみあい試験（$F_i''$）で偏心や打痕を高速選別し、抜き取りの歯車測定機では ISO 1328-1:2013 に基づき $F_\alpha$、$F_\beta$、$F_p$ を分離評価する。
+
+![ISO 1328-1 歯車誤差チャートおよび図面要目表の必須項目](/images/series1/part-b/ja/ch16_fig3_helical_inspection_and_drawing.png)
+
+外注加工先との認識齟齬を防ぐため、図面の歯車要目表には以下の必須項目を明記する：
+
+| 要目表項目 | 記号 / 規格 | 設計・測定例 ($z=23$) | 実務チェックポイント |
+| :--- | :--- | :--- | :--- |
+| **基本歯車諸元** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | 歯直角基準（ホブ基準）を明記 |
+| **ねじれ角・ねじれ方向** | $\beta$ / 方向 | $18^\circ$（右ねじれ） | 方向誤記は組立不能に直結 |
+| **法線またぎ歯厚** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > W_k\sin\beta_b$ の成立確認 |
+| **オーバボール径** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | 円筒ピン不可、鋼球径を固定 |
+| **歯車精度等級** | ISO 1328-1:2013 | 5級 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 歯形・歯すじ・ピッチ許容値 |

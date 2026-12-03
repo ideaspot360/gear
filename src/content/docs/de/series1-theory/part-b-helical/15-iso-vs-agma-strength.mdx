@@ -1,0 +1,139 @@
+---
+title: "Kap. 15. Tragfähigkeitsnormen für Schrägzahnräder: ISO 6336 vs AGMA 2001"
+description: "Ingenieurwissenschaftliches Whitepaper zum Vergleich von ISO 6336-2/3:2019 und ANSI/AGMA 2001-D04: Herleitung der Schrägungsfaktoren Yβ und Zβ, Zuordnung zu den AGMA-Geometriefaktoren J und I sowie Reduktion von KHβ und KFβ durch Breitenballigkeit."
+series: theory
+part: 1
+chapter: 15
+gear_type: helical
+standards:
+  - "KS B 0002"
+  - "KS B 1405"
+  - "KS B 1421"
+  - "ISO 6336-1:2019"
+  - "ISO 6336-2:2019"
+  - "ISO 6336-3:2019"
+  - "AGMA 2001-D04"
+  - "DIN 3990"
+required_diagrams:
+  - "fig1_iso_ybeta_zbeta_helical_factors"
+  - "fig2_iso6336_vs_agma2001_mapping"
+  - "fig3_face_load_distribution_crowning"
+academic_level: undergraduate
+equations_hash: "f5ed32ead418c34d5e4b96a19a7b70d960e183780078632153c53819734696f7"
+review_date: "2026-12-03"
+sidebar:
+  order: 15
+status: RESERVED
+post_uid: "gear_20261208_de_15-iso-vs-agma-strength"
+category: "Gear Engineering Theory (Series 1: Theory)"
+tags:
+  - gear
+  - helical
+  - iso6336
+  - agma2001
+  - engineering
+  - 15-iso-vs-agma-strength
+reserved_at: "2026-12-08 19:51:32"
+---
+## 15.1 Physikalischer Hintergrund: Höhere Drehmomentkapazität durch Schrägverzahnung
+
+Beim Übergang von Gerad- auf Schrägverzahnung sinken nicht nur die Geräuschemissionen, sondern auch Zahnfuß- und Grübchenbeanspruchung deutlich. Schräge Berührungslinien verteilen die Last auf mehrere Zahnpaare und stützen den Zahnfuß schräg zur Achse ab.
+
+In internationalen Antriebsprojekten treffen europäische Vorgaben (ISO 6336:2019) häufig auf nordamerikanische Normen (ANSI/AGMA 2001-D04). Während ISO jeden Einfluss getrennt abbildet ($Y_F, Y_S, Y_\beta, Z_H, Z_E, Z_\varepsilon, Z_\beta$), fasst AGMA Geometrie und Schrägung in $J$ und $I$ zusammen. Dieses Kapitel überführt beide Systeme exakt und zeigt die $K_{H\beta}$-Optimierung durch Breitenballigkeit.
+
+![Abb. 1: ISO 6336-2/3:2019 Schrägungsfaktoren (Yβ, Zβ) und Überdeckungsfaktor (Zε)](/images/part15/de/fig1_iso_ybeta_zbeta_helical_factors.png)
+
+## 15.2 Mathematische Herleitung: ISO 6336 vs AGMA 2001
+
+### 15.2.1 ISO 6336-3 Zahnfußfaktor ($Y_\beta$) und ISO 6336-2 Flankenfaktoren ($Z_\beta, Z_\varepsilon$)
+
+Nach ISO 6336-3:2019 skaliert die Nenn-Zahnfußspannung $\sigma_{F0}$ mit dem Schrägungsfaktor $Y_\beta$ (begrenzt bei $\varepsilon_\beta = 1{,}0$ und $\beta = 30^\circ$):
+
+$$
+Y_\beta = 1 - \min(\varepsilon_\beta,\,1.0)\,\frac{\min(\beta^\circ,\,30^\circ)}{120^\circ}, \qquad \sigma_{F0} = \frac{F_t}{b\,m_n}\,Y_F\,Y_S\,Y_\beta\,Y_B\,Y_{DT}
+$$
+
+Nach ISO 6336-2:2019 verbindet die Flankenpressung $\sigma_{H0}$ den Faktor $Z_\beta = (\cos\beta)^{-0.5}$ (Winkel $\beta$ im Bogenmaß/Radiant) mit dem Überdeckungsfaktor $Z_\varepsilon$:
+
+$$
+Z_\beta = \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \qquad \sigma_{H0} = Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
+$$
+
+### 15.2.2 Zuordnung zu AGMA 2001-D04 ($J, I$) und Breitenlastfaktor ($K_{H\beta}, K_{F\beta}$)
+
+![Abb. 2: ISO 6336-2/3 Einzelfaktoren vs AGMA 2001-D04 Geometriefaktoren](/images/part15/de/fig2_iso6336_vs_agma2001_mapping.png)
+
+AGMA 2001-D04 bündelt Zahnform, Kerbwirkung nach Dolan–Broghamer und Schrägung im Faktor $J$ sowie Krümmung und Überdeckung im Faktor $I$ (bei getrenntem Elastizitätsfaktor $C_p$):
+
+$$
+\sigma_{F,\text{AGMA}} = W_t\,K_o\,K_v\,K_s\,\frac{P_d}{F}\,\frac{K_m\,K_B}{J}, \qquad \sigma_{c,\text{AGMA}} = C_p\sqrt{W_t\,C_o\,C_v\,C_s\,\frac{C_m}{F\,d\,I}}
+$$
+
+Beide Normen gewichten ungleichmäßige Breitenlastverteilung über $K_{H\beta}$ bzw. $C_m$; ISO 6336-1 verknüpft $K_{F\beta}$ über den Exponenten $N_F$:
+
+$$
+K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,f_{m\beta}}{2\,F_{m}}, \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+$$
+
+## 15.3 Formelübersicht und schrittweises Rechenbeispiel
+
+Vergleich für $\beta = 20^\circ, \varepsilon_\alpha = 1{,}5406, \varepsilon_\beta = 1{,}2000, b = 35\,\text{mm}, h = 5{,}625\,\text{mm}, K_{H\beta} = 1{,}14$:
+
+| Kenngröße | ISO 6336-2/3:2019 | AGMA 2001-D04 Äquivalent | Wert bei $\beta=20^\circ, \varepsilon_\beta=1{,}2$ |
+| :--- | :--- | :--- | :--- |
+| Biege-Schrägungseinfluss | $Y_\beta = 1 - \min(\varepsilon_\beta,1)\frac{\beta^\circ}{120^\circ}$ | Im Faktor $J$ integriert | $Y_\beta = 0{,}8333$ ($-16{,}7\%$ Biegespannung) |
+| Flanken-Schrägung/Überdeckung | $Z_\beta = (\cos\beta)^{-0.5},\; Z_\varepsilon = \varepsilon_\alpha^{-0.5}$ | Im Faktor $I$ integriert | $Z_\beta = 1{,}0316,\; Z_\varepsilon Z_\beta = 0{,}8311$ |
+| Pressungsreduktion vs Gerad | $1 - (Z_\varepsilon Z_\beta / Z_{\varepsilon,\text{spur}})$ | $I_{\text{hel}} / I_{\text{spur}}$-Vergleich | $8{,}21\%$ geringere Flankenpressung |
+| Breitenlastfaktor | $K_{H\beta} = 1{,}14,\; K_{F\beta} = K_{H\beta}^{N_F}$ | Lastverteilungsfaktor $K_m / C_m$ | $N_F = 0{,}8428,\; K_{F\beta} = 1{,}1168$ |
+
+Der ausführbare Python-Verifikationskern berechnet $Y_\beta, Z_\beta, Z_\varepsilon, N_F$ und $K_{F\beta}$:
+
+```python
+import math
+
+# ISO 6336-2/3:2019 baseline verification (angles in radians)
+beta_deg = 20.0
+beta = math.radians(beta_deg)
+eps_alpha = 1.5406
+eps_beta = 1.2000
+
+# 1. Bending helix angle factor Y_beta (ISO 6336-3)
+y_beta = 1.0 - min(eps_beta, 1.0) * (min(beta_deg, 30.0) / 120.0)
+
+# 2. Pitting factors Z_beta and Z_epsilon (ISO 6336-2:2019)
+z_beta = 1.0 / math.sqrt(math.cos(beta))
+z_eps_spur = math.sqrt((4.0 - eps_alpha) / 3.0)
+z_eps_hel = math.sqrt(1.0 / eps_alpha)
+z_comb_hel = z_eps_hel * z_beta
+pitting_reduction_pct = (1.0 - z_comb_hel / z_eps_spur) * 100.0
+
+# 3. Face load distribution exponent N_F (b=35 mm, tooth height h=5.625 mm)
+b, h = 35.0, 5.625
+bh = b / h
+N_F = (bh ** 2) / (1.0 + bh + bh ** 2)
+K_Hbeta = 1.14
+K_Fbeta = K_Hbeta ** N_F
+
+print(f"Y_beta={y_beta:.4f} | Z_beta={z_beta:.4f} | Z_eps_hel={z_eps_hel:.4f} | Z_comb={z_comb_hel:.4f}")
+print(f"Pitting_Reduction_vs_Spur={pitting_reduction_pct:.2f}% | N_F={N_F:.4f} | K_Fbeta={K_Fbeta:.4f}")
+```
+
+## 15.4 Toleranztechnik: $K_{H\beta}$-Reduktion durch Breitenballigkeit
+
+![Abb. 3: Breitenlastfaktor (KHβ) unter Wellenbiegung und Breitenballigkeit](/images/part15/de/fig3_face_load_distribution_crowning.png)
+
+Abbildung 3 zeigt, dass unkorrigierte Wellenverlagerung ($f_{sh}$) zu Kantenträgern mit $K_{H\beta} = 1{,}68$ führt, während $12\,\mu\text{m}$ parabolische Breitenballigkeit $K_{H\beta}$ auf $1{,}14$ ($-32{,}1\%$) senkt.
+
+## 15.5 Zeichnungsangaben nach KS B 0002 / KS B 1405
+
+Im Verzahnungsdatenblock sind Berechnungsnorm (`ISO 6336:2019 Methode B` bzw. `AGMA 2001-D04`), Mindestsicherheiten ($S_F \ge 1{,}4$, $S_H \ge 1{,}2$) und Balligkeitstoleranz ($C_\beta = 12 \pm 3\,\mu\text{m}$) anzugeben.
+
+## 15.6 Einfluss von Wellenbiegung und Lagersteifigkeit
+
+Fliegende Ritzel oder weiche Lager erhöhen $f_{sh}$ und treiben $K_{H\beta}$ ohne Balligkeit steil nach oben (Abb. 3B). Ausreichende Gehäusesteifigkeit bleibt daher Grundvoraussetzung.
+
+## 15.7 Internationale Normen und Literatur
+
+- **ISO 6336-1, 2, 3:2019**: *Calculation of load capacity of spur and helical gears*.
+- **ANSI/AGMA 2001-D04**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **DIN 3990 / KS B 1421**.

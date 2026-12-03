@@ -1,0 +1,118 @@
+---
+title: "제16장. 헬리컬 기어 정밀 측정(법선 걸치기, 롤 측정) 및 도면 요목표 실무"
+description: "헬리컬 기어의 법선 걸치기 이두께(Wk), 최소 치폭 조건(b > Wk·sin βb), 3D 법선 접촉 기반 구형 볼 오버볼 치수(MdK), ISO 1328-1:2013 롤/치형/나선 오차 검사 및 도면 요목표 작성 실무 백서"
+sidebar:
+  order: 16
+  label: "16. 정밀 측정 및 도면 요목표"
+post_uid: "gear_20261210_ko_16-helical-inspection-drawing"
+pair_id: "gear_series1-theory_part-b-helical_16-helical-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "helical", "metrology", "ISO 1328-1:2013", "ISO 21771", "DIN 3960", "span-measurement", "over-ball", "16-helical-inspection-drawing"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "KS B 1405"
+verification_date: "2026-12-03"
+required_diagrams:
+  - "/images/series1/part-b/ko/ch16_fig1_helical_span_wk.png"
+  - "/images/series1/part-b/ko/ch16_fig2_helical_over_ball_mdk.png"
+  - "/images/series1/part-b/ko/ch16_fig3_helical_inspection_and_drawing.png"
+series: theory
+reserved_at: "2026-12-10 20:35:37"
+---
+현장 연삭반에서 가공을 마친 헬리컬 기어를 처음 측정실로 넘기면 가장 먼저 부딪히는 사고가 측정기 구속(Binding)과 치폭 이탈이다. 평치차 습관대로 직선 원통 핀을 치홈에 꽂아 마이크로미터를 조이면, 핀이 나선면을 따라 비틀리면서 점접촉이 아닌 모서리 걸림이 발생해 실제 이두께보다 수십 마이크로미터 이상 크게 읽힌다. 반대로 법선 걸치기 마이크로미터($W_k$)를 쓸 때는 앤빌(Anvil) 평면이 기초원 나선각 $\beta_b$만큼 축에 대해 기울어지기 때문에, 치폭 $b$가 좁은 기어에서는 한쪽 앤빌이 치면 단면을 벗어나 허공을 물게 된다.
+
+도면 요목표(Gear Data Table)에 이두께 공차와 측정 기준치를 적는 일은 단순한 치수 기입이 아니라, 가공과 검사의 물리적 기준계를 확정하는 작업이다. 3차원 인벌류트 헬리코이드 치면 위에서 법선 걸치기 이두께($W_k$), 구형 볼 기반 오버볼 치수($M_{dK}$), 그리고 ISO 1328-1:2013 기반 치형·나선·롤 검사 항목이 어떻게 닫힌 해석식으로 연결되는지 정리한다.
+
+## 1. 법선 걸치기 이두께($W_k$)와 최소 치폭 구속 조건
+
+헬리컬 기어의 기초원통($d_b = d \cos\alpha_t$) 위에서 치면 법선 방향을 따라 재는 법선 걸치기 이두께 $W_k$는 단면 걸치기 길이 $W_{kt}$에 기초원 나선각의 코사인($\cos\beta_b$)을 곱해 얻는다. 이때 $\cos\alpha_t \cos\beta_b = \cos\alpha_n \cos\beta$ 항등식이 정확히 성립하므로, 가상 잇수 근사 없이 실제 잇수 $z$와 단면 인벌류트 함수 $\operatorname{inv}\alpha_t$로 닫힌 해가 도출된다:
+
+$$
+W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
+$$
+
+![헬리컬 기어 법선 걸치기(W_k) 및 최소 치폭 조건](/images/series1/part-b/ko/ch16_fig1_helical_span_wk.png)
+
+마이크로미터 앤빌이 이뿌리 필렛이나 이끝 라운딩을 피하고 유효 피치원 근처의 인벌류트 면에 접촉하려면 걸치기 잇수 $k$를 신중히 잡아야 한다. 또한 앤빌 사이의 축방향 간격이 실제 치폭 $b$를 넘지 않아야 하므로 아래 두 조건을 동시에 만족해야 한다:
+
+$$
+k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+$$
+
+여기서 $m_n = 3.0\,\text{mm}$, $z = 23$, $\alpha_n = 20^\circ$, $\beta = 18^\circ$, $x_n = +0.25$인 우향 헬리컬 기어라면 $\alpha_t = 20.9419^\circ$, $\beta_b = 16.8808^\circ$, $k = 3$일 때 $W_k = 23.7690\,\text{mm}$, 최소 치폭 $b_{\min} = 6.9021\,\text{mm}$가 산출된다. 실무 도면 치폭 $b = 28\,\text{mm}$는 $b_{\min}$보다 충분히 크므로 $W_k$ 측정이 가능하다.
+
+## 2. 3D 법선 접촉 기반 구형 볼 오버볼 치수($M_{dK}$)
+
+치폭이 $b_{\min}$보다 좁거나 내치차·고나선각 기어여서 $W_k$ 마이크로미터 진입이 불가능할 때는 반드시 **구형 볼(Spherical Ball)** 을 사용한 오버볼 치수($M_{dK}$)를 적용한다. 볼 중심에서 헬리코이드 치면으로 내린 수선은 단면이 아니라 3차원 치면 법선 방향($\beta_b$ 경사)을 향한다.
+
+단면 기초원 접선 방향으로 볼 반경이 투영되는 거리는 $\frac{d_K}{2 \cos\beta_b}$이며, 항등식 $d_b \cos\beta_b = z\,m_n \cos\alpha_n$을 대입하면 볼 중심 압력각 $\alpha_M$을 결정하는 방정식이 간결하게 정리된다:
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha_t + \frac{2\,x_n \tan\alpha_n}{z} + \frac{d_K}{z\,m_n \cos\alpha_n} - \frac{\pi}{2\,z}
+$$
+
+![헬리컬 오버볼 측정(M_dK) 3D 법선 접촉 기하](/images/series1/part-b/ko/ch16_fig2_helical_over_ball_mdk.png)
+
+뉴턴-랩슨 법으로 $\alpha_M$을 푼 뒤 볼 중심원 직경 $d_M$을 구하면, 짝수 잇수와 홀수 잇수의 대칭성에 따라 최종 오버볼 치수 $M_{dK}$가 확정된다:
+
+$$
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+$$
+
+다음 파이썬 검증 커널은 위 $z = 23$ 헬리컬 기어의 $W_k$, $b_{\min}$, $M_{dK}$를 일괄 검산한다:
+
+```python
+import math
+
+z = 23
+mn = 3.0
+alpha_n_deg = 20.0
+beta_deg = 18.0
+xn = 0.25
+dK = 5.5
+
+an = math.radians(alpha_n_deg)
+beta = math.radians(beta_deg)
+at = math.atan(math.tan(an) / math.cos(beta))
+bb = math.atan(math.tan(beta) * math.cos(at))
+
+inv = lambda a: math.tan(a) - a
+
+z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
+k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
+b_min = Wk * math.sin(bb)
+
+d = z * mn / math.cos(beta)
+db = d * math.cos(at)
+inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+
+aM = at
+for _ in range(25):
+    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+
+dM = db / math.cos(aM)
+MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
+
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+```
+
+## 3. ISO 1328-1:2013 정밀 검사 및 도면 요목표 실무
+
+이두께($W_k$ 또는 $M_{dK}$)가 공차 안에 들어와도 치형 총오차($F_\alpha$)나 치줄 총오차($F_\beta$)가 무너지면 조립 후 편마모와 고주파 기어 와인(Gear Whine) 소음이 발생한다. 양산 라인에서는 마스터 기어를 물려 중심거리 변동($F_i''$, $f_i''$)을 재는 양면 물림 롤 검사(Double-Flank Roll Test)로 편심과 닉(Nick)을 고속 선별하고, 샘플링 정밀 측정실(CMM)에서는 ISO 1328-1:2013 등급 기준에 따라 $F_\alpha$, $F_\beta$, $F_p$를 분리 판정한다.
+
+![헬리컬 치면 오차 선도(ISO 1328-1) 및 도면 요목표 핵심 항목](/images/series1/part-b/ko/ch16_fig3_helical_inspection_and_drawing.png)
+
+현장에서 가공 외주처와 분쟁을 없애기 위해 도면 우측 상단 요목표(Gear Data Table)에는 아래 표준 항목을 빠짐없이 명시해야 한다:
+
+| 도면 요목표 항목 | 기호 / 규격 | 설계·측정 예시 ($z=23$) | 실무 검증 포인트 |
+| :--- | :--- | :--- | :--- |
+| **기본 치형 제원** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | 법선 기준(호브 커터 기준) 명시 |
+| **나선각 및 비틀림 방향** | $\beta$ / Hand | $18^\circ$ (Right Hand, 우향) | 좌향/우향 오기 시 조립 불가 |
+| **법선 걸치기 치수** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > W_k\sin\beta_b$ 충족 확인 |
+| **오버볼 치수** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | 원통 핀 금지, 구형 볼 지름 고정 |
+| **정밀도 등급** | ISO 1328-1:2013 | Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 치형·치줄·피치 허용치 연동 |

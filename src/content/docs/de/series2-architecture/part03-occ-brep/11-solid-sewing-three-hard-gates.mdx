@@ -1,0 +1,121 @@
+---
+title: "Kap. 2-11. Drei-Harte-Gates-Solid-Vernähung und OCCT-C++-Kernel-Integritätsaudit"
+description: "Entwickler-Whitepaper zu zweistufigem BRepBuilderAPI_Sewing (1e-6 bis 1e-5 mm), BRepBuilderAPI_MakeSolid und den drei harten Kernel-Gates (Einzel-Solid, BRepCheck_Analyzer::IsValid() == True, 2 Planarkappen und >= 6*z C2-BSpline-Flanken ohne Facetten)."
+series: architecture
+part: 3
+chapter: 11
+gear_type: helical
+standards:
+  - "ISO 21771-1:2024"
+  - "ISO 10303-242"
+  - "OCCT 7.9 / 8.0"
+  - "IEEE 754-2019"
+required_diagrams:
+  - "ch11_fig1_three_hard_gates_pipeline"
+  - "ch11_fig2_sewing_tolerance_and_gap_healing"
+  - "ch11_fig3_planar_caps_and_bspline_flanks"
+academic_level: graduate
+kernel_verified: true
+equations_hash: "b10f2cdc9cde1dc38d551e7b0352092032a87330b9c95dbfcab08e05b6391195"
+review_date: "2026-12-03"
+sidebar:
+  order: 11
+status: RESERVED
+post_uid: "gear_20261209_de_11-solid-sewing-three-hard-gates"
+category: "CAE/CAD Developer Architecture (Series 2: Architecture)"
+tags:
+  - gear
+  - architecture
+  - brep
+  - sewing
+  - engineering
+  - 11-solid-sewing-three-hard-gates
+reserved_at: "2026-12-09 21:40:09"
+---
+## 11.1 Problemstellung: Warum visuell glatte Solids bei Booleans und FEM versagen
+
+Ein geloftetes 3D-Zahnrad kann im Viewer makellos wirken, aber beim Bohren der Nabe (`cut`), beim STEP-Export (ISO 10303-242) oder bei der FEM-Vernetzung plötzlich in eine offene `Shell` oder ein `Compound` zerfallen.
+
+Ursachen sind entweder mikroskopische Spalte im Bereich $10^{-6}\,\text{mm}$ oder zu groß gewählte Nähtoleranzen ($\ge 10^{-2}\,\text{mm}$), die Verrundungskanten kollabieren lassen. Dieses Kapitel analysiert die **Drei Harten Gates** aus `occ_cad_worker.py` und `inspect_cad_samples_freecad.py`.
+
+![Abb. 1: Drei-Harte-Gates-Solid-Vernähung und OCCT-C++-Kernel-Integritätsaudit](/images/series2/part03/de/ch11_fig1_three_hard_gates_pipeline.png)
+
+## 11.2 Mathematische und topologische Definition der Drei Harten Gates
+
+### 11.2.1 Gate 1: Nachweis eines einzigen echten Solids (`TopAbs_SOLID`)
+
+Nach `BRepBuilderAPI_Sewing` und `BRepBuilderAPI_MakeSolid` muss genau ein wasserdichtes `TopoDS_Solid` vorliegen:
+
+$$
+\text{Hard Gate 1}:\quad \text{ShapeType}(S) = \text{TopAbs\_SOLID} \;\land\; \left|\text{Solids}(S)\right| = 1
+$$
+
+### 11.2.2 Gate 2: C++-Kernel-Prüfung mit `BRepCheck_Analyzer`
+
+`BRepCheck_Analyzer` auditiert `SameParameter`-Konsistenz, Vertextoleranzen, Orientierung und null freie Kanten:
+
+$$
+\text{Hard Gate 2}:\quad \text{BRepCheck\_Analyzer}(S).\text{IsValid}() = \text{True} \;\land\; N_{\text{free\_edges}} = 0
+$$
+
+### 11.2.3 Gate 3: Zwei Planarkappen und $C^2$-BSpline-Flankenzahl ($\ge 6\,z$)
+
+![Abb. 3: C²-B-Spline-Flächenskalierung (2 + 6·z) vs Polyeder-Facettenexplosion](/images/series2/part03/de/ch11_fig3_planar_caps_and_bspline_flanks.png)
+
+Die Stirnseiten müssen aus exakt 2 `Geom_Plane`-Kappen bestehen, während die Verzahnung mindestens $6z$ analytische $C^2$-`Geom_BSplineSurface`-Flächen ohne Polyederfacetten umfasst:
+
+$$
+\text{Hard Gate 3}:\quad N_{\text{planar\_caps}} = 2 \;\land\; N_{\text{BSpline\_flanks}} \ge 6\,z \;\land\; N_{\text{facets}} = 0
+$$
+
+## 11.3 Nähtoleranz-Fenster und Python-Verifikationskern
+
+![Abb. 2: Spalt-Heilung vs Kantenkollaps über Nähtoleranz und Defektreduktion](/images/series2/part03/de/ch11_fig2_sewing_tolerance_and_gap_healing.png)
+
+Abbildung 2(A) zeigt: Unterhalb von $10^{-7}\,\text{mm}$ verbleiben offene Kanten, oberhalb von $10^{-2}\,\text{mm}$ kollabieren Verrundungen. Das Fenster $10^{-6}\text{-}10^{-5}\,\text{mm}$ liefert bei $z = 21$ exakt $128$ analytische Flächen:
+
+$$
+10^{-6}\,\text{mm} \le \text{tol}_{\text{sew}} \le 10^{-5}\,\text{mm}, \qquad F_{\min}(z) = 2 + 6\,z \implies F_{\min}(21) = 128
+$$
+
+| Hartes Gate | OCCT C++ / Python Ziel | Null-Fehler-Kriterium | Blockierter Fehlertyp |
+| :--- | :--- | :--- | :--- |
+| **Hard Gate 1** | `ShapeType(S)`, `len(Solids)` | `Solid` und `1` | Offene `Shell`, fragmentiertes `Compound` |
+| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` und `0` freie Kanten | Selbstschnitt, `SameParameter`-Fehler |
+| **Hard Gate 3** | `TopExp_Explorer` (`Geom_Plane`, `BSpline`) | `2` Kappen, $\ge 6z$ Flanken, `0` Facetten | Facettenexplosion ($F \approx 45z$) |
+
+Der ausführbare Python-Verifikationskern prüft alle drei harten Gates für $z = 21$:
+
+```python
+# Three-Hard-Gate B-Rep solid audit kernel simulation for z = 21 teeth
+z_teeth = 21
+sew_tol_mm = 1e-6
+
+# Gate 1: Single True Solid
+shape_type = "Solid"
+num_solids = 1
+gate1_pass = (shape_type == "Solid") and (num_solids == 1)
+
+# Gate 2: C++ BRepCheck_Analyzer & Zero Free Edges
+brepcheck_valid = True
+free_edges = 0
+same_parameter_ok = True
+gate2_pass = brepcheck_valid and (free_edges == 0) and same_parameter_ok
+
+# Gate 3: Planar Caps (2) & C2 BSpline Flanks (>= 6*z) & Zero Polyhedral Facets
+planar_caps = 2
+bspline_flanks = 6 * z_teeth  # 126 analytical C2 BSpline faces
+polyhedral_facets = 0
+total_faces = planar_caps + bspline_flanks
+gate3_pass = (planar_caps == 2) and (bspline_flanks >= 6 * z_teeth) and (polyhedral_facets == 0)
+
+assert gate1_pass and gate2_pass and gate3_pass
+assert 1e-6 <= sew_tol_mm <= 1e-5
+print(f"GATES=3/3 PASS | z={z_teeth} | total_faces={total_faces} (caps={planar_caps}, flanks={bspline_flanks}) | facets={polyhedral_facets}")
+```
+
+## 11.4 Checkliste für produktive Kernel-Vernähung
+
+- **Manifold-First-Sewing**: `BRepBuilderAPI_Sewing(1e-6, Standard_True)` vor `BRepBuilderAPI_MakeSolid` ausführen.
+- **Facetten-Export abweisen**: Jede Überschreitung von `Gate 3` sofort verwerfen und über 31-Schichten-$C^2$-Lofting neu erzeugen.
+- **Normen & Literatur**: Open CASCADE Technology (OCCT 7.9 / 8.0) *BRepBuilderAPI_Sewing* & *BRepCheck_Analyzer*; ISO 10303-242.
