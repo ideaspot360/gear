@@ -30,9 +30,9 @@ tags:
 ---
 ## 1. 序論: 歯車CAD/CAEカーネルの致命的ボトルネック — フォーム径($d_{Ff}$)とSAP交点探索の工学的意義
 
-高精度減速機の設計および計算機構学カーネル開発において、最も深刻なカーネル崩壊事例は3次元ソリッドモデラーの位相演算破綻（`Topological Modeling Failure`）である。歯車CADソフトウェアがインボリュート歯面とトロコイド歯元フィレットを結合して境界表現（B-Rep: Boundary Representation）ソリッドを構築する際、両曲線の厳密な物理的交点である**創成円直径（Form Circle Diameter, $d_{Ff}$）**においてわずか $0.000001\,\text{mm}$ の幾何学的誤差が生じただけで微小な幾何隙間（Geometry Gap）が形成され、OpenCASCADE等の産業用幾何カーネルは閉ループワイヤ構築に失敗し、面結合エラー（Sewing/Stitching Failure）の例外を送出する。
+高精度減速機の設計および計算機構学カーネル開発において、最も深刻なカーネル崩壊事例は3次元ソリッドモデラーの位相演算破綻（`Topological Modeling Failure`）である。歯車CADソフトウェアがインボリュート歯面とトロコイド歯元フィレットを結合して境界表現（B-Rep: Boundary Representation）ソリッドを構築する際、両曲線の厳密な物理的交点である<strong>創成円直径（Form Circle Diameter, </strong>$d_{Ff}$<strong>）</strong>においてわずか $0.000001\,\text{mm}$ の幾何学的誤差が生じただけで微小な幾何隙間（Geometry Gap）が形成され、OpenCASCADE等の産業用幾何カーネルは閉ループワイヤ構築に失敗し、面結合エラー（Sewing/Stitching Failure）の例外を送出する。
 
-さらに致命的な問題は、かみ合い干渉解析における数値的誤判定である。ISO 21771およびDIN 3960規格における有効歯形開始点**SAP（Start of Active Profile, $d_{Na}$）**は、相手歯車の歯先チップが作用線（Line of Action）に沿って最初に接触を開始する物理的境界である。歯車がかみ合い運動を行う際、相手歯車歯先がトロコイドフィレット領域に食い込んで発生する歯先-歯元干渉（Tip-to-Root Digging Interference）を防止するには、有効接触開始径 $d_{Na}$ と加工創成円径 $d_{Ff}$ の間に必ず正の安全余裕（$\Delta d > 0$）が確保されなければならない（$d_{Ff} \le d_{Na}$ または $d_{Ff} < d_A$）:
+さらに致命的な問題は、かみ合い干渉解析における数値的誤判定である。ISO 21771およびDIN 3960規格における有効歯形開始点<strong>SAP（Start of Active Profile, </strong>$d_{Na}$<strong>）</strong>は、相手歯車の歯先チップが作用線（Line of Action）に沿って最初に接触を開始する物理的境界である。歯車がかみ合い運動を行う際、相手歯車歯先がトロコイドフィレット領域に食い込んで発生する歯先-歯元干渉（Tip-to-Root Digging Interference）を防止するには、有効接触開始径 $d_{Na}$ と加工創成円径 $d_{Ff}$ の間に必ず正の安全余裕（$\Delta d > 0$）が確保されなければならない（$d_{Ff} \le d_{Na}$ または $d_{Ff} < d_A$）:
 
 $$
 \Delta d = d_{Na1} - d_{Ff1} > 0, \quad \text{where } d_{Na1} = 2 \sqrt{r_{b1}^2 + \left(a' \sin\alpha_w - \sqrt{r_{a2}^2 - r_{b2}^2}\right)^2}
@@ -135,7 +135,7 @@ $$
 
 古典的な1次元数値解析において、二分法（Bisection Method）はブラケティング区間（Bracketing Interval）内に異符号が存在するとき100%の収束を保証するが、線形収束（$p=1$）にとどまる。一方、純粋なNewton法や割線法（Secant Method）は、変曲点や導関数消滅領域において容易に発散する。
 
-本計算カーネルは、二分法の絶対的安定性と割線法の超線形収束性（Superlinear Convergence）、および逆2次補間法（Inverse Quadratic Interpolation: IQI）の $p \approx 1.839$ の高速収束性を有機的に融合した**Brent-Dekkerアルゴリズム（Brent-Dekker Method / Brent's Root-Finding Algorithm）**ハイブリッド制御器を稼働させる。
+本計算カーネルは、二分法の絶対的安定性と割線法の超線形収束性（Superlinear Convergence）、および逆2次補間法（Inverse Quadratic Interpolation: IQI）の $p \approx 1.839$ の高速収束性を有機的に融合した<strong>Brent-Dekkerアルゴリズム（Brent-Dekker Method / Brent's Root-Finding Algorithm）</strong>ハイブリッド制御器を稼働させる。
 
 ![図2: 多次元Brent-Dekkerハイブリッド数値ソルバー状態遷移図および収束機構](/images/series2/part02/ja/ch05_fig2_brent_dekker_algorithm_convergence.png)
 
@@ -429,6 +429,6 @@ print('Status: Deterministic Zero-Residual Convergence OK (100%)')
 | **CAD/FEM適合性** | メッシュ節点歪み発生 | B-Repワイヤ隙間欠陥 | **OpenCASCADE閉ワイヤ完全整合** |
 
 ### 8.2 次回予告: [S1-B10] はすば歯車の3次元幾何学および端面/法線座標系変換
-順次交差（Round-Robin）執筆憲法に基づき、次章では純粋歯車工学の世界へと立ち戻り、はすば歯車工学体系（Part B）の開幕となる**[S1-B10] はすば歯車の3次元幾何学および端面/法線座標系変換**を詳解する。
+順次交差（Round-Robin）執筆憲法に基づき、次章では純粋歯車工学の世界へと立ち戻り、はすば歯車工学体系（Part B）の開幕となる<strong>[S1-B10] はすば歯車の3次元幾何学および端面/法線座標系変換</strong>を詳解する。
 
 平歯車の2次元平面かみ合い限界を超越し、ねじれ角（$\beta$）の導入によってかみ合い率を飛躍的に高めるインボリュートヘリコイド面の3次元微分幾何学的定式化、端面（Transverse Plane）と法線面（Normal Plane）間の精密座標変換行列、および相当平歯車歯数（$z_v$）の数学的導出過程を深層解剖する予定である。

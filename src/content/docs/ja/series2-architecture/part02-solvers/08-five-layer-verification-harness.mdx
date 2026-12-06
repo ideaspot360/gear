@@ -31,11 +31,11 @@ tags:
 ---
 ## 1. 序論：わずか1マイクロメートルの沈黙する数値回帰が招く破綻
 
-歯車CAE・CADカーネルを開発・保守する現場で最も恐ろしいのは、コンパイルエラーや実行時クラッシュではありません。例外を一切吐かずに正常終了したにもかかわらず、はすば歯車の3次元座標変換やトロコイドフィレット探索のリファクタリング後に歯形座標がわずか2〜3マイクロメートル($\mu\text{m}$)だけ歪む**沈黙する数値回帰(Silent Numerical Regression)**です。
+歯車CAE・CADカーネルを開発・保守する現場で最も恐ろしいのは、コンパイルエラーや実行時クラッシュではありません。例外を一切吐かずに正常終了したにもかかわらず、はすば歯車の3次元座標変換やトロコイドフィレット探索のリファクタリング後に歯形座標がわずか2〜3マイクロメートル($\mu\text{m}$)だけ歪む<strong>沈黙する数値回帰(Silent Numerical Regression)</strong>です。
 
 このような微小ドリフトを含んだカーネルがCNC歯形研削やFEM接触解析に投入されると、ピッチ点付近の法線ベクトル揺らぎがヘルツ接触応力集中や異常な伝達誤差ピークを誘発します。2024年10月に旧ISO 21771:2007を置き換えて発行された**ISO 21771-1:2024**では円筒インボリュート歯面の定義が一層厳密化され、**ISO 6336-1:2019**の負荷能力計算もこの幾何整合性を絶対前提としています。
 
-沈黙する回帰を根絶するには、曖昧な近似許容値を廃し、コード変更ごとに全パイプラインを5階層で検証して**点群L2誤差 $0.000000\;\mu\text{m}$**を機械的に強制する**5重多重鉄壁検証ハーネス**が不可欠です。
+沈黙する回帰を根絶するには、曖昧な近似許容値を廃し、コード変更ごとに全パイプラインを5階層で検証して<strong>点群L2誤差 </strong>$0.000000\;\mu\text{m}$を機械的に強制する**5重多重鉄壁検証ハーネス**が不可欠です。
 
 ![図1: 第2-8章. 5重多重鉄壁検証ハーネスとゼロ回帰パイプライン構成](/images/series2/part02/ja/ch08_fig1_five_layer_verification_architecture.png)
 
@@ -47,7 +47,7 @@ $$
 f(\mathbf{u}, \phi_1) = \mathbf{n}_1(\mathbf{u}, \phi_1) \cdot \mathbf{v}_1^{(12)}(\mathbf{u}, \phi_1) = 0, \quad \left| f(\mathbf{u}^*, \phi_1) \right| < 10^{-12}
 $$
 
-第2の防壁(Layer 2)は**基本歯形不変性ハーネス(`verify_base_profile_invariant.py`)**です。マイクロ歯形修整がゼロの無補正状態において、多次元ソルバー座標 $\mathbf{r}_{\text{calc}, i}$ と解析インボリュート座標 $\mathbf{r}_{\text{analytic}, i}$ のユークリッド偏差は IEEE 754-2019 倍精度限界内で完全に一致する必要があります：
+第2の防壁(Layer 2)は<strong>基本歯形不変性ハーネス(</strong>`verify_base_profile_invariant.py`<strong>)</strong>です。マイクロ歯形修整がゼロの無補正状態において、多次元ソルバー座標 $\mathbf{r}_{\text{calc}, i}$ と解析インボリュート座標 $\mathbf{r}_{\text{analytic}, i}$ のユークリッド偏差は IEEE 754-2019 倍精度限界内で完全に一致する必要があります：
 
 $$
 \operatorname{inv}(\alpha) = \tan\alpha - \alpha, \quad \Delta r_{\text{base}} = \max_{i} \left\| \mathbf{r}_{\text{calc}, i} - \mathbf{r}_{\text{analytic}, i} \right\|_2 = 0.000000\;\text{mm}
@@ -67,7 +67,7 @@ $$
 
 ## 4. Layer 4：ゴールデンケース111種 L2 / 有向ハウスドルフ(Hausdorff)ゼロ回帰検証
 
-Layer 4(`verify_regression_harness.py`)は実務検証済みの**111種ゴールデンケース**（平歯車、はすば歯車、極端転位、内歯車、111種マイクロ歯形修整）に対し、候補点群 $U$ と基準ゴールデン点群 $V$ 間の双方向**有向ハウスドルフ距離(Directed Hausdorff Distance)**を算出します：
+Layer 4(`verify_regression_harness.py`)は実務検証済みの**111種ゴールデンケース**（平歯車、はすば歯車、極端転位、内歯車、111種マイクロ歯形修整）に対し、候補点群 $U$ と基準ゴールデン点群 $V$ 間の双方向<strong>有向ハウスドルフ距離(Directed Hausdorff Distance)</strong>を算出します：
 
 $$
 d_H(U, V) = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} = 0.000000\;\mu\text{m}

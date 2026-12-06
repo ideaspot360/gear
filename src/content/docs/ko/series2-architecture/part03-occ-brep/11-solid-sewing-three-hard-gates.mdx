@@ -36,7 +36,7 @@ reserved_at: "2026-12-09 21:40:09"
 
 로프팅(`BRepOffsetAPI_ThruSections`)을 마친 3D 기어 형상이 뷰어 화면에서는 완벽한 솔리드처럼 보이더라도, 막상 축 구멍(Bore)을 불리언 차집합(`cut`)하거나 STEP(ISO 10303-242)으로 내보내면 커널이 조용히 `Compound`나 열린 `Shell`을 뱉어내고 유한요소(FEM) 메셔가 실패하는 현장을 실무에서 숱하게 경험했습니다.
 
-원인은 단 두 가지입니다. 첫째, 인접 면 경계에 $10^{-6}\,\text{mm}$ 수준의 미세 틈새(Micro-gap)가 남아 닫힌 볼륨이 성립하지 않은 경우이고, 둘째, 이를 억지로 때우려다 봉합 공차(`Sewing Tolerance`)를 $10^{-2}\,\text{mm}$ 이상으로 키워 필렛 엣지가 붕괴(Collapse)되거나 다면체 패싯으로 쪼개진 경우입니다. 본 장에서는 `occ_cad_worker.py` 및 `inspect_cad_samples_freecad.py` 에 구현된 **3대 하드 게이트(Three Hard Gates)**와 C++ 커널 봉합 전략을 완전 해부합니다.
+원인은 단 두 가지입니다. 첫째, 인접 면 경계에 $10^{-6}\,\text{mm}$ 수준의 미세 틈새(Micro-gap)가 남아 닫힌 볼륨이 성립하지 않은 경우이고, 둘째, 이를 억지로 때우려다 봉합 공차(`Sewing Tolerance`)를 $10^{-2}\,\text{mm}$ 이상으로 키워 필렛 엣지가 붕괴(Collapse)되거나 다면체 패싯으로 쪼개진 경우입니다. 본 장에서는 `occ_cad_worker.py` 및 `inspect_cad_samples_freecad.py` 에 구현된 <strong>3대 하드 게이트(Three Hard Gates)</strong>와 C++ 커널 봉합 전략을 완전 해부합니다.
 
 ![그림 1: 3대 하드 게이트(Three Hard Gates) 솔리드 봉합 및 OCCT 커널 무결성 감사 아키텍처](/images/series2/part03/ko/ch11_fig1_three_hard_gates_pipeline.png)
 

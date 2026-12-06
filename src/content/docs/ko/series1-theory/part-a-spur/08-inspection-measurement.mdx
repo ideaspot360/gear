@@ -32,7 +32,7 @@ tags:
 ---
 ## 8.1 직관적 문제 제기 및 물리적 배경: 피치원 치두께 측정의 물리적 불가능성과 현장 계측의 딜레마
 
-기어 가공 현장에서 수치제어 호빙머신(CNC Hobber)이나 기어 연삭기(Gear Grinder)의 셋업을 마치고 초품(First Article)을 가공한 직후, 생산 기술 엔지니어가 가장 먼저 부딪히는 본질적 난제는 **"피치원 치두께(Arc Tooth Thickness, $s$)를 물리적으로 직접 측정할 수 없다"**는 기하학적 사실입니다. 피치원 직경 $d = z \cdot m$은 두 기어가 맞물려 회전할 때 기구학적으로 정의되는 가상의 원(Virtual Circle)일 뿐, 치차의 표면에 물리적으로 새겨진 실체가 아닙니다.
+기어 가공 현장에서 수치제어 호빙머신(CNC Hobber)이나 기어 연삭기(Gear Grinder)의 셋업을 마치고 초품(First Article)을 가공한 직후, 생산 기술 엔지니어가 가장 먼저 부딪히는 본질적 난제는 <strong>"피치원 치두께(Arc Tooth Thickness, </strong>$s$<strong>)를 물리적으로 직접 측정할 수 없다"</strong>는 기하학적 사실입니다. 피치원 직경 $d = z \cdot m$은 두 기어가 맞물려 회전할 때 기구학적으로 정의되는 가상의 원(Virtual Circle)일 뿐, 치차의 표면에 물리적으로 새겨진 실체가 아닙니다.
 
 과거 일부 현장에서 버니어 캘리퍼스 형태의 치후 마이크로미터(Gear Tooth Caliper)를 사용하여 이끝원 외경($d_a$)을 기준으로 치형 깊이를 잰 후 측정하는 **현 치두께(Chordal Tooth Thickness, $s_c$)** 측정법을 적용하기도 했습니다. 그러나 이 방식은 선반 가공 단계에서 발생하는 이끝원 외경 공차, 편심 런아웃(Radial Runout, $F_r$), 그리고 이끝 모따기(Tip Chamfer) 오차가 치두께 측정 오차로 고스란히 전이되어 $10 \sim 30\,\mu\text{m}$ 수준의 누적 측정 불확도를 유발합니다. $5\,\mu\text{m}$ 이내의 치형 정밀도를 다투는 현대 고정밀 감속기 생산 공정에서 현 치두께 측정은 사실상 품질 보증 수단으로 기능할 수 없습니다.
 
@@ -50,7 +50,7 @@ tags:
 
 ### 8.2.1 인벌류트 기초원 접면의 기하학적 불변성 (Wildhaber 원리)
 
-인벌류트 곡선의 본질은 기초원(Base Circle, 직경 $d_b = d \cos \alpha$) 위에 감긴 실을 팽팽하게 유지하며 풀 때 실의 끝단이 그리는 궤적입니다. 따라서 기초원에 접하는 임의의 직선(접선)은 인벌류트 곡선과 만나는 모든 점에서 **항상 치면의 법선(Normal)**과 일치합니다.
+인벌류트 곡선의 본질은 기초원(Base Circle, 직경 $d_b = d \cos \alpha$) 위에 감긴 실을 팽팽하게 유지하며 풀 때 실의 끝단이 그리는 궤적입니다. 따라서 기초원에 접하는 임의의 직선(접선)은 인벌류트 곡선과 만나는 모든 점에서 <strong>항상 치면의 법선(Normal)</strong>과 일치합니다.
 
 서로 반대 방향을 향하는 두 인벌류트 치면을 평행한 두 평판 측정면(Disk Micrometer Anvils)으로 협지할 때, 두 측정면이 기초원에 접하는 한 **마이크로미터가 치형 안쪽으로 얼마나 깊게 들어가는가(측정 깊이) 또는 손으로 잡은 각도가 미세하게 기울어지는가에 무관하게 두 평행면 사이의 최단 거리는 완벽하게 동일**합니다. 이것이 바로 걸치기 이두께 계측법이 가진 '평행 접면 거리 불변성의 원리(Wildhaber Principle)'입니다.
 
@@ -133,7 +133,7 @@ $$
 
 ## 8.3 오버핀/볼 치수($M_d$)의 기구학 및 초월방정식 수치해석
 
-걸치기 이두께가 뛰어난 생산성을 자랑하지만, 내치차(Internal Gears)나 치폭이 극단적으로 좁은 기어, 스플라인(Spline) 가공에서는 캘리퍼 조의 진입이 불가능합니다. 이때 적용되는 절대적 기준이 바로 정밀 게이지 핀을 치홈에 안착시켜 외측(또는 내측) 거리를 측정하는 **오버핀 치수(Measurement Over Pins, $M_d$)**입니다.
+걸치기 이두께가 뛰어난 생산성을 자랑하지만, 내치차(Internal Gears)나 치폭이 극단적으로 좁은 기어, 스플라인(Spline) 가공에서는 캘리퍼 조의 진입이 불가능합니다. 이때 적용되는 절대적 기준이 바로 정밀 게이지 핀을 치홈에 안착시켜 외측(또는 내측) 거리를 측정하는 <strong>오버핀 치수(Measurement Over Pins, </strong>$M_d$<strong>)</strong>입니다.
 
 ![그림 2. 오버핀/볼 치수(Measurement Over Pins, Md) 기구학 및 우수/기수 잇수 기하학](/images/part8/ko/fig2_over_pin_dimension_geometry.png)
 
@@ -161,7 +161,7 @@ $$
 \operatorname{inv} \alpha_M = \operatorname{inv} \alpha + \frac{2 x \tan \alpha}{z} + \frac{d_p}{m z \cos \alpha} - \frac{\pi}{2 z}
 $$
 
-이 방정식은 $\operatorname{inv} \alpha_M = \tan \alpha_M - \alpha_M$ 형태의 **비선형 초월방정식(Transcendental Equation)**입니다. 대수적으로 직접 해를 구할 수 없으므로, 뉴턴-라프슨(Newton-Raphson) 수치 반복법 또는 데커(Dekker) 브래킷법을 통해 잔차 $10^{-12}$ 이하로 정밀하게 역산합니다.
+이 방정식은 $\operatorname{inv} \alpha_M = \tan \alpha_M - \alpha_M$ 형태의 <strong>비선형 초월방정식(Transcendental Equation)</strong>입니다. 대수적으로 직접 해를 구할 수 없으므로, 뉴턴-라프슨(Newton-Raphson) 수치 반복법 또는 데커(Dekker) 브래킷법을 통해 잔차 $10^{-12}$ 이하로 정밀하게 역산합니다.
 
 $$
 f(\alpha_M) = \tan \alpha_M - \alpha_M - \operatorname{inv} \alpha_M^{\text{target}} = 0
@@ -196,7 +196,7 @@ $$
    $$
 
 2. **기수 잇수 ($z$ Odd)**:
-   기수 잇수 기어에서는 한쪽 치홈의 정반대편($180^\circ$)에 치홈이 아닌 **치아의 중심(Tooth Tip)**이 위치합니다. 따라서 반대편 핀은 가장 가까운 인접 치홈에 안착되어야 하며, 두 핀 중심선 사이의 각도는 $180^\circ - \frac{180^\circ}{z}$가 됩니다.
+   기수 잇수 기어에서는 한쪽 치홈의 정반대편($180^\circ$)에 치홈이 아닌 <strong>치아의 중심(Tooth Tip)</strong>이 위치합니다. 따라서 반대편 핀은 가장 가까운 인접 치홈에 안착되어야 하며, 두 핀 중심선 사이의 각도는 $180^\circ - \frac{180^\circ}{z}$가 됩니다.
    치차 중심선에서 각 핀 중심까지의 편향 각도는 $\theta = \frac{90^\circ}{z} = \frac{\pi}{2z}$이므로, 외측 직경선에 투영된 기하학적 현 길이(Chord Length)에 핀 직경을 더해야 합니다.
    $$
    M_d = d_M \cos\left(\frac{90^\circ}{z}\right) + d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{90^\circ}{z}\right) + d_p = 2 r_M \cos\left(\frac{\pi}{2 z}\right) + d_p

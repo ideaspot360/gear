@@ -25,7 +25,7 @@ sidebar:
 
 ## 1. 序論：動力伝達要素の進化と摩擦車（Friction Wheels）の限界
 
-回転動力を一方の軸から他方の軸へ伝達する最も直感的かつ原初的な機械要素は、2つの滑らかな円筒を相互に圧着し、接触面の摩擦力によって回転を伝える**摩擦車（Friction Wheels）**です。
+回転動力を一方の軸から他方の軸へ伝達する最も直感的かつ原初的な機械要素は、2つの滑らかな円筒を相互に圧着し、接触面の摩擦力によって回転を伝える<strong>摩擦車（Friction Wheels）</strong>です。
 
 摩擦車の作動原理は単純です。中心距離が $a$ で固定された2つの回転軸にそれぞれ半径 $r_1$, $r_2$ の円筒車輪を設置し、外部から垂直抗力 $F_N$ を加えて両者を強く押し付けます。駆動軸が角速度 $\omega_1$ で回転するとき、接触面の静止摩擦係数を $\mu_s$ とすれば、伝達可能な最大接線力（Tangential Force）$F_{t,\max}$ はクーロンの摩擦法則により制限されます。
 
@@ -90,13 +90,13 @@ $$F_{dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2
 
 この衝撃力は歯車が1回転する間に歯が噛み合うたびに数十〜数百ヘルツの周波数で繰り返し打撃を加えます。その結果、激しい騒音、振動（NVH）、および歯面の疲労破壊や歯元折損が直ちに発生します。
 
-したがって、機械工学において歯車を設計する本質は、単に「突起を作って滑らないようにすること」ではなく、**「駆動軸が等速回転するとき、従動軸も瞬時の角加速度脈動（$d\omega_2/dt \equiv 0$）を伴わずに完全に一定の角速度で回転することを保証する特殊な幾何学的曲線を求めること」**にあります。
+したがって、機械工学において歯車を設計する本質は、単に「突起を作って滑らないようにすること」ではなく、<strong>「駆動軸が等速回転するとき、従動軸も瞬時の角加速度脈動（</strong>$d\omega_2/dt \equiv 0$<strong>）を伴わずに完全に一定の角速度で回転することを保証する特殊な幾何学的曲線を求めること」</strong>にあります。
 
 ---
 
 ## 3. インボリュート曲線（Involute Curve）の誕生：糸巻き幾何学
 
-歯車歯形として最も優れた曲線は、1694年にフランスの数学者フィリップ・ド・ラ・イール（Philippe de La Hire, 1640〜1718）が創成理論（*Traité des épicycloïdes*）においてその可能性を最初に示唆し、1760年にレオンハルト・オイラー（Leonhard Euler, 1707〜1783）が解析幾何学的に体系化した**円のインボリュート（Involute of a Circle）**です。
+歯車歯形として最も優れた曲線は、1694年にフランスの数学者フィリップ・ド・ラ・イール（Philippe de La Hire, 1640〜1718）が創成理論（*Traité des épicycloïdes*）においてその可能性を最初に示唆し、1760年にレオンハルト・オイラー（Leonhard Euler, 1707〜1783）が解析幾何学的に体系化した<strong>円のインボリュート（Involute of a Circle）</strong>です。
 
 インボリュート曲線の概念は極めて明快です。剛体円筒（これを**基礎円, Base Circle**と呼び、半径を $r_b$ とする）の外周に糸を巻き付け、糸をピンと張った状態のままほどいていくとき、糸の先端が空間に描く軌跡がインボリュート曲線です。
 
@@ -129,7 +129,7 @@ $$y_K = r_b (\sin\theta - \theta \cos\theta)$$
 
 $$r_b = r_K \cos\alpha_K \quad \Longrightarrow \quad \cos\alpha_K = \frac{r_b}{r_K}$$
 
-このとき展開角 $\theta$ と圧力角 $\alpha_K$ の関係は、歯車幾何学における基本関数である**インボリュート関数（Involute Function, $\mathrm{inv}\,\alpha$）**を定義します。
+このとき展開角 $\theta$ と圧力角 $\alpha_K$ の関係は、歯車幾何学における基本関数である<strong>インボリュート関数（Involute Function, </strong>$\mathrm{inv}\,\alpha$<strong>）</strong>を定義します。
 
 $$\theta = \tan\alpha_K$$
 
@@ -141,7 +141,7 @@ $$\mathrm{inv}\,\alpha_K = \tan\alpha_K - \alpha_K$$
 
 ## 4. 歯車かみ合いの基本法則とカミュの定理の完全証明
 
-歯車が回転するとき一定の角速度比を保つための機構学的条件を**歯車かみ合いの基本法則（Law of Gearing）**または**ウィリスの法則（Willis's Law）**と呼びます。この法則は1694年のラ・イール（Philippe de La Hire）の先駆的研究を基に、1733年にフランスのシャルル・カミュ（Charles Camus）によって幾何学的に証明されました。
+歯車が回転するとき一定の角速度比を保つための機構学的条件を<strong>歯車かみ合いの基本法則（Law of Gearing）</strong>または<strong>ウィリスの法則（Willis's Law）</strong>と呼びます。この法則は1694年のラ・イール（Philippe de La Hire）の先駆的研究を基に、1733年にフランスのシャルル・カミュ（Charles Camus）によって幾何学的に証明されました。
 
 ![図 2: ウィリスのかみ合いの法則の幾何学的証明](/images/part1/ja/fig2_willis_law_geometry.png)
 
@@ -199,13 +199,13 @@ $$\frac{\omega_1}{\omega_2} = \frac{O_2 P}{O_1 P} = \mathrm{Constant}$$
 
 ### 4.3 インボリュート歯形の中心距離不変性
 
-インボリュート歯形には**中心距離不変性（Center Distance Invariance）**という驚異的な特性があります。
+インボリュート歯形には<strong>中心距離不変性（Center Distance Invariance）</strong>という驚異的な特性があります。
 1. インボリュートの法線は常に基礎円に接します。
-2. したがって、2つのインボリュートが噛み合う空間上の共通法線（Common Normal）は、**2つの基礎円の共通内接線（Common Internal Tangent）**ただ1本に固定され、接触点が移動しながら法線荷重を伝達する軌跡である**噛み合い作用線（Line of Action, LOA）**となります。
+2. したがって、2つのインボリュートが噛み合う空間上の共通法線（Common Normal）は、<strong>2つの基礎円の共通内接線（Common Internal Tangent）</strong>ただ1本に固定され、接触点が移動しながら法線荷重を伝達する軌跡である<strong>噛み合い作用線（Line of Action, LOA）</strong>となります。
 3. この共通内接線が中心線と交わるピッチ点 $P$ は、中心距離 $a$ が変動しても常に基礎円半径の比で内分されます。
    $$\frac{O_2 P}{O_1 P} = \frac{r_{w2}}{r_{w1}} = \frac{r_{b2}}{r_{b1}} = \mathrm{Constant}$$
 
-運転ピッチ点 $P$ を通る円を**噛み合いピッチ円（Working Pitch Circle, 直径 $d_{w1}, d_{w2}$）**と呼び、基準ピッチ円直径（$d_1 = mz_1, d_2 = mz_2$）と次の関係にあります。
+運転ピッチ点 $P$ を通る円を<strong>噛み合いピッチ円（Working Pitch Circle, 直径 </strong>$d_{w1}, d_{w2}$<strong>）</strong>と呼び、基準ピッチ円直径（$d_1 = mz_1, d_2 = mz_2$）と次の関係にあります。
 
 $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2} = u \cdot d_{w1} = d_2 \frac{\cos\alpha}{\cos\alpha_w}$$
 
@@ -220,14 +220,14 @@ $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2
 
 ### 5.1 歯数 (z)
 
-歯車伝動において角速度（回転数）の比を**変速比（Transmission Ratio, $i = \omega_1 / \omega_2 = n_1 / n_2$）**と呼び、大歯車と小歯車の歯数の比を**歯数比または減速比（Gear Ratio, $u = z_2 / z_1 \ge 1.0$）**と呼びます。
+歯車伝動において角速度（回転数）の比を<strong>変速比（Transmission Ratio, </strong>$i = \omega_1 / \omega_2 = n_1 / n_2$<strong>）</strong>と呼び、大歯車と小歯車の歯数の比を<strong>歯数比または減速比（Gear Ratio, </strong>$u = z_2 / z_1 \ge 1.0$<strong>）</strong>と呼びます。
 
 $$i = \frac{\omega_1}{\omega_2} = \frac{n_1}{n_2}$$
 
 $$u = \frac{z_2}{z_1} \ge 1.0$$
 
 ISO 6336 および DIN 3960 では、歯面接触強度および曲げ強度の計算において常に $1.0$ 以上の歯数比記号 $u$ を厳格に使用するよう規定されています。ピニオン駆動の一般的な減速駆動系では $i = u$ が成り立ちます。大歯車が小歯車を駆動する増速伝動の場合、変速比は $i = 1/u < 1.0$ となりますが、ISO 6336 強度計算における歯数比 $u$ は規格上常に $u = z_2 / z_1 \ge 1.0$ と定義されます。
-標準歯形（$\alpha = 20^\circ$）において、ピニオンの歯数が小さすぎると（$z_1 < 17$）、切削工具が歯元をえぐる**アンダーカット（Undercutting）**が発生します。
+標準歯形（$\alpha = 20^\circ$）において、ピニオンの歯数が小さすぎると（$z_1 < 17$）、切削工具が歯元をえぐる<strong>アンダーカット（Undercutting）</strong>が発生します。
 
 ### 5.2 基準圧力角 (α)
 
@@ -274,7 +274,7 @@ $$p = \frac{\pi d}{z} = \pi \cdot m \quad [\mathrm{mm}]$$
 6. **標準歯厚および歯溝幅 (Tooth Thickness & Space Width)**:
    $$s = e = \frac{p}{2} = \frac{\pi m}{2}$$
 
-実際の歯車伝動では、熱膨張、加工公差、油膜通路の確保のために、非作用歯面側に有効な隙間である**円周バックラッシ（$j_t > 0$）**を必然的に確保する必要があります。したがって $s = \pi m / 2$ はバックラッシ控除前の公称基準値です。
+実際の歯車伝動では、熱膨張、加工公差、油膜通路の確保のために、非作用歯面側に有効な隙間である<strong>円周バックラッシ（</strong>$j_t > 0$<strong>）</strong>を必然的に確保する必要があります。したがって $s = \pi m / 2$ はバックラッシ控除前の公称基準値です。
 
 ---
 

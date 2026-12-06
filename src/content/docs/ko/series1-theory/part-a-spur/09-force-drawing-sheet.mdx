@@ -36,7 +36,7 @@ tags:
 
 지난 20여 년간 정밀 파워트레인 양산 개발 및 고부하 산업용 감속기 트러블슈팅 현장에서 목격한 가장 뼈아픈 파손 사례들의 상당수는 기어 치형 자체의 강도 부족이 아니라, **2축 분력($F_t, F_r$)의 오계산과 샤프트-베어링 계통의 구조적 상호작용 간과**에서 촉발되었습니다. 기어 맞물림부에서 전달 하중($F_t$)만을 고려하고 반경 분력($F_r$)에 의한 분리 작용(Separating Action)을 과소평가하여 알루미늄 케이싱 베어링 보스(Bearing Boss)에 크랙이 발생하거나, 베어링 반력의 합성 벡터 방향을 고려하지 않은 비대칭 리브 배치로 인해 중심거리가 미세하게 벌어지면서($\Delta a > 30\,\mu\text{m}$) 치면 편접촉(Lead Misalignment)과 조기 피팅(Pitting)이 연쇄적으로 일어난 사례들이 대표적입니다.
 
-더욱이 설계실에서 완벽하게 계산된 기어의 기하학과 공학 데이터라 할지라도, 이를 가공 공장의 수치제어 호빙머신(CNC Hobber) 오퍼레이터나 열처리 기술자, 품질 보증 검사원에게 전달하는 공식 언어인 **도면 요목표(Gear Data Sheet, KS B 0002 / KS B 1405)**에 단 하나의 파라미터라도 왜곡되거나 누락된다면 전체 공정은 순식간에 불량품 양산의 늪으로 빠져듭니다. 피치원 직경이나 기초원 직경처럼 물리적으로 직접 측정할 수 없는 가상의 기하 제원을 도면 형상 뷰에 치수선으로 기입하는 제도적 오류부터, 백래시 공차($j_t$)나 걸치기 이두께($W_k$) 허용차를 누락하여 고온 운전 중 열팽창 소착(Scuffing)을 초래하는 실수까지, 현장과 설계실의 연결 고리는 언제나 도면 요목표의 엄밀성에 달려 있습니다.
+더욱이 설계실에서 완벽하게 계산된 기어의 기하학과 공학 데이터라 할지라도, 이를 가공 공장의 수치제어 호빙머신(CNC Hobber) 오퍼레이터나 열처리 기술자, 품질 보증 검사원에게 전달하는 공식 언어인 <strong>도면 요목표(Gear Data Sheet, KS B 0002 / KS B 1405)</strong>에 단 하나의 파라미터라도 왜곡되거나 누락된다면 전체 공정은 순식간에 불량품 양산의 늪으로 빠져듭니다. 피치원 직경이나 기초원 직경처럼 물리적으로 직접 측정할 수 없는 가상의 기하 제원을 도면 형상 뷰에 치수선으로 기입하는 제도적 오류부터, 백래시 공차($j_t$)나 걸치기 이두께($W_k$) 허용차를 누락하여 고온 운전 중 열팽창 소착(Scuffing)을 초래하는 실수까지, 현장과 설계실의 연결 고리는 언제나 도면 요목표의 엄밀성에 달려 있습니다.
 
 ![그림 1. 평치차 맞물림 작용선(Line of Action) 및 피치점 2축 분력 분해 기하학](/images/part9/ko/fig1_line_of_action_forces.png)
 
@@ -58,11 +58,11 @@ $$F_t = \frac{2000 \cdot T_1}{z_1 \cdot m} \quad [\text{N}]$$
 
 ### 9.2.2 인벌류트 기초원 공통접선 상의 법선 하중 ($F_n$) 및 반경 분력 ($F_r$) 수식 유도
 
-인벌류트 치형의 본질적 기구학 법칙(Conjugate Action Law)에 의해, 두 치면 사이의 유효 접촉점에서 전달되는 모든 기계적 접촉 하중은 외접 기어 두 기초원의 공통 내접선(Common Internal Tangent)인 **작용선(Line of Action)**을 따라서만 전달됩니다. 마찰 계수($\mu \approx 0.04 \sim 0.08$)에 의한 미세 접촉 마찰력을 이상적으로 분리하면, 총 전달 하중인 작용선 법선력(Normal Force, $F_n$)은 접선력 $F_t$와 물림 압력각(Working Pressure Angle, $\alpha_w$) 사이의 직각삼각 기하 관계 및 피타고라스 정리로부터 정확히 유도됩니다:
+인벌류트 치형의 본질적 기구학 법칙(Conjugate Action Law)에 의해, 두 치면 사이의 유효 접촉점에서 전달되는 모든 기계적 접촉 하중은 외접 기어 두 기초원의 공통 내접선(Common Internal Tangent)인 <strong>작용선(Line of Action)</strong>을 따라서만 전달됩니다. 마찰 계수($\mu \approx 0.04 \sim 0.08$)에 의한 미세 접촉 마찰력을 이상적으로 분리하면, 총 전달 하중인 작용선 법선력(Normal Force, $F_n$)은 접선력 $F_t$와 물림 압력각(Working Pressure Angle, $\alpha_w$) 사이의 직각삼각 기하 관계 및 피타고라스 정리로부터 정확히 유도됩니다:
 
 $$F_n = \frac{F_t}{\cos \alpha_w} = \sqrt{F_t^2 + F_r^2} \quad [\text{N}]$$
 
-이 법선 하중 $F_n$을 피치점 $P$에서 축간 중심선(Centerline) 방향으로 직교 투영하면, 두 기어의 축을 서로 밀어내어 축간거리를 벌리려 하는 **반경 분력(Radial Force / Separating Force, $F_r$)**이 도출됩니다:
+이 법선 하중 $F_n$을 피치점 $P$에서 축간 중심선(Centerline) 방향으로 직교 투영하면, 두 기어의 축을 서로 밀어내어 축간거리를 벌리려 하는 <strong>반경 분력(Radial Force / Separating Force, </strong>$F_r$<strong>)</strong>이 도출됩니다:
 
 $$F_r = F_n \cdot \sin \alpha_w = F_t \cdot \tan \alpha_w \quad [\text{N}]$$
 
@@ -102,7 +102,7 @@ $$\overline{T_1 E} = \sqrt{r_{a1}^2 - r_{b1}^2}, \quad \overline{T_2 A} = \sqrt{
 
 $$g_\alpha = \overline{T_1 E} + \overline{T_2 A} - \overline{T_1 T_2} = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w$$
 
-이 물림 길이 $g_\alpha$를 인벌류트 기초원 피치 $p_b = \pi \cdot m \cdot \cos \alpha$로 나눈 무차원 비율이 바로 **단면 물림률(Transverse Contact Ratio, $\epsilon_\alpha$)**입니다:
+이 물림 길이 $g_\alpha$를 인벌류트 기초원 피치 $p_b = \pi \cdot m \cdot \cos \alpha$로 나눈 무차원 비율이 바로 <strong>단면 물림률(Transverse Contact Ratio, </strong>$\epsilon_\alpha$<strong>)</strong>입니다:
 
 $$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w}{\pi \cdot m \cdot \cos \alpha}$$
 
@@ -112,7 +112,7 @@ $$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \s
 
 물림률이 $1.0 < \epsilon_\alpha < 2.0$ 범위에 있다는 것은, 한 쌍의 치형이 맞물리는 주기 동안 **2쌍의 치형이 동시에 하중을 나누어 부담하는 2쌍 물림 구간**과 **오직 1쌍의 치형만이 전체 전달 하중을 100% 홀로 지탱하는 단일 치 물림 구간**이 필연적으로 교번함을 의미합니다.
 
-작용선 상에서 이 전이 경계를 규정하는 핵심 특이점이 바로 **최저 단일 치접촉점(LPSTC: Lowest Point of Single Tooth Contact, 점 $B$)**과 **최고 단일 치접촉점(HPSTC: Highest Point of Single Tooth Contact, 점 $D$)**입니다:
+작용선 상에서 이 전이 경계를 규정하는 핵심 특이점이 바로 <strong>최저 단일 치접촉점(LPSTC: Lowest Point of Single Tooth Contact, 점 </strong>$B$<strong>)</strong>과 <strong>최고 단일 치접촉점(HPSTC: Highest Point of Single Tooth Contact, 점 </strong>$D$<strong>)</strong>입니다:
 
 1. **점 $A$ (맞물림 시작점)**: 피니언의 이뿌리 부근과 기어의 이끝이 접촉을 시작합니다. 이전 치형 쌍이 아직 점 $E$ 부근에서 맞물려 있으므로 이 구간은 2쌍 물림 상태입니다.
 2. **점 $B$ (LPSTC)**: 선행 치형 쌍이 점 $E$에서 맞물림을 완전히 종료하고 이탈하는 순간입니다. 따라서 점 $B$부터는 후속 치형 쌍 하나만이 홀로 접촉을 유지하게 됩니다. 기하학적 위치는 $B = E - p_b$입니다.
@@ -126,12 +126,12 @@ $$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \s
 
 그러나 단일 치 물림 구간($B \sim D$)에서는 하중 분담 계수가 $X = 1.0$으로 도약하여, **총 법선 하중 $F_n$의 100%가 단 한 치에 전액 집중 작용**합니다.
 
-여기서 기계공학적 통찰이 요구되는 지점은 **피니언의 치근 굽힘 피로 파손(Tooth Root Fatigue Breakage)**의 취약 위치입니다. 외팔보 보(Cantilever Beam) 이론에 따르면 굽힘 모멘트는 작용 하중과 모멘트 암(하중 작용점부터 치근 위험 단면까지의 높이 $h_{Fe}$)의 곱으로 결정됩니다. 피니언 입장에서 하중이 작용하는 위치를 추적하면:
+여기서 기계공학적 통찰이 요구되는 지점은 <strong>피니언의 치근 굽힘 피로 파손(Tooth Root Fatigue Breakage)</strong>의 취약 위치입니다. 외팔보 보(Cantilever Beam) 이론에 따르면 굽힘 모멘트는 작용 하중과 모멘트 암(하중 작용점부터 치근 위험 단면까지의 높이 $h_{Fe}$)의 곱으로 결정됩니다. 피니언 입장에서 하중이 작용하는 위치를 추적하면:
 - 점 $A$: 피니언의 치근 부근 (모멘트 암 최소)
 - 점 $E$: 피니언의 이끝 최상단 (모멘트 암 최대이나, 2쌍 물림 구간이므로 하중이 50%로 분산됨)
 - **점 $D$ (HPSTC)**: **100% 단일 하중이 작용하는 치면 상의 가장 높은 지점(외경에 가장 가까운 점)!**
 
-따라서 피니언 치근에 가해지는 최대 굽힘 응력은 이끝($E$)이나 피치점($P$)이 아니라, 바로 **HPSTC (점 $D$)에서 발생**합니다. 국제 기어 강도 평가 규격인 **ISO 6336-3 (Method B)**에서 치형 형상계수 $Y_F$와 응력보정계수 $Y_S$를 산출할 때 가상 하중 작용점을 반드시 HPSTC로 규정하는 이유가 바로 이 작용선 분력 역학에 기인합니다.
+따라서 피니언 치근에 가해지는 최대 굽힘 응력은 이끝($E$)이나 피치점($P$)이 아니라, 바로 **HPSTC (점 $D$)에서 발생**합니다. 국제 기어 강도 평가 규격인 <strong>ISO 6336-3 (Method B)</strong>에서 치형 형상계수 $Y_F$와 응력보정계수 $Y_S$를 산출할 때 가상 하중 작용점을 반드시 HPSTC로 규정하는 이유가 바로 이 작용선 분력 역학에 기인합니다.
 
 ## 9.4 기어 축계(Shaft) 모멘트 평형 및 지지 베어링 반력(Bearing Reaction Forces) 계산 실무
 
@@ -167,7 +167,7 @@ $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 
 여기서 $E$는 샤프트 재질의 세로탄성계수(강재 약 $206\,\text{GPa}$), $I$는 축 단면 2차 모멘트($I = \frac{\pi d_{shaft}^4}{64}$)입니다. 이 처짐각 $\theta$가 단 $1 \sim 2\,\text{mrad}$ ($0.05^\circ \sim 0.1^\circ$)만 발생하더라도, 기어 치폭 $b = 40\,\text{mm}$ 양단에서 치면 간극 편차는 $\Delta f_\Sigma = b \cdot \theta \approx 40 \sim 80\,\mu\text{m}$에 달하게 됩니다.
 
-이 간극은 통상적인 윤활유 유막 두께($h_{min} \approx 0.5 \sim 2\,\mu\text{m}$)와 치면 탄성 변형량($10 \sim 20\,\mu\text{m}$)을 압도적으로 초과하므로, 하중이 치폭 한쪽 끝단(Edge)에만 집중되는 극심한 **편접촉(End Relief Failure)**을 유발합니다. 이는 ISO 6336-1의 치폭 하중분포계수(Face Load Distribution Factor for Contact Stress $K_{H\beta}$ 및 Tooth Root Bending Stress $K_{F\beta}$)를 $2.0 \sim 3.0$ 이상으로 치솟게 만들어 치단 크랙과 조기 파손의 직접적 원인이 됩니다.
+이 간극은 통상적인 윤활유 유막 두께($h_{min} \approx 0.5 \sim 2\,\mu\text{m}$)와 치면 탄성 변형량($10 \sim 20\,\mu\text{m}$)을 압도적으로 초과하므로, 하중이 치폭 한쪽 끝단(Edge)에만 집중되는 극심한 <strong>편접촉(End Relief Failure)</strong>을 유발합니다. 이는 ISO 6336-1의 치폭 하중분포계수(Face Load Distribution Factor for Contact Stress $K_{H\beta}$ 및 Tooth Root Bending Stress $K_{F\beta}$)를 $2.0 \sim 3.0$ 이상으로 치솟게 만들어 치단 크랙과 조기 파손의 직접적 원인이 됩니다.
 
 ![그림 3. KS B 0002 / KS B 1405 및 ISO 21771 공학 도면 요목표(Gear Data Sheet) 작성 표준](/images/part9/ko/fig3_gear_drawing_datasheet_standards.png)
 
@@ -177,7 +177,7 @@ $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 
 ### 9.5.1 도면 뷰(Body View)와 요목표 테이블 간의 관심사 분리(Separation of Concerns) 원칙
 
-기어 제도에서 전 세계 공학 표준(KS B 0002, ISO 21771, DIN 3966, AGMA 115)이 요구하는 제1철칙은 **"도면 형상 뷰와 요목표 테이블 간의 엄격한 관심사 분리"**입니다:
+기어 제도에서 전 세계 공학 표준(KS B 0002, ISO 21771, DIN 3966, AGMA 115)이 요구하는 제1철칙은 <strong>"도면 형상 뷰와 요목표 테이블 간의 엄격한 관심사 분리"</strong>입니다:
 
 1. **도면 형상 투상도(Body View)에 기입하는 항목**:
    - 선반 가공 단계에서 물리적으로 직접 치수를 측정할 수 있는 외경 형상 치수:
@@ -195,7 +195,7 @@ $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 
 ### 9.5.2 KS B 1405 표준 12대 필수 기재 항목 및 단위/공차 표기 규격
 
-기어의 모든 맞물림 기하학, 절삭 공구 조건, 검사 기준은 도면 우측 상단에 배치되는 **도면 요목표(Gear Data Sheet Table)**에 집중 기재됩니다. KS B 1405 및 DIN 3966에 의거한 필수 12대 기재 표준은 다음과 같습니다:
+기어의 모든 맞물림 기하학, 절삭 공구 조건, 검사 기준은 도면 우측 상단에 배치되는 <strong>도면 요목표(Gear Data Sheet Table)</strong>에 집중 기재됩니다. KS B 1405 및 DIN 3966에 의거한 필수 12대 기재 표준은 다음과 같습니다:
 
 | 순번 | 항목 명칭 (Engineering Item) | KS / ISO 기호 | 표준 기재 형식 예시 | 단위 및 규격 준수 지침 |
 |:---:|:---|:---:|:---|:---|
@@ -214,7 +214,7 @@ $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 
 ### 9.5.3 검사 치수($W_k, M_d$) 및 DIN 3967 백래시 공차 연동 기입 실무
 
-도면 요목표에서 생산 현장의 합격/불합격을 가르는 가장 중대한 치수는 **검사 치수($W_k$ 또는 $M_d$)**와 **치두께 감육 공차**입니다. 호빙 머신이나 연삭기의 절입 깊이(Infeed Depth, $\Delta a_e$)는 직접 잴 수 없으므로, 작업자는 요목표에 지정된 걸치기 이두께($W_k$) 또는 오버핀 치수($M_d$)를 마이크로미터로 계측하며 가공을 진행합니다.
+도면 요목표에서 생산 현장의 합격/불합격을 가르는 가장 중대한 치수는 <strong>검사 치수(</strong>$W_k$<strong> 또는 </strong>$M_d$<strong>)</strong>와 **치두께 감육 공차**입니다. 호빙 머신이나 연삭기의 절입 깊이(Infeed Depth, $\Delta a_e$)는 직접 잴 수 없으므로, 작업자는 요목표에 지정된 걸치기 이두께($W_k$) 또는 오버핀 치수($M_d$)를 마이크로미터로 계측하며 가공을 진행합니다.
 
 이때 엔지니어가 저지르기 쉬운 치명적 실수는 이론적 무백래시 기준 치수(Nominal Dimension, $W_{k,nom}$)만을 달랑 적어놓는 것입니다. 백래시(Backlash)는 상대 기어와의 조립 중심거리에서 치면 간극을 확보하기 위해 치두께를 이론치보다 얇게 가공(Thinning)함으로써 형성됩니다.
 
@@ -266,4 +266,4 @@ DIN 3967 공차 시스템에 따라 예를 들어 `7e25` 등급을 부여할 경
 3. **제6장 ~ 제7장 (강도 평가 체계)**: ISO 6336-3에 기반한 치근 굽힘 피로 한계 평가 및 ISO 6336-2 Hertz 접촉응력 기반 치면 면압 강도 계산.
 4. **제8장 ~ 제9장 (정밀 검측 및 도면 제도 실무)**: 인벌류트 불변성에 기반한 걸치기 이두께($W_k$)와 오버핀 치수($M_d$)의 뉴턴-라프슨 수치해석, 2축 분력 해석과 베어링 반력 설계, 그리고 KS B 0002 / KS B 1405 도면 요목표 작성 표준.
 
-이제 평치차의 모든 이론적 기반을 견고히 다진 우리는, 다음 장인 **제10장(Part B. 헬리컬 기어 공학 체계)**에서 2차원 평면의 한계를 넘어 3차원 공간 기하학으로 도약합니다. 축방향 비틀림각(Helix Angle, $\beta$)이 도입됨에 따라 단면(Transverse)과 법선(Normal) 좌표계가 분화되고, 3차원 경사 접촉선이 연속적으로 맞물리며 소음과 진동(NVH)을 극적으로 저감시키는 헬리컬 기어의 심오한 수학적 세계를 본격적으로 탐험하게 될 것입니다.
+이제 평치차의 모든 이론적 기반을 견고히 다진 우리는, 다음 장인 <strong>제10장(Part B. 헬리컬 기어 공학 체계)</strong>에서 2차원 평면의 한계를 넘어 3차원 공간 기하학으로 도약합니다. 축방향 비틀림각(Helix Angle, $\beta$)이 도입됨에 따라 단면(Transverse)과 법선(Normal) 좌표계가 분화되고, 3차원 경사 접촉선이 연속적으로 맞물리며 소음과 진동(NVH)을 극적으로 저감시키는 헬리컬 기어의 심오한 수학적 세계를 본격적으로 탐험하게 될 것입니다.

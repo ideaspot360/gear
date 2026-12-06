@@ -38,11 +38,11 @@ sidebar:
 └ 공구 요동각 ψ ┘ ──(이중 구속식 f₁ = 0, f₂ = 0)──▶ 순간 접촉점 M(φ, ψ) ──▶ 국부 접촉 타원 Σ₂ (점접촉)
 ```
 
-하이포이드 기어의 피니언 절삭 가공을 예로 들어보자. 크래들(Cradle)의 요동 각속도와 공구 커터 헤드의 자전, 그리고 가공 중 연속적으로 변화하는 가변 이송(Modified Roll)은 최소 2개 이상의 독립적인 운동 자유도를 요구한다. 이러한 3차원 복합 공간 운동계를 단일 매개변수로 무리하게 근사화하거나 투영 모델로 단순화할 경우, 치면 상에 의도하지 않은 비틀림 편차(Tooth Flank Twist)가 발생하여 맞물림 영역이 치단(Toe) 또는 치저(Heel)로 극단적으로 편중되는 **엣지 로딩(Edge Loading)**이 발생한다.
+하이포이드 기어의 피니언 절삭 가공을 예로 들어보자. 크래들(Cradle)의 요동 각속도와 공구 커터 헤드의 자전, 그리고 가공 중 연속적으로 변화하는 가변 이송(Modified Roll)은 최소 2개 이상의 독립적인 운동 자유도를 요구한다. 이러한 3차원 복합 공간 운동계를 단일 매개변수로 무리하게 근사화하거나 투영 모델로 단순화할 경우, 치면 상에 의도하지 않은 비틀림 편차(Tooth Flank Twist)가 발생하여 맞물림 영역이 치단(Toe) 또는 치저(Heel)로 극단적으로 편중되는 <strong>엣지 로딩(Edge Loading)</strong>이 발생한다.
 
 0.001 mm 단위의 미세한 기하학적 형상 오차는 기어 치면 접촉 시 메가파스칼(MPa) 단위를 넘어 기가파스칼(GPa)에 육박하는 국부 접촉 응력 스파이크를 유발하며, 이는 10만 사이클도 버티지 못하고 치면 마이크로 피팅(Micropitting)과 피로 박탈(Spalling)로 직결된다.
 
-따라서 본 장에서는 Faydor L. Litvin 교수가 집대성한 정통 기하학의 핵(Core)이자 H-GEAR STUDIO 백엔드 기하학 커널의 연산 기반인 **포락면 이론(Theory of Envelopes)**과 **1매개변수 곡면족(One-Parameter Family of Surfaces)** 및 **2매개변수 곡면족(Two-Parameter Family of Surfaces)**, 그리고 **맞물림 기본방정식(Equation of Meshing: $f = \mathbf{n} \cdot \mathbf{v} = 0$)의 포락면 미분기하학(Differential Geometry of Envelopes)**을 통해 포락면(Envelope Surface)의 본질을 엄밀하게 전개한다.
+따라서 본 장에서는 Faydor L. Litvin 교수가 집대성한 정통 기하학의 핵(Core)이자 H-GEAR STUDIO 백엔드 기하학 커널의 연산 기반인 <strong>포락면 이론(Theory of Envelopes)</strong>과 **1매개변수 곡면족(One-Parameter Family of Surfaces)** 및 **2매개변수 곡면족(Two-Parameter Family of Surfaces)**, 그리고 <strong>맞물림 기본방정식(Equation of Meshing: </strong>$f = \mathbf{n} \cdot \mathbf{v} = 0$<strong>)의 포락면 미분기하학(Differential Geometry of Envelopes)</strong>을 통해 포락면(Envelope Surface)의 본질을 엄밀하게 전개한다.
 
 ![그림 1: 공구면 곡면군과 포락면 생성 원리](/images/series2/part01/ko/fig1_surface_family_envelope.png)
 
@@ -180,7 +180,7 @@ $$
 
 단일 맞물림 방정식 $f(u, \theta, \phi) = 0$이 주어졌을 때의 기하학적 거동을 살펴보자.
 
-특정 순간의 고정된 회전각 $\phi = \phi_0$에서, 미지수 2개 $(u, \theta)$에 대해 단 1개의 구속식 $f(u, \theta, \phi_0) = 0$이 부과된다. 음함수 정리(Implicit Function Theorem)에 따라 $\frac{\partial f}{\partial u} \neq 0$인 정칙 구간에서 이 식의 해는 공구 곡면 $\Sigma_1$ 상의 **1차원 특성선(Characteristic Lines, $L_1(\phi_0)$)**을 정의한다:
+특정 순간의 고정된 회전각 $\phi = \phi_0$에서, 미지수 2개 $(u, \theta)$에 대해 단 1개의 구속식 $f(u, \theta, \phi_0) = 0$이 부과된다. 음함수 정리(Implicit Function Theorem)에 따라 $\frac{\partial f}{\partial u} \neq 0$인 정칙 구간에서 이 식의 해는 공구 곡면 $\Sigma_1$ 상의 <strong>1차원 특성선(Characteristic Lines, </strong>$L_1(\phi_0)$<strong>)</strong>을 정의한다:
 
 $$
 L_1(\phi_0): \quad u = \chi(\theta, \phi_0) \quad \iff \quad \mathbf{r}_1(u(\theta, \phi_0), \theta)
@@ -192,7 +192,7 @@ $$
 \Sigma_2 = \bigcup_{\phi \in [\phi_s, \phi_e]} \mathbf{M}_{21}(\phi) \cdot L_1(\phi)
 $$
 
-이것이 바로 스퍼 및 헬리컬 기어 치면이 물리적으로 **선접촉(Line Contact)**을 이루는 미분기하학적 근거이다.
+이것이 바로 스퍼 및 헬리컬 기어 치면이 물리적으로 <strong>선접촉(Line Contact)</strong>을 이루는 미분기하학적 근거이다.
 
 ![그림 3: 맞물림 방정식의 해 곡선으로서의 접촉선과 치면 소인](/images/series2/part01/ko/fig3_contact_lines_sweeping.png)
 
@@ -228,7 +228,7 @@ $$
 \mathbf{r}_2(\phi) = \begin{bmatrix} r_b (\sin\phi - \phi \cos\phi) \\ r_b (\cos\phi + \phi \sin\phi) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
 $$
 
-여기서 $r_b = r \cos\alpha_n$은 기초원 반경이다. 이 방정식은 순수 기하학적으로 유도된 **인벌류트 곡선(Exact Involute Curve)**의 매개변수 방정식과 $0.000000\text{ mm}$ 오차 없이 완벽히 일치한다. 이로써 랙 커터의 직선 절삭날이 맞물림 기본방정식에 의해 창성하는 포락면은 필연적으로 인벌류트 헬리코이드임이 미분기하학적으로 엄밀하게 증명된다.
+여기서 $r_b = r \cos\alpha_n$은 기초원 반경이다. 이 방정식은 순수 기하학적으로 유도된 <strong>인벌류트 곡선(Exact Involute Curve)</strong>의 매개변수 방정식과 $0.000000\text{ mm}$ 오차 없이 완벽히 일치한다. 이로써 랙 커터의 직선 절삭날이 맞물림 기본방정식에 의해 창성하는 포락면은 필연적으로 인벌류트 헬리코이드임이 미분기하학적으로 엄밀하게 증명된다.
 
 ### 4.3 2매개변수 운동: 순간 접촉점 국소화와 점접촉(Point Contact) 창성
 
@@ -246,7 +246,7 @@ $$
 \Delta = \frac{\partial(f_1, f_2)}{\partial(u, \theta)} = \det \begin{bmatrix} \frac{\partial f_1}{\partial u} & \frac{\partial f_1}{\partial \theta} \\ \frac{\partial f_2}{\partial u} & \frac{\partial f_2}{\partial \theta} \end{bmatrix} \ne 0
 $$
 
-$\Delta \neq 0$인 한, 이 연립방정식의 해는 선(Line)이 아니라 **단 하나의 고립된 순간 접촉점(Characteristic Point) $M(u^*, \theta^*, \phi_0, \psi_0)$**으로 완전히 수렴한다.
+$\Delta \neq 0$인 한, 이 연립방정식의 해는 선(Line)이 아니라 <strong>단 하나의 고립된 순간 접촉점(Characteristic Point) </strong>$M(u^*, \theta^*, \phi_0, \psi_0)$으로 완전히 수렴한다.
 
 공구와 기어가 2차원 파라미터 공간 $(\phi, \psi)$ 전체를 스캐닝함에 따라 점 $M$의 궤적이 2차원 매끄러운 곡면이자 포락면(Envelope Surface) $\Sigma_2$를 합성해 낸다:
 
@@ -254,7 +254,7 @@ $$
 \Sigma_2 = \bigcup_{(\phi, \psi)} \mathbf{M}_{21}(\phi, \psi) \cdot M(u^*(\phi, \psi), \theta^*(\phi, \psi))
 $$
 
-이는 하이포이드 및 스파이럴 베벨 기어가 본질적으로 **점접촉(Point Contact)** 기구학을 바탕으로 설계되며, 하중 인가 시 헤르츠 접촉 탄성 변형에 의해 국부적인 **접촉 타원(Contact Ellipse)**을 형성하도록 제어되는 역학적 원천이다.
+이는 하이포이드 및 스파이럴 베벨 기어가 본질적으로 **점접촉(Point Contact)** 기구학을 바탕으로 설계되며, 하중 인가 시 헤르츠 접촉 탄성 변형에 의해 국부적인 <strong>접촉 타원(Contact Ellipse)</strong>을 형성하도록 제어되는 역학적 원천이다.
 
 ![그림 4: 2매개변수 포락면 기구학과 점접촉 창성](/images/series2/part01/ko/fig4_two_parameter_envelope_kinematics.png)
 
@@ -266,7 +266,7 @@ $$
 
 창성된 피삭치차의 치면 $\Sigma_2$가 물리적으로 유효한 매끄러운 고체 경계를 형성하려면, 치면의 법선 벡터 $\mathbf{N}_2 = \frac{\partial \mathbf{r}_2}{\partial u} \times \frac{\partial \mathbf{r}_2}{\partial \theta}$가 전 영역에서 소멸하지 않아야 한다.
 
-만약 특정 가공 조건에서 다음 조건이 발생하면 포락면은 자신의 정칙성을 잃고 **창성 치면의 특이점(Singularities of Generated Surface / Cusp Point)**을 형성한다:
+만약 특정 가공 조건에서 다음 조건이 발생하면 포락면은 자신의 정칙성을 잃고 <strong>창성 치면의 특이점(Singularities of Generated Surface / Cusp Point)</strong>을 형성한다:
 
 $$
 \mathbf{N}_2 = \frac{\partial \mathbf{r}_2}{\partial u} \times \frac{\partial \mathbf{r}_2}{\partial \theta} = \mathbf{0}
@@ -298,7 +298,7 @@ $$
 F_{\text{undercut}}(u, \theta, \phi) = \det \begin{bmatrix} \frac{\partial x_1}{\partial u} & \frac{\partial x_1}{\partial \theta} & -v_{x1}^{(12)} \\ \frac{\partial y_1}{\partial u} & \frac{\partial y_1}{\partial \theta} & -v_{y1}^{(12)} \\ \frac{\partial f}{\partial u} & \frac{\partial f}{\partial \theta} & -\frac{\partial f}{\partial \phi} \end{bmatrix} = 0
 $$
 
-이 특이점 판별식의 해 곡선이 실제 기어의 유효 치면 작용 구간(치선원 $r_a$부터 기초원 $r_b$ 사이) 내부로 침범하는 현상이 바로 현업에서 치명적인 불량으로 꼽히는 **치근 언더컷(Undercutting)**이다. 전위가 없는 표준 평치차($x = 0$)의 경우, 언더컷이 발생하지 않기 위한 최소 잇수 조건은 미분기하학적으로 다음과 같이 산출된다:
+이 특이점 판별식의 해 곡선이 실제 기어의 유효 치면 작용 구간(치선원 $r_a$부터 기초원 $r_b$ 사이) 내부로 침범하는 현상이 바로 현업에서 치명적인 불량으로 꼽히는 <strong>치근 언더컷(Undercutting)</strong>이다. 전위가 없는 표준 평치차($x = 0$)의 경우, 언더컷이 발생하지 않기 위한 최소 잇수 조건은 미분기하학적으로 다음과 같이 산출된다:
 
 $$
 z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 17
@@ -336,7 +336,7 @@ $$
 \mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) - \rho_{a0} \, \mathbf{n}_C(\phi)
 $$
 
-이 수식에 의해 생성되는 곡선이 바로 기어 치근의 응력 집중을 지배하는 **트로코이드 필렛 곡선(Trochoid Fillet)**이다.
+이 수식에 의해 생성되는 곡선이 바로 기어 치근의 응력 집중을 지배하는 <strong>트로코이드 필렛 곡선(Trochoid Fillet)</strong>이다.
 
 ### 6.2 형태원(Form Circle, $d_{Ff}$) 경계점에서의 $C^1$ 연속성 증명
 
@@ -346,7 +346,7 @@ $$
 u_{\text{trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
 $$
 
-이 전환점에서 창성되는 기어 치면 상의 직경이 바로 **치형 형태원 직경(Form Circle Diameter, $d_{Ff}$)**이다. 랙 치형에서 $u \ge u_{\text{trans}}$인 영역은 인벌류트 주치형을 창성하고, $u < u_{\text{trans}}$인 영역은 트로코이드 필렛을 창성한다:
+이 전환점에서 창성되는 기어 치면 상의 직경이 바로 <strong>치형 형태원 직경(Form Circle Diameter, </strong>$d_{Ff}$<strong>)</strong>이다. 랙 치형에서 $u \ge u_{\text{trans}}$인 영역은 인벌류트 주치형을 창성하고, $u < u_{\text{trans}}$인 영역은 트로코이드 필렛을 창성한다:
 
 $$
 r_{Ff} = \sqrt{r_b^2 + \left( r \sin\alpha_n - \frac{h_f - \rho_{a0}(1 - \sin\alpha_n)}{\sin\alpha_n} \right)^2}
@@ -358,7 +358,7 @@ $$
 \mathbf{r}_{\text{inv}}(u_{\text{trans}}) = \mathbf{r}_{\text{fillet}}(u_{\text{trans}}), \quad \mathbf{n}_{\text{inv}}(u_{\text{trans}}) = \mathbf{n}_{\text{fillet}}(u_{\text{trans}})
 $$
 
-이로써 인벌류트 주치형과 치근 필렛 곡선 사이의 연결부는 기하학적 단차나 각진 모서리가 전혀 없는 **$C^1$ 연속성(Smooth Transition)**을 엄격하게 유지함이 수학적으로 증명된다.
+이로써 인벌류트 주치형과 치근 필렛 곡선 사이의 연결부는 기하학적 단차나 각진 모서리가 전혀 없는 $C^1$<strong> 연속성(Smooth Transition)</strong>을 엄격하게 유지함이 수학적으로 증명된다.
 
 ### 6.3 Float64 배정밀도 치형 제원 및 기하 파라미터 검산
 
@@ -476,6 +476,6 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
 
 본 장에서 유도한 2매개변수 포락면과 맞물림 기본방정식($f = \mathbf{n} \cdot \mathbf{v} = 0$)은 3차원 공간 상에서 두 물체가 간섭 없이 부드럽게 동력을 전달하기 위한 최소한의 기구학적 필요조건이다. 
 
-그러나 실제 기어가 고토크 조건에서 맞물릴 때 치면 국부 응력과 탄성 변형을 계산하기 위해서는 치면의 1차 도함수(법선 벡터)뿐만 아니라, 접촉점에서의 2차 도함수, 즉 **치면 주곡률(Principal Curvatures)과 측지곡률(Geodesic Curvatures)**을 알아야만 한다.
+그러나 실제 기어가 고토크 조건에서 맞물릴 때 치면 국부 응력과 탄성 변형을 계산하기 위해서는 치면의 1차 도함수(법선 벡터)뿐만 아니라, 접촉점에서의 2차 도함수, 즉 <strong>치면 주곡률(Principal Curvatures)과 측지곡률(Geodesic Curvatures)</strong>을 알아야만 한다.
 
 다음 **Ch 2-3**에서는 미분기하학의 또 다른 금자탑인 **오일러-사바리(Euler-Savary) 방정식의 3차원 텐서 일반화**와 **공액 곡면 사이의 상대 곡률 텐서 유도 과정**을 심층 해부한다.

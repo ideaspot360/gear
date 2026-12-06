@@ -30,7 +30,7 @@ post_uid: "gear_20261121_ko_03-euler-savary-curvature-tensors"
 
 고하중 산업용 트랜스미션의 파손 진단과 NVH 고주파 소음(Whine Noise) 트러블슈팅 현장에서는 설계 검토 과정에서 흔히 빠지는 치명적인 기술적 착각이 있다. 앞선 Ch 2-2에서 다룬 리트빈(F. L. Litvin)의 맞물림 기본방정식($f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$)만 수학적으로 만족하면 두 기어가 문제없이 매끄럽게 회전할 것이라는 안일한 믿음이다. [출처: ISO 21771:2007 및 DIN 3960 공학 규격]
 
-맞물림 기본방정식은 치면의 1차 미분 도함수, 즉 두 치면이 공유하는 접평면과 단위 법선 벡터 $\mathbf{n}$이 재료적 침투(Interpenetration) 없이 기하학적으로 미끄러지기 위한 **기구학적 최소 구속조건**일 뿐이다. 그러나 실제 기어 쌍이 수천 $\mathrm{N\cdot m}$의 동적 토크를 전달하며 분당 수천 회전(RPM)으로 가혹하게 맞물리는 순간, 부품의 피로 수명과 파손 모드를 최종 지배하는 물리량은 속도장이 아니다. 접촉점 국부에서의 **2차 미분 도함수, 즉 치면의 주곡률(Principal Curvatures)과 상대 곡률 텐서(Relative Curvature Tensor)**가 모든 접촉 응력 상태를 결정한다.
+맞물림 기본방정식은 치면의 1차 미분 도함수, 즉 두 치면이 공유하는 접평면과 단위 법선 벡터 $\mathbf{n}$이 재료적 침투(Interpenetration) 없이 기하학적으로 미끄러지기 위한 **기구학적 최소 구속조건**일 뿐이다. 그러나 실제 기어 쌍이 수천 $\mathrm{N\cdot m}$의 동적 토크를 전달하며 분당 수천 회전(RPM)으로 가혹하게 맞물리는 순간, 부품의 피로 수명과 파손 모드를 최종 지배하는 물리량은 속도장이 아니다. 접촉점 국부에서의 <strong>2차 미분 도함수, 즉 치면의 주곡률(Principal Curvatures)과 상대 곡률 텐서(Relative Curvature Tensor)</strong>가 모든 접촉 응력 상태를 결정한다.
 
 공액 치면 간의 등가 상대 곡률 반경 $\rho_{\mathrm{red}}$가 국부적으로 급격히 감소하면, 헤르츠 접촉 역학(Hertzian Contact Mechanics)에 의해 치면 접촉 면압(Contact Stress)이 수 기가파스칼(GPa) 단위로 폭증한다. 이러한 초고압 상태는 불과 10만 사이클($10^5$ cycles) 이내에 탄성유체윤활(EHL) 유막을 완전히 파괴하고, 극심한 마이크로 피팅(Micropitting)과 표면하 전단 항복(Subsurface Shear Yield)에 의한 박탈(Spalling)을 촉발한다. 반대로 곡률 중심의 이동 궤적을 정밀하게 제어하지 못하면 접촉 타원이 치폭 양 끝단으로 쏠리는 엣지 로딩(Edge Loading)이 발생하여 치단 결손 파괴를 부른다.
 
@@ -42,7 +42,7 @@ post_uid: "gear_20261121_ko_03-euler-savary-curvature-tensors"
 법선 벡터 n(u, θ) ──(2차 도함수 / Weingarten)──▶ 곡률 텐서 II ──▶ Euler-Savary 상대 곡률 ρ_red ──▶ Hertz 면압 및 LTCA 유연도 행렬
 ```
 
-본 장에서는 접촉선의 순간 회전축(IAR, Instantaneous Axis of Rotation)을 중심으로 두 공액 치면의 곡률 중심을 연결하는 **오일러-사바리(Euler-Savary) 방정식의 엄밀한 미분기하학적 증명**을 완결한다. 나아가 3차원 공간 치면의 **제1·제2 기본형, 바인가르텐 사상(Weingarten Map), 뒤팽 표수(Dupin's Indicatrix), 3차원 상대 곡률 텐서 합성, 그리고 접촉 궤적 상의 다르부 이동 표구(Darboux Frame)**를 완전 전개한다.
+본 장에서는 접촉선의 순간 회전축(IAR, Instantaneous Axis of Rotation)을 중심으로 두 공액 치면의 곡률 중심을 연결하는 **오일러-사바리(Euler-Savary) 방정식의 엄밀한 미분기하학적 증명**을 완결한다. 나아가 3차원 공간 치면의 <strong>제1·제2 기본형, 바인가르텐 사상(Weingarten Map), 뒤팽 표수(Dupin's Indicatrix), 3차원 상대 곡률 텐서 합성, 그리고 접촉 궤적 상의 다르부 이동 표구(Darboux Frame)</strong>를 완전 전개한다.
 
 ![그림 1: 오일러-사바리(Euler-Savary) 접촉 기하학 및 순간 회전축(IAR) 곡률 관계](/images/series2/part01/ko/ch03_fig1_euler_savary_geometry.png)
 
@@ -54,7 +54,7 @@ post_uid: "gear_20261121_ko_03-euler-savary-curvature-tensors"
 
 서로 맞물려 일정한 각속도비로 회전하는 두 기어의 순간 상대 평면 운동을 고찰하자. 피니언(Gear 1)의 회전 각속도를 $\omega_1$, 작동 피치원 반경을 $r_{w1}$, 휠 기어(Gear 2)의 각속도를 $\omega_2$, 작동 피치원 반경을 $r_{w2}$라 정의한다.
 
-두 회전체 사이의 상대 선속도가 정확히 $0$이 되는 순간 회전축(Instantaneous Axis of Rotation, IAR) 또는 속도 극(Velocity Pole)은 두 회전 중심 $O_1, O_2$를 잇는 중심선과 공통 법선(작용선)이 교차하는 유일한 기하학적 점, 즉 **피치점 $P$(Pitch Point)**에 위치한다:
+두 회전체 사이의 상대 선속도가 정확히 $0$이 되는 순간 회전축(Instantaneous Axis of Rotation, IAR) 또는 속도 극(Velocity Pole)은 두 회전 중심 $O_1, O_2$를 잇는 중심선과 공통 법선(작용선)이 교차하는 유일한 기하학적 점, 즉 <strong>피치점 </strong>$P$<strong>(Pitch Point)</strong>에 위치한다:
 
 $$
 \mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
@@ -66,7 +66,7 @@ $$
 
 임의의 순간 접촉점 $K$에서 두 치면 $\Sigma_1$과 $\Sigma_2$가 공통 법선 $\mathbf{n}$을 공유하며 접촉하고 있다. 피니언 치형의 접촉점 $K$에서의 프로파일 곡률 중심을 $C_1$, 휠 치형의 곡률 중심을 $C_2$라 정의하자.
 
-순간 상대 운동의 관점에서 상대 법선 가속도가 $0$이 되는 점들의 기하학적 궤적은 피치점 $P$를 지나는 원을 형성하며, 이를 기구학에서 **변곡원(Inflection Circle 또는 Bresse Circle)**이라 부른다. 변곡원의 지름 $D_i$는 중심거리와 작동 압력각 $\alpha_w$에 의해 다음과 같이 결정된다:
+순간 상대 운동의 관점에서 상대 법선 가속도가 $0$이 되는 점들의 기하학적 궤적은 피치점 $P$를 지나는 원을 형성하며, 이를 기구학에서 <strong>변곡원(Inflection Circle 또는 Bresse Circle)</strong>이라 부른다. 변곡원의 지름 $D_i$는 중심거리와 작동 압력각 $\alpha_w$에 의해 다음과 같이 결정된다:
 
 $$
 D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
@@ -130,7 +130,7 @@ $$
 
 ### 3.1 제1 기본형(First Fundamental Form): 치면의 내재적 계량(Intrinsic Metric)
 
-치면 곡면 $\Sigma$가 국부 좌표 매개변수 $(u, \theta)$(여기서 $\theta$는 롤각/전개각으로 단위는 rad)로 매개화된 위치 벡터 $\mathbf{r}(u, \theta)$로 표현된다고 하자. 치면 상의 임의의 미소 변위 $d\mathbf{r}$의 내적은 **제1 기본형 $\mathrm{I}$**을 정의한다:
+치면 곡면 $\Sigma$가 국부 좌표 매개변수 $(u, \theta)$(여기서 $\theta$는 롤각/전개각으로 단위는 rad)로 매개화된 위치 벡터 $\mathbf{r}(u, \theta)$로 표현된다고 하자. 치면 상의 임의의 미소 변위 $d\mathbf{r}$의 내적은 <strong>제1 기본형 </strong>$\mathrm{I}$을 정의한다:
 
 $$
 \mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
@@ -150,7 +150,7 @@ $$
 
 ### 3.2 제2 기본형(Second Fundamental Form): 치면의 외재적 곡률(Extrinsic Curvature)
 
-미소 이동에 따른 법선 벡터의 변화량 $-d\mathbf{n}$을 미소 변위 $d\mathbf{r}$과 내적하면, 곡면이 자신의 접평면으로부터 얼마나 급격하게 굽어지는지를 나타내는 **제2 기본형 $\mathrm{II}$**가 정의된다:
+미소 이동에 따른 법선 벡터의 변화량 $-d\mathbf{n}$을 미소 변위 $d\mathbf{r}$과 내적하면, 곡면이 자신의 접평면으로부터 얼마나 급격하게 굽어지는지를 나타내는 <strong>제2 기본형 </strong>$\mathrm{II}$가 정의된다:
 
 $$
 \mathrm{II} = -d\mathbf{r} \cdot d\mathbf{n} = L\,du^2 + 2M\,du\,d\theta + N\,d\theta^2
@@ -176,19 +176,19 @@ $$
 
 ### 4.2 가우스 곡률 $K$, 평균 곡률 $H$ 및 주곡률 $\kappa_I, \kappa_{II}$
 
-형상 작용소 $\mathbf{S}$의 행렬식과 대각합(Trace)은 각각 치면의 **가우스 곡률(Gaussian Curvature) $K$**와 **평균 곡률(Mean Curvature) $H$**를 결정한다:
+형상 작용소 $\mathbf{S}$의 행렬식과 대각합(Trace)은 각각 치면의 <strong>가우스 곡률(Gaussian Curvature) </strong>$K$와 <strong>평균 곡률(Mean Curvature) </strong>$H$를 결정한다:
 
 $$
 K = \det(\mathbf{S}) = \frac{LN - M^2}{EG - F^2} = \kappa_I \kappa_{II}, \quad H = \frac{1}{2}\mathrm{tr}(\mathbf{S}) = \frac{EN - 2FM + GL}{2(EG - F^2)} = \frac{\kappa_I + \kappa_{II}}{2}
 $$
 
-$\mathbf{S}$의 고윳값(Eigenvalues)은 치면의 두 극값 곡률인 **주곡률(Principal Curvatures) $\kappa_I, \kappa_{II}$**에 해당하며, 특성방정식의 근의 공식으로 주어진다:
+$\mathbf{S}$의 고윳값(Eigenvalues)은 치면의 두 극값 곡률인 <strong>주곡률(Principal Curvatures) </strong>$\kappa_I, \kappa_{II}$에 해당하며, 특성방정식의 근의 공식으로 주어진다:
 
 $$
 \kappa_{I, II} = H \pm \sqrt{H^2 - K}
 $$
 
-고유벡터는 서로 직교하는 두 **주방향(Principal Directions) $\mathbf{e}_I \perp \mathbf{e}_{II}$**를 형성하며, 주방향 기저에서 곡률 행렬 $\mathbf{K}$는 대각 행렬이 된다:
+고유벡터는 서로 직교하는 두 <strong>주방향(Principal Directions) </strong>$\mathbf{e}_I \perp \mathbf{e}_{II}$를 형성하며, 주방향 기저에서 곡률 행렬 $\mathbf{K}$는 대각 행렬이 된다:
 
 $$
 \mathbf{K} = \begin{bmatrix} \kappa_I & 0 \\ 0 & \kappa_{II} \end{bmatrix}
@@ -196,13 +196,13 @@ $$
 
 ### 4.3 오일러 정리와 뒤팽 표수(Dupin's Indicatrix)
 
-주방향 $\mathbf{e}_I$와 각도 $\theta$를 이루는 임의의 접선 방향 단위 벡터를 따르는 법곡률(Normal Curvature) $\kappa_n(\theta)$는 **오일러의 곡률 정리(Euler's Theorem)**를 정확히 만족한다:
+주방향 $\mathbf{e}_I$와 각도 $\theta$를 이루는 임의의 접선 방향 단위 벡터를 따르는 법곡률(Normal Curvature) $\kappa_n(\theta)$는 <strong>오일러의 곡률 정리(Euler's Theorem)</strong>를 정확히 만족한다:
 
 $$
 \kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
 $$
 
-접평면 $(x, y)$ 상에서 반경 벡터의 길이를 $r = 1/\sqrt{|\kappa_n|}$으로 정의하여 작도한 2차 원추곡선을 **뒤팽 표수(Dupin's Indicatrix)**라 부른다:
+접평면 $(x, y)$ 상에서 반경 벡터의 길이를 $r = 1/\sqrt{|\kappa_n|}$으로 정의하여 작도한 2차 원추곡선을 <strong>뒤팽 표수(Dupin's Indicatrix)</strong>라 부른다:
 
 $$
 \kappa_I x^2 + \kappa_{II} y^2 = \pm 1
@@ -246,7 +246,7 @@ $$
 \tan 2\theta_H = \frac{2 B}{A - C}
 $$
 
-상대 곡률 행렬 $\mathbf{K}_r$의 고윳값 해석을 수행하면 두 **주 상대 곡률(Principal Relative Curvatures) $\kappa_r^{(1)}, \kappa_r^{(2)}$**가 도출된다:
+상대 곡률 행렬 $\mathbf{K}_r$의 고윳값 해석을 수행하면 두 <strong>주 상대 곡률(Principal Relative Curvatures) </strong>$\kappa_r^{(1)}, \kappa_r^{(2)}$가 도출된다:
 
 $$
 \kappa_r^{(1, 2)} = \frac{A + C}{2} \pm \sqrt{\left(\frac{A - C}{2}\right)^2 + B^2}
@@ -302,7 +302,7 @@ $$
 
 ## 6. 접촉 궤적의 다르부 표구(Darboux Frame)와 측지곡률·측지비틀림 제어
 
-기어가 연속 회전함에 따라 접촉점은 치면 상에 1차원 공간 곡선 $\mathbf{C}(s)$(접촉 궤적선, Contact Path)를 연속적으로 소인한다. 이 곡선을 따라 이동하는 치면 고유의 직교 좌표계를 **다르부 이동 표구(Darboux Moving Frame) $(\mathbf{T}, \mathbf{V}, \mathbf{n})$**라 한다.
+기어가 연속 회전함에 따라 접촉점은 치면 상에 1차원 공간 곡선 $\mathbf{C}(s)$(접촉 궤적선, Contact Path)를 연속적으로 소인한다. 이 곡선을 따라 이동하는 치면 고유의 직교 좌표계를 <strong>다르부 이동 표구(Darboux Moving Frame) </strong>$(\mathbf{T}, \mathbf{V}, \mathbf{n})$라 한다.
 
 ![그림 4: 치면 접촉 궤적의 다르부 표구(Darboux Frame), 측지곡률 및 측지비틀림 해석](/images/series2/part01/ko/ch03_fig4_geodesic_contact_path.png)
 
@@ -318,11 +318,11 @@ $$
 - $\mathbf{n}$: 치면 단위 외향 법선 벡터
 - $\mathbf{V} = \mathbf{n} \times \mathbf{T}$: 접평면 내에서 접선에 수직인 치면 공법선(Co-normal) 벡터
 
-접촉선 궤적의 가속도 벡터 $\frac{d\mathbf{T}}{ds}$는 법선 성분인 **법곡률 $\kappa_n$**과 접평면 성분인 **측지곡률(Geodesic Curvature) $\kappa_g$**로 직교 분해된다.
+접촉선 궤적의 가속도 벡터 $\frac{d\mathbf{T}}{ds}$는 법선 성분인 <strong>법곡률 </strong>$\kappa_n$과 접평면 성분인 <strong>측지곡률(Geodesic Curvature) </strong>$\kappa_g$로 직교 분해된다.
 
 ### 6.2 측지곡률 $\kappa_g$와 측지비틀림 $\tau_g$의 역학적 의의
 
-1. **측지곡률 $\kappa_g = 0$**: 접촉선이 치면 상의 최단 경로인 **측지선(Geodesic Line)**을 이룬다. 헬리컬 기어에서 접촉선이 비틀림 없이 치면을 스위핑할 때 접선 미끄럼 마찰 손실이 최소화된다.
+1. **측지곡률 $\kappa_g = 0$**: 접촉선이 치면 상의 최단 경로인 <strong>측지선(Geodesic Line)</strong>을 이룬다. 헬리컬 기어에서 접촉선이 비틀림 없이 치면을 스위핑할 때 접선 미끄럼 마찰 손실이 최소화된다.
 2. **측지비틀림 $\tau_g = 0$**: 접촉선 진행 방향이 치면의 주곡률선(Principal Line of Curvature)과 일치한다. 오일러-사바리 곡률 중심선이 접촉선 진행 방향에 대해 틸트되지 않아 치면 비틀림 오차(Bias Error)가 소멸한다.
 
 곡면 상의 임의 방향각 $\theta$에 대한 측지비틀림 $\tau_g(\theta)$는 주곡률 차이에 의해 다음과 같이 결정된다:
@@ -331,7 +331,7 @@ $$
 \tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
 $$
 
-실제 가공 현장에서 호빙 또는 연삭 시 공구 세팅 오차가 발생하면 $\tau_g$가 의도치 않게 급증하여 치면 대각 방향으로 접촉 패턴이 비틀리는 **트위스트 결함(Bias Error)**이 발생한다. 이를 보정하기 위해 H-GEAR STUDIO는 리드 크라우닝($C_\beta$)과 엔드 릴리프를 최적 배분하여 $\tau_g$와 $\kappa_g$를 능동 제어함으로써 치단 엣지 로딩을 원천 차단한다.
+실제 가공 현장에서 호빙 또는 연삭 시 공구 세팅 오차가 발생하면 $\tau_g$가 의도치 않게 급증하여 치면 대각 방향으로 접촉 패턴이 비틀리는 <strong>트위스트 결함(Bias Error)</strong>이 발생한다. 이를 보정하기 위해 H-GEAR STUDIO는 리드 크라우닝($C_\beta$)과 엔드 릴리프를 최적 배분하여 $\tau_g$와 $\kappa_g$를 능동 제어함으로써 치단 엣지 로딩을 원천 차단한다.
 
 ---
 

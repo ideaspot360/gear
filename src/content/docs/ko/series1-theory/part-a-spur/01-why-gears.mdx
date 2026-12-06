@@ -26,7 +26,7 @@ sidebar:
 
 ## 1. 서론: 동력 전달 요소의 진화와 마찰차(Friction Wheels)의 한계
 
-회전 동력을 한 축에서 다른 축으로 전달하는 가장 직관적이고 원초적인 기계 장치는 두 개의 매끄러운 원통을 상호 압착하여 접촉면의 마찰력으로 회전을 유도하는 **마찰차(Friction Wheels)**입니다.
+회전 동력을 한 축에서 다른 축으로 전달하는 가장 직관적이고 원초적인 기계 장치는 두 개의 매끄러운 원통을 상호 압착하여 접촉면의 마찰력으로 회전을 유도하는 <strong>마찰차(Friction Wheels)</strong>입니다.
 
 마찰차의 작동 원리는 단순합니다. 중심거리가 $a$로 고정된 두 회전축에 각각 반경 $r_1$, $r_2$의 원통형 바퀴를 설치하고, 외부에서 수직항력 $F_N$을 가해 두 바퀴를 강하게 압착합니다. 구동축이 각속도 $\omega_1$로 회전할 때, 두 바퀴 사이의 접촉면에서 발생하는 정지 마찰계수를 $\mu_s$라 하면 전달 가능한 최대 접선력(Tangential Force) $F_{t,\max}$는 쿨롱 마찰 법칙에 의해 제한됩니다.
 
@@ -91,13 +91,13 @@ $$F_{dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2
 
 이 충격력은 기어가 1회전하는 동안 이빨이 맞물릴 때마다 수십~수백 헤르츠의 주파수로 반복 타격을 가합니다. 그 결과 극심한 소음, 진동(NVH), 그리고 맞물림 치면의 피로 파괴나 이뿌리 파단이 즉각적으로 발생합니다.
 
-따라서 기계공학에서 기어를 설계한다는 것은 단순히 "이빨을 만들어 미끄러지지 않게 하는 것"이 아니라, **"구동축이 일정 속도로 회전할 때 종동축 역시 단 1초의 미세한 각가속도 맥동($d\omega_2/dt \equiv 0$)도 없이 완전히 일정한 각속도로 회전하도록 보장하는 특수한 기하학적 곡선을 찾는 것"**입니다.
+따라서 기계공학에서 기어를 설계한다는 것은 단순히 "이빨을 만들어 미끄러지지 않게 하는 것"이 아니라, <strong>"구동축이 일정 속도로 회전할 때 종동축 역시 단 1초의 미세한 각가속도 맥동(</strong>$d\omega_2/dt \equiv 0$<strong>)도 없이 완전히 일정한 각속도로 회전하도록 보장하는 특수한 기하학적 곡선을 찾는 것"</strong>입니다.
 
 ---
 
 ## 3. 인벌류트 곡선(Involute Curve)의 탄생: 실타래에서 풀리는 기하학
 
-기어 치형으로 사용되는 가장 완벽한 곡선은 1694년 프랑스의 수학자 필리프 드 라 이르(Philippe de La Hire, 1640~1718)가 공액 치형 창성 이론(*Traité des épicycloïdes*)을 통해 처음 가능성을 제시하고, 1760년 스위스의 수학자 레온하르트 오일러(Leonhard Euler, 1707~1783)가 해석기하학적으로 체계화한 **인벌류트 곡선(Involute Curve)**입니다.
+기어 치형으로 사용되는 가장 완벽한 곡선은 1694년 프랑스의 수학자 필리프 드 라 이르(Philippe de La Hire, 1640~1718)가 공액 치형 창성 이론(*Traité des épicycloïdes*)을 통해 처음 가능성을 제시하고, 1760년 스위스의 수학자 레온하르트 오일러(Leonhard Euler, 1707~1783)가 해석기하학적으로 체계화한 <strong>인벌류트 곡선(Involute Curve)</strong>입니다.
 
 인벌류트 곡선의 개념은 매우 직관적입니다. 단단한 원통(이를 **기초원, Base Circle**이라 부르며 반경을 $r_b$라 함)의 둘레에 실을 팽팽하게 감아둔 후, 실을 팽팽한 상태로 풀어나갈 때 실의 끝점이 허공에 그리는 궤적이 바로 원의 인벌류트(Involute of a Circle)입니다.
 
@@ -130,7 +130,7 @@ $$y_K = r_b (\sin\theta - \theta \cos\theta)$$
 
 $$r_b = r_K \cos\alpha_K \quad \Longrightarrow \quad \cos\alpha_K = \frac{r_b}{r_K}$$
 
-이때 전개각 $\theta$와 압력각 $\alpha_K$ 사이의 관계는 기어 기하학에서 가장 중요한 기초 함수인 **인벌류트 함수(Involute Function, $\mathrm{inv}\,\alpha$)**를 정의합니다.
+이때 전개각 $\theta$와 압력각 $\alpha_K$ 사이의 관계는 기어 기하학에서 가장 중요한 기초 함수인 <strong>인벌류트 함수(Involute Function, </strong>$\mathrm{inv}\,\alpha$<strong>)</strong>를 정의합니다.
 
 $$\theta = \tan\alpha_K$$
 
@@ -142,7 +142,7 @@ $$\mathrm{inv}\,\alpha_K = \tan\alpha_K - \alpha_K$$
 
 ## 4. 기어 맞물림 기본 법칙(Law of Gearing)과 카뮤(Camus)의 정리 완전 증명
 
-기어가 회전할 때 일정한 각속도비를 유지하기 위한 근본적인 기구학적 조건을 **기어 맞물림 기본 법칙(Law of Gearing)** 또는 **윌리스의 법칙(Willis's Law)**이라고 부릅니다. 이 법칙은 1694년 라 이르(Philippe de La Hire)의 초기 연구를 바탕으로, 1733년 프랑스의 샤를 카뮤(Charles Camus)에 의해 기하학적으로 엄밀하게 증명되었습니다.
+기어가 회전할 때 일정한 각속도비를 유지하기 위한 근본적인 기구학적 조건을 **기어 맞물림 기본 법칙(Law of Gearing)** 또는 <strong>윌리스의 법칙(Willis's Law)</strong>이라고 부릅니다. 이 법칙은 1694년 라 이르(Philippe de La Hire)의 초기 연구를 바탕으로, 1733년 프랑스의 샤를 카뮤(Charles Camus)에 의해 기하학적으로 엄밀하게 증명되었습니다.
 
 ![그림 2: 윌리스 맞물림 법칙의 기하학적 증명](/images/part1/ko/fig2_willis_law_geometry.png)
 
@@ -190,7 +190,7 @@ $$\omega_1 \cdot O_1 N_1 = \omega_2 \cdot O_2 N_2$$
 $$\frac{\omega_1}{\omega_2} = \frac{O_2 N_2}{O_1 N_1}$$
 
 이제 공통 법선 $n$-$n$이 두 기어의 중심을 잇는 중심선 $O_1 O_2$와 만나는 교점을 $P$라 정의합니다.
-직각삼각형 $\Delta O_1 N_1 P$와 $\Delta O_2 N_2 P$를 살펴보면, 두 삼각형은 각 $\angle O_1 P N_1$과 $\angle O_2 P N_2$가 맞꼭지각으로 서로 같고, 각각 직각($\angle O_1 N_1 P = \angle O_2 N_2 P = 90^\circ$)을 포함하므로 **완전한 닮은꼴(Similar Triangles)**입니다.
+직각삼각형 $\Delta O_1 N_1 P$와 $\Delta O_2 N_2 P$를 살펴보면, 두 삼각형은 각 $\angle O_1 P N_1$과 $\angle O_2 P N_2$가 맞꼭지각으로 서로 같고, 각각 직각($\angle O_1 N_1 P = \angle O_2 N_2 P = 90^\circ$)을 포함하므로 <strong>완전한 닮은꼴(Similar Triangles)</strong>입니다.
 
 $$\Delta O_1 N_1 P \sim \Delta O_2 N_2 P$$
 
@@ -205,7 +205,7 @@ $$\frac{\omega_1}{\omega_2} = \frac{O_2 P}{O_1 P} = \mathrm{Constant}$$
 > **기어 맞물림의 기본 법칙 (Law of Gearing / Willis's Law)**  
 > "임의의 두 치형이 맞물려 회전할 때, 각속도비가 항상 일정하기 위한 필요충분조건은 치면의 접촉점 $K$에서의 공통 법선이 두 기어의 중심선 $O_1 O_2$ 상의 고정된 한 점(피치점 $P$)을 항상 통과해야 한다는 것이다."
 
-이 고정된 점 $P$를 **피치점(Pitch Point)**이라 부르며, 중심 $O_1$과 $O_2$에서 피치점 $P$까지의 거리 $r_1 = O_1 P$, $r_2 = O_2 P$를 갖는 가상의 원을 **피치원(Pitch Circle)**이라 부릅니다. 기어 전동은 피치원이 미끄럼 없이 순수 굴림 운동(Pure Rolling)을 하는 마찰차와 기구학적으로 완전히 동등한 속도비를 구현합니다.
+이 고정된 점 $P$를 <strong>피치점(Pitch Point)</strong>이라 부르며, 중심 $O_1$과 $O_2$에서 피치점 $P$까지의 거리 $r_1 = O_1 P$, $r_2 = O_2 P$를 갖는 가상의 원을 <strong>피치원(Pitch Circle)</strong>이라 부릅니다. 기어 전동은 피치원이 미끄럼 없이 순수 굴림 운동(Pure Rolling)을 하는 마찰차와 기구학적으로 완전히 동등한 속도비를 구현합니다.
 
 ### 4.3 인벌류트 치형의 기적: 중심거리 자가 적응성(Center Distance Invariance)
 
@@ -213,13 +213,13 @@ $$\frac{\omega_1}{\omega_2} = \frac{O_2 P}{O_1 P} = \mathrm{Constant}$$
 
 그러나 **인벌류트 치형은 중심거리가 변해도 일정한 각속도비를 완벽하게 보존**합니다.
 
-앞서 인벌류트의 3대 특성에서 보았듯이, 인벌류트 치형의 모든 법선은 반드시 기초원 둘레에 접합니다. 따라서 구동 기어와 종동 기어의 인벌류트가 맞물릴 때, 두 치면의 공통 법선(Common Normal)은 공간상에서 변하지 않고 **두 기초원의 공통 내접선(Common Internal Tangent to Base Circles)** 단 하나로 고정됩니다. 이 고정된 공통 내접선이 바로 기어의 맞물림 접촉점이 이동하며 법선 하중을 전달하는 유일한 궤적인 **맞물림 작용선(Line of Action, LOA)**이 됩니다.
+앞서 인벌류트의 3대 특성에서 보았듯이, 인벌류트 치형의 모든 법선은 반드시 기초원 둘레에 접합니다. 따라서 구동 기어와 종동 기어의 인벌류트가 맞물릴 때, 두 치면의 공통 법선(Common Normal)은 공간상에서 변하지 않고 **두 기초원의 공통 내접선(Common Internal Tangent to Base Circles)** 단 하나로 고정됩니다. 이 고정된 공통 내접선이 바로 기어의 맞물림 접촉점이 이동하며 법선 하중을 전달하는 유일한 궤적인 <strong>맞물림 작용선(Line of Action, LOA)</strong>이 됩니다.
 
 두 기초원의 공통 내접선은 두 기초원의 반경 $r_{b1}$, $r_{b2}$에 의해서만 결정되는 직선이며, 이 직선이 중심선 $O_1 O_2$와 만나는 교점 $P$의 위치는 중심거리 $a$가 어떻게 변하든 항상 다음 비율로 내분됩니다.
 
 $$\frac{O_2 P}{O_1 P} = \frac{r_{w2}}{r_{w1}} = \frac{r_{b2}}{r_{b1}} = \mathrm{Constant}$$
 
-여기서 점 $P$를 통과하는 가상의 원을 **작동 피치원(Working Pitch Circle, 직경 $d_{w1}, d_{w2}$, 반경 $r_{w1}, r_{w2}$)**이라 부릅니다. 변경된 중심거리 $a'$에서의 작동 피치원 직경은 기준 피치원 직경($d_1 = mz_1, d_2 = mz_2$)과 다음과 같은 엄밀한 관계를 가집니다.
+여기서 점 $P$를 통과하는 가상의 원을 <strong>작동 피치원(Working Pitch Circle, 직경 </strong>$d_{w1}, d_{w2}$<strong>, 반경 </strong>$r_{w1}, r_{w2}$<strong>)</strong>이라 부릅니다. 변경된 중심거리 $a'$에서의 작동 피치원 직경은 기준 피치원 직경($d_1 = mz_1, d_2 = mz_2$)과 다음과 같은 엄밀한 관계를 가집니다.
 
 $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2} = u \cdot d_{w1} = d_2 \frac{\cos\alpha}{\cos\alpha_w}$$
 
@@ -239,7 +239,7 @@ $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2
 ### 5.1 잇수 (z, Number of Teeth)
 
 기어 원주 둘레에 균등하게 배치되는 치(Tooth)의 총 개수입니다.
-기어 전동에서 구동축과 종동축의 각속도(회전수) 비를 **변속비(Transmission Ratio, $i = \omega_1 / \omega_2 = n_1 / n_2$)**라 하고, 대기어와 소기어의 잇수 비를 **잇수비 또는 치수비(Gear Ratio, $u = z_2 / z_1 \ge 1$)**라 합니다.
+기어 전동에서 구동축과 종동축의 각속도(회전수) 비를 <strong>변속비(Transmission Ratio, </strong>$i = \omega_1 / \omega_2 = n_1 / n_2$<strong>)</strong>라 하고, 대기어와 소기어의 잇수 비를 <strong>잇수비 또는 치수비(Gear Ratio, </strong>$u = z_2 / z_1 \ge 1$<strong>)</strong>라 합니다.
 
 $$i = \frac{\omega_1}{\omega_2} = \frac{n_1}{n_2}$$
 
@@ -250,7 +250,7 @@ ISO 6336 및 DIN 3960 규격에서는 치면 접촉 피로 강도와 굽힘 강�
 
 ### 5.2 기준 압력각 (α, Standard Pressure Angle)
 
-피치점 $P$에서 치면의 법선(작용선)이 피치원의 접선(원주 방향)과 이루는 각도입니다. 국제 표준(ISO 53, KS B 0102, DIN 867)에서는 **$\alpha = 20^\circ$**를 전 세계 표준 압력각으로 채택하고 있습니다.
+피치점 $P$에서 치면의 법선(작용선)이 피치원의 접선(원주 방향)과 이루는 각도입니다. 국제 표준(ISO 53, KS B 0102, DIN 867)에서는 $\alpha = 20^\circ$를 전 세계 표준 압력각으로 채택하고 있습니다.
 
 전달되는 법선 하중 $F_n$은 피치원에서 접선력(토크 전달 유효 분력) $F_t$와 반경력(축 분리 하중) $F_r$로 분해됩니다.
 
@@ -267,7 +267,7 @@ $$F_r = F_n \sin\alpha = F_t \tan\alpha$$
 
 $$m = \frac{d}{z} \quad [\mathrm{mm}]$$
 
-인접한 두 치 사이의 원호 거리인 **원주 피치(Circular Pitch) $p$**는 모듈과 원주율 $\pi$의 곱으로 나타납니다.
+인접한 두 치 사이의 원호 거리인 <strong>원주 피치(Circular Pitch) </strong>$p$는 모듈과 원주율 $\pi$의 곱으로 나타납니다.
 
 $$p = \frac{\pi d}{z} = \pi \cdot m \quad [\mathrm{mm}]$$
 
@@ -295,7 +295,7 @@ $$p = \frac{\pi d}{z} = \pi \cdot m \quad [\mathrm{mm}]$$
 6. **표준 호 치두께 및 치홈 폭 (Tooth Thickness & Space Width)**:
    $$s = e = \frac{p}{2} = \frac{\pi m}{2}$$
 
-실제 기어 전동에서는 기어 및 하우징의 열팽창, 가공 공차, 유막 형성을 위해 맞물림 치면 반대쪽에 유효한 간극인 **원주 백래시(Circumferential Backlash, $j_t > 0$)**를 필연적으로 확보해야 합니다. 따라서 치두께 $s = \pi m / 2$는 공칭 기준치이며, 실제 제작 시에는 백래시 허용치만큼 치두께를 차감 가공합니다.
+실제 기어 전동에서는 기어 및 하우징의 열팽창, 가공 공차, 유막 형성을 위해 맞물림 치면 반대쪽에 유효한 간극인 <strong>원주 백래시(Circumferential Backlash, </strong>$j_t > 0$<strong>)</strong>를 필연적으로 확보해야 합니다. 따라서 치두께 $s = \pi m / 2$는 공칭 기준치이며, 실제 제작 시에는 백래시 허용치만큼 치두께를 차감 가공합니다.
 
 ---
 

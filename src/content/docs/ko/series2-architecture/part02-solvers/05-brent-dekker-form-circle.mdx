@@ -31,9 +31,9 @@ tags:
 ---
 ## 1. 서론: 기어 CAD/CAE 커널의 치명적 병목 — 포밍원($d_{Ff}$)과 SAP 교점 수치 탐색의 공학적 의의
 
-고정밀 감속기 설계 및 전산 기구학 커널 개발 과정에서 가장 빈번하게 마주하는 심각한 커널 붕괴 사례는 3차원 솔리드 모델러의 위상 연산 파탄(`Topological Modeling Failure`)이다. 기어 CAD 소프트웨어가 인볼류트 치면과 트로코이드 치근 필렛을 결합하여 경계 표현(B-Rep: Boundary Representation) 솔리드를 빌드할 때, 두 곡선의 엄밀한 물리적 교점인 **형상원 직경(Form Circle Diameter, $d_{Ff}$)**을 단 $0.000001\,\text{mm}$라도 빗겨 나가면 지오메트리 갭(Geometry Gap)이 형성되어 OpenCASCADE 등 산업용 기하 커널에서 면 결합 오류(Sewing/Stitching Failure)가 발생하며 즉각 예외를 던진다.
+고정밀 감속기 설계 및 전산 기구학 커널 개발 과정에서 가장 빈번하게 마주하는 심각한 커널 붕괴 사례는 3차원 솔리드 모델러의 위상 연산 파탄(`Topological Modeling Failure`)이다. 기어 CAD 소프트웨어가 인볼류트 치면과 트로코이드 치근 필렛을 결합하여 경계 표현(B-Rep: Boundary Representation) 솔리드를 빌드할 때, 두 곡선의 엄밀한 물리적 교점인 <strong>형상원 직경(Form Circle Diameter, </strong>$d_{Ff}$<strong>)</strong>을 단 $0.000001\,\text{mm}$라도 빗겨 나가면 지오메트리 갭(Geometry Gap)이 형성되어 OpenCASCADE 등 산업용 기하 커널에서 면 결합 오류(Sewing/Stitching Failure)가 발생하며 즉각 예외를 던진다.
 
-더욱 치명적인 문제는 맞물림 간섭 해석에서의 수치 오판이다. ISO 21771 및 DIN 3960 규격에서 유효 치형 개시점인 **SAP(Start of Active Profile, $d_{Na}$)**는 상대 기어의 치선 팁이 작용선(Line of Action)을 따라 최초로 접촉을 개시하는 물리적 경계다. 기어가 물림 작동을 수행할 때 상대 기어 이끝이 트로코이드 필렛 부위로 파고들어 발생하는 치선-치저 간섭(Tip-to-Root Digging Interference)을 방지하려면, 유효 접촉 개시 직경 $d_{Na}$와 가공 형상원 직경 $d_{Ff}$ 사이에 반드시 양의 안전 여유고($\Delta d$)가 확보되어야 한다 ($d_{Ff} \le d_{Na}$ 또는 $d_{Ff} < d_A$):
+더욱 치명적인 문제는 맞물림 간섭 해석에서의 수치 오판이다. ISO 21771 및 DIN 3960 규격에서 유효 치형 개시점인 <strong>SAP(Start of Active Profile, </strong>$d_{Na}$<strong>)</strong>는 상대 기어의 치선 팁이 작용선(Line of Action)을 따라 최초로 접촉을 개시하는 물리적 경계다. 기어가 물림 작동을 수행할 때 상대 기어 이끝이 트로코이드 필렛 부위로 파고들어 발생하는 치선-치저 간섭(Tip-to-Root Digging Interference)을 방지하려면, 유효 접촉 개시 직경 $d_{Na}$와 가공 형상원 직경 $d_{Ff}$ 사이에 반드시 양의 안전 여유고($\Delta d$)가 확보되어야 한다 ($d_{Ff} \le d_{Na}$ 또는 $d_{Ff} < d_A$):
 
 $$
 \Delta d = d_{Na1} - d_{Ff1} > 0, \quad \text{where } d_{Na1} = 2 \sqrt{r_{b1}^2 + \left(a' \sin\alpha_w - \sqrt{r_{a2}^2 - r_{b2}^2}\right)^2}

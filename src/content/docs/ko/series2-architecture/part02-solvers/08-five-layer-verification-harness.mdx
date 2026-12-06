@@ -31,11 +31,11 @@ tags:
 ---
 ## 1. 서론: 단 1마이크로미터의 침묵하는 회귀가 불러오는 재앙
 
-고성능 기어 CAE 및 CAD 커널을 개발하고 유지보수할 때 가장 경계해야 할 순간은 컴파일 에러나 런타임 크래시가 발생하는 때가 아닙니다. 프로그램이 아무런 예외 없이 정상 종료되었지만, 헬리컬 기어의 3차원 나선 좌표계 변환이나 트로코이드 필렛 연결부의 수치 브래케팅 로직을 리팩토링한 직후 치형 좌표가 불과 2~3마이크로미터($\mu\text{m}$)만 미세하게 틀어지는 **침묵하는 수치 회귀(Silent Numerical Regression)**가 가장 치명적입니다.
+고성능 기어 CAE 및 CAD 커널을 개발하고 유지보수할 때 가장 경계해야 할 순간은 컴파일 에러나 런타임 크래시가 발생하는 때가 아닙니다. 프로그램이 아무런 예외 없이 정상 종료되었지만, 헬리컬 기어의 3차원 나선 좌표계 변환이나 트로코이드 필렛 연결부의 수치 브래케팅 로직을 리팩토링한 직후 치형 좌표가 불과 2~3마이크로미터($\mu\text{m}$)만 미세하게 틀어지는 <strong>침묵하는 수치 회귀(Silent Numerical Regression)</strong>가 가장 치명적입니다.
 
 단위 테스트 몇 개만 통과시킨 채 배포된 커널이 실제 CNC 치형 연삭 가공이나 유한요소(FEM) 접촉 해석에 투입되면, 피치점 부근의 미세한 법선 벡터 요동이 치면 면압 응력 집중과 비정상 전달오차(Transmission Error) 피크로 직결됩니다. 특히 2024년 10월 새롭게 제정되어 기존 ISO 21771:2007을 대체한 **ISO 21771-1:2024** 표준에서는 원통 인볼류트 치면의 3차원 기하학 및 치면 수정 정의가 한층 엄밀해졌으며, **ISO 6336-1:2019** 하중 용량 계산 역시 이 기하학적 정합성을 절대 전제로 삼습니다.
 
-이러한 침묵하는 회귀를 원천 차단하려면 "대략 비슷하게 맞는다"는 안일한 근사 허용치를 전면 폐기하고, 코드 한 줄을 수정할 때마다 전체 기하학 파이프라인을 5개 계층으로 교차 검증하여 **점별 L2 오차 $0.000000\;\mu\text{m}$**를 기계적으로 강제하는 **5중 다중 철벽 검증 하네스(Five-Tier Ironclad Verification Harness)**가 필수적입니다.
+이러한 침묵하는 회귀를 원천 차단하려면 "대략 비슷하게 맞는다"는 안일한 근사 허용치를 전면 폐기하고, 코드 한 줄을 수정할 때마다 전체 기하학 파이프라인을 5개 계층으로 교차 검증하여 <strong>점별 L2 오차 </strong>$0.000000\;\mu\text{m}$를 기계적으로 강제하는 <strong>5중 다중 철벽 검증 하네스(Five-Tier Ironclad Verification Harness)</strong>가 필수적입니다.
 
 ![그림 1: Ch 2-8. 5중 다중 철벽 검증 하네스 및 무회귀 파이프라인 아키텍처](/images/series2/part02/ko/ch08_fig1_five_layer_verification_architecture.png)
 
@@ -47,7 +47,7 @@ $$
 f(\mathbf{u}, \phi_1) = \mathbf{n}_1(\mathbf{u}, \phi_1) \cdot \mathbf{v}_1^{(12)}(\mathbf{u}, \phi_1) = 0, \quad \left| f(\mathbf{u}^*, \phi_1) \right| < 10^{-12}
 $$
 
-두 번째 방벽(Layer 2)은 **기본 치형 불변성 하네스(`verify_base_profile_invariant.py`)**입니다. 마이크로 치형 보정이 0으로 설정된 무보정 상태에서, 다차원 솔버가 생성한 치형 좌표 $\mathbf{r}_{\text{calc}, i}$와 해석적 인볼류트 매개변수 방정식으로 직접 계산한 $\mathbf{r}_{\text{analytic}, i}$ 간의 유클리드 거리 편차는 IEEE 754-2019 배정밀도(64-bit float) 한계 내에서 완벽히 일치해야 합니다:
+두 번째 방벽(Layer 2)은 <strong>기본 치형 불변성 하네스(</strong>`verify_base_profile_invariant.py`<strong>)</strong>입니다. 마이크로 치형 보정이 0으로 설정된 무보정 상태에서, 다차원 솔버가 생성한 치형 좌표 $\mathbf{r}_{\text{calc}, i}$와 해석적 인볼류트 매개변수 방정식으로 직접 계산한 $\mathbf{r}_{\text{analytic}, i}$ 간의 유클리드 거리 편차는 IEEE 754-2019 배정밀도(64-bit float) 한계 내에서 완벽히 일치해야 합니다:
 
 $$
 \operatorname{inv}(\alpha) = \tan\alpha - \alpha, \quad \Delta r_{\text{base}} = \max_{i} \left\| \mathbf{r}_{\text{calc}, i} - \mathbf{r}_{\text{analytic}, i} \right\|_2 = 0.000000\;\text{mm}
@@ -67,7 +67,7 @@ $$
 
 ## 4. Layer 4: 골든 케이스 111종 L2 / 유향 하우스도르프(Hausdorff) 무회귀 검증
 
-Layer 4(`verify_regression_harness.py`)는 현업에서 검증된 **111종 골든 케이스**(평치차, 헬리컬 기어, 극단 전위계수, 내치차 및 111종 마이크로 치형 보정 조합)를 대상으로 신규 커널의 출력 점군 $U$와 기준 골든 점군 $V$ 사이의 **양방향 유향 하우스도르프 거리(Directed Hausdorff Distance)**를 계산합니다:
+Layer 4(`verify_regression_harness.py`)는 현업에서 검증된 **111종 골든 케이스**(평치차, 헬리컬 기어, 극단 전위계수, 내치차 및 111종 마이크로 치형 보정 조합)를 대상으로 신규 커널의 출력 점군 $U$와 기준 골든 점군 $V$ 사이의 <strong>양방향 유향 하우스도르프 거리(Directed Hausdorff Distance)</strong>를 계산합니다:
 
 $$
 d_H(U, V) = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} = 0.000000\;\mu\text{m}

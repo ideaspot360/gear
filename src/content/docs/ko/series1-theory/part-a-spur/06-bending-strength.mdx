@@ -38,7 +38,7 @@ sidebar:
 2. **응력 집중 현상(Notch Effect)의 완전한 누락**: 창성 공구의 치선 팁 반경($\rho_{a0}^* = 0.38$)에 의해 형성되는 트로코이드 필렛 곡면의 곡률반경($\rho_F$)에 의해 발생하는 $1.5 \sim 2.5$배의 탄성학적 응력 집중 계수($K_t$)를 완전히 무시한 점.
 3. **반경 방향 압축 분력의 무시**: 작용선 각도에 의해 발생하는 반경 방향 압축력($F_r$)이 인장측 굽힘 응력을 일부 상쇄하고 압축측 응력을 가중시키는 2축 응력 상태를 반영하지 못한 점.
 
-이러한 고전 역학의 한계를 극복하고 완성된 현대 기어 공학의 절대 표준이 바로 **ISO 6336-3 (Method B)**의 $30^\circ$ 접선법(30-degree tangent method)입니다. 단일치 접촉 최외측점(HPSTC / Point D)의 엄밀한 기하학적 특정과 미분기하학적 트로코이드 곡률 반경 해석을 통해 치근 응력의 참값을 계산하는 정통 이론 체계를 유도합니다.
+이러한 고전 역학의 한계를 극복하고 완성된 현대 기어 공학의 절대 표준이 바로 <strong>ISO 6336-3 (Method B)</strong>의 $30^\circ$ 접선법(30-degree tangent method)입니다. 단일치 접촉 최외측점(HPSTC / Point D)의 엄밀한 기하학적 특정과 미분기하학적 트로코이드 곡률 반경 해석을 통해 치근 응력의 참값을 계산하는 정통 이론 체계를 유도합니다.
 
 ---
 
@@ -58,7 +58,7 @@ $$
 [t(x)]^2 = \left( \frac{6 W_t}{\sigma_b b} \right) x \implies [t(x)]^2 = c \cdot x
 $$
 
-이는 꼭짓점(Vertex)이 치아 중심선상의 하중 작용점에 위치하는 2차 포물선(Parabola) 방정식입니다. 치아 단면 내부에 이 포물선을 확대해 넣었을 때, 포물선이 기어 치형의 치근 필렛부와 최초로 외접하는 접점이 바로 역학적으로 가장 취약한 **위험단면(Critical Section)**이 됩니다.
+이는 꼭짓점(Vertex)이 치아 중심선상의 하중 작용점에 위치하는 2차 포물선(Parabola) 방정식입니다. 치아 단면 내부에 이 포물선을 확대해 넣었을 때, 포물선이 기어 치형의 치근 필렛부와 최초로 외접하는 접점이 바로 역학적으로 가장 취약한 <strong>위험단면(Critical Section)</strong>이 됩니다.
 
 이 위험단면에서의 이두께를 $t$, 꼭짓점으로부터 위험단면까지의 모멘트 암 거리를 $h$라 두면, 치근 굽힘 응력 $\sigma_b$와 전달 하중 $W_t$의 관계식은 다음과 같이 정리됩니다:
 
@@ -72,7 +72,7 @@ $$
 W_t = \sigma_b \cdot b \cdot p \cdot \left( \frac{t^2}{6 h p} \right) = \sigma_b \cdot b \cdot p \cdot y
 $$
 
-여기서 $y = \frac{t^2}{6 h p}$는 원주 피치 기준의 **Lewis 치형계수(Tooth Form Factor)**입니다. 이를 모듈($m$) 기준으로 환산하면 다음과 같이 표현됩니다:
+여기서 $y = \frac{t^2}{6 h p}$는 원주 피치 기준의 <strong>Lewis 치형계수(Tooth Form Factor)</strong>입니다. 이를 모듈($m$) 기준으로 환산하면 다음과 같이 표현됩니다:
 
 $$
 W_t = \sigma_b \cdot b \cdot m \cdot \left( \frac{t^2}{6 h m} \right) = \sigma_b \cdot b \cdot m \cdot Y_L,\quad Y_L = \pi y
@@ -92,7 +92,7 @@ $$
 \left| \frac{dx(t)}{dy(t)} \right| = \tan 30^\circ = \frac{1}{\sqrt{3}} \approx 0.57735
 $$
 
-이 초월방정식을 만족하는 필렛 상의 양측 접점 $F_1(-x_{30}, y_{30})$과 $F_2(x_{30}, y_{30})$를 연결한 선분이 바로 **위험단면 현 이두께 $s_{Fn}$**입니다:
+이 초월방정식을 만족하는 필렛 상의 양측 접점 $F_1(-x_{30}, y_{30})$과 $F_2(x_{30}, y_{30})$를 연결한 선분이 바로 <strong>위험단면 현 이두께 </strong>$s_{Fn}$입니다:
 - 위험단면 이두께: $s_{Fn} = 2 \cdot x_{30}$
 - 접점 위치 높이: $y_{Fn} = y_{30}$
 - 접점에서의 트로코이드 국부 곡률반경: $\rho_F = \frac{(x'^2 + y'^2)^{3/2}}{|x' y'' - y' x''|}$
@@ -103,7 +103,7 @@ $$
 
 기어 물림 시 물림률이 $1.0 < \epsilon_\alpha < 2.0$인 경우, 접촉선 $[A, E]$ 구간 중 양 끝단 근처에서는 2쌍의 치아가 하중을 분담(Double Tooth Contact)하므로 각 치아는 전 하중의 약 50%만을 부담합니다. 
 
-따라서 피니언 치아 1개가 전체 법선 하중 $F_{bn}$을 100% 홀로 부담하는 가장 가혹한 기하학적 위치는 이끝($E$)이 아니라, 대기어의 이전 치아가 물림에서 막 이탈하는 순간인 **단일치 접촉 최외측점(HPSTC, Highest Point of Single Tooth Contact / Point D)**입니다.
+따라서 피니언 치아 1개가 전체 법선 하중 $F_{bn}$을 100% 홀로 부담하는 가장 가혹한 기하학적 위치는 이끝($E$)이 아니라, 대기어의 이전 치아가 물림에서 막 이탈하는 순간인 <strong>단일치 접촉 최외측점(HPSTC, Highest Point of Single Tooth Contact / Point D)</strong>입니다.
 
 작용선 상에서 점 $D$의 위치 좌표 $s_D$는 물림 시작점 $A$로부터 기초원 피치 $p_b$만큼 전진한 위치입니다:
 
@@ -145,7 +145,7 @@ $$
 Y_F = \frac{6 \frac{h_{Fe}}{m_n} \cos\alpha_{Fen}}{\left(\frac{s_{Fn}}{m_n}\right)^2 \cos\alpha_n}
 $$
 
-여기에 치근 필렛의 급격한 형상 불연속으로 인한 2차원 응력 집중 효과를 보정하기 위해, Dolan & Broghamer의 광탄성 실험식을 ISO에서 정밀 보정한 **응력수정계수(Stress Correction Factor) $Y_S$**를 적용합니다. 치근 노치 파라미터 $q_s$는 다음과 같습니다:
+여기에 치근 필렛의 급격한 형상 불연속으로 인한 2차원 응력 집중 효과를 보정하기 위해, Dolan & Broghamer의 광탄성 실험식을 ISO에서 정밀 보정한 <strong>응력수정계수(Stress Correction Factor) </strong>$Y_S$를 적용합니다. 치근 노치 파라미터 $q_s$는 다음과 같습니다:
 
 $$
 q_s = \frac{s_{Fn}}{2 \rho_F}

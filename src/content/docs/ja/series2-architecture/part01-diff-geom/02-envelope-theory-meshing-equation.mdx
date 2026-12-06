@@ -25,7 +25,7 @@ sidebar:
 
 ## 1. 序論：1パラメータ単純創成の限界と3次元複合空間運動の力学的必然性
 
-機械加工および構造CAE解析の現場でギヤボックスの振動・騒音（NVH）や早期破損のトラブルシューティングを行う際、エンジニアが最も陥りやすい致命的な落とし穴は**「あらゆる歯車は単一の回転パラメータによって単純創成される」という平面幾何学的幻想**であるということだ。
+機械加工および構造CAE解析の現場でギヤボックスの振動・騒音（NVH）や早期破損のトラブルシューティングを行う際、エンジニアが最も陥りやすい致命的な落とし穴は<strong>「あらゆる歯車は単一の回転パラメータによって単純創成される」という平面幾何学的幻想</strong>であるということだ。
 
 平歯車（Spur gear）や平行軸はすば歯車（Helical gear）は、ラック工具の1次元直線送り運動とブランクの1自由度回転運動（$\phi$, 単位: rad）の組み合わせだけで、幾何学的に非の打ち所がないインボリュート歯面を削り出すことができる。しかし、自動車の差動装置（デファレンシャル）を構成するハイポイドギヤ、航空宇宙分野の超高負荷スパイラルベベルギヤ、さらには5軸同時制御マシニングセンタを用いた自由曲面歯形加工へと対象を拡張した瞬間、単一の運動パラメータ $\phi$ に依拠する古典的包絡理論は力学的に破綻する。
 
@@ -38,11 +38,11 @@ sidebar:
 └ 工具揺動角 ψ ┘ ──(二重拘束式 f₁ = 0, f₂ = 0)──▶ 瞬間接触点 M(φ, ψ) ──▶ 局所接触楕円 Σ₂ (点接触)
 ```
 
-ハイポイドピニオンの創成加工工程を観察してみよう。揺動台（クレードル）の揺動角速度とカッタヘッドの自転、さらには加工中にリアルタイムで変動するロール比補正（Modified Roll）は、少なくとも2つ以上の独立した運動自由度を必要とする。このような3次元複合空間運動系を単一の等価運動パラメータで強引に近似したり、平面投影モデルで簡略化して解析した場合、歯面上に意図しない「歯面ねじれ偏差（Tooth Flank Twist）」が必然的に発生し、接触パターンが小端部（Toe）または大端部（Heel）へ極端に偏る**エッジロード（Edge Loading）**を引き起こす。
+ハイポイドピニオンの創成加工工程を観察してみよう。揺動台（クレードル）の揺動角速度とカッタヘッドの自転、さらには加工中にリアルタイムで変動するロール比補正（Modified Roll）は、少なくとも2つ以上の独立した運動自由度を必要とする。このような3次元複合空間運動系を単一の等価運動パラメータで強引に近似したり、平面投影モデルで簡略化して解析した場合、歯面上に意図しない「歯面ねじれ偏差（Tooth Flank Twist）」が必然的に発生し、接触パターンが小端部（Toe）または大端部（Heel）へ極端に偏る<strong>エッジロード（Edge Loading）</strong>を引き起こす。
 
 わずか $0.001\text{ mm}$（$1\ \mu\text{m}$）の微小な幾何学的形状誤差であっても、実機噛み合い時にはメガパスカル（MPa）単位を遥かに超越してギガパスカル（GPa）級の局所接触応力集中を誘発し、10万サイクルも満たずに歯面のマイクロピッチング（Micropitting）やスポーリング（Spalling）剥離破壊を招く。
 
-本章では、Faydor L. Litvin 教授が集大成した正統歯車幾何学の中核であり、H-GEAR STUDIO バックエンド幾何学カーネルの理論的基盤をなす**包絡面理論 (Theory of Envelopes)**、**1パラメータ曲面族 (One-Parameter Family of Surfaces)**と**2パラメータ曲面族 (Two-Parameter Family of Surfaces)**の対比、そして**包絡面 (Envelope Surface)**と**かみ合い基本方程式 (Equation of Meshing: $f = \mathbf{n} \cdot \mathbf{v} = 0$)**を支配する**包絡面の微分幾何学 (Differential Geometry of Envelopes)**の本質を厳密に展開する。
+本章では、Faydor L. Litvin 教授が集大成した正統歯車幾何学の中核であり、H-GEAR STUDIO バックエンド幾何学カーネルの理論的基盤をなす**包絡面理論 (Theory of Envelopes)**、<strong>1パラメータ曲面族 (One-Parameter Family of Surfaces)</strong>と<strong>2パラメータ曲面族 (Two-Parameter Family of Surfaces)</strong>の対比、そして<strong>包絡面 (Envelope Surface)</strong>と<strong>かみ合い基本方程式 (Equation of Meshing: </strong>$f = \mathbf{n} \cdot \mathbf{v} = 0$<strong>)</strong>を支配する<strong>包絡面の微分幾何学 (Differential Geometry of Envelopes)</strong>の本質を厳密に展開する。
 
 ![図1: 工具曲面族と包絡面生成原理](/images/series2/part01/ja/fig1_surface_family_envelope.png)
 
@@ -104,7 +104,7 @@ $$
 
 ### 3.1 包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence) と共通接平面拘束
 
-創成される歯車の実体歯面 $\Sigma_2$ は、工具曲面族 $\mathbf{r}_2(u, \theta, \phi, \psi)$ の包絡面 (Envelope Surface) として幾何学的に決定される。包絡面の微分幾何学における**包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence)**に従い、包絡面 $\Sigma_2$ が存在するための条件は、任意の瞬間接触点において**曲面族のすべての一般化パラメータ偏微分ベクトルが共通接平面 (Common Tangent Plane) に属さなければならない**ことである。
+創成される歯車の実体歯面 $\Sigma_2$ は、工具曲面族 $\mathbf{r}_2(u, \theta, \phi, \psi)$ の包絡面 (Envelope Surface) として幾何学的に決定される。包絡面の微分幾何学における<strong>包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence)</strong>に従い、包絡面 $\Sigma_2$ が存在するための条件は、任意の瞬間接触点において**曲面族のすべての一般化パラメータ偏微分ベクトルが共通接平面 (Common Tangent Plane) に属さなければならない**ことである。
 
 被削材座標系 $S_2$ における曲面族の位置ベクトルの全微分 $d\mathbf{r}_2$ は次のように展開される：
 
@@ -180,7 +180,7 @@ $$
 
 単一の噛み合い方程式 $f(u, \theta, \phi) = 0$ が与えられた場合の幾何学的挙動を考察する。
 
-ある瞬間における固定された回転角 $\phi = \phi_0$ において、2つの未知パラメータ $(u, \theta)$ に対して拘束方程式は単一の $f(u, \theta, \phi_0) = 0$ である。陰関数定理（Implicit Function Theorem）により、正則領域（$\frac{\partial f}{\partial u} \neq 0$）においてこの方程式の解集合は共役歯面上の接触線 (Contact Lines on Conjugate Surfaces) として工具曲面 $\Sigma_1$ 上の**1次元連続曲線（特性線：Characteristic Lines, $L_1(\phi_0)$）**を定義する：
+ある瞬間における固定された回転角 $\phi = \phi_0$ において、2つの未知パラメータ $(u, \theta)$ に対して拘束方程式は単一の $f(u, \theta, \phi_0) = 0$ である。陰関数定理（Implicit Function Theorem）により、正則領域（$\frac{\partial f}{\partial u} \neq 0$）においてこの方程式の解集合は共役歯面上の接触線 (Contact Lines on Conjugate Surfaces) として工具曲面 $\Sigma_1$ 上の<strong>1次元連続曲線（特性線：Characteristic Lines, </strong>$L_1(\phi_0)$<strong>）</strong>を定義する：
 
 $$
 L_1(\phi_0): \quad u = \chi(\theta, \phi_0) \quad \iff \quad \mathbf{r}_1(u(\theta, \phi_0), \theta)
@@ -192,7 +192,7 @@ $$
 \Sigma_2 = \bigcup_{\phi \in [\phi_s, \phi_e]} \mathbf{M}_{21}(\phi) \cdot L_1(\phi)
 $$
 
-これこそが、平歯車およびはすば歯車が力学的に**線接触（Line Contact）**を形成する微分幾何学的根拠である。
+これこそが、平歯車およびはすば歯車が力学的に<strong>線接触（Line Contact）</strong>を形成する微分幾何学的根拠である。
 
 ![図3: 噛み合い方程式の解曲線としての接触線と歯面掃引](/images/series2/part01/ja/fig3_contact_lines_sweeping.png)
 
@@ -228,7 +228,7 @@ $$
 \mathbf{r}_2(\phi) = \begin{bmatrix} r_b (\sin\phi - \phi \cos\phi) \\ r_b (\cos\phi + \phi \sin\phi) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
 $$
 
-ここで $r_b = r \cos\alpha_n$ は基礎円半径である。この導出結果は、幾何学的に純粋定義される**厳密なインボリュート曲線（Exact Involute Curve）**の媒介変数表示と $0.000000\text{ mm}$ の誤差もなく完全一致する。これにより、直線切削刃を持つラックカッタが噛み合い基本方程式に従って包絡する曲面は、必然的にインボリュートヘリコイドであることが数学的に証明される。
+ここで $r_b = r \cos\alpha_n$ は基礎円半径である。この導出結果は、幾何学的に純粋定義される<strong>厳密なインボリュート曲線（Exact Involute Curve）</strong>の媒介変数表示と $0.000000\text{ mm}$ の誤差もなく完全一致する。これにより、直線切削刃を持つラックカッタが噛み合い基本方程式に従って包絡する曲面は、必然的にインボリュートヘリコイドであることが数学的に証明される。
 
 ### 4.3 2パラメータ運動：瞬間接触点の局所化と点接触（Point Contact）創成
 
@@ -254,7 +254,7 @@ $$
 \Sigma_2 = \bigcup_{(\phi, \psi)} \mathbf{M}_{21}(\phi, \psi) \cdot M(u^*(\phi, \psi), \theta^*(\phi, \psi))
 $$
 
-これこそが、ハイポイドギヤやスパイラルベベルギヤが原理的に**点接触（Point Contact）**機構として設計され、トルク負荷時にヘルツの接触弾性変形によって適度な**接触楕円（Contact Ellipse）**を形成するよう精密に制御される力学的根拠である。
+これこそが、ハイポイドギヤやスパイラルベベルギヤが原理的に<strong>点接触（Point Contact）</strong>機構として設計され、トルク負荷時にヘルツの接触弾性変形によって適度な<strong>接触楕円（Contact Ellipse）</strong>を形成するよう精密に制御される力学的根拠である。
 
 ![図4: 2パラメータ包絡面運動学と点接触創成](/images/series2/part01/ja/fig4_two_parameter_envelope_kinematics.png)
 
@@ -266,7 +266,7 @@ $$
 
 創成された歯車歯面 $\Sigma_2$ が物理的に実用可能な滑らかな固体境界を形成するためには、歯面の法線ベクトル $\mathbf{N}_2 = \frac{\partial \mathbf{r}_2}{\partial u} \times \frac{\partial \mathbf{r}_2}{\partial \theta}$ が全領域において消失してはならない。
 
-加工パラメータによって特定の幾何学的条件が成立すると、包絡面はその正則性を失い、先端が尖ったカスプ状の**創成歯面の特異点 (Singularities of Generated Surface / Cusp Point)**を形成する：
+加工パラメータによって特定の幾何学的条件が成立すると、包絡面はその正則性を失い、先端が尖ったカスプ状の<strong>創成歯面の特異点 (Singularities of Generated Surface / Cusp Point)</strong>を形成する：
 
 $$
 \mathbf{N}_2 = \frac{\partial \mathbf{r}_2}{\partial u} \times \frac{\partial \mathbf{r}_2}{\partial \theta} = \mathbf{0}
@@ -292,13 +292,13 @@ $$
 df = \frac{\partial f}{\partial u} du + \frac{\partial f}{\partial \theta} d\theta + \frac{\partial f}{\partial \phi} d\phi = 0
 $$
 
-接触点の見かけ速度ゼロ条件 $\mathbf{v}_r^{(2)} = \mathbf{0}$ をスカラー座標成分（$x, y$）ごとに連立させると、非自明解が存在するための代数的一致条件は、以下の**$3 \times 3$ ヤコビ行列 (Jacobian Matrix) の行列式がゼロとなること**に帰着する：
+接触点の見かけ速度ゼロ条件 $\mathbf{v}_r^{(2)} = \mathbf{0}$ をスカラー座標成分（$x, y$）ごとに連立させると、非自明解が存在するための代数的一致条件は、以下の$3 \times 3$<strong> ヤコビ行列 (Jacobian Matrix) の行列式がゼロとなること</strong>に帰着する：
 
 $$
 F_{\text{undercut}}(u, \theta, \phi) = \det \begin{bmatrix} \frac{\partial x_1}{\partial u} & \frac{\partial x_1}{\partial \theta} & -v_{x1}^{(12)} \\ \frac{\partial y_1}{\partial u} & \frac{\partial y_1}{\partial \theta} & -v_{y1}^{(12)} \\ \frac{\partial f}{\partial u} & \frac{\partial f}{\partial \theta} & -\frac{\partial f}{\partial \phi} \end{bmatrix} = 0
 $$
 
-この特異点判定方程式の解曲線が、実際の歯車の有効噛み合い領域（歯先円 $r_a$ から基礎円 $r_b$ の間）の内部へと侵入する現象こそが、歯車製造現場で最も恐れられる致命的欠陥**「歯元アンダーカット（切り下げ：Undercutting）」**である。転位のない標準平歯車（$x = 0$）においてアンダーカットを回避するための最小歯数条件は、微分幾何学的に次のように導かれる：
+この特異点判定方程式の解曲線が、実際の歯車の有効噛み合い領域（歯先円 $r_a$ から基礎円 $r_b$ の間）の内部へと侵入する現象こそが、歯車製造現場で最も恐れられる致命的欠陥<strong>「歯元アンダーカット（切り下げ：Undercutting）」</strong>である。転位のない標準平歯車（$x = 0$）においてアンダーカットを回避するための最小歯数条件は、微分幾何学的に次のように導かれる：
 
 $$
 z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 17
@@ -336,7 +336,7 @@ $$
 \mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) - \rho_{a0} \, \mathbf{n}_C(\phi)
 $$
 
-この幾何学的軌跡によって創成される曲線こそが、歯元曲げ応力集中を決定づける**トロコイドフィレット曲線（Trochoid Fillet）**である。
+この幾何学的軌跡によって創成される曲線こそが、歯元曲げ応力集中を決定づける<strong>トロコイドフィレット曲線（Trochoid Fillet）</strong>である。
 
 ### 6.2 形状円（Form Circle, $d_{Ff}$）境界点における $C^1$ 連続性の証明
 
@@ -346,7 +346,7 @@ $$
 u_{\text{trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
 $$
 
-この幾何学的境界点に対応して歯面上に創成される境界直径こそが**歯形形状円直径（Form Circle Diameter, $d_{Ff}$）**である。ラック歯形において $u \ge u_{\text{trans}}$ の領域はインボリュート主歯形を創成し、$u < u_{\text{trans}}$ の領域はトロコイドフィレットを創成する：
+この幾何学的境界点に対応して歯面上に創成される境界直径こそが<strong>歯形形状円直径（Form Circle Diameter, </strong>$d_{Ff}$<strong>）</strong>である。ラック歯形において $u \ge u_{\text{trans}}$ の領域はインボリュート主歯形を創成し、$u < u_{\text{trans}}$ の領域はトロコイドフィレットを創成する：
 
 $$
 r_{Ff} = \sqrt{r_b^2 + \left( r \sin\alpha_n - \frac{h_f - \rho_{a0}(1 - \sin\alpha_n)}{\sin\alpha_n} \right)^2}
@@ -358,7 +358,7 @@ $$
 \mathbf{r}_{\text{inv}}(u_{\text{trans}}) = \mathbf{r}_{\text{fillet}}(u_{\text{trans}}), \quad \mathbf{n}_{\text{inv}}(u_{\text{trans}}) = \mathbf{n}_{\text{fillet}}(u_{\text{trans}})
 $$
 
-これにより、インボリュート主歯面と歯元隅肉曲線の接合部は幾何学的な段差や折れ角を一切持たず、数学的に厳密な**$C^1$ 連続性（滑らかな接続）**を保持することが完全に証明される。
+これにより、インボリュート主歯面と歯元隅肉曲線の接合部は幾何学的な段差や折れ角を一切持たず、数学的に厳密な$C^1$<strong> 連続性（滑らかな接続）</strong>を保持することが完全に証明される。
 
 ### 6.3 Float64倍精度歯形諸元および幾何パラメータの検算
 
@@ -476,6 +476,6 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
 
 本章で厳密に演繹した2パラメータ包絡面理論と噛み合い基本方程式（$f = \mathbf{n} \cdot \mathbf{v} = 0$）は、3次元空間において2つの剛体が幾何学的干渉を起こすことなく滑らかに動力を伝達するための最小限の運動学的必要条件である。
 
-しかしながら、実機の歯車が高トルク負荷下で噛み合う際に発生する歯面局所応力や弾性変形、荷重伝達誤差（LTE）を正確に評価するためには、歯面の1階微分（法線ベクトル）のみならず、接触点における2階微分、すなわち**主曲率（Principal Curvatures）および測地曲率（Geodesic Curvatures）**の空間的変化を解明しなければならない。
+しかしながら、実機の歯車が高トルク負荷下で噛み合う際に発生する歯面局所応力や弾性変形、荷重伝達誤差（LTE）を正確に評価するためには、歯面の1階微分（法線ベクトル）のみならず、接触点における2階微分、すなわち<strong>主曲率（Principal Curvatures）および測地曲率（Geodesic Curvatures）</strong>の空間的変化を解明しなければならない。
 
 次章 **Ch 2-3** では、微分幾何学の金字塔である**オイラー・サバリー（Euler-Savary）方程式の3次元テンソル一般化**と、共役曲面間における**相対曲率テンソルの厳密な導出プロセス**を深層解剖する。

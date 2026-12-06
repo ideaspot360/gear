@@ -31,13 +31,13 @@ tags:
 ---
 ## 1. 서론: 기어 피로 파손의 진앙지 치저 필렛(Root Fillet)과 C1/G1 매끄러움의 공학적 중요성
 
-현업 기계공학 및 유한요소해석(CAE) 현장에서 고출력 트랜스미션 파손 분석을 수행할 때 마주하는 가장 위험하고도 빈번한 파손 모드는 치면 마모가 아니라 **치근부 굽힘 피로 파괴(Tooth Root Bending Fatigue Failure)**였다.
+현업 기계공학 및 유한요소해석(CAE) 현장에서 고출력 트랜스미션 파손 분석을 수행할 때 마주하는 가장 위험하고도 빈번한 파손 모드는 치면 마모가 아니라 <strong>치근부 굽힘 피로 파괴(Tooth Root Bending Fatigue Failure)</strong>였다.
 
 기어가 수천 Nm의 토크를 전달할 때 치근 필렛 영역은 인장 측 최대 주응력이 집중되는 구조적 취약 부위다. ISO 6336 규격 계산(Method B)이나 3차원 유한요소 정밀 접촉 해석에서 치근부의 기하학적 형상은 굽힘 응력 집중 계수($Y_S$ 및 $\alpha_k$)를 결정짓는 핵심 설계 인자다.
 
 그러나 시중의 많은 간이 기어 CAD 모델러나 주니어 엔지니어들의 전산 모델링 스크립트를 살펴보면, 인볼류트 유효 치형 곡선과 루트 원(Root Circle) 사이를 임의의 단순 원호(Circular Arc)나 부정확한 B-스플라인으로 대충 이어 붙이는 치명적인 오류를 범하곤 한다. 이처럼 단순 기하학적 접선만을 억지로 맞춘 필렛 모델은 전이점(Form Diameter $d_{Ff}$) 부근에서 곡률 반경의 비정상적 요동이나 미세한 기울기 불연속(Slope Kink, $C^0$ 접촉)을 유발한다.
 
-탄성학 이론상 국부적인 기울기 불연속($\Delta \theta \neq 0$)이 발생하는 모서리는 윌리엄스(Williams)의 노치 응력 해석에 따라 **노치 효과(Notch Effect)**에 의해 **치근 응력 특이성(Root Stress Singularity)**을 형성하며, 탄성 응력 집중 계수 $\alpha_k$가 이론적으로 무한대로 발산($\alpha_k \to \infty$)하는 특이점(Singularity)을 이룬다. 이는 유한요소 메쉬(FEM Mesh) 분할 시 메쉬를 조밀하게 할수록 계산 응력이 수렴하지 않고 끝없이 폭증하는 수치적 파탄을 초래하며, 실물 기어에서는 불과 수만 사이클의 시험 가동만으로도 치저에서 미세 균열이 개시되어 치 전체가 부러져 나가는 대형 사고로 이어진다.
+탄성학 이론상 국부적인 기울기 불연속($\Delta \theta \neq 0$)이 발생하는 모서리는 윌리엄스(Williams)의 노치 응력 해석에 따라 <strong>노치 효과(Notch Effect)</strong>에 의해 <strong>치근 응력 특이성(Root Stress Singularity)</strong>을 형성하며, 탄성 응력 집중 계수 $\alpha_k$가 이론적으로 무한대로 발산($\alpha_k \to \infty$)하는 특이점(Singularity)을 이룬다. 이는 유한요소 메쉬(FEM Mesh) 분할 시 메쉬를 조밀하게 할수록 계산 응력이 수렴하지 않고 끝없이 폭증하는 수치적 파탄을 초래하며, 실물 기어에서는 불과 수만 사이클의 시험 가동만으로도 치저에서 미세 균열이 개시되어 치 전체가 부러져 나가는 대형 사고로 이어진다.
 
 실제 표준 호빙(Hobbing) 공정이나 피니언 커터 창성 가공에서 치근 필렛은 작업자가 인위적으로 부여한 단순 원호가 아니다. 그것은 **호빙 랙 공구(Generating Rack Tool)의 랙 커터 치선 원호 반경(Rack Cutter Tip Corner Radius, $\rho_{a0}$)을 갖는 팁 모서리가 치차 블랭크와의 상대 굴림 운동 속에서 연속적으로 포락(Envelope)하며 빚어내는 연장 트로코이드 또는 에피트로코이드(Extended Trochoid / Epitrochoid)** 포락선 곡선이다.
 
@@ -49,7 +49,7 @@ tags:
 호빙 랙 팁 원호 ρ_a0 ──(리트빈 맞물림 포락 f = n·v = 0)──▶ 확장 트로코이드 곡선 ──▶ 전이점 완벽 C¹/G¹ 일치 (Δθ = 0°) ──▶ 유한 응력장 보장
 ```
 
-본 백서에서는 ISO 53 및 DIN 867 규격에 정의된 호빙 랙 공구의 치형을 미분기하학적으로 엄밀하게 파라미터화하고, 리트빈(Faydor L. Litvin) 맞물림 기본방정식으로부터 트로코이드 필렛의 닫힌형 포락선 방정식을 도출한다. 아울러 인볼류트 주 치형과 트로코이드 필렛이 만나는 형상 한계점인 **치저 필렛 전이점(Fillet Transition Point)**이자 **형태원 직경(Form Circle Diameter, $d_{Ff}$)** 및 **유효 치형 최하단점(Start of Active Profile, SAP)**에서 단위 법선 벡터와 단위 접선 벡터가 엄밀하게 일치하여 기울기 꺾임각이 항등적으로 $0^\circ$가 되는 **$G^1$ 기하학적 연속성($G^1$ Geometric Continuity) 및 $C^1$ 매개변수적 연속성($C^1$ Parametric Continuity)의 수학적 증명**을 완전 전개한다.
+본 백서에서는 ISO 53 및 DIN 867 규격에 정의된 호빙 랙 공구의 치형을 미분기하학적으로 엄밀하게 파라미터화하고, 리트빈(Faydor L. Litvin) 맞물림 기본방정식으로부터 트로코이드 필렛의 닫힌형 포락선 방정식을 도출한다. 아울러 인볼류트 주 치형과 트로코이드 필렛이 만나는 형상 한계점인 <strong>치저 필렛 전이점(Fillet Transition Point)</strong>이자 **형태원 직경(Form Circle Diameter, $d_{Ff}$)** 및 <strong>유효 치형 최하단점(Start of Active Profile, SAP)</strong>에서 단위 법선 벡터와 단위 접선 벡터가 엄밀하게 일치하여 기울기 꺾임각이 항등적으로 $0^\circ$가 되는 **$G^1$ 기하학적 연속성($G^1$ Geometric Continuity) 및 $C^1$ 매개변수적 연속성($C^1$ Parametric Continuity)의 수학적 증명**을 완전 전개한다.
 
 ![그림 1: 호빙 랙 공구 치형 파라미터화 및 트로코이드 포락선 창성 기구학](/images/series2/part01/ko/ch04_fig1_trochoid_rack_kinematics.png)
 
@@ -267,7 +267,7 @@ $$
 \rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
 $$
 
-수치적으로 모듈 $m=3.0\text{ mm}$, 잇수 $z=18$, 압력각 $\alpha_0=20^\circ$, 팁 반경 계수 $c^*=0.38$인 표준 기어에 대해 계산해보면 인볼류트 측과 트로코이드 측 곡률 사이에는 유한한 단차, 즉 **유한한 곡률 도약($C^2$ 곡률 불연속 점프, $C^2$ Curvature Discontinuity)**이 존재한다:
+수치적으로 모듈 $m=3.0\text{ mm}$, 잇수 $z=18$, 압력각 $\alpha_0=20^\circ$, 팁 반경 계수 $c^*=0.38$인 표준 기어에 대해 계산해보면 인볼류트 측과 트로코이드 측 곡률 사이에는 유한한 단차, 즉 <strong>유한한 곡률 도약(</strong>$C^2$<strong> 곡률 불연속 점프, </strong>$C^2$<strong> Curvature Discontinuity)</strong>이 존재한다:
 
 $$
 \Delta \kappa = \kappa_F(\phi_{\text{trans}}) - \kappa_{\text{inv}}(r_{Ff}) = \frac{1}{\rho_{\text{fillet}}(T)} - \frac{1}{\rho_{\text{inv}}(T)} \neq 0
@@ -292,7 +292,7 @@ $$
 이 $C^2$ 불연속성은 유한요소 응력 해석 및 기어 피로 설계에서 결정적인 의미를 갖는다:
 
 1. **$C^0$ 불연속(꺾임각 $\Delta\theta \neq 0$)과의 차이**:
-   만약 간이 CAD 모델링 오류로 모서리가 각져 있다면, 윌리엄스(Williams)의 노치 응력 이론에 의해 **노치 효과(Notch Effect)**로 인한 **치근 응력 특이성(Root Stress Singularity)** 및 탄성 응력장 $\sigma \propto r^{\lambda - 1}$ ($\lambda < 1$)의 특이성이 발생하여 메쉬를 세분화할수록 응력이 무한대로 발산($\alpha_k \to \infty$)한다.
+   만약 간이 CAD 모델링 오류로 모서리가 각져 있다면, 윌리엄스(Williams)의 노치 응력 이론에 의해 <strong>노치 효과(Notch Effect)</strong>로 인한 **치근 응력 특이성(Root Stress Singularity)** 및 탄성 응력장 $\sigma \propto r^{\lambda - 1}$ ($\lambda < 1$)의 특이성이 발생하여 메쉬를 세분화할수록 응력이 무한대로 발산($\alpha_k \to \infty$)한다.
 2. **$C^1$ 연속 + $C^2$ 도약의 물리적 거동**:
    접선 벡터가 연속이므로 응력 특이성(Singularity)은 완전히 소멸한다. 비록 2차 도함수 불연속으로 인해 치표면을 따른 굽힘 응력 분포 곡선상에서 응력 구배(Stress Gradient, $\partial \sigma / \partial s$)의 기울기가 꺾이는 현상은 관찰되나, 절대 응력 값 $\sigma_F$ 자체는 완벽하게 유한(Bounded)한 값으로 수렴한다.
 3. **ISO 6336 규격 응력수정계수 $Y_S$ 모델링 근거**:

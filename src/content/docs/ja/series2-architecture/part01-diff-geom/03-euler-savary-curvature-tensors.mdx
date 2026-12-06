@@ -30,7 +30,7 @@ post_uid: "gear_20261121_ja_03-euler-savary-curvature-tensors"
 
 CAE解析室において重荷重産業用トランスミッションの破損解析やNVH高周波ギヤ鳴き（Whine Noise）のトラブルシューティングを行う際、設計者が最も陥りやすい致命的な技術的誤謬が存在する。前章Ch 2-2で詳述したリトビン（F. L. Litvin）の噛み合い基本方程式（$f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$）さえ数学的に満たせば、歯車は円滑かつ高耐久に回転し続けるという安易な思い込みである。[出典: ISO 21771:2007 および DIN 3960 工学規格]
 
-噛み合い基本方程式は歯面の1次微分導関数、すなわち共役歯面が共有する接平面と単位法線ベクトル $\mathbf{n}$ が材料的な干渉（Interpenetration）を起こさず幾何学的に滑り合うための**機構学的な最小拘束条件**に過ぎない。しかし、実際のギヤ対が数千 $\mathrm{N\cdot m}$ に達する過酷な動的トルクを伝達しながら毎分数千回転（RPM）で高速回転する際、部品の疲労寿命、マイクロピッチング、スポーリングを最終的に決定づける物理量は速度場ではない。接触点局所における**2次微分導関数、すなわち歯面主曲率（Principal Curvatures）と相対曲率テンソル（Relative Curvature Tensor）**が局所接触応力場を支配する。
+噛み合い基本方程式は歯面の1次微分導関数、すなわち共役歯面が共有する接平面と単位法線ベクトル $\mathbf{n}$ が材料的な干渉（Interpenetration）を起こさず幾何学的に滑り合うための**機構学的な最小拘束条件**に過ぎない。しかし、実際のギヤ対が数千 $\mathrm{N\cdot m}$ に達する過酷な動的トルクを伝達しながら毎分数千回転（RPM）で高速回転する際、部品の疲労寿命、マイクロピッチング、スポーリングを最終的に決定づける物理量は速度場ではない。接触点局所における<strong>2次微分導関数、すなわち歯面主曲率（Principal Curvatures）と相対曲率テンソル（Relative Curvature Tensor）</strong>が局所接触応力場を支配する。
 
 共役歯面間の等価相対曲率半径 $\rho_{\mathrm{red}}$ が局所的に急激に減少すると、ヘルツ接触力学（Hertzian Contact Mechanics）に従って歯面接触面圧（Contact Stress）は数ギガパスカル（GPa）領域へと跳ね上がる。このような過酷な超高面圧状態は、わずか10万サイクル（$10^5$ cycles）以内に弾性流体潤滑（EHL）油膜を完全にせん断破壊し、激しいマイクロピッチングや表面下せん断降伏に伴う剥離（Spalling）を急発進させる。逆に曲率中心の軌跡制御を怠れば、接触楕円が歯幅端部へと偏って致命的なエッジロード集中と歯端欠損を招く。
 
@@ -42,7 +42,7 @@ CAE解析室において重荷重産業用トランスミッションの破損�
 法線ベクトル n(u, θ) ──(2次導関数 / Weingarten)──▶ 曲率テンソル II ──▶ Euler-Savary 相対曲率 ρ_red ──▶ Hertz 面圧 & LTCA 柔軟度行列
 ```
 
-本章では、接触線上の瞬間回転軸（IAR, Instantaneous Axis of Rotation）を中心に両共役歯面の曲率中心を結ぶ**オイラー・サヴァリ（Euler-Savary）方程式の厳密な微分幾何学的証明**を完結させる。さらに、3次元空間歯面の**第1・第2基本形式、ワインガルテン写像（Weingarten Map）、デュパンの標数（Dupin's Indicatrix）、3次元相対曲率テンソル合成、そして接触軌跡に沿うダルブー移動標構（Darboux Frame）**を体系的に完全展開する。
+本章では、接触線上の瞬間回転軸（IAR, Instantaneous Axis of Rotation）を中心に両共役歯面の曲率中心を結ぶ**オイラー・サヴァリ（Euler-Savary）方程式の厳密な微分幾何学的証明**を完結させる。さらに、3次元空間歯面の<strong>第1・第2基本形式、ワインガルテン写像（Weingarten Map）、デュパンの標数（Dupin's Indicatrix）、3次元相対曲率テンソル合成、そして接触軌跡に沿うダルブー移動標構（Darboux Frame）</strong>を体系的に完全展開する。
 
 ![図1：オイラー・サヴァリ（Euler-Savary）接触幾何学と瞬間回転軸（IAR）曲率関係](/images/series2/part01/ja/ch03_fig1_euler_savary_geometry.png)
 
@@ -54,7 +54,7 @@ CAE解析室において重荷重産業用トランスミッションの破損�
 
 一定の角速度比で噛み合い回転する2枚の共役歯車の瞬間的な相対平面運動を考察する。ピニオン（歯車1）の回転角速度を $\omega_1$、噛み合いピッチ円半径を $r_{w1}$、大歯車（歯車2）の角速度を $\omega_2$、噛み合いピッチ円半径を $r_{w2}$ と定義する。
 
-両回転体間の相対並進速度が厳密に $0$ となる瞬間回転軸（Instantaneous Axis of Rotation, IAR）または速度極（Velocity Pole）は、回転中心 $O_1, O_2$ を結ぶ中心線と共通法線（作用線）が交差する唯一の点、すなわち**ピッチ点 $P$（Pitch Point）**に位置する：
+両回転体間の相対並進速度が厳密に $0$ となる瞬間回転軸（Instantaneous Axis of Rotation, IAR）または速度極（Velocity Pole）は、回転中心 $O_1, O_2$ を結ぶ中心線と共通法線（作用線）が交差する唯一の点、すなわち<strong>ピッチ点 </strong>$P$<strong>（Pitch Point）</strong>に位置する：
 
 $$
 \mathbf{v}_P^{(1)} = \mathbf{v}_P^{(2)} \implies \mathbf{v}_P^{(12)} = \mathbf{0}
@@ -66,7 +66,7 @@ $$
 
 任意の瞬間接触点 $K$ において、両歯面 $\Sigma_1$ と $\Sigma_2$ が共通法線 $\mathbf{n}$ を共有して接触している。ピニオン歯形の接触点 $K$ における歯形曲率中心を $C_1$、歯車歯形の曲率中心を $C_2$ と定義する。
 
-瞬間相対運動の観点から相対法線加速度が $0$ となる幾何学的軌跡はピッチ点 $P$ を通る円を形成し、機構学において**変曲円（Inflection Circle または Bresse Circle）**と呼ばれる。変曲円の直径 $D_i$ は軸間距離および噛み合い圧力角 $\alpha_w$ により次式で決定される：
+瞬間相対運動の観点から相対法線加速度が $0$ となる幾何学的軌跡はピッチ点 $P$ を通る円を形成し、機構学において<strong>変曲円（Inflection Circle または Bresse Circle）</strong>と呼ばれる。変曲円の直径 $D_i$ は軸間距離および噛み合い圧力角 $\alpha_w$ により次式で決定される：
 
 $$
 D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
@@ -168,7 +168,7 @@ $$
 
 ### 4.1 ワインガルテン形状作用素 $\mathbf{S} = \mathbf{I}^{-1}\mathbf{II}$
 
-歯面の接平面 $T_M \Sigma$ 上の任意の接線ベクトル $\mathbf{v}$ を法線微分ベクトル $-d\mathbf{n}(\mathbf{v})$ へと写す線形変換を**ワインガルテン写像（Weingarten Map）**または形状作用素（Shape Operator）$\mathbf{S}$ と呼ぶ。基底 $\{\mathbf{r}_u, \mathbf{r}_\theta\}$ における $\mathbf{S}$ の行列表現は、第1基本形式の逆行列と第2基本形式の行列積によって導かれる：
+歯面の接平面 $T_M \Sigma$ 上の任意の接線ベクトル $\mathbf{v}$ を法線微分ベクトル $-d\mathbf{n}(\mathbf{v})$ へと写す線形変換を<strong>ワインガルテン写像（Weingarten Map）</strong>または形状作用素（Shape Operator）$\mathbf{S}$ と呼ぶ。基底 $\{\mathbf{r}_u, \mathbf{r}_\theta\}$ における $\mathbf{S}$ の行列表現は、第1基本形式の逆行列と第2基本形式の行列積によって導かれる：
 
 $$
 \mathbf{S} = \mathbf{I}^{-1}\mathbf{II} = \begin{bmatrix} E & F \\ F & G \end{bmatrix}^{-1} \begin{bmatrix} L & M \\ M & N \end{bmatrix} = \frac{1}{EG - F^2}\begin{bmatrix} GL - FM & GM - FN \\ EM - FL & EN - FM \end{bmatrix}
@@ -196,13 +196,13 @@ $$
 
 ### 4.3 オイラーの定理とデュパンの標数（Dupin's Indicatrix）
 
-主方向 $\mathbf{e}_I$ に対して角度 $\theta$ をなす任意の接線方向単位ベクトルに沿う法曲率（Normal Curvature）$\kappa_n(\theta)$ は、**オイラーの曲率定理（Euler's Theorem）**を厳密に満たす：
+主方向 $\mathbf{e}_I$ に対して角度 $\theta$ をなす任意の接線方向単位ベクトルに沿う法曲率（Normal Curvature）$\kappa_n(\theta)$ は、<strong>オイラーの曲率定理（Euler's Theorem）</strong>を厳密に満たす：
 
 $$
 \kappa_n(\theta) = \kappa_I \cos^2\theta + \kappa_{II} \sin^2\theta
 $$
 
-接平面 $(x, y)$ 上において動径ベクトルの長さを $r = 1/\sqrt{|\kappa_n|}$ と定義して描かれる2次円錐曲線を**デュパンの標数（Dupin's Indicatrix）**と呼ぶ：
+接平面 $(x, y)$ 上において動径ベクトルの長さを $r = 1/\sqrt{|\kappa_n|}$ と定義して描かれる2次円錐曲線を<strong>デュパンの標数（Dupin's Indicatrix）</strong>と呼ぶ：
 
 $$
 \kappa_I x^2 + \kappa_{II} y^2 = \pm 1
@@ -322,7 +322,7 @@ $$
 
 ### 6.2 測地曲率 $\kappa_g$ と測地ねじれ $\tau_g$ の力学的意義
 
-1. **測地曲率 $\kappa_g = 0$**：接触線が歯面上の最短経路である**測地線（Geodesic Line）**を形成する。ヘリカルギヤにおいて接触線がねじれなく歯面をスイープする際、接線方向の滑り摩擦損失が最小化される。
+1. **測地曲率 $\kappa_g = 0$**：接触線が歯面上の最短経路である<strong>測地線（Geodesic Line）</strong>を形成する。ヘリカルギヤにおいて接触線がねじれなく歯面をスイープする際、接線方向の滑り摩擦損失が最小化される。
 2. **測地ねじれ $\tau_g = 0$**：接触線の進行方向が歯面の主曲率線（Principal Line of Curvature）と一致する。オイラー・サヴァリ曲率中心軸が接触線進行方向に対して傾斜しないため、歯面のねじれ誤差（バイアスエラー, Bias Error）が消滅する。
 
 曲面上の任意の方向角 $\theta$ に対する測地ねじれ $\tau_g(\theta)$ は、主曲率差により次式で決定される：
@@ -331,7 +331,7 @@ $$
 \tau_g(\theta) = (\kappa_{II} - \kappa_I) \sin\theta \cos\theta
 $$
 
-実際の加工現場においてホブ盤や歯車研削盤のセッティング誤差が生じると、$\tau_g$ が意図せず急増し、歯面対角方向に接触パターンが傾く**バイアスエラー（Bias Error）**が発生する。これを補正するため、H-GEAR STUDIOではリードクラウニング（$C_\beta$）およびエンドリリーフを最適配分して $\tau_g$ と $\kappa_g$ を能動制御し、歯端エッジロードを未然に防止する。
+実際の加工現場においてホブ盤や歯車研削盤のセッティング誤差が生じると、$\tau_g$ が意図せず急増し、歯面対角方向に接触パターンが傾く<strong>バイアスエラー（Bias Error）</strong>が発生する。これを補正するため、H-GEAR STUDIOではリードクラウニング（$C_\beta$）およびエンドリリーフを最適配分して $\tau_g$ と $\kappa_g$ を能動制御し、歯端エッジロードを未然に防止する。
 
 ---
 

@@ -30,15 +30,15 @@ tags:
 ---
 ## 1. 序論：疲労破壊の震源地である歯元フィレットとC1/G1連続性の工学的重要性
 
-機械工学および有限要素法解析（CAE）の実務現場において高出力動力伝達装置の破損解析を行う中で、最も破壊的かつ頻繁に直面する破損形態は歯面ピッチング摩耗ではなく、**歯元曲げ疲労破壊（Tooth Root Bending Fatigue Failure）**であった。
+機械工学および有限要素法解析（CAE）の実務現場において高出力動力伝達装置の破損解析を行う中で、最も破壊的かつ頻繁に直面する破損形態は歯面ピッチング摩耗ではなく、<strong>歯元曲げ疲労破壊（Tooth Root Bending Fatigue Failure）</strong>であった。
 
 歯車が数千Nmのトルクを伝達する際、歯元フィレット（すみ肉部）領域は引張側最大主応力が集中する構造上の最脆弱部位となる。ISO 6336規格計算（Method B）や3次元有限要素弾塑性接触解析において、歯元部の幾何形状は曲げ応力集中係数（$Y_S$ および $\alpha_k$）を決定づける最重要設計因子である。
 
 しかし、市販の簡易歯車CADモデラーや若手設計者のモデリングスクリプトを精査すると、インボリュート有効歯形曲線と歯底円（Root Circle）の間を、適当な単一円弧（Circular Arc）や拘束の甘いB-スプラインで安易に接続するという致命的な誤謬が散見される。このように単に幾何学的接線のみを無理に合わせたフィレットモデルは、有効かみ合い限界点（形状円直径 $d_{Ff}$、SAP）近傍で曲率半径の異常な変動や微小な傾斜不連続（スロープキンク、傾斜折れ角 $\Delta\theta \ne 0$、$C^0$ 接触）を不可避に引き起こす。
 
-弾性論において、局所的な傾斜不連続角（$\Delta \theta \neq 0$）が存在するエッジはウィリアムズ（Williams）の切欠き応力理論に従い、**切欠き効果（Notch Effect）**によって**歯元応力特異性（Root Stress Singularity）**を形成し、弾性応力集中係数 $\alpha_k$ が理論上無限大へ発散（$\alpha_k \to \infty$）する特異点（Singularity）を形成する。これはFEMメッシュを細分化するほど計算応力が収束せず無限に発散する数値的破綻を招き、実機歯車ではわずか数万サイクルの運転で歯底から微小き裂が発生し、歯全体の破断という重大事故に至る。
+弾性論において、局所的な傾斜不連続角（$\Delta \theta \neq 0$）が存在するエッジはウィリアムズ（Williams）の切欠き応力理論に従い、<strong>切欠き効果（Notch Effect）</strong>によって<strong>歯元応力特異性（Root Stress Singularity）</strong>を形成し、弾性応力集中係数 $\alpha_k$ が理論上無限大へ発散（$\alpha_k \to \infty$）する特異点（Singularity）を形成する。これはFEMメッシュを細分化するほど計算応力が収束せず無限に発散する数値的破綻を招き、実機歯車ではわずか数万サイクルの運転で歯底から微小き裂が発生し、歯全体の破断という重大事故に至る。
 
-実際の標準ホブ盤加工やピニオンカッタ創成加工において、歯元フィレットは設計者が人為的に付与した単一円弧ではない。それは、**ホブラック工具（Generating Rack Tool）のラックカッタ歯先丸み半径（Rack Cutter Tip Corner Radius, $\rho_{a0}$）**をもつ刃先先端部が歯車素材とのすべりのない純粋転がり運動の中で連続的に包絡（Envelope）して創成される**延長トロコイドまたはエピトロコイド（Extended Trochoid / Epitrochoid）**包絡曲線である。
+実際の標準ホブ盤加工やピニオンカッタ創成加工において、歯元フィレットは設計者が人為的に付与した単一円弧ではない。それは、<strong>ホブラック工具（Generating Rack Tool）のラックカッタ歯先丸み半径（Rack Cutter Tip Corner Radius, </strong>$\rho_{a0}$<strong>）</strong>をもつ刃先先端部が歯車素材とのすべりのない純粋転がり運動の中で連続的に包絡（Envelope）して創成される<strong>延長トロコイドまたはエピトロコイド（Extended Trochoid / Epitrochoid）</strong>包絡曲線である。
 
 ```
 [誤ったCADスプライン接続の破綻]
@@ -48,7 +48,7 @@ tags:
 ホブラック刃先円弧 ρ_a0 ──(リトヴィン包絡条件 f = n·v = 0)──▶ 延長トロコイド曲線 ──▶ 接続点完全C¹/G¹一致 (Δθ = 0°) ──▶ 有界応力場保証
 ```
 
-本技術白書では、ISO 53およびDIN 867規格に規定されたホブラック工具歯形を微分幾何学的に厳密にパラメータ化し、フェイドール・L・リトヴィン（Faydor L. Litvin）のかみ合い基本方程式からトロコイドフィレットの閉形式包絡線方程式を導出する。さらに、インボリュート主歯形とトロコイドフィレットが接続する境界点である**すみ肉遷移点（Fillet Transition Point）**、すなわち**創成限界円直径 / フォーム円直径（Form Circle Diameter, $d_{Ff}$）**および**有効噛合開始点（Start of Active Profile, SAP）**において、単位法線ベクトルと単位接線ベクトルが厳密に一致し、傾斜折れ角が恒等的に $0^\circ$ となる**$C^1 / G^1$ 滑らかさの数学的証明**を完全展開する。
+本技術白書では、ISO 53およびDIN 867規格に規定されたホブラック工具歯形を微分幾何学的に厳密にパラメータ化し、フェイドール・L・リトヴィン（Faydor L. Litvin）のかみ合い基本方程式からトロコイドフィレットの閉形式包絡線方程式を導出する。さらに、インボリュート主歯形とトロコイドフィレットが接続する境界点である**すみ肉遷移点（Fillet Transition Point）**、すなわち<strong>創成限界円直径 / フォーム円直径（Form Circle Diameter, </strong>$d_{Ff}$<strong>）</strong>および<strong>有効噛合開始点（Start of Active Profile, SAP）</strong>において、単位法線ベクトルと単位接線ベクトルが厳密に一致し、傾斜折れ角が恒等的に $0^\circ$ となる$C^1 / G^1$<strong> 滑らかさの数学的証明</strong>を完全展開する。
 
 ![図1: ホブ盤ラック工具諸元パラメータ化とトロコイド包絡線創成機構学](/images/series2/part01/ja/ch04_fig1_trochoid_rack_kinematics.png)
 
@@ -76,7 +76,7 @@ $$
 
 ### 2.2 刃先先端円弧の中心座標 $C_0$ とラックカッタ歯先丸み半径（Rack Cutter Tip Corner Radius, $\rho_{a0}$）の幾何学的厳密導出
 
-ラックの刃先先端はシャープコーナーではなく、応力分散と工具寿命確保のために**ラックカッタ歯先丸み半径（Rack Cutter Tip Corner Radius, $\rho_{a0}$）**をもつ円弧として精密研削される。この円弧は直線切削刃と段差や折れ角なく滑らかに接合（Tangency）しなければならないため、円弧の中心 $C_0(x_{c0}, y_{c0})$ は幾何学的拘束条件から一意に決定される：
+ラックの刃先先端はシャープコーナーではなく、応力分散と工具寿命確保のために<strong>ラックカッタ歯先丸み半径（Rack Cutter Tip Corner Radius, </strong>$\rho_{a0}$<strong>）</strong>をもつ円弧として精密研削される。この円弧は直線切削刃と段差や折れ角なく滑らかに接合（Tangency）しなければならないため、円弧の中心 $C_0(x_{c0}, y_{c0})$ は幾何学的拘束条件から一意に決定される：
 
 $$
 \begin{aligned} x_{c0} &= -(h_f - \rho_{a0}) = -(1.25m - \rho_{a0}) \\ y_{c0} &= \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0} \end{aligned}
@@ -144,7 +144,7 @@ $$
 
 この閉形式解により、ニュートン・ラフソン法等の非線形数値探索を行うことなく、任意の先端パラメータ $\theta$ に対応するかみ合い回転角 $\phi$ をマシンイプシロンの極限精度で即座に演算できる。
 
-微分幾何学の観点から、先端円弧中心 $C_0$ が歯車ピッチ線転がり運動に伴って描く軌跡は**延長トロコイド（Extended Trochoid, 縮トロコイド）**曲線 $\mathbf{r}_C(\phi)$ を形成する：
+微分幾何学の観点から、先端円弧中心 $C_0$ が歯車ピッチ線転がり運動に伴って描く軌跡は<strong>延長トロコイド（Extended Trochoid, 縮トロコイド）</strong>曲線 $\mathbf{r}_C(\phi)$ を形成する：
 
 $$
 \mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_f)\sin\phi - r\phi\cos\phi \\ (r - h_f)\cos\phi + r\phi\sin\phi \end{bmatrix}, \quad h_f = h_f^* m
@@ -214,7 +214,7 @@ $$
 \mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} + \rho_{a0}\sin\alpha_0 + h_a}{\cos\alpha_0}
 $$
 
-インボリュート曲線の開始点とトロコイドフィレットの終点は、歯車座標系上で単一の空間座標 $\mathbf{r}_T = \mathbf{r}_{Ff}$ に完全に一致し、隙間や段差のない**$C^0$ 位置連続性**を満たす。
+インボリュート曲線の開始点とトロコイドフィレットの終点は、歯車座標系上で単一の空間座標 $\mathbf{r}_T = \mathbf{r}_{Ff}$ に完全に一致し、隙間や段差のない$C^0$<strong> 位置連続性</strong>を満たす。
 
 ### 4.3 包絡線単位法線ベクトルの厳密一致証明
 
@@ -244,7 +244,7 @@ $$
 \Delta\theta_{\text{kink}} = \arccos\left(\mathbf{t}_{\text{fillet}}(T) \cdot \mathbf{t}_{\text{inv}}(T)\right) = \arccos(1) \equiv 0^\circ
 $$
 
-**証明完了（Q.E.D.）**：両曲線の接線ベクトルが接続点 $T$ において完全に一致するため、傾斜折れ角は厳密に $0^\circ$ である。したがって、ホブラック工具によって創成されたインボリュート歯形とトロコイド歯底フィレットの接続部は、**幾何学的1次連続性（$G^1$ Geometric Continuity）**および弧長再媒介変数化を通じた**1次微分パラメトリック連続性（$C^1$ Parametric Continuity）**を数学的完全無欠に満足することが解析的に証明された。
+**証明完了（Q.E.D.）**：両曲線の接線ベクトルが接続点 $T$ において完全に一致するため、傾斜折れ角は厳密に $0^\circ$ である。したがって、ホブラック工具によって創成されたインボリュート歯形とトロコイド歯底フィレットの接続部は、<strong>幾何学的1次連続性（</strong>$G^1$<strong> Geometric Continuity）</strong>および弧長再媒介変数化を通じた<strong>1次微分パラメトリック連続性（</strong>$C^1$<strong> Parametric Continuity）</strong>を数学的完全無欠に満足することが解析的に証明された。
 
 ---
 
@@ -266,7 +266,7 @@ $$
 \rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
 $$
 
-標準歯車（$m=3.0\text{ mm}, z=18, \alpha_0=20^\circ, c^*=0.38$）に対して計算すると、両領域の曲率の間には有限の段差、すなわち**有限な曲率跳躍（$C^2$ 曲率不連続ジャンプ, $C^2$ Curvature Discontinuity）**が存在する：
+標準歯車（$m=3.0\text{ mm}, z=18, \alpha_0=20^\circ, c^*=0.38$）に対して計算すると、両領域の曲率の間には有限の段差、すなわち<strong>有限な曲率跳躍（</strong>$C^2$<strong> 曲率不連続ジャンプ, </strong>$C^2$<strong> Curvature Discontinuity）</strong>が存在する：
 
 $$
 \Delta \kappa = \kappa_F(\phi_{\text{trans}}) - \kappa_{\text{inv}}(r_{Ff}) = \frac{1}{\rho_{\text{fillet}}(T)} - \frac{1}{\rho_{\text{inv}}(T)} \neq 0
@@ -291,7 +291,7 @@ $$
 この $C^2$ 曲率不連続は、有限要素応力解析および歯車疲労強度設計において決定的な意味を持つ：
 
 1. **$C^0$ 不連続（傾斜折れ角 $\Delta\theta \neq 0$）との本質的相違**：
-   簡易CADのモデリング不備によりエッジに角（Kink）が存在する場合、ウィリアムズの**切欠き効果（Notch Effect）**により**歯元応力特異性（Root Stress Singularity）**が発現し、弾性応力場 $\sigma \propto r^{\lambda - 1}$（$\lambda < 1$）の特異性によりメッシュを微細化するほど応力が無限大へ発散（$\alpha_k \to \infty$）する。
+   簡易CADのモデリング不備によりエッジに角（Kink）が存在する場合、ウィリアムズの<strong>切欠き効果（Notch Effect）</strong>により<strong>歯元応力特異性（Root Stress Singularity）</strong>が発現し、弾性応力場 $\sigma \propto r^{\lambda - 1}$（$\lambda < 1$）の特異性によりメッシュを微細化するほど応力が無限大へ発散（$\alpha_k \to \infty$）する。
 2. **$C^1$ 連続 ＋ $C^2$ 跳躍の物理的挙動**：
    接線ベクトルが連続であるため応力特異性は完全に消滅する。2次導関数の不連続により歯表面に沿った曲げ応力勾配（$\partial \sigma_t / \partial s$）の傾斜に折れ曲がりは生じるものの、最大表面引張応力 $\sigma_F$ 自体は完全に有界（Bounded）な有限値に収束する。
 3. **ISO 6336 応力修正係数 $Y_S$ の力学的根拠**：
