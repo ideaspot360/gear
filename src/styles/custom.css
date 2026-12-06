@@ -11,6 +11,7 @@
 
 /* KaTeX Display Math: Responsive overflow protection */
 .katex-display {
+  position: relative;
   display: block;
   margin: 1.25rem 0;
   padding: 0.75rem 0.5rem;
@@ -20,6 +21,20 @@
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent hidden KaTeX MathML accessibility layer from expanding mobile scrollWidth */
+.katex {
+  position: relative;
+}
+
+.katex .katex-mathml {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .katex-display::-webkit-scrollbar {
@@ -38,6 +53,20 @@
 .katex-display > .katex {
   max-width: 100%;
   text-align: center;
+}
+
+/* Guard KaTeX screen-reader MathML layer from expanding mobile scrollWidth */
+.katex {
+  position: relative;
+}
+
+.katex .katex-mathml {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* On mobile / small screens: slightly compact formula sizing */
