@@ -44,6 +44,7 @@
     "db:catalog": "python scripts/manage_posts_db.py --catalog",
     "test:reservation": "pytest tests/test_reservation_system.py",
     "code1": "python scripts/code1_ingestion_pipeline.py",
+    "code4": "python scripts/category_validator.py && python scripts/audit_blog_operations.py --live-html",
     "test:code1": "pytest tests/test_code1_pipeline.py",
     "publish:edge": "python publish_to_edge.py"
   },
