@@ -17,7 +17,7 @@
   <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">구동 웜 (Worm, 입력 토크 T1)</text>
   <text x="90" y="218" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">접선력 Ft1 = 2000·T1 / d1</text>
   <text x="90" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">축방향 스러스트 Fa1 = Ft1 / tan(γ + ρ)</text>
-  <text x="90" y="310" fill="#cbd5e1" font-family="Consolas, monospace" font-size="14" font-weight="700">반경력 Fr1 = Ft1 · tan αn / sin(γ + ρ) · cos ρ</text>
+  <text x="90" y="310" fill="#cbd5e1" font-family="Consolas, monospace" font-size="14" font-weight="700">반경력 Fr1 = Fr2</text>
 
   <!-- Exchange Arrow -->
   <line x1="555" y1="242" x2="645" y2="242" stroke="#38bdf8" stroke-width="3" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
@@ -31,7 +31,7 @@
 
   <!-- Bottom Notes -->
   <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">핵심 역학 통찰 (Force Coupling Invariant)</text>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">핵심 역학 통찰 (힘 결합 불변량)</text>
   <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
   <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 웜의 축방향 스러스트(Fa1)는 감속비와 효율을 거쳐 웜휠을 돌리는 주력(Ft2)이 됨</text>
   <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>

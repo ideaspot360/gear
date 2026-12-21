@@ -6,26 +6,26 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제27장. 웜 기어 모듈 변환 체계 (축직각 mx vs 치직각 mn) 및 ISO 14521 기준</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">제27장. 웜 기어 모듈 변환 체계 (축직각 mx vs 치직각 mn) 및 ISO 14521 기준</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">선반 나사 절삭 기준(mx)과 호브 커터 기준(mn) 혼용 시 발생하는 피치 불일치 방지</text>
 
   <!-- Left Card: mx -->
   <rect x="60" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. 축직각 모듈 방식 (Axial Module, mx)</text>
+  <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. 축직각 모듈 방식 (mx)</text>
   <text x="90" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 웜 축단면 피치 px = π·mx 기준 (선반 기어비 세팅 용이)</text>
   <text x="90" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">• 치직각 모듈 변환: mn = mx · cos γ</text>
   <text x="90" y="310" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 웜휠 피치원 지름: d2 = mx · z2 (정수 모듈 기준)</text>
 
   <!-- Right Card: mn -->
   <rect x="620" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="650" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. 치직각 모듈 방식 (Normal Module, mn)</text>
-  <text x="650" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 기성 헬리컬 호브(Standard Hob)와 치직각 피치 pn = π·mn 일치</text>
+  <text x="650" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. 치직각 모듈 방식 (mn)</text>
+  <text x="650" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 기성 헬리컬 호브와 치직각 피치 pn = π·mn 일치</text>
   <text x="650" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">• 축직각 모듈 변환: mx = mn / cos γ</text>
   <text x="650" y="310" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 웜휠 피치원 지름: d2 = (mn / cos γ) · z2 (소수점 발생 주의)</text>
 
   <!-- Bottom Warning Box -->
   <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">현장 실무 경고 (Module Mismatch Prevention)</text>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">현장 실무 경고 (모듈 불일치 방지)</text>
   <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
   <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. 웜은 mx 로 설계하고 웜휠 호브는 mn 으로 발주하면 리드각 γ 만큼 피치 오차 누적</text>
   <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>

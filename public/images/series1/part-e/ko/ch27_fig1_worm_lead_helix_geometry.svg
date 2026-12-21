@@ -6,12 +6,12 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제27장. 웜(Worm) 리드각 γ, 리드(Pz) 및 헬릭스 기하학 관계</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">제27장. 웜 리드각 γ, 리드(Pz) 및 헬릭스 기하학 관계</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">직교 축각(Σ = 90°) 조건에서 웜 리드각 γ와 웜휠 비틀림각 β2의 기하학적 등가성</text>
 
   <!-- Left Unfolding Triangle Panel -->
   <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="310" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">웜 피치 원통 전개도 (Helix Unfolding)</text>
+  <text x="310" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">웜 피치 원통 전개도</text>
 
   <!-- Right Triangle -->
   <polygon points="120,520 460,520 460,260" fill="#1e293b" fill-opacity="0.75" stroke="#f59e0b" stroke-width="3"/>
@@ -21,13 +21,16 @@
   <path d="M 215 520 A 95 95 0 0 0 196 462" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
   <text x="235" y="502" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">리드각 γ</text>
 
-  <!-- Base and Height Labels (placed completely outside triangle) -->
+  <!-- Base and Height Labels with vertical dimension line for Pz -->
   <text x="290" y="560" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">피치 원주 π·d1</text>
-  <text x="460" y="235" text-anchor="end" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">리드 Pz = π·mx·z1</text>
+  <line x1="460" y1="260" x2="494" y2="260" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="460" y1="520" x2="494" y2="520" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="484" y1="262" x2="484" y2="518" stroke="#fde68a" stroke-width="1.8"/>
+  <text x="446" y="400" text-anchor="end" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">리드 Pz = π·mx·z1</text>
 
   <!-- Right 3 Formula Cards -->
   <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 리드각(Lead Angle, γ) 정의</text>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 리드각 (γ) 정의</text>
   <text x="625" y="200" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">tan γ = Pz / (π·d1) = mx·z1 / d1 = z1 / q</text>
   <text x="625" y="240" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">직경 계수 q = d1 / mx 에 의해 리드각과 웜 강성 결정</text>
 
@@ -37,7 +40,7 @@
   <text x="625" y="423" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">웜의 리드각과 웜휠의 나선각이 일치해야 선접촉 성립</text>
 
   <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 중심거리 (Center Distance, a)</text>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 중심거리 (a)</text>
   <text x="625" y="566" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">a = (d1 + d2)/2 = mx·(q + z2)/2</text>
   <text x="625" y="606" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">고감속비(i = z2/z1) 단일 단에서 10:1 ~ 100:1 달성</text>
 </svg>

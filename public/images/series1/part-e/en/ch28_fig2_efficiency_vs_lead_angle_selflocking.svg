@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 28. Worm Drive Efficiency &amp; Self-Locking Boundary vs. Lead Angle (γ)</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">Ch 28. Worm Drive Efficiency &amp; Self-Locking Boundary vs. Lead Angle (γ)</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Forward (Worm-Driving) vs. Back-Driving Efficiency Formulas &amp; γ ≤ ρ Self-Locking Rule</text>
 
   <!-- Forward Card -->
@@ -19,7 +19,7 @@
   <rect x="620" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
   <text x="650" y="170" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. Reverse Efficiency (Wheel Back-Driving Worm)</text>
   <text x="650" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η' = tan(γ - ρ) / tan γ</text>
-  <text x="650" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">When γ ≤ ρs (static friction angle ~3°–6°), back-driving is blocked</text>
+  <text x="650" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">When γ ≤ ρs (static friction angle ~3°–7.3°), back-driving is blocked</text>
 
   <!-- Bottom Warning Box -->
   <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>

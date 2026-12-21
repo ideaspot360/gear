@@ -1,35 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <defs>
-    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#172554"/>
-    </linearGradient>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
   </defs>
-  <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제31장. KS B 0002 / ISO 2203 웜 및 웜휠 도면 요목표 &amp; 검사 실무</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">3핀 오버핀 측정(M), 웜휠 목부 반경(R_throat), 중심거리 공차 및 요목표 필수 항목</text>
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="600" y="46" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="24" font-weight="700">제31장. KS B 0002 / ISO 2203 웜 및 웜휠 도면 요목표 &amp; 검사 실무</text>
+  <text x="600" y="75" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">3침법 오버핀 측정(M), 웜휠 목부 반경(R<tspan baseline-shift="sub" font-size="72%">k</tspan>), 중심거리 공차 및 요목표 필수 항목</text>
+
+  <!-- Top 3 Engineering Mini-Schematics -->
+  <!-- Schematic 1: 3-Wire Gauge (M arrow cleanly outside thread flank between tangent lines) -->
+  <rect x="60" y="102" width="340" height="148" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="230" y="128" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700">1. 3침법 측정 (M)</text>
+  <path d="M 102,176 L 120,176 L 130,154 L 150,154 L 160,176 L 180,176 L 190,154 L 210,154 L 220,176 L 240,176 L 250,154 L 270,154 L 280,176 L 302,176" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 102,202 L 136,202 L 146,224 L 166,224 L 176,202 L 210,202 L 220,224 L 240,224 L 250,202 L 302,202" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="170" cy="164" r="9" fill="#f59e0b"/>
+  <circle cx="230" cy="164" r="9" fill="#f59e0b"/>
+  <circle cx="200" cy="214" r="9" fill="#f59e0b"/>
+  <!-- Outer tangent extension lines to M arrow outside profile -->
+  <line x1="170" y1="155" x2="344" y2="155" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <line x1="200" y1="223" x2="344" y2="223" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <line x1="334" y1="158" x2="334" y2="220" stroke="#38bdf8" stroke-width="2" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
+  <text x="348" y="194" text-anchor="start" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700">M</text>
+
+  <!-- Schematic 2: Concave Throat Arc Rk (centered at worm) & Center Distance a -->
+  <rect x="430" y="102" width="340" height="148" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="600" y="128" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700">2. 웜휠 목부 반경 (R<tspan baseline-shift="sub" font-size="72%">k</tspan>)</text>
+  <!-- Worm cross-section circle -->
+  <circle cx="600" cy="162" r="21" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="600" cy="162" r="2.8" fill="#f8fafc"/>
+  <!-- CONCAVE wheel throat arc wrapping underside of worm (centered at worm axis (600,162), radius 34) -->
+  <path d="M 568,176 A 35 35 0 0 0 632,176 L 632,226 L 568,226 Z" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="2.2"/>
+  <!-- Radial Rk arrow from worm center to concave throat arc -->
+  <line x1="600" y1="162" x2="625" y2="184" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="642" y="182" fill="#fcd34d" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13" font-weight="700">R<tspan baseline-shift="sub" font-size="72%">k</tspan></text>
+  <!-- Vertical Center Distance a arrow between worm axis (y=162) and wheel axis (y=232) -->
+  <circle cx="600" cy="232" r="2.8" fill="#f8fafc"/>
+  <line x1="548" y1="162" x2="594" y2="162" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="548" y1="232" x2="594" y2="232" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="556" y1="166" x2="556" y2="228" stroke="#6ee7b7" stroke-width="1.8" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+  <text x="546" y="202" text-anchor="end" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700">a</text>
+
+  <!-- Schematic 3: Exit-side Contact Pattern (~60%) -->
+  <rect x="800" y="102" width="340" height="148" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="970" y="128" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700">3. 출구측 치접촉 (~60%)</text>
+  <rect x="850" y="156" width="240" height="62" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.8"/>
+  <ellipse cx="1008" cy="187" rx="56" ry="20" fill="#10b981" fill-opacity="0.45" stroke="#34d399" stroke-width="1.8"/>
+  <line x1="970" y1="150" x2="970" y2="226" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="860" y="238" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="11.5">0%</text>
+  <text x="1008" y="238" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">~60%</text>
+  <text x="1084" y="238" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="11.5">100%</text>
 
   <!-- Left Worm Table -->
-  <rect x="60" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="90" y="165" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">웜(Worm) 필수 요목표 항목</text>
-  <text x="90" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 치형 규격: ZA / ZN / ZI / ZK / ZC 명시</text>
-  <text x="90" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 축직각 모듈(mx) 및 줄수(z1), 직경계수(q)</text>
-  <text x="90" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 리드각(γ) 및 비틀림 방향 (RH / LH)</text>
-  <text x="90" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 3핀 오버핀 지름(M) 및 치형 공차 등급</text>
+  <rect x="60" y="274" width="520" height="218" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="312" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="17.5" font-weight="700">웜 필수 요목표 항목</text>
+  <text x="90" y="352" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 치형 규격: ZA / ZN / ZI / ZK / ZC 명시</text>
+  <text x="90" y="390" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 축직각 모듈(m<tspan baseline-shift="sub" font-size="72%">x</tspan>) 및 줄수(z<tspan baseline-shift="sub" font-size="72%">1</tspan>), 직경계수(q)</text>
+  <text x="90" y="428" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 리드각(γ) 및 비틀림 방향 (우향 / 좌향)</text>
+  <text x="90" y="466" fill="#fde68a" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 3침법 측정 치수(M) 및 치형 공차 등급</text>
 
   <!-- Right Wheel Table -->
-  <rect x="620" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="650" y="165" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">웜휠(Worm Wheel) 필수 요목표 항목</text>
-  <text x="650" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 기준원 지름(d2 = mx·z2) 및 잇수(z2)</text>
-  <text x="650" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 목부 반경(Throat Radius, Rk) 및 외경(da2)</text>
-  <text x="650" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 웜과의 중심거리(a) 및 법선 백래시(jn)</text>
-  <text x="650" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 청동 재질(CuSn12) 및 치접촉 패턴 기준</text>
+  <rect x="620" y="274" width="520" height="218" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="650" y="312" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="17.5" font-weight="700">웜휠 필수 요목표 항목</text>
+  <text x="650" y="352" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 기준원 지름(d<tspan baseline-shift="sub" font-size="72%">2</tspan> = m<tspan baseline-shift="sub" font-size="72%">x</tspan>·z<tspan baseline-shift="sub" font-size="72%">2</tspan>) 및 잇수(z<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text>
+  <text x="650" y="390" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 목부 반경(R<tspan baseline-shift="sub" font-size="72%">k</tspan>) 및 외경(d<tspan baseline-shift="sub" font-size="72%">a2</tspan>)</text>
+  <text x="650" y="428" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 중심거리(a) 및 법선 백래시(j<tspan baseline-shift="sub" font-size="72%">n</tspan>)</text>
+  <text x="650" y="466" fill="#fde68a" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">• 청동 재질(CuSn12) 및 치접촉 패턴 기준</text>
 
   <!-- Bottom Inspection Box -->
-  <rect x="60" y="465" width="1080" height="185" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-  <text x="95" y="510" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">현장 검사 실무 포인트 (3-Wire Measurement &amp; Tooth Bearing)</text>
-  <rect x="95" y="532" width="1010" height="44" rx="8" fill="#1e293b"/>
-  <text x="115" y="559" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. 웜은 나사와 동일하게 3침법(Three-Wire Method)으로 피치원 이두께를 정밀 측정</text>
-  <rect x="95" y="588" width="1010" height="44" rx="8" fill="#1e293b"/>
-  <text x="115" y="615" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. 조립 후 광명단(Red Lead) 치접촉 패턴은 웜휠 출구측(Leaving Side)에 약 60% 치우치도록 세팅</text>
+  <rect x="60" y="514" width="1080" height="142" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="550" fill="#fcd34d" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="17" font-weight="700">현장 검사 실무 포인트 (3침법 측정 및 치접촉 패턴)</text>
+  <text x="90" y="590" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">1. 웜은 나사와 동일하게 3침법으로 피치원 이두께를 정밀 측정</text>
+  <text x="90" y="626" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">2. 조립 후 광명단 치접촉 패턴은 웜휠 출구측에 약 60% 치우치도록 세팅</text>
 </svg>
