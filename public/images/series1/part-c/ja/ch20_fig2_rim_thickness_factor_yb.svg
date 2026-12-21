@@ -1,13 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">ISO 6336-3 リム厚係数 (YB) とリングギヤ曲げ強度</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">バックアップ比 mB = sR / ht による歯元応力増幅</text>
+  <text x="60" y="58" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">ISO 6336-3 リム厚係数 (YB) とリングギヤ曲げ強度</text>
+  <text x="60" y="94" fill="#94a3b8" font-family="sans-serif" font-size="18">バックアップ比 mB = sR / ht による歯元応力増幅</text>
 
-  <rect x="90" y="150" width="1020" height="460" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <!-- YB Curve -->
-  <path d="M 160 220 Q 280 420 550 480 L 1030 480" fill="none" stroke="#f43f5e" stroke-width="4.5"/>
-  <line x1="550" y1="180" x2="550" y2="540" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,6"/>
-  <text x="565" y="230" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">厚肉リム (mB &gt;= 1.2): YB = 1.0</text>
-  <text x="150" y="545" fill="#fda4af" font-family="sans-serif" font-size="19" font-weight="bold">薄肉リム (mB &lt; 1.2): リム曲げにより YB 急増</text>
-  <text x="580" y="450" fill="#cbd5e1" font-family="monospace" font-size="18">YB = 1.6 * ln(2.242 / mB) (for mB &lt; 1.2)</text>
+  <!-- Plot Panel -->
+  <rect x="130" y="150" width="990" height="440" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Gridlines -->
+  <line x1="130" y1="260" x2="1120" y2="260" stroke="#334155" stroke-width="1" stroke-dasharray="4,5"/>
+  <line x1="130" y1="370" x2="1120" y2="370" stroke="#334155" stroke-width="1" stroke-dasharray="4,5"/>
+  <line x1="130" y1="480" x2="1120" y2="480" stroke="#334155" stroke-width="1" stroke-dasharray="4,5"/>
+
+  <!-- Exact ISO 6336-3 YB curve (mB: 0.5 -> 2.0 mapped to x: 160 -> 1080; YB: 1.0 -> 2.5 mapped to y: 520 -> 190) -->
+  <!-- mB=1.2 is at x = 160 + (0.7/1.5)*920 = 589 -->
+  <path d="M 160 195 Q 320 390 589 520 L 1080 520" fill="none" stroke="#f43f5e" stroke-width="4.5"/>
+  <!-- mB = 1.2 vertical dashed boundary (ends cleanly at axis, label ABOVE!) -->
+  <line x1="589" y1="175" x2="589" y2="590" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="7,6"/>
+  <rect x="540" y="156" width="98" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="589" y="176" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="14.5" font-weight="bold">mB = 1.2</text>
+
+  <!-- Safe region label on RIGHT (mB >= 1.2) -->
+  <text x="845" y="255" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="19" font-weight="bold">厚肉リム (mB ≥ 1.2): YB = 1.0</text>
+  <!-- Thin-rim warning AND formula placed cleanly in open upper area clear of red curve & mB=1.2 line! -->
+  <text x="410" y="218" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="13.0" font-weight="bold">薄肉リム (mB &lt; 1.2): リム曲げにより YB 急増</text>
+  <rect x="262" y="236" width="306" height="36" rx="7" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="415" y="260" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-size="12.5" font-weight="bold">YB = 1.6 · ln(2.242 / mB)  (mB &lt; 1.2)</text>
+
+  <!-- X-axis ticks & label -->
+  <text x="160" y="618" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15">0.5</text>
+  <text x="344" y="618" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15">0.8</text>
+  <text x="589" y="618" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="15" font-weight="bold">1.2</text>
+  <text x="835" y="618" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15">1.6</text>
+  <text x="1080" y="618" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15">2.0</text>
+  <text x="625" y="656" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="17" font-weight="bold">バックアップ比 mB = sR / ht</text>
+
+  <!-- Y-axis ticks & label -->
+  <text x="116" y="525" text-anchor="end" fill="#cbd5e1" font-family="sans-serif" font-size="15">1.0</text>
+  <text x="116" y="415" text-anchor="end" fill="#cbd5e1" font-family="sans-serif" font-size="15">1.5</text>
+  <text x="116" y="305" text-anchor="end" fill="#cbd5e1" font-family="sans-serif" font-size="15">2.0</text>
+  <text x="116" y="195" text-anchor="end" fill="#cbd5e1" font-family="sans-serif" font-size="15">2.5</text>
+  <text x="52" y="370" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="18" font-weight="bold" transform="rotate(-90 52 370)">YB</text>
 </svg>

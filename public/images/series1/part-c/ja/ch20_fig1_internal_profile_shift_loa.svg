@@ -1,18 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">内歯車の転位設計 (x2) と作用線かみ合い率 (εα)</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">中心距離整合: inv(αw) = inv(α) - 2(x2 - x1)tanα / (z2 - z1)</text>
+  <text x="60" y="58" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">内歯車の転位設計 (x₂) と作用線かみ合い率 (εα)</text>
+  <text x="60" y="94" fill="#94a3b8" font-family="sans-serif" font-size="18">中心距離整合: inv(αw) = inv(α) - 2(x₂ - x₁)tan α / (z₂ - z₁)</text>
 
-  <rect x="80" y="160" width="500" height="440" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <circle cx="330" cy="380" r="155" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8,5"/>
-  <circle cx="385" cy="380" r="85" fill="none" stroke="#f59e0b" stroke-width="3"/>
-  <line x1="420" y1="265" x2="500" y2="495" stroke="#10b981" stroke-width="4"/>
-  <text x="115" y="570" fill="#34d399" font-family="sans-serif" font-size="18" font-weight="bold">内接かみ合い長さ gα = εα · pb</text>
+  <rect x="60" y="150" width="520" height="470" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Internal base circle rb2 and external pinion base circle rb1 -->
+  <circle cx="270" cy="380" r="150" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-dasharray="8,5"/>
+  <circle cx="340" cy="380" r="84.2" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+  <!-- Centerline -->
+  <line x1="270" y1="380" x2="452" y2="380" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,4"/>
+  <!-- Exact common tangent Line of Action through T2, T1, and P! -->
+  <line x1="398" y1="293" x2="472" y2="496" stroke="#10b981" stroke-width="4"/>
+  <!-- Centers and Pitch Point P -->
+  <circle cx="270" cy="380" r="5.5" fill="#38bdf8"/>
+  <text x="234" y="384" fill="#38bdf8" font-family="sans-serif" font-size="16" font-weight="bold">O₂</text>
+  <circle cx="340" cy="380" r="5.5" fill="#f59e0b"/>
+  <text x="325" y="408" fill="#f59e0b" font-family="sans-serif" font-size="16" font-weight="bold">O₁</text>
+  <circle cx="430" cy="380" r="6.5" fill="#10b981"/>
+  <text x="444" y="376" fill="#34d399" font-family="sans-serif" font-size="17" font-weight="bold">P</text>
+  <text x="320" y="582" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="16.5" font-weight="bold">内接かみ合い長さ gα = εα · pb</text>
 
-  <rect x="620" y="160" width="500" height="440" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <text x="655" y="220" fill="#f59e0b" font-family="sans-serif" font-size="20" font-weight="bold">正転位内歯車 (x2 &gt; 0): 干渉回避と歯厚調整</text>
-  <text x="655" y="290" fill="#cbd5e1" font-family="monospace" font-size="18">aw = m(z2 - z1)cos(α)/(2 cos(αw))</text>
-  <text x="655" y="350" fill="#cbd5e1" font-family="monospace" font-size="18">gα = sqrt(ra1^2-rb1^2) - sqrt(ra2^2-rb2^2)</text>
-  <text x="655" y="410" fill="#cbd5e1" font-family="monospace" font-size="18">     + (rb2 - rb1) tan(αw)</text>
-  <text x="655" y="485" fill="#38bdf8" font-family="monospace" font-size="19">εα = gα / (π m cos α)</text>
+  <rect x="615" y="150" width="525" height="470" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="645" y="218" fill="#f59e0b" font-family="sans-serif" font-size="17.5" font-weight="bold">正転位内歯車 (x₂ &gt; 0): 干渉回避と歯厚調整</text>
+  <text x="645" y="294" fill="#cbd5e1" font-family="monospace" font-size="16.5">aw = m(z₂ - z₁)cos α / (2 cos αw)</text>
+  <text x="645" y="362" fill="#cbd5e1" font-family="monospace" font-size="16.5">gα = √(ra₁² - rb₁²) - √(ra₂² - rb₂²)</text>
+  <text x="645" y="416" fill="#cbd5e1" font-family="monospace" font-size="16.5">     + (rb₂ - rb₁) · tan αw</text>
+  <text x="645" y="492" fill="#38bdf8" font-family="monospace" font-size="18.5" font-weight="bold">εα = gα / (π m cos α)</text>
 </svg>

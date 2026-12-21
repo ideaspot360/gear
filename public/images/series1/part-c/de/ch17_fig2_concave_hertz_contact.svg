@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
-  <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Außen- (Konvex-Konvex) vs Innenkontakt (Konvex-Konkav)</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">Ersatzkrümmung 1/ρ_eq = 1/ρ1 ± 1/ρ2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <rect width="1200" height="720" fill="#0f172a"/>
+  <text x="60" y="58" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Außen- (Konvex-Konvex) vs Innenkontakt (Konvex-Konkav)</text>
+  <text x="60" y="94" fill="#94a3b8" font-family="sans-serif" font-size="18">Ersatzkrümmung 1/ρ<tspan dy="4" font-size="0.72em">eq</tspan><tspan dy="-4"> = 1/ρ₁ ± 1/ρ₂</tspan></text>
 
   <!-- Left: External Convex-Convex -->
-  <rect x="60" y="140" width="510" height="480" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <text x="90" y="185" fill="#f43f5e" font-family="sans-serif" font-size="20" font-weight="bold">Außenkontakt: Addition (+)</text>
-  <circle cx="315" cy="310" r="95" fill="none" stroke="#f59e0b" stroke-width="3"/>
-  <circle cx="315" cy="500" r="95" fill="none" stroke="#38bdf8" stroke-width="3"/>
-  <line x1="295" y1="405" x2="335" y2="405" stroke="#f43f5e" stroke-width="5"/>
-  <text x="275" y="575" fill="#cbd5e1" font-family="sans-serif" font-size="17">1/ρ_eq = 1/ρ1 + 1/ρ2</text>
+  <rect x="60" y="135" width="510" height="535" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="315" y="182" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="20" font-weight="bold">Außenkontakt: Addition (+)</text>
+  <circle cx="315" cy="308" r="90" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="315" cy="488" r="90" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="295" y1="398" x2="335" y2="398" stroke="#f43f5e" stroke-width="5"/>
+  <text x="315" y="632" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="18" font-weight="bold">1/ρ<tspan dy="4" font-size="0.72em">eq</tspan><tspan dy="-4"> = 1/ρ₁ + 1/ρ₂</tspan></text>
 
   <!-- Right: Internal Convex-Concave -->
-  <rect x="630" y="140" width="510" height="480" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <text x="660" y="185" fill="#10b981" font-family="sans-serif" font-size="20" font-weight="bold">Innenkontakt: Subtraktion (-)</text>
-  <circle cx="885" cy="405" r="145" fill="none" stroke="#38bdf8" stroke-width="3"/>
-  <circle cx="885" cy="450" r="100" fill="none" stroke="#f59e0b" stroke-width="3"/>
-  <line x1="845" y1="550" x2="925" y2="550" stroke="#10b981" stroke-width="5"/>
-  <text x="805" y="585" fill="#cbd5e1" font-family="sans-serif" font-size="17">1/ρ_eq = 1/ρ1 - 1/ρ2</text>
-  <text x="720" y="225" fill="#34d399" font-family="sans-serif" font-size="16">Breitere Kontaktzone -> Geringere Pressung σ_H</text>
+  <rect x="630" y="135" width="510" height="535" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="885" y="182" text-anchor="middle" fill="#10b981" font-family="sans-serif" font-size="20" font-weight="bold">Innenkontakt: Subtraktion (-)</text>
+  <text x="885" y="216" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="15.5">Breitere Zone → Geringere Pressung σ<tspan dy="4" font-size="0.72em">H</tspan><tspan dy="-4"></tspan></text>
+  <circle cx="885" cy="410" r="145" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="885" cy="455" r="100" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="845" y1="555" x2="925" y2="555" stroke="#10b981" stroke-width="5"/>
+  <text x="885" y="632" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="18" font-weight="bold">1/ρ<tspan dy="4" font-size="0.72em">eq</tspan><tspan dy="-4"> = 1/ρ₁ - 1/ρ₂</tspan></text>
 </svg>
