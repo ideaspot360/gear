@@ -1,16 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
   <rect width="1200" height="700" fill="#0f172a"/>
   <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">単一幾何学エンジン化 &amp; バイナリストリーミング構成</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">フロントエンド再計算禁止：バックエンド B-Rep テッセレーション -&gt; GPU 直結</text>
+  <text x="60" y="96" fill="#cbd5e1" font-family="sans-serif" font-size="18">フロントエンド再計算禁止：バックエンド B-Rep テッセレーション → GPU 直結</text>
 
   <rect x="110" y="160" width="980" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
   <text x="145" y="222" fill="#7dd3fc" font-family="sans-serif" font-size="21" font-weight="bold">1. バックエンド単一真実エンジン (B-Rep / LTCA)</text>
 
-  <line x1="600" y1="270" x2="600" y2="315" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="600" y1="270" x2="600" y2="311" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrBlue)"/>
   <rect x="110" y="315" width="980" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
   <text x="145" y="377" fill="#fcd34d" font-family="sans-serif" font-size="21" font-weight="bold">2. パース不要バイナリパケット (Float32Array + Uint32)</text>
 
-  <line x1="600" y1="425" x2="600" y2="470" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="600" y1="425" x2="600" y2="466" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrAmber)"/>
   <rect x="110" y="470" width="980" height="110" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
   <text x="145" y="532" fill="#34d399" font-family="sans-serif" font-size="21" font-weight="bold">3. Three.js BufferGeometry Zero-Copy GPU 転送</text>
 </svg>

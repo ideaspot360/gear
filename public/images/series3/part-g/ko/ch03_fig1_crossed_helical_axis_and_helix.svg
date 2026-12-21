@@ -10,11 +10,11 @@
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
   <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제3-03장. 크로스드 헬리컬 기어 엇갈린 축 배치 및 점접촉 기하학</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">동일 치직각 모듈(mn) 기반 축간각(Σ = β1 + β2) 관계와 피치원 직경-잇수비 디커플링 원리</text>
+  <text x="600" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.2">동일 치직각 모듈(mₙ) 기반 축간각(Σ = β₁ + β₂) 관계와 피치원 직경–잇수비 디커플링 원리</text>
 
   <!-- Left Schematic Panel -->
   <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">엇갈린 축 (Σ = β1 + β2) 및 이론적 점접촉 P</text>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">엇갈린 축 (Σ = β₁ + β₂) 및 이론적 점접촉 P</text>
 
   <!-- Gear 2 (vertical cylinder in background) -->
   <rect x="242" y="215" width="136" height="270" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.4"/>
@@ -36,15 +36,16 @@
   <circle cx="310" cy="350" r="14" fill="#ef4444" fill-opacity="0.35" stroke="#f59e0b" stroke-width="2.5"/>
   <circle cx="310" cy="350" r="5" fill="#fef08a"/>
 
-  <!-- Right-angle arc for Sigma -->
-  <path d="M 355 350 A 45 45 0 0 0 310 305" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr1)"/>
-  <rect x="325" y="311" width="22" height="22" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="336" y="327" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Σ</text>
+  <!-- Right-angle arc for Sigma (label positioned cleanly outside arc, zero line crossing) -->
+  <path d="M 358 350 A 48 48 0 0 0 310 302" fill="none" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr1)"/>
+  <line x1="344" y1="316" x2="386" y2="274" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <rect x="386" y="255" width="32" height="28" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="402" y="275" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">Σ</text>
 
   <!-- Clear non-overlapping labels -->
-  <text x="310" y="542" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">피동 기어 2 (z2, β2)</text>
-  <text x="155" y="274" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700">구동 기어 1 (z1, β1)</text>
-  <text x="310" y="575" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">축간각 Σ = β1 + β2 (동일 비틀림 방향)</text>
+  <text x="310" y="542" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">피동 기어 2 (z₂, β₂)</text>
+  <text x="155" y="274" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700">구동 기어 1 (z₁, β₁)</text>
+  <text x="310" y="575" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">축간각 Σ = β₁ + β₂ (동일 비틀림 방향)</text>
   <!-- Leader line connecting Point P callout pill to pitch point dot P -->
   <line x1="168" y1="452" x2="300" y2="358" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3"/>
   <rect x="85" y="452" width="118" height="30" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.6"/>
@@ -53,13 +54,13 @@
   <!-- Right 3 Theory Cards -->
   <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 축간각 및 나선각 조건</text>
-  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="13.8" font-weight="700">Σ = β1 + β2  (동일 방향)  |  |β1 - β2|  (반대)</text>
-  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">동일 치직각 모듈 mn 공유, 정면 모듈 mt1 ≠ mt2</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="13.8" font-weight="700">Σ = β₁ + β₂  (동일 방향)  |  |β₁ − β₂|  (반대)</text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">동일 치직각 모듈 mₙ 공유, 정면 모듈 mₜ₁ ≠ mₜ₂</text>
 
   <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
   <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 직경비와 잇수비의 분리 (Decoupling)</text>
-  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">a = (mn/2)(z1/cos β1 + z2/cos β2)</text>
-  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">나선각 조절로 d2/d1 ≠ z2/z1 설계 자유도 확보</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">a = (mₙ/2)(z₁/cos β₁ + z₂/cos β₂)</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">나선각 조절로 d₂/d₁ ≠ z₂/z₁ 설계 자유도 확보</text>
 
   <rect x="595" y="486" width="550" height="158" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
   <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 이론적 점접촉 (Point Contact)</text>
