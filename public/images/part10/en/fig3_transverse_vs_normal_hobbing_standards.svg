@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-22T00:56:44.554255</dc:date>
+    <dc:date>2026-12-22T00:58:35.144470</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -30,34 +30,34 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 14.51808 150.87456 
-L 422.82144 150.87456 
-Q 445.01184 150.87456 445.01184 148.19616 
-L 445.01184 54.98784 
-Q 445.01184 52.30944 422.82144 52.30944 
-L 14.51808 52.30944 
-Q -7.67232 52.30944 -7.67232 54.98784 
-L -7.67232 148.19616 
-Q -7.67232 150.87456 14.51808 150.87456 
+    <path d="M 39.388075 145.594286 
+L 424.579925 145.594286 
+Q 445.514264 145.594286 445.514264 143.202857 
+L 445.514264 59.981143 
+Q 445.514264 57.589714 424.579925 57.589714 
+L 39.388075 57.589714 
+Q 18.453736 57.589714 18.453736 59.981143 
+L 18.453736 143.202857 
+Q 18.453736 145.594286 39.388075 145.594286 
 z
-" clip-path="url(#p63c1296ca8)" style="fill: #d1fae5; stroke: #059669; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p5beea0bf11)" style="fill: #d1fae5; stroke: #059669; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 484.95456 150.87456 
-L 893.25792 150.87456 
-Q 915.44832 150.87456 915.44832 148.19616 
-L 915.44832 54.98784 
-Q 915.44832 52.30944 893.25792 52.30944 
-L 484.95456 52.30944 
-Q 462.76416 52.30944 462.76416 54.98784 
-L 462.76416 148.19616 
-Q 462.76416 150.87456 484.95456 150.87456 
+    <path d="M 483.196075 145.594286 
+L 868.387925 145.594286 
+Q 889.322264 145.594286 889.322264 143.202857 
+L 889.322264 59.981143 
+Q 889.322264 57.589714 868.387925 57.589714 
+L 483.196075 57.589714 
+Q 462.261736 57.589714 462.261736 59.981143 
+L 462.261736 143.202857 
+Q 462.261736 145.594286 483.196075 145.594286 
 z
-" clip-path="url(#p63c1296ca8)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p5beea0bf11)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Normal System (ISO 53 / DIN 3960 / KS B 1405) -->
-    <g style="fill: #059669" transform="translate(85.847104 75.385592) scale(0.1 -0.1)">
+    <g style="fill: #059669" transform="translate(99.161344 78.484884) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-Bold-4e" d="M 588 4666 
 L 1931 4666 
@@ -659,7 +659,7 @@ z
    </g>
    <g id="text_2">
     <!-- Normal Module: mn = 3.0 mm -->
-    <g style="fill: #0f172a" transform="translate(151.944447 105.310964) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(165.258688 103.933501) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSans-4e" d="M 628 4666 
 L 1478 4666 
@@ -1006,7 +1006,7 @@ z
      <use xlink:href="#DejaVuSans-6d" transform="translate(1419.099609 0)"/>
     </g>
     <!-- Normal Pressure Angle: αn = 20.0° -->
-    <g style="fill: #0f172a" transform="translate(141.597572 116.836695) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(154.911812 115.459232) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSans-50" d="M 1259 4147 
 L 1259 2394 
@@ -1224,7 +1224,7 @@ z
      <use xlink:href="#DejaVuSans-b0" transform="translate(1701.667969 0)"/>
     </g>
     <!-- Benefit: One standard hob cuts any β -->
-    <g style="fill: #0f172a" transform="translate(136.206885 128.442176) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(149.521125 127.064713) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSans-42" d="M 1259 2228 
 L 1259 519 
@@ -1480,7 +1480,7 @@ z
    </g>
    <g id="text_3">
     <!-- Transverse System (AGMA / Custom) -->
-    <g style="fill: #dc2626" transform="translate(586.141396 75.380124) scale(0.1 -0.1)">
+    <g style="fill: #dc2626" transform="translate(572.827156 78.479415) scale(0.1 -0.1)">
      <defs>
       <path id="DejaVuSans-Bold-54" d="M 31 4666 
 L 4331 4666 
@@ -1664,7 +1664,7 @@ z
    </g>
    <g id="text_4">
     <!-- Transverse Module: mt = 3.0 mm -->
-    <g style="fill: #0f172a" transform="translate(615.62074 105.310964) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(602.3065 103.933501) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSans-54" d="M -19 4666 
 L 3928 4666 
@@ -1720,7 +1720,7 @@ z
      <use xlink:href="#DejaVuSans-6d" transform="translate(1572.75 0)"/>
     </g>
     <!-- Transverse Pressure Angle: αt = 20.0° -->
-    <g style="fill: #0f172a" transform="translate(605.273865 116.836695) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(591.959625 115.459232) scale(0.088 -0.088)">
      <use xlink:href="#DejaVuSans-54"/>
      <use xlink:href="#DejaVuSans-72" transform="translate(46.333984 0)"/>
      <use xlink:href="#DejaVuSans-61" transform="translate(87.447266 0)"/>
@@ -1760,7 +1760,7 @@ z
      <use xlink:href="#DejaVuSans-b0" transform="translate(1855.318359 0)"/>
     </g>
     <!-- Note: Dedicated hob required per β -->
-    <g style="fill: #0f172a" transform="translate(610.94024 128.442176) scale(0.088 -0.088)">
+    <g style="fill: #0f172a" transform="translate(597.626 127.064713) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSans-44" d="M 1259 4147 
 L 1259 519 
@@ -3575,7 +3575,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p63c1296ca8">
+  <clipPath id="p5beea0bf11">
    <rect x="10.08" y="48.024" width="887.616" height="107.136"/>
   </clipPath>
  </defs>
