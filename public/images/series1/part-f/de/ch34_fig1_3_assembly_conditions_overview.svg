@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 34. Drei geometrische Montagebedingungen für Planetengetriebe</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Koaxialbedingung, Teilungsbedingung und Nachbarschaftsbedingung (Kopfkreis-Freigang)</text>
+
+  <!-- Card 1 -->
+  <rect x="60" y="120" width="1080" height="158" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="95" y="164" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">1. Koaxialbedingung (Achsabstandsgleichheit)</text>
+  <text x="95" y="206" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">a_sp = a_pr  →  z_r = z_s + 2·z_p (unverschoben)</text>
+  <text x="95" y="248" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Achsabstand Sonne–Planet muss exakt gleich Planet–Hohlrad sein (mit Profilverschiebung a_w)</text>
+
+  <!-- Card 2 -->
+  <rect x="60" y="302" width="1080" height="158" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="95" y="346" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">2. Montage- / Teilungsbedingung</text>
+  <text x="95" y="388" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">(z_s + z_r) / N = Ganze Zahl (Integer)</text>
+  <text x="95" y="430" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Alle N gleichmäßig verteilten Planeten (2π/N) müssen gleichzeitig phasenrichtig eingreifen</text>
+
+  <!-- Card 3 -->
+  <rect x="60" y="484" width="1080" height="158" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="95" y="528" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">3. Nachbarschaftsbedingung (Kopfkreis-Abstand)</text>
+  <text x="95" y="570" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">d_ap &lt; 2·a_sp·sin(π / N)</text>
+  <text x="95" y="612" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Kopfkreise benachbarter Planeten (d_ap) dürfen sich am Teilkreis nicht berühren</text>
+</svg>

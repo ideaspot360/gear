@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第3-03章 接触点Pの速度三角形・すべり速度(vs)と効率最適化</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">法線速度連続(v1 cos β1 = v2 cos β2)・常時すべりと β1 = β2 = Σ/2 最大効率</text>
+
+  <!-- Left Panel: Velocity Triangle -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">接触点 P における速度ベクトル分解</text>
+
+  <!-- Origin P at (165, 455) -->
+  <!-- Common tooth trace horizontal line -->
+  <line x1="95" y1="265" x2="525" y2="265" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <!-- Common normal vn (vertical upward from P) -->
+  <line x1="310" y1="455" x2="310" y2="270" stroke="#cbd5e1" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arrP)"/>
+  <text x="298" y="300" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">共通法線 vn</text>
+
+  <!-- v1 vector (down-left to top-left? No, from P(310,455) to Q1(145,265)) -->
+  <line x1="310" y1="455" x2="148" y2="268" stroke="#10b981" stroke-width="3.2" marker-end="url(#arrG)"/>
+  <text x="165" y="395" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v1 (駆動)</text>
+
+  <!-- v2 vector (from P(310,455) to Q2(475,265)) -->
+  <line x1="310" y1="455" x2="472" y2="268" stroke="#38bdf8" stroke-width="3.2" marker-end="url(#arrB)"/>
+  <text x="455" y="395" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v2 (従動)</text>
+
+  <!-- Relative sliding vector vs (from Q1 to Q2 along common tooth trace) -->
+  <line x1="154" y1="265" x2="466" y2="265" stroke="#f59e0b" stroke-width="3.2" marker-start="url(#arrA)" marker-end="url(#arrA)"/>
+  <rect x="235" y="218" width="150" height="32" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="310" y="239" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">すべり vs</text>
+
+  <!-- Point P -->
+  <circle cx="310" cy="455" r="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="310" y="485" text-anchor="middle" fill="#fef08a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">P</text>
+
+  <!-- Bottom summary formula badge -->
+  <rect x="95" y="532" width="430" height="62" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="310" y="569" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, monospace" font-size="14" font-weight="700">v1·cos β1 = v2·cos β2   |   β1 + β2 = Σ</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 歯すじ方向の常時すべり速度</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">vs = v1 · sin Σ / cos β2  (同一方向)</text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">直交時(Σ = 90°)は vs = √(v1² + v2²) でピッチ点でも非ゼロ</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 噛合効率と最適ねじれ角</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">η = (1 - μ' tan β2) / (1 + μ' tan β1)</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">厳密最大効率: β1 = (Σ+ρ')/2, β2 = (Σ−ρ')/2 (≈ Σ/2)</text>
+
+  <rect x="595" y="486" width="550" height="158" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 軽荷重用途と異種材料組合せ</text>
+  <text x="625" y="568" fill="#a7f3d0" font-family="Consolas, monospace" font-size="14" font-weight="700">μ' = μ / cos αn  (鋼/青銅・鋼/POM)</text>
+  <text x="625" y="608" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">オイルポンプ、カム軸、計器駆動などの小容量伝達</text>
+</svg>

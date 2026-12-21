@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 35. 3-Wellen-Momentengleichgewicht (Ts + Tr + Tc = 0)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Statische Momentenverhältnisse an Sonne, Hohlrad, Steg &amp; Planeten-Umfangskräften</text>
+
+  <!-- 3 Cards -->
+  <rect x="55" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="80" y="170" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. Sonnenrad-Moment (Ts)</text>
+  <text x="80" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">Ts = N · Ft,sp · r_s</text>
+  <text x="80" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Last auf N Planeten verteilt</text>
+
+  <rect x="430" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="455" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. Hohlrad-Moment (Tr)</text>
+  <text x="455" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">Tr = (z_r / z_s) · Ts = k · Ts</text>
+  <text x="455" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Stützmoment gleichsinnig zu Ts</text>
+
+  <rect x="805" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="830" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. Stegmoment (Tc)</text>
+  <text x="830" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">Tc = -(1 + z_r / z_s) · Ts = -(Ts + Tr)</text>
+  <text x="830" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Gegensinniges Abtriebsmoment</text>
+
+  <!-- Bottom Equations -->
+  <rect x="55" y="445" width="1090" height="200" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="90" y="490" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Momenten- und Leistungsbilanz (Dualität zu Willis)</text>
+  <rect x="90" y="515" width="1020" height="46" rx="8" fill="#1e293b"/>
+  <text x="110" y="544" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Statisches Gleichgewicht: Ts + Tr + Tc = 0   (verlustfrei)</text>
+  <rect x="90" y="575" width="1020" height="46" rx="8" fill="#1e293b"/>
+  <text x="110" y="604" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Leistungsbilanz: Ts·ωs + Tr·ωr + Tc·ωc = 0   (Dual zur Willis-Gleichung)</text>
+</svg>

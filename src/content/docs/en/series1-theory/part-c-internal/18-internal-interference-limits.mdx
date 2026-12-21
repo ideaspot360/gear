@@ -1,0 +1,94 @@
+---
+title: "Chapter 18. Four Internal Gear Interferences & Analytical Limit Conditions"
+description: "Analytical derivation and safety criteria for involute interference, trochoid (tip) interference, shaper cutter trimming, and radial assembly interference in internal gearsets per ISO 21771 and DIN 3960"
+sidebar:
+  order: 18
+  label: "18. Internal Gear Interferences"
+post_uid: "gear_20261214_en_18-internal-interference-limits"
+pair_id: "gear_series1-theory_part-c-internal_18-internal-interference-limits"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "interference", "trochoid-interference", "trimming", "ISO 21771", "DIN 3960", "18-internal-interference-limits"]
+status: PUBLISHED
+published_at: "2026-12-14 10:38:46"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 913-A98"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series1/part-c/en/ch18_fig1_four_internal_interferences.png"
+  - "/images/series1/part-c/en/ch18_fig2_trochoid_clearance_envelope.png"
+series: theory
+---
+When designers shrink the tooth-count difference $z_2 - z_1$ in a planetary gearbox to push for a higher stage ratio, the contact ratio and center distance may look valid on paper while the physical gearset binds during rotation or assembly. Unlike external gear pairs—where undercut dominates—internal gear pairs must clear **four distinct interference modes** before a design is viable.
+
+This chapter separates the geometric causes of all four internal gear interferences and establishes closed-form screening inequalities for early-stage design.
+
+![Four Internal Gear Meshing Interference Modes](/images/series1/part-c/en/ch18_fig1_four_internal_interferences.png)
+
+## 1. Involute Interference
+
+Involute interference occurs when the external pinion tip ($r_{a1}$) penetrates inside the non-involute region below the internal gear's base circle ($r_{b2}$). Because an involute cannot exist at radii smaller than $r_{b2}$, contact below this limit causes severe tip gouging.
+
+From the line-of-action geometry, the ring-gear tip radius $r_{a2}$ must satisfy:
+
+$$
+r_{a2} \ge \sqrt{r_{b2}^2 + \left( (r_{b2} - r_{b1}) \tan\alpha_w - \sqrt{r_{a1}^2 - r_{b1}^2} \right)^2}
+$$
+
+As a primary necessary condition, the ring-gear tip diameter must always exceed its base diameter ($d_{a2} > d_{b2}$).
+
+## 2. Trochoid (Tip) Interference
+
+Even when involute interference is avoided, the relative epitrochoid path traced by the pinion tip after leaving the active mesh can collide with the ring-gear tooth tip corner. Known as **trochoid interference** (or secondary interference), it becomes critical as $z_2 - z_1$ decreases.
+
+![Trochoid Clearance Boundary & Safe Design Zone](/images/series1/part-c/en/ch18_fig2_trochoid_clearance_envelope.png)
+
+In terms of the pinion and ring-gear tip pressure angles $\alpha_{a1}, \alpha_{a2}$ and angular parameters $\theta_1, \theta_2$, the clearance boundary is governed by:
+
+$$
+\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \ge \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+$$
+
+At standard $\alpha = 20^\circ$ with zero profile shift ($x_1 = x_2 = 0$), maintaining $z_2 - z_1 \ge 8$ safely prevents trochoid tip interference.
+
+## 3. Cutter Trimming & Radial Assembly Interference
+
+1. **Cutter Trimming**: When shaping an internal gear with a pinion cutter of tooth count $z_c$, an overly small $z_2 - z_c$ trims away the active involute flank during cutter indexing.
+2. **Radial Assembly Interference**: If a pinion must be inserted radially rather than axially, tooth tips will foul unless $z_2 - z_1$ provides sufficient radial clearance.
+
+| Interference Mode | Physical Cause | Governing Variables | Standard ($\alpha=20^\circ$) Criterion |
+| :--- | :--- | :--- | :--- |
+| Involute Interference | Pinion tip enters inside $d_{b2}$ | $d_{a1}, d_{a2}, d_{b2}$ | $d_{a2} > d_{b2}$ and line-of-action limit |
+| Trochoid Interference | Tip paths cross outside active mesh | $z_2 - z_1$, $\alpha_w$ | $z_2 - z_1 \ge 8$ (unshifted) |
+| Cutter Trimming | Shaper cutter trims involute | $z_2 - z_c$, cutter shift | $z_2 - z_c \ge 8$ |
+| Radial Interference | Radial assembly tip collision | $z_2 - z_1$, tip height | Axial assembly or $z_2 - z_1 \ge 12$ |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def check_internal_involute_and_tip_limits(
+    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0
+) -> dict[str, bool | float]:
+    alpha = math.radians(alpha_deg)
+    da1 = m * z1 + 2.0 * m * (1.0 + x1)
+    da2 = m * z2 - 2.0 * m * (1.0 - x2)
+    db2 = m * z2 * math.cos(alpha)
+    dz = z2 - z1
+    return {
+        "tooth_diff": dz,
+        "da2_gt_db2": da2 > db2,
+        "trochoid_safe_standard": dz >= 8,
+        "da1": da1,
+        "da2": da2,
+        "db2": db2,
+    }
+```
+
+In the next chapter, we examine **internal gear profile-shift design and planetary assembly conditions** to eliminate interference while maximizing contact ratio.
+
+[Source: ISO 21771:2007 / DIN 3960]

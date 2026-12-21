@@ -1,0 +1,96 @@
+---
+title: "Kap. 2-13. Weber-Banaschek-Zahnnachgiebigkeit und Nachgiebigkeitsmatrix"
+description: "Weber-Banaschek-Modell für LTCA-Löser: Analytische Integrale für Biegung (δ_B), Schub (δ_S) und Rumpfeinsenkung (δ_F) sowie Aufbau der Mehrpunkt-Nachgiebigkeitsmatrix [C]"
+sidebar:
+  order: 13
+  label: "2-13. Weber-Banaschek-Matrix"
+post_uid: "gear_20261213_de_13-weber-banaschek-compliance"
+pair_id: "gear_series2-architecture_part04-fem-ltca_13-weber-banaschek-compliance"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "Weber-Banaschek", "compliance-matrix", "tooth-deflection", "ISO 6336", "13-weber-banaschek-compliance"]
+status: PUBLISHED
+published_at: "2026-12-13 19:26:50"
+kernel_verified: true
+fact_check_sources:
+  - "Weber & Banaschek (1953), Formänderung und Profilrücknahme bei gerad- und schrägverzahnten Rädern"
+  - "ISO 6336-1:2019"
+  - "DIN 3990"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series2/part04/de/ch13_fig1_weber_banaschek_components.png"
+  - "/images/series2/part04/de/ch13_fig2_compliance_matrix_assembly.png"
+series: architecture
+---
+Bei der Entwicklung eines LTCA-Solvers (Loaded Tooth Contact Analysis) führt die Annäherung der Zahnsteifigkeit durch einen einfachen Euler-Bernoulli-Kragbalken oft zu über 30 % Abweichung gegenüber FEM-Referenzen. Ein Zahnradzahn ist ein gedrungener Balken mit erheblichem Schubanteil, und der Radkörper unter dem Zahnfuß verhält sich nicht starr, sondern wie ein elastischer Halbraum.
+
+Die **Weber-Banaschek-Theorie** (1953) zerlegt die Gesamtverformung in Biegung ($\delta_B$), Schub ($\delta_S$) und Rumpfeinsenkung ($\delta_F$) und ermöglicht so eine hochgenaue Berechnung der Nachgiebigkeitsmatrix $[C]$ in Millisekunden.
+
+![Weber-Banaschek Zahnnachgiebigkeit (3 Anteile)](/images/series2/part04/de/ch13_fig1_weber_banaschek_components.png)
+
+## 1. Analytische Integrale der drei Nachgiebigkeitsanteile
+
+Wirkt eine bezogene Normalkraft $w_n = F_n / b$ unter dem Kraftangriffswinkel $\alpha_y$ bei der Höhe $y_c$, gilt:
+
+$$
+\delta_{\text{tooth}} = \delta_B + \delta_S + \delta_F
+$$
+
+1. **Biegeanteil ($\delta_B$)**: Integration vom Zahnfuß ($y = 0$) bis zum Kraftangriffspunkt ($y = y_c$) über die veränderliche Zahndicke $2 s(y)$ mit $E' = E / (1 - \nu^2)$:
+   $$
+   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{(y_c - y)^2}{(2 s(y))^3}\,dy
+   $$
+2. **Schubanteil ($\delta_S$)**: Integration mit Timoshenko-Schubkorrekturfaktor ($\kappa = 1.2$):
+   $$
+   \delta_S = \frac{2.4 (1 + \nu) w_n \cos^2 \alpha_y}{E} \int_0^{y_c} \frac{1}{2 s(y)}\,dy
+   $$
+3. **Rumpfeinsenkung ($\delta_F$)**: Elastische Drehung und Einsenkung des Zahnfußes als Funktion der Fußdicke $s_f$ und Kraftangriffshöhe $h_f$.
+
+| Anteil | Physikalischer Mechanismus | Schlüsselparameter | Typischer Anteil |
+| :--- | :--- | :--- | :--- |
+| $\delta_B$ (Biegung) | Verjüngter Kragbalken | $E'$, $(y_c - y)^2 / (2s)^3$ | 35–45% |
+| $\delta_S$ (Schub) | Timoshenko-Schubkorrektur | $G = E / 2(1+\nu)$, $1/(2s)$ | 15–20% |
+| $\delta_F$ (Rumpf) | Elastischer Halbraum | $s_f$, $h_f$, $\alpha_y$ | 35–45% |
+
+## 2. Aufbau der Nachgiebigkeitsmatrix [C] und QP-Löser
+
+Für mehrere gleichzeitig tragende Zähne und Scheibenmodelle wird die globale Nachgiebigkeitsmatrix $[C] = [C_1] + [C_2] + [C_H]$ aus Ritzel-, Rad- und Hertz-Kontaktanteil zusammengesetzt.
+
+![LTCA-Nachgiebigkeitsmatrix & Lastverteilung](/images/series2/part04/de/ch13_fig2_compliance_matrix_assembly.png)
+
+Mit dem Anfangsspalt $\delta_{0,i}$ und der Starrkörperannäherung $\Delta$ lautet die Kontaktkompatibilität:
+
+$$
+[C] \{F\} + \{\delta_0\} = \{\Delta\} \quad (F_i \ge 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}})
+$$
+
+Ein nicht-negativer QP-Löser liefert die Lastverteilung $\{F_i\}$ und über $\Delta(\theta) / r_{b1}$ den Drehwegfehler ($\text{TE}$).
+
+```python
+import numpy as np
+
+def weber_banaschek_slice_compliance(
+    y_vals: np.ndarray,
+    half_thickness: np.ndarray,
+    y_c: float,
+    alpha_y_rad: float,
+    E: float = 206000.0,
+    nu: float = 0.3,
+) -> float:
+    """Numerische Integration der Biege- und Schubnachgiebigkeit (mm^2/N)."""
+    mask = y_vals <= y_c
+    y = y_vals[mask]
+    s2 = 2.0 * half_thickness[mask]
+    E_prime = E / (1.0 - nu ** 2)
+    cos2 = np.cos(alpha_y_rad) ** 2
+
+    integrand_b = ((y_c - y) ** 2) / (s2 ** 3)
+    integrand_s = 1.0 / s2
+
+    delta_b = (12.0 * cos2 / E_prime) * np.trapezoid(integrand_b, y)
+    delta_s = (2.4 * (1.0 + nu) * cos2 / E) * np.trapezoid(integrand_s, y)
+    return float(delta_b + delta_s)
+```
+
+Im nächsten Kapitel koppeln wir diese Matrix mit der **lokalen Hertzschen Kontaktnachgiebigkeit und der 3D-Scheibenkopplung**.
+
+[Quelle: ISO 6336-1:2019 / Weber & Banaschek (1953)]

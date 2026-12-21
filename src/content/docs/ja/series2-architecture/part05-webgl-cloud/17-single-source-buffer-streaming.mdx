@@ -1,0 +1,71 @@
+---
+title: "Ch 2-17. バックエンド・フロントエンド単一幾何学エンジン化 (Float32BufferGeometry 直結ストリーミング)"
+description: "Webベース3D CAE/CADプラットフォームにおいて、バックエンドの精密B-Repテッセレーション結果をフロントエンド再計算なしでFloat32Array・Uint32ArrayバイナリとしてThree.js BufferGeometryへZero-Copy転送する設計"
+sidebar:
+  order: 17
+  label: "2-17. 単一幾何学エンジン & GPU転送"
+post_uid: "gear_20261221_ja_17-single-source-buffer-streaming"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_17-single-source-buffer-streaming"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "WebGL", "Three.js", "BufferGeometry", "binary-streaming", "single-source", "17-single-source-buffer-streaming"]
+status: PUBLISHED
+published_at: "2026-12-21 09:33:49"
+kernel_verified: true
+fact_check_sources:
+  - "Khronos WebGL 2.0 Specification"
+  - "Three.js BufferGeometry & InterleavedBuffer Docs"
+  - "ISO 10303-214 (STEP AP214)"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series2/part05/ja/ch17_fig1_single_source_streaming_arch.png"
+  - "/images/series2/part05/ja/ch17_fig2_float32_buffer_layout.png"
+series: architecture
+---
+Webブラウザ上で動作するCAE/CADアプリケーションを設計する際、最も深刻な設計ミスが**幾何学計算の二重実装**である。バックエンドが精密なB-Repソリッドを生成しているにもかかわらず、フロントエンドのThree.js側で簡易的な押し出し形状を再計算して描画すると、表示形状とSTEP出力・LTCA解析メッシュが乖離する致命的不整合が生じる。
+
+H-GEAR STUDIOでは**単一真実供給源（Single Source of Truth）**を徹底し、フロントエンドはバックエンドが生成したバイナリメッシュをパースなしでGPUバッファへ直結転送する。
+
+![単一幾何学エンジン化 & バイナリストリーミング構成](/images/series2/part05/ja/ch17_fig1_single_source_streaming_arch.png)
+
+## 1. JSONシリアライズのボトルネックとZero-Parseバイナリプロトコル
+
+高精細なはすば歯車対は頂点数10万、三角形指標数60万を容易に超える。これをJSON配列で転送すると40 MBを超え、`JSON.parse()` によるメインスレッド停止とGCストールを招く。
+
+16バイトのヘッダに続き、4バイト境界に整列した `Float32Array` 頂点データと `Uint32Array` インデックスを連結する**バイナリパケット**により、パース負荷を完全に排除できる。
+
+![Float32BufferGeometry インターリーブ・バイナリ構造](/images/series2/part05/ja/ch17_fig2_float32_buffer_layout.png)
+
+| 転送方式 | 10万頂点サイズ | ブラウザ解析時間 | GCヒープ負荷 | 形状整合性 |
+| :--- | :---: | :---: | :---: | :--- |
+| フロントエンドJS再計算 | N/A | 150–400 ms | 高 | B-Repと乖離の危険 |
+| JSON頂点配列転送 | ~42 MB | 320–650 ms | 極めて高 | 一致 |
+| **バイナリTypedArray直結** | **~5.2 MB (87%削減)** | **< 2 ms (Zero-Parse)** | **0 B (Viewのみ)** | **100% 単一ソース一致** |
+
+## 2. インターリーブ・バッファ構造とGPUアップロード
+
+各頂点には位置 $(x,y,z)$、法線 $(n_x,n_y,n_z)$、応力値 $\sigma$ の計7つの `float32`（28バイト）を格納する。
+
+$$
+N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
+$$
+
+ここで $V$ は頂点数、$I$ はインデックス数である。全領域が4バイト整列されているため、`ArrayBuffer` に直接 `THREE.InterleavedBuffer` を張ってWebGL VBOへ転送できる。
+
+```python
+import struct
+import numpy as np
+
+def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: np.ndarray, indices: np.ndarray) -> bytes:
+    """頂点(Position+Normal+Stress)とインデックスをZero-Parseバイナリへパッキングする."""
+    v_count = vertices_xyz.shape[0]
+    i_count = indices.size
+    header = struct.pack("<IIII", v_count, i_count, 7, 0)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
+    idx_u32 = indices.astype(np.uint32, copy=False)
+    return header + interleaved.tobytes() + idx_u32.tobytes()
+```
+
+次章では、このGPUバッファ上に**カスタムGLSL応力コンターシェーダと60fpsインスタンシング描画**を実装する。
+
+[出典: ISO 10303-214 / Khronos WebGL 2.0 Specification]
+[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

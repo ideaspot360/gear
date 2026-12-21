@@ -1,0 +1,71 @@
+---
+title: "Kap. 2-17. Single-Source-Geometrie & Binäres GPU-Buffer-Streaming"
+description: "Vermeidung doppelter Geometrieberechnung in Web-CAE/CAD-Plattformen durch direktes Streaming von B-Rep-Tesselierungen als 4-Byte-ausgerichtete Float32Array- und Uint32Array-Binärpakete in Three.js"
+sidebar:
+  order: 17
+  label: "2-17. Single-Source GPU-Streaming"
+post_uid: "gear_20261221_de_17-single-source-buffer-streaming"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_17-single-source-buffer-streaming"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "WebGL", "Three.js", "BufferGeometry", "binary-streaming", "single-source", "17-single-source-buffer-streaming"]
+status: PUBLISHED
+published_at: "2026-12-21 09:33:49"
+kernel_verified: true
+fact_check_sources:
+  - "Khronos WebGL 2.0 Specification"
+  - "Three.js BufferGeometry & InterleavedBuffer Docs"
+  - "ISO 10303-214 (STEP AP214)"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series2/part05/de/ch17_fig1_single_source_streaming_arch.png"
+  - "/images/series2/part05/de/ch17_fig2_float32_buffer_layout.png"
+series: architecture
+---
+Einer der gravierendsten Architekturfehler in Web-CAE/CAD-Systemen ist die **doppelte Geometrieberechnung**: Der Backend-Kern erzeugt exakte B-Rep-Volumenkörper, während das Frontend in JavaScript eine vereinfachte Kontur extrudiert. Sobald beide abweichen, stimmt die 3D-Ansicht nicht mehr mit STEP-Export und LTCA-Netz überein.
+
+H-GEAR STUDIO setzt auf eine strikte **Single Source of Truth**: Alle Geometrie entsteht ausschließlich im Backend, und das Frontend lädt binäre Dreiecksnetze ohne JSON-Parsing direkt in die GPU.
+
+![Single-Source-Geometrie & Binäres GPU-Streaming](/images/series2/part05/de/ch17_fig1_single_source_streaming_arch.png)
+
+## 1. JSON-Engpässe vermeiden durch Zero-Parse-Binärprotokoll
+
+Ein fein tesselierter Schrägstirnradsatz überschreitet leicht 100.000 Vertices und 600.000 Dreiecksindizes. Als JSON übersteigt dies 40 MB und blockiert den Browser durch `JSON.parse()` und GC-Pausen.
+
+Ein 16-Byte-Header gefolgt von `Float32Array`-Vertexdaten und `Uint32Array`-Indizes eliminiert jegliches Text-Parsing.
+
+![Float32BufferGeometry Binäres Speicherlayout](/images/series2/part05/de/ch17_fig2_float32_buffer_layout.png)
+
+| Übertragungsart | Payload (100k Vertices) | Parse-Zeit | GC-Last | Geometriekonsistenz |
+| :--- | :---: | :---: | :---: | :--- |
+| Frontend-JS-Neuberechnung | N/A | 150–400 ms | Hoch | Abweichung vom B-Rep |
+| JSON-Vertex-Arrays | ~42 MB | 320–650 ms | Sehr hoch | Exakt |
+| **Binär-TypedArray direkt** | **~5.2 MB (87 % kleiner)** | **< 2 ms (Zero-Parse)** | **0 B (View)** | **100 % Single-Source** |
+
+## 2. Interleaved-Layout & GPU-Upload
+
+Jeder Vertex bündelt 7 `float32`-Werte (28 Bytes): Position $(x,y,z)$, Normale $(n_x,n_y,n_z)$ und Spannungswert $\sigma$:
+
+$$
+N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
+$$
+
+Mit Vertex-Anzahl $V$ und Index-Anzahl $I$ bleibt jeder Abschnitt 4-Byte-ausgerichtet und kann direkt als `THREE.InterleavedBuffer` in den WebGL-VBO geladen werden.
+
+```python
+import struct
+import numpy as np
+
+def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: np.ndarray, indices: np.ndarray) -> bytes:
+    """Serialisiert Vertices (Position+Normal+Stress) und Indizes in ein Binärpaket."""
+    v_count = vertices_xyz.shape[0]
+    i_count = indices.size
+    header = struct.pack("<IIII", v_count, i_count, 7, 0)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
+    idx_u32 = indices.astype(np.uint32, copy=False)
+    return header + interleaved.tobytes() + idx_u32.tobytes()
+```
+
+Im nächsten Kapitel ergänzen wir diese Pipeline um **benutzerdefinierte GLSL-Spannungsshader und 60-fps-Instancing**.
+
+[Quelle: ISO 10303-214 / Khronos WebGL 2.0 Specification]
+[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

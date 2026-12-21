@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">仮想平歯車のかみ合い率 (ε_vα) と切り下げ限界</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">仮想歯数 z_v = z / (cos δ · cos³ β_m) によるISO 10300評価</text>
+
+  <rect x="90" y="170" width="1020" height="170" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="130" y="230" fill="#7dd3fc" font-family="sans-serif" font-size="21" font-weight="bold">仮想かみ合い率 ε_vα -&gt; 係数 Z_ε・Y_ε 算出基盤</text>
+  <text x="130" y="290" fill="#cbd5e1" font-family="monospace" font-size="18">ε_vα = (sqrt(r_va1² - r_vb1²) + sqrt(r_va2² - r_vb2²) - a_v sin α_n) / (π m_mn cos α_n)</text>
+
+  <rect x="90" y="385" width="1020" height="170" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="130" y="445" fill="#34d399" font-family="sans-serif" font-size="21" font-weight="bold">直交ピニオン (z1=13, z2=39): δ1=18.4° -&gt; zv1=13.7</text>
+  <text x="130" y="505" fill="#fcd34d" font-family="monospace" font-size="18">x_hm1 = 0.46 * (1 - (z1 / z2)²)  (Profile Shift Balancing)</text>
+</svg>

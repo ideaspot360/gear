@@ -1,0 +1,89 @@
+---
+title: "Kap. 29. 3-Achs-Kraftkopplung & Lagerbelastung im Schneckengetriebe"
+description: "Orthogonale 90°-Kraftkopplung (Fa1 = Ft2, Ft1 = Fa2, Fr1 = Fr2), Herleitung der Axialkraft (Fa1) inklusive Reibungswinkel (ρ) und Fest-Los-Lagerung bei thermischer Wellendehnung"
+sidebar:
+  order: 29
+  label: "29. Schnecken-Kräfte & Lager"
+post_uid: "gear_20270101_de_29-worm-force-interactions-bearings"
+pair_id: "gear_series1-theory_part-e-worm_29-worm-force-interactions-bearings"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "worm-gear", "3-axis-force", "thrust-bearing", "thermal-expansion", "ISO 14521", "DIN 3975", "29-worm-force-interactions-bearings"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
+  - "ISO 281:2007 (Rolling bearings — Dynamic load ratings and rating life)"
+  - "https://www.iso.org/standard/70671.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-e/de/ch29_fig1_worm_3axis_force_exchange.png"
+  - "/images/series1/part-e/de/ch29_fig2_worm_bearing_thermal_layout.png"
+series: theory
+reserved_at: "2027-01-01 10:24:38"
+---
+Im Schneckengetriebe wirkt die rotierende Schnecke wie eine Bewegungsschraube und stützt sich mit erheblicher Axialkraft ab. Während bei Schrägstirnrädern der Axialschub nur einen Bruchteil der Umfangskraft ausmacht, bildet beim Schneckentrieb **die Axialkraft der Schnecke ($F_{a1}$) unmittelbar die treibende Umfangskraft ($F_{t2}$) des Schneckenrades**. Bei kleinem Steigungswinkel ($\gamma = 6^\circ\text{–}15^\circ$) übersteigt $F_{a1}$ die Schnecken-Umfangskraft $F_{t1}$ um das Drei- bis Achtfache.
+
+Dieses Kapitel leitet die 3-Achs-Kraftkopplung unter Berücksichtigung des Reibungswinkels $\rho$ her und erläutert die thermisch sichere Fest-Los-Lagerung der Schneckenwelle.
+
+![3-Achs-Kraftkopplung zwischen Schnecke und Schneckenrad](/images/series1/part-e/de/ch29_fig1_worm_3axis_force_exchange.png)
+
+## 1. 3-Achs-Kraftkomponenten & Actio-Reactio-Kopplung
+
+Mit Antriebsmoment $T_1$ ($\text{N}\cdot\text{m}$), Teilkreisdurchmesser $d_1$ ($\text{mm}$), Steigungswinkel $\gamma$ und wirksamem Reibungswinkel $\rho = \arctan(\mu_z / \cos\alpha_n)$ ergeben sich Umfangskraft $F_{t1}$, Axialkraft $F_{a1}$ und Radialkraft $F_{r1}$ der Schnecke:
+
+$$
+F_{t1} = \frac{2000 \cdot T_1}{d_1}, \qquad F_{a1} = \frac{F_{t1}}{\tan(\gamma + \rho)} = F_{t2}, \qquad F_{r1} = \frac{F_{t1} \tan\alpha_n \cos\rho}{\sin(\gamma + \rho)} = F_{r2}
+$$
+
+Durch die rechtwinklige Achslage ($\Sigma = 90^\circ$) gilt $F_{t2} = F_{a1}$, $F_{a2} = F_{t1}$ sowie $F_{r2} = F_{r1}$. Das Abtriebsmoment $T_2$ enthält unmittelbar den Verzahnungswirkungsgrad $\eta = \tan\gamma / \tan(\gamma + \rho)$.
+
+| Kraftkomponente | Schnecke (Antrieb) | Schneckenrad (Abtrieb) | Größenverhältnis ($\gamma = 10^\circ$) |
+| :--- | :--- | :--- | :--- |
+| **Umfangskraft ($F_t$)** | $F_{t1} = 2000 T_1 / d_1$ | $F_{t2} = F_{a1}$ | $F_{t2}$ ca. 4–5x größer als $F_{t1}$ |
+| **Axialkraft ($F_a$)** | $F_{a1} = F_{t1} / \tan(\gamma + \rho)$ | $F_{a2} = F_{t1}$ | Bestimmt Schnecken-Axiallager |
+| **Radialkraft ($F_r$)** | $F_{r1}$ | $F_{r2} = F_{r1}$ | Verursacht Wellenbiegung ($\delta_w$) |
+
+## 2. Fest-Los-Lagerung der Schneckenwelle bei Wärmedehnung
+
+Da sich die Gleitreibungsverluste auf die Schneckenwelle konzentrieren, erwärmt sich diese im Dauerbetrieb oft um $40\text{–}60\text{ K}$ stärker als das Gehäuse. Eine beidseitig angestellte Festlagerung blockiert die Wärmedehnung ($\Delta L = \alpha L \Delta T$) und führt innerhalb weniger Stunden zum Lagerfressen.
+
+![Fest-Los-Lagerung der Schneckenwelle bei Wärmedehnung](/images/series1/part-e/de/ch29_fig2_worm_bearing_thermal_layout.png)
+
+Daher wird ein Wellenende als **Festlager** (Schrägkugellager- oder Kegelrollenlager-Paar in O-Anordnung für $\pm F_{a1}$) und das Gegenende als **Loslager** (Zylinderrollenlager NU/N) zum spannungsfreien Dehnungsausgleich ausgeführt.
+
+```python
+import math
+
+
+def compute_worm_3axis_forces(
+    torque1_nm: float,
+    d1_mm: float,
+    gamma_deg: float,
+    mu_z: float = 0.04,
+    alpha_n_deg: float = 20.0,
+) -> dict[str, float]:
+    """Berechnet die 3-Achs-Kräfte (N) am Schneckengetriebe nach ISO 14521."""
+    gamma = math.radians(gamma_deg)
+    alpha_n = math.radians(alpha_n_deg)
+    rho = math.atan(mu_z / math.cos(alpha_n))
+
+    ft1 = (2000.0 * torque1_nm) / d1_mm
+    fa1 = ft1 / math.tan(gamma + rho)
+    fr1 = (ft1 * math.tan(alpha_n) * math.cos(rho)) / math.sin(gamma + rho)
+    return {
+        "Ft1_Fa2_N": round(ft1, 2),
+        "Fa1_Ft2_N": round(fa1, 2),
+        "Fr_N": round(fr1, 2),
+    }
+
+
+if __name__ == "__main__":
+    print(compute_worm_3axis_forces(torque1_nm=45.0, d1_mm=40.0, gamma_deg=11.31))
+```
+
+## 3. Durchbiegungsgrenze ($\delta_w \le 0{,}01 m_x$) & Lagerlebensdauer
+
+Übermäßige Durchbiegung der Schneckenwelle unter $F_{r1}$ und $F_{t1}$ verlagert das Tragbild an den Zahnrand. ISO 14521 empfiehlt eine Begrenzung auf $\delta_w \le 0{,}01 m_x$. Bei der Berechnung der äquivalenten Lagerlast $P = X F_r + Y F_{a1}$ nach ISO 281 muss bei Reversierbetrieb die $L_{10h}$-Lebensdauer für beide Schubrichtungen nachgewiesen werden.
+
+[Quelle: ISO 14521:2020, DIN 3975-1 und ISO 281:2007 (Stand Dezember 2026)] [Source: ISO 14521 & ISO 281]

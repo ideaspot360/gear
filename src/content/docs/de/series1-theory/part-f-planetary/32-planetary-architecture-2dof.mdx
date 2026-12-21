@@ -1,0 +1,90 @@
+---
+title: "Kap. 32. Aufbau von Planetengetrieben & Kinematik mit 2 Freiheitsgraden"
+description: "Koaxiale Leistungsverzweigung aus Sonnenrad (S), Planetenrädern (P), Hohlrad (R) und Steg (C), Grübler-Laufgrad F=2 sowie 1-DOF-Schaltmodi vs. stufenlose 2-DOF-Leistungsverzweigung (e-CVT)"
+sidebar:
+  order: 32
+  label: "32. Planetengetriebe 2-DOF"
+post_uid: "gear_20270104_de_32-planetary-architecture-2dof"
+pair_id: "gear_series1-theory_part-f-planetary_32-planetary-architecture-2dof"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "planetary-gear", "2-DOF", "sun-planet-ring", "e-CVT", "ISO 6336", "DIN 3990", "32-planetary-architecture-2dof"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771-1:2025 (Cylindrical involute gears and gear pairs — Concepts and geometry)"
+  - "AGMA 6123-C16 (Design Manual for Enclosed Epicyclic Gear Drives)"
+  - "https://www.iso.org/standard/80157.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-f/de/ch32_fig1_planetary_4_elements_2dof.png"
+  - "/images/series1/part-f/de/ch32_fig2_planetary_dof_and_torque_split.png"
+series: theory
+reserved_at: "2027-01-04 09:31:56"
+---
+Bei einer einfachen Stirnradstufe überträgt ein einziger Zahneingriff das gesamte Drehmoment, wodurch Bauvolumen und Masse bei hohen Momenten stark anwachsen. Ein **Planetengetriebe** – eingesetzt in Windkraftanlagen, Robotik-Aktuatoren und Hybridgetrieben – verteilt die Leistung über $N$ Planetenräder auf mehrere parallele Eingriffe und erreicht dadurch über die dreifache Drehmomentdichte.
+
+Zudem besitzt eine Planetenstufe von Natur aus **zwei Freiheitsgrade (2-DOF)**. Dieses Kapitel behandelt die vier Hauptelemente, die Koaxialbedingung, den Laufgrad nach Grübler und die Betriebsarten.
+
+![Vier Hauptelemente eines Planetengetriebes & 2-Freiheitsgrade](/images/series1/part-f/de/ch32_fig1_planetary_4_elements_2dof.png)
+
+## 1. Vier Hauptelemente & Koaxialbedingung
+
+Eine einfache Planetenstufe besteht aus **Sonnenrad ($S$)**, **Planetenrädern ($P$)**, **Hohlrad ($R$)** und **Planetenträger / Steg ($C$)**. Da $S$, $R$ und $C$ auf derselben Achse liegen, gilt für unverschobene Standardverzahnungen die Koaxialbedingung:
+
+$$
+r_s + 2 r_p = r_r \implies z_r = z_s + 2 z_p
+$$
+
+Mit der Grübler-Gleichung $F = 3(n - 1) - 2j_1 - j_2$ für $n = 5$ Glieder, $j_1 = 4$ Drehgelenke und $j_2 = 2$ Wälzeingriffe ergibt sich exakt der **Laufgrad 2**:
+
+$$
+F = 3(5 - 1) - 2(4) - 2 = 2
+$$
+
+| Element | Kinematische Aufgabe | Eingriff | Drehmoment-/Drehzahlprofil |
+| :--- | :--- | :--- | :--- |
+| **Sonnenrad ($S$)** | Zentrales Außenrad | Außeneingriff mit Planeten | Hohe Drehzahl, kleines Moment |
+| **Planeten ($P$)** | Eigen- und Umlaufrotation | Eingriff mit Sonne & Hohlrad | Lastteilung auf $N$ Pfade |
+| **Hohlrad ($R$)** | Äußeres Innenrad | Inneneingriff mit Planeten | Großer Teilkreis, hohe Tragfähigkeit |
+| **Steg ($C$)** | Träger der Planetenbolzen | Keine Verzahnung | Niedrige Drehzahl, hohes Moment |
+
+## 2. 1-DOF-Schaltmodi vs. 2-DOF-Leistungsverzweigung
+
+Zwei Freiheitsgrade bedeuten, dass erst die Vorgabe zweier Zentralwellendrehzahlen aus $\{S, R, C\}$ die dritte eindeutig festlegt. Wird eine Welle am Gehäuse festgehalten, entsteht ein 1-DOF-Übersetzungsgetriebe; treiben zwei Quellen gleichzeitig an, entsteht ein stufenloses 2-DOF-Überlagerungsgetriebe (e-CVT).
+
+![1-DOF-Betriebsarten vs. 2-DOF-Leistungsverzweigung](/images/series1/part-f/de/ch32_fig2_planetary_dof_and_torque_split.png)
+
+```python
+def planetary_1dof_ratio(
+    z_sun: int,
+    z_ring: int,
+    fixed_member: str = "ring",
+) -> dict[str, float | str]:
+    """Berechnet 1-DOF-Planetenübersetzung aus Zähnezahlen und festgesetztem Glied."""
+    if z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("Coaxial condition z_r = z_s + 2*z_p violated.")
+    z_planet = (z_ring - z_sun) // 2
+    if fixed_member == "ring":
+        ratio = 1.0 + (z_ring / z_sun)
+        desc = "Sun input -> Carrier output (same direction)"
+    elif fixed_member == "carrier":
+        ratio = -(z_ring / z_sun)
+        desc = "Sun input -> Ring output (reversed)"
+    elif fixed_member == "sun":
+        ratio = 1.0 + (z_sun / z_ring)
+        desc = "Ring input -> Carrier output (same direction)"
+    else:
+        raise ValueError(f"Unsupported fixed_member: {fixed_member}")
+    return {"z_planet": z_planet, "ratio": round(ratio, 4), "mode": desc}
+
+
+if __name__ == "__main__":
+    for m in ("ring", "carrier", "sun"):
+        print(m, planetary_1dof_ratio(z_sun=24, z_ring=72, fixed_member=m))
+```
+
+## 3. Lastaufteilung auf die Planeten ($K_\gamma$)
+
+Theoretisch trägt jeder Planet $1/N$ des Moments. Teilungsfehler der Stegbohrungen und Exzentrizitäten führen jedoch zu ungleicher Lastverteilung, weshalb ISO 6336 und AGMA 6123 den Lastaufteilungsfaktor $K_\gamma$ (typisch $1{,}0\text{–}1{,}1$ bei $N = 3$, bzw. $1{,}1\text{–}1{,}25$ bei $N \ge 4$ mit schwimmender Sonne) vorschreiben.
+
+[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]

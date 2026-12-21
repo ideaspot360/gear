@@ -1,0 +1,92 @@
+---
+title: "Kap. 18. Vier Interferenzarten der Innenverzahnung und mathematische Grenzen"
+description: "Analytische Herleitung und Sicherheitskriterien für Evolventeninterferenz, Trochoideninterferenz, Schneidrad-Trimming und radiale Montageinterferenz bei Innenverzahnungen nach ISO 21771 und DIN 3960"
+sidebar:
+  order: 18
+  label: "18. Innenverzahnung Interferenz"
+post_uid: "gear_20261214_de_18-internal-interference-limits"
+pair_id: "gear_series1-theory_part-c-internal_18-internal-interference-limits"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "interference", "trochoid-interference", "trimming", "ISO 21771", "DIN 3960", "18-internal-interference-limits"]
+status: PUBLISHED
+published_at: "2026-12-14 10:38:46"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007"
+  - "DIN 3960"
+  - "AGMA 913-A98"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series1/part-c/de/ch18_fig1_four_internal_interferences.png"
+  - "/images/series1/part-c/de/ch18_fig2_trochoid_clearance_envelope.png"
+series: theory
+---
+Wird bei einem Planetengetriebe die Zähnezahldifferenz $z_2 - z_1$ zu stark verringert, können Überdeckung und Achsabstand rechnerisch stimmen, während das Getriebe beim Drehen oder Montieren mechanisch klemmt. Anders als bei Außenverzahnungen müssen Innenverzahnungen **vier eigenständige Interferenzarten** sicher vermeiden.
+
+Dieses Kapitel trennt die geometrischen Ursachen der vier Interferenzen und formuliert geschlossene Prüfbedingungen für die Auslegung.
+
+![Vier Interferenzarten der Innenverzahnung](/images/series1/part-c/de/ch18_fig1_four_internal_interferences.png)
+
+## 1. Evolventeninterferenz
+
+Evolventeninterferenz entsteht, wenn der Ritzelzahnkopf ($r_{a1}$) unter den Grundkreis des Hohlrads ($r_{b2}$) eindringt. Da innerhalb von $r_{b2}$ keine Evolvente existiert, muss der Hohlrad-Kopfkreisradius $r_{a2}$ folgende Bedingung erfüllen:
+
+$$
+r_{a2} \ge \sqrt{r_{b2}^2 + \left( (r_{b2} - r_{b1}) \tan\alpha_w - \sqrt{r_{a1}^2 - r_{b1}^2} \right)^2}
+$$
+
+Als notwendige Grundbedingung gilt stets $d_{a2} > d_{b2}$.
+
+## 2. Trochoiden- (Kopf-) Interferenz
+
+Auch ohne Evolventeninterferenz kann die Relativ-Epitrochoide des Ritzelkopfs beim Auslauf mit der Zahnkopfkante des Hohlrads kollidieren. Diese **Trochoideninterferenz** wird bei kleinem $z_2 - z_1$ kritisch.
+
+![Trochoiden-Grenzkurve & Sicherer Auslegungsbereich](/images/series1/part-c/de/ch18_fig2_trochoid_clearance_envelope.png)
+
+Die interferenzfreie Grenzbedingung lautet über die Kopfeingriffswinkel $\alpha_{a1}, \alpha_{a2}$ und Winkelparameter $\theta_1, \theta_2$:
+
+$$
+\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \ge \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+$$
+
+Bei $\alpha = 20^\circ$ ohne Profilverschiebung ist mindestens $z_2 - z_1 \ge 8$ erforderlich.
+
+## 3. Schneidrad-Trimming und radiale Montageinterferenz
+
+1. **Trimming**: Beim Wälzstoßen mit einem Schneidrad ($z_c$) trägt ein zu kleines $z_2 - z_c$ die Evolventenflanke ab.
+2. **Radiale Montageinterferenz**: Eine radiale Montage des Ritzels ist nur bei ausreichend großem $z_2 - z_1$ ohne Zahnkopf-Kollision möglich.
+
+| Interferenzart | Ursache | Einflussgrößen | Standardkriterium ($\alpha=20^\circ$) |
+| :--- | :--- | :--- | :--- |
+| Evolventeninterferenz | Ritzelkopf dringt in $d_{b2}$ ein | $d_{a1}, d_{a2}, d_{b2}$ | $d_{a2} > d_{b2}$ und Eingriffsgrenze |
+| Trochoideninterferenz | Kopf-Relativbahnen kreuzen sich | $z_2 - z_1$, $\alpha_w$ | $z_2 - z_1 \ge 8$ (Nullverzahnung) |
+| Trimming | Schneidrad schneidet Flanke ab | $z_2 - z_c$, Verschiebung | $z_2 - z_c \ge 8$ |
+| Radiale Interferenz | Kollision bei Radialmontage | $z_2 - z_1$, Zahnhöhe | Axialmontage oder $z_2 - z_1 \ge 12$ |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def check_internal_involute_and_tip_limits(
+    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0
+) -> dict[str, bool | float]:
+    alpha = math.radians(alpha_deg)
+    da1 = m * z1 + 2.0 * m * (1.0 + x1)
+    da2 = m * z2 - 2.0 * m * (1.0 - x2)
+    db2 = m * z2 * math.cos(alpha)
+    dz = z2 - z1
+    return {
+        "tooth_diff": dz,
+        "da2_gt_db2": da2 > db2,
+        "trochoid_safe_standard": dz >= 8,
+        "da1": da1,
+        "da2": da2,
+        "db2": db2,
+    }
+```
+
+Im nächsten Kapitel behandeln wir die **Profilverschiebung bei Innenverzahnungen und die Montagebedingungen von Planetengetrieben**.
+
+[Quelle: ISO 21771:2007 / DIN 3960]

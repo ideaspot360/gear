@@ -1,0 +1,83 @@
+---
+title: "Chapter 21. Internal Gear Between-Pins Metrology & Drawing Data Table"
+description: "Between-pins measurement (Mr) equations for internal ring gears where span Wk is impossible, even/odd tooth correction, pin diameter selection, and ISO 1328-1 internal gear drawing data tables"
+sidebar:
+  order: 21
+  label: "21. Internal Metrology & Drawings"
+post_uid: "gear_20261220_en_21-internal-inspection-drawing"
+pair_id: "gear_series1-theory_part-c-internal_21-internal-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "metrology", "between-pins", "over-ball", "ISO 1328-1", "DIN 3960", "21-internal-inspection-drawing"]
+status: PUBLISHED
+published_at: "2026-12-20 17:07:51"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 3960"
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-c/en/ch21_fig1_internal_between_pins_mr.png"
+  - "/images/series1/part-c/en/ch21_fig2_internal_gear_drawing_table.png"
+series: theory
+---
+While external gears are routinely inspected via span measurement ($W_k$), an internal ring gear leaves no physical access for micrometer anvils to straddle multiple teeth. Consequently, internal gear tooth-space inspection relies entirely on **between-pins (or between-balls) measurement ($M_r$)**.
+
+This chapter derives the closed-form between-pins equation for internal gears, covers even/odd tooth corrections, and summarizes the essential fields of an internal gear drawing data table.
+
+![Internal Gear Between-Pins Measurement (Mr)](/images/series1/part-c/en/ch21_fig1_internal_between_pins_mr.png)
+
+## 1. Closed-Form Between-Pins Equation ($M_r$)
+
+When two precision pins of diameter $d_M$ sit inside opposite tooth spaces of an internal gear ($m, z_2, \alpha, x_2$), the pressure angle $\alpha_M$ at the pin-center radius $r_M$ satisfies:
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+$$
+
+Notice the negative sign on the pin-diameter term because the pins contact the concave internal flanks from inside. Once $\alpha_M$ is solved via Newton-Raphson, $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ yields the internal between-pins dimension $M_r$:
+
+$$
+M_r = \begin{cases} 2 r_M - d_M & (\text{even } z_2) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (\text{odd } z_2) \end{cases}
+$$
+
+## 2. Pin Selection & Internal Gear Drawing Data Table
+
+Measuring pins are typically chosen near $d_M \approx 1.44 m$ to $1.60 m$ so contact occurs near the pitch circle without fouling the root or tip.
+
+![Internal Gear Drawing Data Table Essentials](/images/series1/part-c/en/ch21_fig2_internal_gear_drawing_table.png)
+
+| Data Table Field | Recommended Specification | Shop-Floor Note | Standard |
+| :--- | :--- | :--- | :--- |
+| Tooth Count &amp; Shift | $z_2 = -60$, $x_2 = +0.15$ | State negative sign convention clearly | ISO 21771 |
+| Between-Pins $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | Specify exact $d_M$ and tolerance | DIN 3960 |
+| Tip Bore $d_{a2}$ | $116.600\text{ H8}$ | Controls radial clearance &amp; datum | ISO 1328-1 |
+| Accuracy Grade | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | List shaper cutter $z_0$ reference | ISO 1328-1 |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def internal_between_pins_mr(
+    m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
+) -> float:
+    """Compute internal gear between-pins dimension Mr for even or odd tooth counts."""
+    alpha = math.radians(alpha_deg)
+    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
+    alpha_m = alpha
+    for _ in range(30):
+        f = math.tan(alpha_m) - alpha_m - target_inv
+        alpha_m -= f / (math.tan(alpha_m) ** 2)
+        if abs(f) < 1e-12:
+            break
+    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
+    if z2 % 2 == 0:
+        return 2.0 * r_m - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+```
+
+In the next chapter, we enter Part D: **planetary gear assembly, equal-spacing conditions, and mesh load factor ($K_\gamma$)**.
+
+[Source: DIN 3960 / ISO 1328-1:2013]

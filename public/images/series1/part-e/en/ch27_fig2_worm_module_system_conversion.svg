@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 27. Worm Gear Module Conversion System (Axial mx vs Normal mn)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Preventing Pitch Mismatch Between Lathe Threading (mx) and Hobbing Cutters (mn)</text>
+
+  <!-- Left Card: mx -->
+  <rect x="60" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. Axial Module System (mx)</text>
+  <text x="90" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Defined on worm axial section: px = π·mx (lathe change-gear friendly)</text>
+  <text x="90" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">• Normal module conversion: mn = mx · cos γ</text>
+  <text x="90" y="310" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Worm wheel pitch diameter: d2 = mx · z2 (clean rational values)</text>
+
+  <!-- Right Card: mn -->
+  <rect x="620" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="650" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. Normal Module System (mn)</text>
+  <text x="650" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Matches standard helical hob cutters: pn = π·mn</text>
+  <text x="650" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">• Axial module conversion: mx = mn / cos γ</text>
+  <text x="650" y="310" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Worm wheel pitch diameter: d2 = (mn / cos γ) · z2 (non-integer)</text>
+
+  <!-- Bottom Warning Box -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Shop-Floor Pitfall Prevention (ISO 14521 / DIN 3975)</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. Mixing an mx worm with an mn wheel hob introduces cumulative pitch error</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. ISO 14521 and DIN 3975 adopt axial module mx as the primary reference</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">3. Multi-start worms (z1 = 2–4) have γ = 10°–25°; omitting cos γ blocks assembly</text>
+</svg>

@@ -1,0 +1,86 @@
+---
+title: "Kap. 24. Spiralkegelrad-Geometrie & Kreisbogen-Erzeugung"
+description: "Kreisbogenverzahnung von Spiralkegelrädern nach ISO 23509, Zusammenhang von Messerkopfradius rc und Spiralwinkel βm, Sprungüberdeckung εvβ sowie richtungsabhängige Axialkräfte Fa"
+sidebar:
+  order: 24
+  label: "24. Spiralkegelrad-Geometrie"
+post_uid: "gear_20261226_de_24-spiral-bevel-geometry"
+pair_id: "gear_series1-theory_part-d-bevel_24-spiral-bevel-geometry"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "spiral-bevel", "face-milling", "ISO 23509", "ISO 10300", "contact-ratio", "24-spiral-bevel-geometry"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "Gleason Spiral Bevel Design Manual"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-d/de/ch24_fig1_spiral_bevel_cutter_arc.png"
+  - "/images/series1/part-d/de/ch24_fig2_spiral_angle_and_contact_ratio.png"
+series: theory
+reserved_at: "2026-12-26 11:36:49"
+---
+Bei Geradkegelrädern trägt der Zahn über die gesamte Breite gleichzeitig, weshalb ab etwa $10\text{ m/s}$ Umfangsgeschwindigkeit deutliche Eingriffsstöße auftreten. **Spiralkegelräder** verlagern den Kontakt über eine bogenförmige Flankenlinie in einen stetigen Mehrfacheingriff.
+
+Dieses Kapitel behandelt die Messerkopf-Geometrie ($r_c, \beta_m$), die virtuelle Sprungüberdeckung ($\varepsilon_{v\beta}$) und die Axialkraft ($F_a$).
+
+![Spiralkegelrad-Geometrie & Messerkopf-Kreisbogen](/images/series1/part-d/de/ch24_fig1_spiral_bevel_cutter_arc.png)
+
+## 1. Stirnmesserkopf-Geometrie
+
+Beim Einzelteilverfahren erzeugt ein Messerkopf mit Radius $r_c$ bei Achsabstand $R_c$ auf dem Planrad den Spiralbogen:
+
+$$
+R_c^2 = R_m^2 + r_c^2 - 2 R_m r_c \sin\beta_m
+$$
+
+Standardmäßig wird $\beta_m \approx 35^\circ$ als Kompromiss aus Laufruhe und Lagerbelastung gewählt.
+
+## 2. Sprungüberdeckung ($\varepsilon_{v\beta}$) & Axialkraft
+
+Durch den Spiralwinkel $\beta_m$ entsteht die virtuelle Sprungüberdeckung $\varepsilon_{v\beta}$:
+
+![Einfluss des Spiralwinkels (βm) auf Sprungüberdeckung](/images/series1/part-d/de/ch24_fig2_spiral_angle_and_contact_ratio.png)
+
+$$
+\varepsilon_{v\beta} = \frac{b \tan\beta_m}{\pi\, m_{mn}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
+$$
+
+| Kegelradbauart | Spiralwinkel $\beta_m$ | Sprungüberdeckung $\varepsilon_{v\beta}$ | Merkmal |
+| :--- | :---: | :---: | :--- |
+| Geradkegelrad | $0^\circ$ | $0$ | Gleichzeitiger Eingriff, niedrige Drehzahl |
+| Zerol-Kegelrad | $0^\circ$ (gebogen) | $0$ | Schleifbarer Ersatz für Geradkegelrad |
+| **Spiralkegelrad** | **$30^\circ\text{–}38^\circ$** | **$1.2\text{–}2.0$** | **Stetiger Mehrfacheingriff, hohe Laufruhe** |
+
+Da die Axialkraft $F_a$ je nach Spiralrichtung und Drehrichtung das Vorzeichen wechselt, wird die Spiralrichtung so gewählt, dass das Ritzel unter Hauptlast aus der Verzahnung herausgedrückt wird:
+
+$$
+F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \tan\beta_m \cos\delta \right)
+$$
+
+```python
+import math
+
+def spiral_bevel_forces_and_cr(
+    ft: float, b: float, m_mn: float, alpha_n_deg: float, beta_m_deg: float, delta_deg: float, eps_va: float
+) -> dict[str, float]:
+    """Berechnet Sprungüberdeckung und Axialkraftkomponenten Fa bei Spiralkegelrädern."""
+    an = math.radians(alpha_n_deg)
+    bm = math.radians(beta_m_deg)
+    dl = math.radians(delta_deg)
+    eps_vb = (b * math.tan(bm)) / (math.pi * m_mn)
+    eps_vg = math.hypot(eps_va, eps_vb)
+    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.tan(bm) * math.cos(dl))
+    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.tan(bm) * math.cos(dl))
+    return {
+        "eps_v_beta": eps_vb,
+        "eps_v_gamma": eps_vg,
+        "fa_push_out_N": fa_away,
+        "fa_pull_in_N": fa_toward,
+    }
+```
+
+Im nächsten Kapitel folgen **Hypoidgetriebe mit Achsversatz sowie die Schneckenrad-Gleitkinematik**.
+
+[Quelle: ISO 23509:2016 / ISO 10300-1:2014]

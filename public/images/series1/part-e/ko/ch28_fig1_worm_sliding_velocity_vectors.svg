@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제28장. 웜 기어 치면 상대 미끄럼 속도(vg) 벡터 삼각형</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">직교 축각(Σ = 90°) 조건에서 웜 원주속도(v1)와 웜휠 원주속도(v2)의 벡터 합성</text>
+
+  <!-- Left Vector Triangle Panel -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">속도 벡터 삼각형 (Velocity Triangle)</text>
+
+  <!-- Vectors: Origin (130, 490) -->
+  <!-- v1 horizontal -->
+  <line x1="130" y1="490" x2="450" y2="490" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#arrCyan)"/>
+  <text x="290" y="528" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">웜 원주속도 v1</text>
+
+  <!-- v2 vertical (from v1 tip up) -->
+  <line x1="450" y1="490" x2="450" y2="275" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <text x="450" y="250" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">웜휠 속도 v2</text>
+
+  <!-- vg hypotenuse -->
+  <line x1="130" y1="490" x2="444" y2="279" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrAmber)"/>
+  <text x="235" y="340" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">미끄럼 속도 vg = v1 / cos γ</text>
+
+  <!-- Right 3 Formula Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 치면 상대 미끄럼 속도 (vg)</text>
+  <text x="625" y="200" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">vg = v1 / cos γ = (π·d1·n1) / (60000·cos γ)</text>
+  <text x="625" y="240" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">평치차보다 수배~수십 배 높은 순수 미끄럼 접촉 발생</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. ISO 14521 마찰계수 (μz) 거동</text>
+  <text x="625" y="383" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">μz = f(vg, 윤활유 점도, 청동 재질, 조도)</text>
+  <text x="625" y="423" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">vg 증가 시 탄성유체윤활(EHL) 유막 형성으로 마찰계수 감소</text>
+
+  <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 마찰 발열량 (Friction Power Loss)</text>
+  <text x="625" y="566" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">PV = Pin · (1 - η)</text>
+  <text x="625" y="606" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">고속·고부하 조건에서 오일 섬프 온도 상승 및 스커핑 지배</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Float32BufferGeometry Binäres Speicherlayout</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">85 % weniger Speicherbedarf vs. JSON &amp; 0 ms GC-Pause</text>
+
+  <rect x="90" y="180" width="1020" height="90" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="125" y="232" fill="#7dd3fc" font-family="sans-serif" font-size="20" font-weight="bold">Header (16B): vertexCount, indexCount, flags</text>
+
+  <rect x="90" y="305" width="1020" height="120" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="125" y="358" fill="#fcd34d" font-family="sans-serif" font-size="20" font-weight="bold">Vertex-Puffer: Position(3f) + Normal(3f) + Stress(1f)</text>
+  <text x="125" y="396" fill="#cbd5e1" font-family="monospace" font-size="17">new Float32Array(buf, 16, vertexCount * 7) -&gt; InterleavedBufferAttribute</text>
+
+  <rect x="90" y="460" width="1020" height="110" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="125" y="510" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">Index-Puffer: Uint32 Dreiecksindizes (0-Copy)</text>
+  <text x="125" y="546" fill="#cbd5e1" font-family="monospace" font-size="17">geometry.setIndex(new THREE.BufferAttribute(uint32View, 1))</text>
+</svg>

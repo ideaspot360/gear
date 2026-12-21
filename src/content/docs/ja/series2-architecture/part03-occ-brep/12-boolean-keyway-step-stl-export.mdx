@@ -1,0 +1,94 @@
+---
+title: "Ch 2-12. 軸穴・キー溝ブーリアン演算および無損失 STEP / バイナリ STL 直列化"
+description: "OpenCASCADE 歯車ソリッドに対する DIN 6885-1 / ISO 773 軸穴・キー溝の共面縮退防止ブーリアン減算、無損失 STEP AP214 出力、および 84 + 50*N バイト IEEE 754 バイナリ STL 直列化カーネル技術白書"
+sidebar:
+  order: 12
+  label: "2-12. 軸穴減算 & STEP/STL"
+post_uid: "gear_20261211_ja_12-boolean-keyway-step-stl-export"
+pair_id: "gear_series2-architecture_part03-occ-brep_12-boolean-keyway-step-stl-export"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+fact_check_sources: ["ISO 10303-214 (STEP AP214)", "DIN 6885-1", "OpenCASCADE BRepAlgoAPI_Cut Documentation"]
+verification_date: "2026-12-10"
+tags: ["gear", "architecture", "OCCT", "boolean-cut", "DIN 6885-1", "STEP AP214", "binary-stl", "12-boolean-keyway-step-stl-export"]
+status: PUBLISHED
+published_at: "2026-12-11 14:31:10"
+kernel_verified: true
+required_diagrams:
+  - "/images/series2/part03/ja/ch12_fig1_bore_keyway_boolean_cut.png"
+  - "/images/series2/part03/ja/ch12_fig2_step_ap214_vs_binary_stl.png"
+  - "/images/series2/part03/ja/ch12_fig3_binary_stl_byte_layout.png"
+series: architecture
+---
+3大ハードゲートを通過した歯車ソリッドに軸穴（Bore）とキー溝（Keyway）を穿孔する際、カーネルで最も多発する障害が <strong>共面（Coplanar）ブーリアン縮退</strong> である。切削円筒の高さを歯幅 $b$ と完全に一致させると、丸め誤差により端面同士が接触してスリバー面が残り、<code>BRepCheck_Analyzer::IsValid()</code> が失敗する。
+
+実装カーネル（<code>occ_cad_worker.py</code>）ではこれを防ぐため、軸穴・キー溝ツールを軸方向両端に延長して結合した後に減算し、単一ソリッド展開を経て無損失 STEP AP214 と超軽量 IEEE 754 バイナリ STL へ分岐出力する。
+
+## 1. DIN 6885-1 軸穴・キー溝ツール結合と軸方向オーバーシュート
+
+歯車ソリッド $S_{\text{gear}}$ から軸穴円筒 $C_{\text{bore}}$ とキー溝角柱 $B_{\text{keyway}}$ を減算する際は、先にツール側を和集合で結合してから1回のブーリアン減算を実行する：
+
+$$
+S_{\text{final}} = S_{\text{gear}} \setminus \left( C_{\text{bore}} \cup B_{\text{keyway}} \right)
+$$
+
+![軸穴・DIN 6885-1 キー溝ブーリアン減算および軸方向オーバーシュート](/images/series2/part03/ja/ch12_fig1_bore_keyway_boolean_cut.png)
+
+円筒およびキー溝ボックスは歯幅 $b$ の両端からそれぞれ $2.0\,\text{mm}$ ずつ延長して生成し、共面干渉を物理的に排除する。90度二重キー溝（<code>kw_cnt == 2</code>）では直交角柱を追加結合し、減算結果が単一ソリッドを含む <code>Compound</code> となった場合は即座に内部ソリッドを取り出す：
+
+$$
+h_{\text{ext}} = b + 4.0\,\text{mm}, \qquad z_{\text{start}} = -\frac{b}{2} - 2.0\,\text{mm}
+$$
+
+軸穴とキー溝の追加に伴い円筒面・平面壁が増えるため、ハードゲート 3 の基準面数上限も $+10$ の補正項を加えて監視する：
+
+$$
+F_{\text{expected}}(z) = 6\,z + 2 + 10, \qquad F_{\text{max}} = F_{\text{expected}}(z) + 10
+$$
+
+## 2. 無損失 STEP AP214 vs IEEE 754 バイナリ STL 直列化
+
+検証済みソリッドは用途に応じて2経路へ直列化される。CAM 加工および商用 CAD 連携用の STEP AP214（<code>STEPControl_Writer</code>）経路では <code>Geom_BSplineSurface</code> 歯面と平面キャップを数学的厳密解のまま保持し、分割誤差 $0\,\mu\text{m}$ を達成する。一方、メッシュ表示・造形向けの STL 経路では線形偏差 $0.08\,\text{mm}$、角度偏差 $0.15\,\text{rad}$ で三角分割した後、<strong>バイナリ STL（Binary STL）</strong> として出力する。
+
+![無損失 STEP AP214 B-Rep 出力 vs バイナリ STL 分割分岐](/images/series2/part03/ja/ch12_fig2_step_ap214_vs_binary_stl.png)
+
+ASCII STL は座標文字列を反復記述するため 12万パッチ規模で $198\,\text{MB}$ まで肥大化するが、バイナリ STL は 80バイトヘッダ、4バイトのパッチ数整数、および 1パッチあたり固定 50バイト（法線 $12\,\text{B}$、頂点 $36\,\text{B}$、属性 $2\,\text{B}$）のみで構成される：
+
+$$
+\text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
+$$
+
+![IEEE 754 バイナリ STL 84 + 50*N バイト構造と容量比較](/images/series2/part03/ja/ch12_fig3_binary_stl_byte_layout.png)
+
+以下の Python 検証カーネルは $z = 21$、$b = 28.0\,\text{mm}$ 条件における延長寸法、ゲート 3 面数上限、および $N = 120{,}000$ パッチ時の容量削減率を検算する：
+
+```python
+z_teeth = 21
+face_width = 28.0
+overshoot = 2.0
+
+h_ext = face_width + 2.0 * overshoot
+z_start = -(face_width / 2.0) - overshoot
+expected_faces = 6 * z_teeth + 2 + 10
+max_faces_gate3 = expected_faces + 10
+
+n_facets = 120000
+binary_bytes = 80 + 4 + 50 * n_facets
+binary_mb_dec = binary_bytes / 1e6
+ascii_mb_dec = 198.0
+reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
+
+print(
+    f"h_ext={h_ext:.1f} mm | z_start={z_start:.1f} mm | "
+    f"expected_faces={expected_faces} (max={max_faces_gate3}) | "
+    f"bin={binary_mb_dec:.3f} MB | reduction={reduction_pct:.2f}%"
+)
+```
+
+## 3. 直列化パイプライン技術要約
+
+| 処理段階 / 出力形式 | 主要パラメータ | 基準値 ($z=21, b=28\,\text{mm}$) | 回避されるカーネル障害 |
+| :--- | :--- | :--- | :--- |
+| <strong>軸穴・キー溝ツール</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | 共面スリバー面の発生防止 |
+| <strong>ハードゲート 3 面数監査</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | 基準 $138$面（上限 $148$面） | ブーリアン後のファセット膨張検知 |
+| <strong>STEP AP214 出力</strong> | <code>STEPControl_AsIs</code> | B-Rep 原形保持（誤差 $0\,\mu\text{m}$） | 自由曲面の CAM 精度劣化防止 |
+| <strong>IEEE 754 バイナリ STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$（ASCII $198\,\text{MB}$ 比 $96.97\%$ 削減） | 大容量 ASCII I/O ボトルネック解消 |

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第26章 KS B 0002 / JIS B 0003 かさ歯車図面表記および要目表実務</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">組立距離(MD)・円錐角公差および歯車諸元要目表の必須記載項目</text>
+
+  <!-- Left Schematic Box -->
+  <rect x="55" y="120" width="465" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="287" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">かさ歯車断面図の必須基準寸法</text>
+
+  <!-- Centerline -->
+  <line x1="95" y1="430" x2="480" y2="430" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8,5"/>
+  <!-- Bevel Cross Section -->
+  <polygon points="210,330 330,245 330,365 210,395" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="210,465 330,495 330,615 210,530" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <!-- Hub / Mounting Face -->
+  <rect x="330" y="365" width="75" height="130" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+
+  <!-- Mounting Distance Dimension Line (completely below body) -->
+  <line x1="125" y1="430" x2="125" y2="575" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="405" y1="495" x2="405" y2="575" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="132" y1="560" x2="398" y2="560" stroke="#38bdf8" stroke-width="2" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
+  <text x="265" y="592" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">組立距離 (Mounting Distance)</text>
+
+  <!-- Apex & Re label (placed cleanly above) -->
+  <circle cx="125" cy="430" r="5" fill="#f8fafc"/>
+  <line x1="125" y1="430" x2="330" y2="275" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="195" y="260" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">外円錐距離 Re</text>
+
+  <!-- dae label (placed cleanly at top right of section) -->
+  <text x="360" y="215" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">大端歯先円直径 dae</text>
+
+  <!-- Right Data Table Box -->
+  <rect x="550" y="120" width="595" height="525" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <text x="580" y="165" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">標準かさ歯車要目表 (ISO 2203 / JIS B 0003)</text>
+
+  <rect x="580" y="195" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="229" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">1. 歯形方式: まがりば / すぐばかさ歯車 (ISO 23509)</text>
+
+  <rect x="580" y="267" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="301" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">2. 大端モジュール (me)・歯数 (z1 / z2)・軸角 (Σ = 90°)</text>
+
+  <rect x="580" y="339" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="373" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">3. ピッチ円錐角 (δ)・歯先円錐角 (δa)・歯底円錐角 (δf)</text>
+
+  <rect x="580" y="411" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="445" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">4. 平均ねじれ角 (βm) およびねじれ方向 (右 / 左)</text>
+
+  <rect x="580" y="483" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="517" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">5. バックラッシ (jn) および歯当り (Contact Pattern) 検査基準</text>
+
+  <rect x="580" y="555" width="535" height="56" rx="8" fill="#1e293b"/>
+  <text x="600" y="589" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">6. 歯車精度等級 (ISO 17485) および浸炭焼入れ有効硬化層深さ</text>
+</svg>

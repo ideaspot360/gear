@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 32. 1-DOF-Betriebsarten vs. 2-DOF-Leistungsverzweigung</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Stand-, Über- und Rückwärtsübersetzung sowie stufenlose Leistungsverzweigung (e-CVT)</text>
+
+  <!-- 4 Mode Rows -->
+  <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 1: Hohlrad fest (R = 0, Standard-Planetengetriebe)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Steg (C) | i = 1 + z_r / z_s (gleichsinnig)</text>
+
+  <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 2: Steg fest (C = 0, Standgetriebe)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Hohlrad (R) | i = -z_r / z_s (Drehrichtungsumkehr)</text>
+
+  <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 3: Sonnenrad fest (S = 0)</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Hohlrad (R) → Abtrieb: Steg (C) | i = 1 + z_s / z_r</text>
+
+  <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
+  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 4: 2-DOF-Überlagerungsgetriebe (Alle 3 Wellen drehen)</text>
+  <text x="90" y="610" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Zwei unabhängige Antriebe (z. B. Verbrenner + E-Motor) für stufenloses e-CVT</text>
+</svg>

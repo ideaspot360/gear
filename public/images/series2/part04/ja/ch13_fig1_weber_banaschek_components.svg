@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Weber-Banaschek 歯たわみコンプライアンス 3成分</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">総たわみ δ_total = δ_B(曲げ) + δ_S(せん断) + δ_F(基礎部弾性)</text>
+
+  <!-- Gear Rim / Foundation -->
+  <rect x="120" y="500" width="460" height="110" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Tapered Tooth Profile -->
+  <polygon points="240,500 280,220 420,220 460,500" fill="#334155" stroke="#38bdf8" stroke-width="3"/>
+  <!-- Normal Force Fn -->
+  <line x1="150" y1="260" x2="275" y2="260" stroke="#f43f5e" stroke-width="4"/>
+  <polygon points="275,260 260,252 260,268" fill="#f43f5e"/>
+  <text x="115" y="250" fill="#f43f5e" font-family="sans-serif" font-size="20" font-weight="bold">Fn</text>
+
+  <!-- Component Cards -->
+  <rect x="640" y="160" width="500" height="120" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="670" y="205" fill="#38bdf8" font-family="sans-serif" font-size="20" font-weight="bold">1. δ_B</text>
+  <text x="670" y="242" fill="#e2e8f0" font-family="sans-serif" font-size="17">曲げたわみ δ_B (変断面片持ち梁)</text>
+
+  <rect x="640" y="310" width="500" height="120" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="670" y="355" fill="#f59e0b" font-family="sans-serif" font-size="20" font-weight="bold">2. δ_S</text>
+  <text x="670" y="392" fill="#e2e8f0" font-family="sans-serif" font-size="17">せん断変形 δ_S (ティモシェンコ補正)</text>
+
+  <rect x="640" y="460" width="500" height="120" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="670" y="505" fill="#10b981" font-family="sans-serif" font-size="20" font-weight="bold">3. δ_F</text>
+  <text x="670" y="542" fill="#e2e8f0" font-family="sans-serif" font-size="17">基礎部沈み込み δ_F (半無限弾性体)</text>
+</svg>

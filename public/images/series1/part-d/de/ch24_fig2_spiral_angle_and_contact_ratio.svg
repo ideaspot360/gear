@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="27" font-weight="bold">Einfluss des Spiralwinkels (βm) auf Sprungüberdeckung</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">Sprungüberdeckung εvβ = b tan βm / (π m_mn) glättet Kraftverlauf</text>
+
+  <rect x="90" y="160" width="1020" height="200" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="130" y="220" fill="#7dd3fc" font-family="sans-serif" font-size="21" font-weight="bold">Stetiger Mehrfacheingriff entlang der Bogenflanke</text>
+  <text x="130" y="285" fill="#cbd5e1" font-family="monospace" font-size="18">ε_vβ = (b · tan βm) / (π · m_mn)   (Face Contact Ratio)</text>
+
+  <rect x="90" y="400" width="1020" height="170" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="130" y="465" fill="#34d399" font-family="sans-serif" font-size="21" font-weight="bold">Virtuelle Gesamtüberdeckung: ε_vγ = sqrt(ε_vα² + ε_vβ²)</text>
+  <text x="130" y="520" fill="#fcd34d" font-family="monospace" font-size="18">Axial Thrust: F_a = F_t (tan α_n sin δ ± tan βm cos δ) / cos βm</text>
+</svg>

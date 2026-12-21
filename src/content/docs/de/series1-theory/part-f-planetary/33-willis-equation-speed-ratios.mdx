@@ -1,0 +1,100 @@
+---
+title: "Kap. 33. Willis-Relativgeschwindigkeitsgleichung & Übersetzungsmodi"
+description: "Herleitung der Willis-Grundgleichung ωs + k·ωr - (1+k)·ωc = 0 durch Stegtransformation (-ωc), Kürzung von zp, alle sechs 1-DOF-Übersetzungsmodi und relative Planeten-Eigendrehzahl"
+sidebar:
+  order: 33
+  label: "33. Willis-Gleichung & Modi"
+post_uid: "gear_20270105_de_33-willis-equation-speed-ratios"
+pair_id: "gear_series1-theory_part-f-planetary_33-willis-equation-speed-ratios"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "planetary-gear", "willis-equation", "speed-ratio", "epicyclic-gear", "ISO 21771", "AGMA 6123", "33-willis-equation-speed-ratios"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771-1:2025 (Cylindrical involute gears and gear pairs — Concepts and geometry)"
+  - "AGMA 6123-C16 (Design Manual for Enclosed Epicyclic Gear Drives)"
+  - "https://www.iso.org/standard/80157.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-f/de/ch33_fig1_willis_relative_velocity_frame.png"
+  - "/images/series1/part-f/de/ch33_fig2_willis_6_operating_modes.png"
+series: theory
+reserved_at: "2027-01-05 16:15:37"
+---
+Da bei Planetengetrieben Sonne ($S$), Hohlrad ($R$), Steg ($C$) und Planeten ($P$) gleichzeitig rotieren, sind die Drehzahlverhältnisse vom ruhenden Gehäuse aus schwer direkt zu überblicken – insbesondere weil die Planeten um ihre Bolzen rotieren und zugleich um die Zentralachse umlaufen.
+
+Robert Willis löste dies elegant durch den **Wechsel ins mitrotierende Stegsystem** (Subtraktion von $\omega_c$). Dieses Kapitel leitet die Willis-Gleichung her, stellt alle sechs 1-DOF-Modi dar und berechnet die relative Planetendrehzahl für die Lagerlebensdauer.
+
+![Willis-Relativgeschwindigkeits-Transformation & Grundgleichung](/images/series1/part-f/de/ch33_fig1_willis_relative_velocity_frame.png)
+
+## 1. Stegtransformation & Willis-Grundgleichung
+
+Mit den absoluten Winkelgeschwindigkeiten $\omega_s$, $\omega_r$ und $\omega_c$ setzt die Subtraktion von $\omega_c$ den Steg still ($\omega_c' = 0$) und überführt das Umlaufgetriebe in ein gewöhnliches Standgetriebe.
+
+Die Standübersetzung $i_0$ von der Sonne über den Planeten zum Hohlrad verknüpft einen Außeneingriff ($-z_s / z_p$) mit einem Inneneingriff ($+z_p / z_r$), wobei sich **$z_p$ exakt herauskürzt**:
+
+$$
+i_0 = \frac{\omega_r - \omega_c}{\omega_s - \omega_c} = \left(-\frac{z_s}{z_p}\right) \cdot \left(+\frac{z_p}{z_r}\right) = -\frac{z_s}{z_r}
+$$
+
+Mit dem Grundverhältnis $k = z_r / z_s$ ($k > 1$) entsteht die lineare **Willis-Grundgleichung**:
+
+$$
+\omega_s + k \omega_r - (1 + k)\omega_c = 0, \qquad k = \frac{z_r}{z_s}
+$$
+
+## 2. Sechs Betriebsmodi & Übersetzungsmatrix
+
+Hält man eine der drei Zentralwellen ($S, R, C$) fest und weist den beiden übrigen An- und Abtrieb zu, ergeben sich $3 \times 2 = 6$ definierte 1-DOF-Modi:
+
+![Sechs Übersetzungsmodi aus der Willis-Gleichung](/images/series1/part-f/de/ch33_fig2_willis_6_operating_modes.png)
+
+| Modus | Festgehalten | An- → Abtrieb | Übersetzung ($i = \omega_{\text{in}} / \omega_{\text{out}}$) | Drehsinn |
+| :--- | :--- | :--- | :--- | :--- |
+| **Modus 1 (Standard)** | Hohlrad ($R$) | Sonne ($S$) → Steg ($C$) | $1 + k$ (typ. $3\text{–}12$) | Gleichsinnig |
+| **Modus 2 (Schnell)** | Hohlrad ($R$) | Steg ($C$) → Sonne ($S$) | $1 / (1 + k)$ | Gleichsinnig |
+| **Modus 3 (Leicht)** | Sonne ($S$) | Hohlrad ($R$) → Steg ($C$) | $1 + 1/k$ ($1 < i < 2$) | Gleichsinnig |
+| **Modus 5 (Stand)** | Steg ($C$) | Sonne ($S$) → Hohlrad ($R$) | $-k$ | Gegenläufig |
+
+```python
+def solve_willis_planetary(
+    z_sun: int,
+    z_ring: int,
+    omega_sun_rpm: float | None = None,
+    omega_ring_rpm: float | None = None,
+    omega_carrier_rpm: float | None = None,
+) -> dict[str, float]:
+    """Löst unbekannte Zentralwellendrehzahl und relative Planetendrehzahl nach Willis."""
+    k = z_ring / z_sun
+    z_planet = (z_ring - z_sun) / 2.0
+    known = [omega_sun_rpm is not None, omega_ring_rpm is not None, omega_carrier_rpm is not None]
+    if sum(known) != 2:
+        raise ValueError("Specify exactly two angular velocities among sun, ring, and carrier.")
+
+    if omega_sun_rpm is None:
+        omega_sun_rpm = (1.0 + k) * omega_carrier_rpm - k * omega_ring_rpm
+    elif omega_ring_rpm is None:
+        omega_ring_rpm = ((1.0 + k) * omega_carrier_rpm - omega_sun_rpm) / k
+    else:
+        omega_carrier_rpm = (omega_sun_rpm + k * omega_ring_rpm) / (1.0 + k)
+
+    # Relative Planetendrehzahl zum Steg (maßgeblich für Planetenbolzenlager)
+    omega_planet_rel = -(z_sun / z_planet) * (omega_sun_rpm - omega_carrier_rpm)
+    return {
+        "k_ratio": round(k, 4),
+        "omega_sun_rpm": round(omega_sun_rpm, 3),
+        "omega_ring_rpm": round(omega_ring_rpm, 3),
+        "omega_carrier_rpm": round(omega_carrier_rpm, 3),
+        "omega_planet_rel_rpm": round(omega_planet_rel, 3),
+    }
+
+
+if __name__ == "__main__":
+    print(solve_willis_planetary(z_sun=20, z_ring=80, omega_sun_rpm=1500.0, omega_ring_rpm=0.0))
+```
+
+## 3. Relative Planetendrehzahl ($\omega_{p,\text{rel}}$) & Lagerlebensdauer
+
+Die Nadellager der Planetenräder werden nicht durch die absolute, sondern durch die **relative Eigendrehzahl gegenüber dem Steg** $\omega_{p,\text{rel}} = -(z_s / z_p)(\omega_s - \omega_c)$ beansprucht. Bei großen Übersetzungen steigt $(\omega_s - \omega_c)$ stark an, weshalb die Planetenlager zwingend gekoppelt nachgewiesen werden müssen.
+
+[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]

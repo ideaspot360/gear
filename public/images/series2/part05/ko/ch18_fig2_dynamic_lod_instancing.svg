@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">다중 단 기어트레인 동적 LOD 및 InstancedMesh 최적화</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">카메라 거리에 따른 3단계 메시 LOD 전환과 드로우 콜 90% 축소</text>
+
+  <rect x="90" y="160" width="1020" height="120" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="125" y="228" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">LOD 0 (근접 &lt; 150mm): 고정밀 필렛 + 응력 컨투어</text>
+
+  <rect x="90" y="310" width="1020" height="120" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="125" y="378" fill="#7dd3fc" font-family="sans-serif" font-size="20" font-weight="bold">LOD 1 (중거리): 표준 치형 테셀레이션</text>
+
+  <rect x="90" y="460" width="1020" height="120" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="125" y="528" fill="#fcd34d" font-family="sans-serif" font-size="20" font-weight="bold">LOD 2 (원거리 &gt; 600mm): 경량 프록시 메시</text>
+</svg>

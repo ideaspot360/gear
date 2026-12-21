@@ -1,0 +1,163 @@
+---
+title: "Ch 3-03. Crossed Helical Gear Point-Contact Kinematics"
+description: "Kinematics of crossed helical (screw) gears with shared normal module (mn): shaft angle relation (Σ = β1 + β2), diameter-to-ratio decoupling (d2/d1 ≠ z2/z1), theoretical point contact and constant pitch-point sliding velocity (vs), efficiency optimization (β1 = (Σ+ρ')/2, β2 = (Σ-ρ')/2), and dissimilar material pairs"
+sidebar:
+  order: 3
+  label: "3-03. Crossed Helical Kinematics"
+post_uid: "gear_20270110_en_03-crossed-helical-kinematics"
+pair_id: "gear_series3-advanced_part-g-special_03-crossed-helical-kinematics"
+category: "기어 공학 심화·특수 이론 (Series 3: Advanced)"
+tags: ["gear", "crossed-helical", "screw-gear", "point-contact", "sliding-velocity", "efficiency", "ISO 21771", "03-crossed-helical-kinematics"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007 (Gears — Cylindrical involute gears and gear pairs)"
+  - "Litvin, F. L. & Fuentes, A., Gear Geometry and Applied Theory (2nd ed., Cambridge University Press)"
+  - "DIN 3975-1 / Niemann & Winter, Maschinenelemente Band 2 (Schraubradgetriebe)"
+verification_date: "2026-12-20"
+required_diagrams:
+  - "/images/series3/part-g/en/ch03_fig1_crossed_helical_axis_and_helix.png"
+  - "/images/series3/part-g/en/ch03_fig2_crossed_helical_sliding_and_efficiency.png"
+series: advanced
+reserved_at: "2027-01-10 15:15:22"
+---
+When light-duty power must be transmitted between non-parallel, non-intersecting (<strong>skewed</strong>) shafts—such as engine oil-pump drives, tachometer pickups, or compact automation actuators—the most economical solution is a pair of standard cylindrical helical gears arranged at a skew angle: the <strong>crossed helical gear</strong> (screw gear). No dedicated bevel grinder or hypoid cutter is required; ordinary hobbed cylindrical gears can simply be mounted at the target shaft angle.
+
+Bringing parallel-shaft intuition into a crossed helical layout, however, leads straight into three classic engineering traps. As soon as the axes skew, theoretical <strong>line contact</strong> collapses into a single theoretical <strong>point contact</strong> $P$; strong tooth-trace sliding persists right at the pitch point; and under asymmetric helix angles, a smaller-tooth-count driver can actually end up physically larger in pitch diameter than its driven mate.
+
+![Crossed helical gear skewed-axis layout and point contact geometry](/images/series3/part-g/en/ch03_fig1_crossed_helical_axis_and_helix.png)
+
+## 1. Shaft Angle ($\Sigma$) Relation & Diameter–Ratio Decoupling
+
+Two meshing crossed helical gears must share the same normal module $m_n$ and normal pressure angle $\alpha_n$ generated from a common basic rack. Because their axes are skewed in 3D space by shaft angle $\Sigma$, the helix angles combine by sum or difference depending on hand direction:
+
+$$
+\Sigma = \beta_1 + \beta_2 \quad (\text{same hand}), \qquad \Sigma = |\beta_1 - \beta_2| \quad (\text{opposite hand})
+$$
+
+Their transverse modules differ ($m_{t1} = m_n / \cos\beta_1$, $m_{t2} = m_n / \cos\beta_2$), yielding pitch diameters and center distance $a$:
+
+$$
+d_1 = \frac{m_n z_1}{\cos\beta_1}, \qquad d_2 = \frac{m_n z_2}{\cos\beta_2}, \qquad a = \frac{d_1 + d_2}{2} = \frac{m_n}{2}\left(\frac{z_1}{\cos\beta_1} + \frac{z_2}{\cos\beta_2}\right)
+$$
+
+This produces a striking kinematic departure from parallel-shaft gears. The speed ratio $u$ remains locked to the tooth ratio $z_2 / z_1$, but the pitch-diameter ratio is decoupled from it whenever $\beta_1 \neq \beta_2$:
+
+$$
+u = \frac{\omega_1}{\omega_2} = \frac{z_2}{z_1} = \frac{d_2 \cos\beta_2}{d_1 \cos\beta_1} \neq \frac{d_2}{d_1} \qquad (\beta_1 \neq \beta_2)
+$$
+
+Consider $m_n = 2.0\text{ mm}, z_1 = 12, z_2 = 24$ ($u = 2.0$) at $\Sigma = 90^\circ$. Choosing $\beta_1 = 65^\circ$ and $\beta_2 = 25^\circ$ produces $d_1 = 56.79\text{ mm}$ and $d_2 = 52.96\text{ mm}$—the **12-tooth driver is physically $3.83\text{ mm}$ larger than the 24-tooth driven gear**. Designers exploit this freedom to fine-tune center distance $a$ without redesigning housings or changing standard tooling.
+
+## 2. Velocity Triangle at Point $P$ & Constant Tooth-Trace Sliding
+
+Crossed helical gears are unsuited to heavy torque precisely because point contact elevates Hertzian stress while <strong>constant lengthwise sliding</strong> heats the contact patch continuously.
+
+![Crossed helical pitch-point velocity triangle and efficiency optimization](/images/series3/part-g/en/ch03_fig2_crossed_helical_sliding_and_efficiency.png)
+
+To maintain contact without interference or separation along the common tooth normal at pitch point $P$, normal velocity components must match:
+
+$$
+v_{n1} = v_{n2} \implies v_1 \cos\beta_1 = v_2 \cos\beta_2
+$$
+
+Along the common tooth trace, however, the tangential velocity components oppose one another. For same-hand gears ($\Sigma = \beta_1 + \beta_2$), substituting the normal continuity condition gives a compact closed-form sliding velocity:
+
+$$
+v_s = v_1 \sin\beta_1 + v_2 \sin\beta_2 = v_1 \left(\sin\beta_1 + \cos\beta_1 \tan\beta_2\right) = v_1 \frac{\sin\Sigma}{\cos\beta_2}
+$$
+
+For an orthogonal shaft angle ($\Sigma = 90^\circ$, $\beta_1 + \beta_2 = 90^\circ$), $\cos\beta_2 = \sin\beta_1$, reducing to $v_s = v_1 / \sin\beta_1 = \sqrt{v_1^2 + v_2^2}$. Unlike parallel-shaft spur or helical gears where sliding vanishes at the pitch point, a crossed helical pair **slides relentlessly right across the pitch point**.
+
+| Attribute | Parallel Helical ($\Sigma = 0^\circ$) | Crossed Helical ($\Sigma = 90^\circ$) | Worm Gear ($\Sigma = 90^\circ$) |
+| :--- | :--- | :--- | :--- |
+| **Contact Geometry** | Line contact | <strong>Point contact</strong> | Line contact (enveloping) |
+| **Pitch-Point Sliding ($v_s$)** | $0$ (pure rolling) | $\sqrt{v_1^2 + v_2^2}$ (constant) | $v_1 / \cos\gamma_1$ (same identity; very high vs. $v_2$ at low $\gamma_1$) |
+| **Mounting-Error Sensitivity** | High (edge loading) | Very low (self-aligning point) | High (axial centering required) |
+| **Torque Density** | Very high | Low (wear/scuffing limited) | Moderate-high (bronze run-in) |
+| **Typical Mesh Efficiency** | 98.0–99.0% | 75.0–90.0% | 50.0–92.0% |
+
+## 3. Mesh Efficiency, Optimal Helix Split & Material Selection
+
+Balancing normal tooth force $F_n$ and tooth-trace friction $\mu F_n$ with effective friction coefficient $\mu' = \mu / \cos\alpha_n = \tan\rho'$ gives tangential forces $F_{t1} = F_n \cos\alpha_n \cos\beta_1 + \mu F_n \sin\beta_1$ on the driver and $F_{t2} = F_n \cos\alpha_n \cos\beta_2 - \mu F_n \sin\beta_2$ on the driven gear. Multiplying by $v_2 / v_1 = \cos\beta_1 / \cos\beta_2$ yields the pitch-point theoretical mesh efficiency (lengthwise sliding only):
+
+$$
+\eta = \frac{F_{t2} v_2}{F_{t1} v_1} = \frac{1 - \mu' \tan\beta_2}{1 + \mu' \tan\beta_1}, \qquad \mu' = \frac{\mu}{\cos\alpha_n} = \tan\rho'
+$$
+
+When $\Sigma = 90^\circ$ and $\beta_1 = 90^\circ - \gamma$, this equation reduces identically to the classical worm-gear efficiency formula $\eta = \tan\gamma / \tan(\gamma + \rho')$. Substituting $\beta_2 = \Sigma - \beta_1$ and differentiating with respect to $\beta_1$ proves that efficiency peaks strictly at **$\beta_{1,\text{opt}} = (\Sigma + \rho')/2$, $\beta_{2,\text{opt}} = (\Sigma - \rho')/2$**, giving $\eta_{\max}(\Sigma) = \cos^2((\Sigma + \rho')/2) / \cos^2((\Sigma - \rho')/2)$. For small $\rho'$, engineers commonly approximate this with the symmetric split $\beta_1 = \beta_2 = \Sigma / 2$, where $\eta_{\text{sym}}(\Sigma) = (1 - \mu'\tan(\Sigma/2)) / (1 + \mu'\tan(\Sigma/2))$ (reducing to $(1-\mu')/(1+\mu')$ at $\Sigma = 90^\circ$).
+
+| Material Pair (Driver / Driven) | Lubrication | Typical $\mu$ | Practical Design Notes |
+| :--- | :--- | :---: | :--- |
+| **Case-Hardened Steel / Steel** | EP gear oil (ISO VG EP) | $0.06\text{–}0.10$ | Light-duty, low-speed only (scuffing risk) |
+| **Hardened Steel / Bronze** | Synthetic worm/EP oil | $0.04\text{–}0.07$ | Run-in enlarges effective contact patch |
+| **Ground Steel / Polymer (POM/PA)** | Grease or dry | $0.08\text{–}0.15$ | Low noise; monitor flash/bulk temperature |
+| **Nitrided Steel / Cast Iron** | Splash engine oil | $0.05\text{–}0.08$ | Good anti-seizure in hot oil pumps |
+
+In production, running steel-on-steel under continuous moderate load often triggers scuffing within minutes because all energy concentrates on a tiny Hertzian ellipse. Pairing hardened steel with bronze or an engineering polymer sharply lowers friction and seizure risk, while symmetric $\beta_1 = \beta_2 = \Sigma / 2$ closely approximates the efficiency peak whenever packaging permits.
+
+## 4. Center Distance, Sliding & Efficiency Comparison (Python)
+
+The script below evaluates pitch diameters, center distance, pitch-point sliding velocity $v_s$, and mesh efficiency $\eta$ for same-hand crossed helical gear pairs.
+
+```python
+import math
+
+
+def analyze_crossed_helical(
+    mn_mm: float,
+    z1: int,
+    z2: int,
+    beta1_deg: float,
+    beta2_deg: float,
+    alpha_n_deg: float,
+    n1_rpm: float,
+    mu: float = 0.06,
+) -> dict[str, float]:
+    """Compute geometry, sliding velocity, and efficiency for same-hand crossed helical gears."""
+    if not (0.0 < beta1_deg < 85.0 and 0.0 < beta2_deg < 85.0):
+        raise ValueError("Helix angles must lie within 0° to 85°.")
+    if not (0.0 < alpha_n_deg < 45.0) or mu < 0.0:
+        raise ValueError("Pressure angle must be in (0°, 45°) and friction coefficient >= 0.")
+    b1 = math.radians(beta1_deg)
+    b2 = math.radians(beta2_deg)
+    an = math.radians(alpha_n_deg)
+    sigma_deg = beta1_deg + beta2_deg
+
+    d1 = (mn_mm * z1) / math.cos(b1)
+    d2 = (mn_mm * z2) / math.cos(b2)
+    center_dist = 0.5 * (d1 + d2)
+
+    v1 = math.pi * d1 * n1_rpm / 60000.0
+    v2 = v1 * math.cos(b1) / math.cos(b2)
+    v_s = v1 * math.sin(math.radians(sigma_deg)) / math.cos(b2)
+
+    mu_eff = mu / math.cos(an)
+    if mu_eff * math.tan(b2) >= 1.0:
+        eta = 0.0  # Self-locking regime
+    else:
+        eta = (1.0 - mu_eff * math.tan(b2)) / (1.0 + mu_eff * math.tan(b1))
+
+    return {
+        "sigma_deg": round(sigma_deg, 2),
+        "ratio_u": round(z2 / z1, 3),
+        "d1_mm": round(d1, 2),
+        "d2_mm": round(d2, 2),
+        "center_dist_a_mm": round(center_dist, 2),
+        "v1_ms": round(v1, 3),
+        "v2_ms": round(v2, 3),
+        "v_sliding_ms": round(v_s, 3),
+        "efficiency_pct": round(eta * 100.0, 2),
+    }
+
+
+if __name__ == "__main__":
+    sym = analyze_crossed_helical(2.0, 12, 24, 45.0, 45.0, 20.0, 1800.0, 0.06)
+    asym = analyze_crossed_helical(2.0, 12, 24, 65.0, 25.0, 20.0, 1800.0, 0.06)
+    print("SYM 45/45:", sym)
+    print("ASYM 65/25:", asym)
+```
+
+For the reference set ($m_n = 2.0\text{ mm}, z_1 = 12, z_2 = 24, \alpha_n = 20^\circ, n_1 = 1800\text{ rpm}, \mu = 0.06$), the symmetric split ($45^\circ / 45^\circ$) yields $d_1 = 33.94\text{ mm}$, $d_2 = 67.88\text{ mm}$, $a = 50.91\text{ mm}$, $v_s = 4.524\text{ m/s}$, and $\eta = 88.00\%$, while the exact analytical peak ($\beta_1 = 46.83^\circ, \beta_2 = 43.17^\circ$) reaches $\eta_{\max} = 88.02\%$. Switching to an asymmetric split ($65^\circ / 25^\circ$) at the exact same ratio and orthogonal shaft angle flips the diameter order ($d_1 = 56.79\text{ mm}$, $d_2 = 52.96\text{ mm}$), pushes sliding velocity up to $v_s = 5.906\text{ m/s}$, and lowers efficiency to $\eta = 85.34\%$.
+
+> Source: ISO 21771:2007, Litvin & Fuentes (*Gear Geometry and Applied Theory*, 2nd ed., Cambridge University Press), DIN 3975-1 / Niemann & Winter (*Maschinenelemente Band 2*).

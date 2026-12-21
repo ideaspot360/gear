@@ -1,0 +1,94 @@
+---
+title: "Chapter 2-12. Boolean Cut for Shaft Bores/Keyways and Lossless STEP / Binary STL Serialization"
+description: "Kernel architecture whitepaper covering coplanar-free DIN 6885-1 / ISO 773 bore and keyway boolean subtraction with +/-2.0 mm axial overshoot, lossless STEP AP214 exchange, and 84 + 50*N byte IEEE 754 Binary STL serialization"
+sidebar:
+  order: 12
+  label: "2-12. Bore Boolean & STEP/STL"
+post_uid: "gear_20261211_en_12-boolean-keyway-step-stl-export"
+pair_id: "gear_series2-architecture_part03-occ-brep_12-boolean-keyway-step-stl-export"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+fact_check_sources: ["ISO 10303-214 (STEP AP214)", "DIN 6885-1", "OpenCASCADE BRepAlgoAPI_Cut Documentation"]
+verification_date: "2026-12-10"
+tags: ["gear", "architecture", "OCCT", "boolean-cut", "DIN 6885-1", "STEP AP214", "binary-stl", "12-boolean-keyway-step-stl-export"]
+status: PUBLISHED
+published_at: "2026-12-11 14:31:10"
+kernel_verified: true
+required_diagrams:
+  - "/images/series2/part03/en/ch12_fig1_bore_keyway_boolean_cut.png"
+  - "/images/series2/part03/en/ch12_fig2_step_ap214_vs_binary_stl.png"
+  - "/images/series2/part03/en/ch12_fig3_binary_stl_byte_layout.png"
+series: architecture
+---
+The moment a shaft bore and keyway are cut into a certified gear blank, the most frequent OpenCASCADE failure mode is <strong>coplanar boolean degeneracy</strong>. If the cutting cylinder matches the gear facewidth $b$ exactly, floating-point rounding causes the tool end faces to graze the planar gear caps, leaving zero-thickness sliver faces that fail <code>BRepCheck_Analyzer::IsValid()</code>.
+
+In <code>occ_cad_worker.py</code>, this is eliminated structurally by fusing the bore and keyway tools with an axial overshoot, unwrapping single-solid compound results, and routing the certified solid into either lossless STEP AP214 or compact IEEE 754 Binary STL serialization.
+
+## 1. DIN 6885-1 Bore/Keyway Tool Fusion and Axial Overshoot
+
+Before subtracting from the gear solid $S_{\text{gear}}$, the bore cylinder $C_{\text{bore}}$ and keyway prism $B_{\text{keyway}}$ are fused into a single unified cutting tool so the boolean engine executes one clean cut:
+
+$$
+S_{\text{final}} = S_{\text{gear}} \setminus \left( C_{\text{bore}} \cup B_{\text{keyway}} \right)
+$$
+
+![Shaft Bore & DIN 6885-1 Keyway Boolean Cut with Axial Overshoot](/images/series2/part03/en/ch12_fig1_bore_keyway_boolean_cut.png)
+
+Both the cylinder and keyway boxes extend $2.0\,\text{mm}$ past each planar cap, physically preventing coplanar tangency. When dual 90-degree keyways (<code>kw_cnt == 2</code>) are requested, a second orthogonal prism is fused prior to cutting, and any single-solid <code>Compound</code> wrapper returned by the boolean kernel is unwrapped immediately:
+
+$$
+h_{\text{ext}} = b + 4.0\,\text{mm}, \qquad z_{\text{start}} = -\frac{b}{2} - 2.0\,\text{mm}
+$$
+
+Adding the bore cylinder and keyway walls introduces new analytical faces, so Hard Gate 3 increments the expected face baseline by $+10$ whenever a bore is cut:
+
+$$
+F_{\text{expected}}(z) = 6\,z + 2 + 10, \qquad F_{\text{max}} = F_{\text{expected}}(z) + 10
+$$
+
+## 2. Lossless STEP AP214 vs IEEE 754 Binary STL Serialization
+
+Once verified, the solid branches into two serialization tracks. For CAM and commercial CAD exchange, STEP AP214 (<code>STEPControl_Writer</code>) preserves exact <code>Geom_BSplineSurface</code> flanks and planar caps with zero tessellation loss. For mesh viewers and additive workflows, <code>MeshPart.meshFromShape</code> tessellates at $0.08\,\text{mm}$ linear deflection and $0.15\,\text{rad}$ angular deflection, then writes strictly to <strong>Binary STL</strong>.
+
+![Lossless STEP AP214 B-Rep Export vs Binary STL Tessellation](/images/series2/part03/en/ch12_fig2_step_ap214_vs_binary_stl.png)
+
+ASCII STL repeats vertex text strings and bloats a 120,000-facet gear to roughly $198\,\text{MB}$, whereas IEEE 754 Binary STL stores an 80-byte header, a 4-byte facet count integer, and exactly 50 bytes per triangle ($12\,\text{B}$ normal, $36\,\text{B}$ vertices, $2\,\text{B}$ attribute):
+
+$$
+\text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
+$$
+
+![IEEE 754 Binary STL 84 + 50*N Byte Layout & Size Benchmark](/images/series2/part03/en/ch12_fig3_binary_stl_byte_layout.png)
+
+The Python verification kernel below confirms the overshoot dimensions, Hard Gate 3 face limits, and Binary STL compression ratio for $z = 21$, $b = 28.0\,\text{mm}$, and $N = 120{,}000$:
+
+```python
+z_teeth = 21
+face_width = 28.0
+overshoot = 2.0
+
+h_ext = face_width + 2.0 * overshoot
+z_start = -(face_width / 2.0) - overshoot
+expected_faces = 6 * z_teeth + 2 + 10
+max_faces_gate3 = expected_faces + 10
+
+n_facets = 120000
+binary_bytes = 80 + 4 + 50 * n_facets
+binary_mb_dec = binary_bytes / 1e6
+ascii_mb_dec = 198.0
+reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
+
+print(
+    f"h_ext={h_ext:.1f} mm | z_start={z_start:.1f} mm | "
+    f"expected_faces={expected_faces} (max={max_faces_gate3}) | "
+    f"bin={binary_mb_dec:.3f} MB | reduction={reduction_pct:.2f}%"
+)
+```
+
+## 3. Serialization Pipeline Engineering Summary
+
+| Pipeline Stage / Format | Key Implementation Parameter | Benchmark ($z=21, b=28\,\text{mm}$) | Kernel Defect Prevented |
+| :--- | :--- | :--- | :--- |
+| <strong>Bore & Keyway Tool</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | Coplanar sliver face degeneracy |
+| <strong>Hard Gate 3 Face Audit</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | $138$ baseline ($148$ upper bound) | Post-boolean polyhedral facet bloat |
+| <strong>STEP AP214 Export</strong> | <code>STEPControl_AsIs</code> | Exact B-Rep ($0\,\mu\text{m}$ loss) | Freeform CAM surface approximation |
+| <strong>IEEE 754 Binary STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ ($96.97\%$ smaller vs $198\,\text{MB}$) | Massive ASCII STL I/O bottleneck |

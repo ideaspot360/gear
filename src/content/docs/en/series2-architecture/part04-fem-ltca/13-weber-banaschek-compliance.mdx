@@ -1,0 +1,96 @@
+---
+title: "Ch 2-13. Weber-Banaschek Tooth Compliance & Flexibility Matrix"
+description: "Weber-Banaschek tapered cantilever model for LTCA solvers: analytical integrals for bending (δ_B), shear (δ_S), and elastic half-space foundation (δ_F), plus multi-point flexibility matrix [C] assembly"
+sidebar:
+  order: 13
+  label: "2-13. Weber-Banaschek Compliance"
+post_uid: "gear_20261213_en_13-weber-banaschek-compliance"
+pair_id: "gear_series2-architecture_part04-fem-ltca_13-weber-banaschek-compliance"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "Weber-Banaschek", "compliance-matrix", "tooth-deflection", "ISO 6336", "13-weber-banaschek-compliance"]
+status: PUBLISHED
+published_at: "2026-12-13 19:26:50"
+kernel_verified: true
+fact_check_sources:
+  - "Weber & Banaschek (1953), Formänderung und Profilrücknahme bei gerad- und schrägverzahnten Rädern"
+  - "ISO 6336-1:2019"
+  - "DIN 3990"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series2/part04/en/ch13_fig1_weber_banaschek_components.png"
+  - "/images/series2/part04/en/ch13_fig2_compliance_matrix_assembly.png"
+series: architecture
+---
+When building a Loaded Tooth Contact Analysis (LTCA) engine for gear NVH and load-sharing prediction, approximating tooth stiffness with a simple Euler-Bernoulli cantilever beam routinely produces over 30% error against commercial solvers. A gear tooth is a stubby beam where shear deformation is significant, and the gear rim beneath the root is not a rigid wall—it rotates and sinks like an elastic half-space.
+
+The **Weber-Banaschek compliance formulation** (1953) provides an analytical foundation that matches 3D FEM stiffness within milliseconds. This chapter decomposes total tooth deflection into bending ($\delta_B$), shear ($\delta_S$), and foundation ($\delta_F$) components, and assembles them into a multi-point flexibility matrix $[C]$.
+
+![Weber-Banaschek Tooth Compliance Components](/images/series2/part04/en/ch13_fig1_weber_banaschek_components.png)
+
+## 1. Analytical Integrals of the Three Compliance Components
+
+When a unit-width normal load $w_n = F_n / b$ acts at height $y_c$ with load-application angle $\alpha_y$, the total deflection along the line of action is the linear superposition:
+
+$$
+\delta_{\text{tooth}} = \delta_B + \delta_S + \delta_F
+$$
+
+1. **Bending Deflection ($\delta_B$)**: Integrated from the root ($y = 0$) to the load point ($y = y_c$) over the variable tooth thickness $2 s(y)$ using plane-strain modulus $E' = E / (1 - \nu^2)$:
+   $$
+   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{(y_c - y)^2}{(2 s(y))^3}\,dy
+   $$
+2. **Shear Deformation ($\delta_S$)**: Integrated using the Timoshenko shear correction factor ($\kappa = 1.2$):
+   $$
+   \delta_S = \frac{2.4 (1 + \nu) w_n \cos^2 \alpha_y}{E} \int_0^{y_c} \frac{1}{2 s(y)}\,dy
+   $$
+3. **Foundation Flexibility ($\delta_F$)**: Approximates the elastic rotation and sinking of the gear body as a function of root thickness $s_f$ and load height $h_f$.
+
+| Component | Governing Physics | Key Parameters | Typical Share |
+| :--- | :--- | :--- | :--- |
+| $\delta_B$ (Bending) | Tapered Euler beam integral | $E'$, $(y_c - y)^2 / (2s)^3$ | 35–45% |
+| $\delta_S$ (Shear) | Timoshenko shear correction | $G = E / 2(1+\nu)$, $1/(2s)$ | 15–20% |
+| $\delta_F$ (Foundation) | Elastic half-space rotation | $s_f$, $h_f$, $\alpha_y$ | 35–45% |
+
+## 2. Flexibility Matrix [C] Assembly & Non-Negative QP Solver
+
+In multi-tooth meshing and sliced helical models, candidate contact points $i = 1, \dots, N$ are coupled through the global flexibility matrix $[C] = [C_1] + [C_2] + [C_H]$, combining pinion, gear, and local Hertzian contact compliance.
+
+![LTCA Flexibility Matrix Assembly & Load Sharing](/images/series2/part04/en/ch13_fig2_compliance_matrix_assembly.png)
+
+With initial geometric separation $\delta_{0,i}$ (including micro-modifications) and rigid-body approach $\Delta$, contact compatibility and force equilibrium require:
+
+$$
+[C] \{F\} + \{\delta_0\} = \{\Delta\} \quad (F_i \ge 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}})
+$$
+
+Solved via a non-negative Quadratic Programming (QP) or active-set solver, the resulting rigid-body approach $\Delta(\theta)$ divided by the base radius $r_{b1}$ yields the Transmission Error ($\text{TE}$).
+
+```python
+import numpy as np
+
+def weber_banaschek_slice_compliance(
+    y_vals: np.ndarray,
+    half_thickness: np.ndarray,
+    y_c: float,
+    alpha_y_rad: float,
+    E: float = 206000.0,
+    nu: float = 0.3,
+) -> float:
+    """Numerical integration of bending + shear compliance per unit facewidth (mm^2/N)."""
+    mask = y_vals <= y_c
+    y = y_vals[mask]
+    s2 = 2.0 * half_thickness[mask]
+    E_prime = E / (1.0 - nu ** 2)
+    cos2 = np.cos(alpha_y_rad) ** 2
+
+    integrand_b = ((y_c - y) ** 2) / (s2 ** 3)
+    integrand_s = 1.0 / s2
+
+    delta_b = (12.0 * cos2 / E_prime) * np.trapezoid(integrand_b, y)
+    delta_s = (2.4 * (1.0 + nu) * cos2 / E) * np.trapezoid(integrand_s, y)
+    return float(delta_b + delta_s)
+```
+
+In the next chapter, we couple this flexibility matrix with **local Hertzian contact compliance and 3D inter-slice shear coupling**.
+
+[Source: ISO 6336-1:2019 / Weber & Banaschek (1953)]

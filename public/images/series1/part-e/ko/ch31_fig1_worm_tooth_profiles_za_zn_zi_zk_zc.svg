@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제31장. DIN 3975 / ISO 14521 웜 치형 5대 규격 (ZA, ZN, ZI, ZK, ZC)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">가공 공구와 단면 기준(축단면·치직각·인볼류트·원추 연삭·오목 치형)에 따른 분류</text>
+
+  <!-- 5 Profile Rows -->
+  <rect x="60" y="115" width="1080" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="152" fill="#e0f2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZA (Archimedes): 축단면 직선, 선반 바이트 절삭 (저속·범용)</text>
+
+  <rect x="60" y="190" width="1080" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="227" fill="#e0f2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZN (Normal Straight): 치직각 단면 직선, 양날 공구·다조 웜 적합</text>
+
+  <rect x="60" y="265" width="1080" height="62" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="90" y="302" fill="#d1fae5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZI (Involute): 헬리컬 인볼류트 기어, 호빙·연삭 정밀도 최고</text>
+
+  <rect x="60" y="340" width="1080" height="62" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="377" fill="#fef3c7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZK (Conical Grinding): 원추형 연삭 숫돌 가공, 고부하 표준 치형</text>
+
+  <rect x="60" y="415" width="1080" height="62" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="90" y="452" fill="#e0e7ff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZC (Cavex / Concave): 오목 원호 치면, 넓은 접촉선으로 면압 저감</text>
+
+  <!-- Compatibility Warning -->
+  <rect x="60" y="502" width="1080" height="155" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <text x="90" y="542" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">호환성 경고 (Profile &amp; Hob Matching Rule)</text>
+  <text x="90" y="582" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 웜 치형(예: ZI 또는 ZK)과 웜휠 호브 커터의 치형 규격이 1:1 일치해야 함</text>
+  <text x="90" y="618" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• ZA 웜과 ZI 웜휠을 임의로 조합하면 치합 접촉선이 어긋나 편마모 및 소음 유발</text>
+</svg>

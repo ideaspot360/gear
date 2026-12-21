@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="27" font-weight="bold">Spiralkegelrad-Geometrie &amp; Messerkopf-Kreisbogen</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">Zusammenhang von Messerkopfradius rc, Rm und Spiralwinkel βm</text>
+
+  <circle cx="430" cy="430" r="6" fill="#f43f5e"/>
+  <line x1="150" y1="430" x2="620" y2="430" stroke="#64748b" stroke-width="2" stroke-dasharray="6,5"/>
+  <circle cx="490" cy="285" r="145" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8,5"/>
+  <path d="M 355 340 A 145 145 0 0 1 560 410" fill="none" stroke="#10b981" stroke-width="4.5"/>
+
+  <rect x="660" y="170" width="480" height="350" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="690" y="230" fill="#fcd34d" font-family="sans-serif" font-size="19" font-weight="bold">Stirnmesserkopf (Radius rc)</text>
+  <text x="690" y="285" fill="#7dd3fc" font-family="sans-serif" font-size="19" font-weight="bold">Kegelspitze O -&gt; Mittlere Kegellänge Rm</text>
+  <text x="690" y="355" fill="#cbd5e1" font-family="monospace" font-size="16">Rc² = Rm² + rc² - 2 Rm rc sin βm</text>
+  <text x="690" y="405" fill="#34d399" font-family="monospace" font-size="16">βm ≈ 35° (Standard Automotive)</text>
+</svg>

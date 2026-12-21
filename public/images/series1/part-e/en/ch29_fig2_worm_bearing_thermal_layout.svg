@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 29. Fixed–Floating Worm Shaft Bearing Layout for Thermal Expansion</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Absorbing Thermal Axial Growth While Supporting Bidirectional Thrust (±Fa1)</text>
+
+  <!-- Fixed End Card -->
+  <rect x="60" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. Fixed (Locating) End: Bidirectional Thrust</text>
+  <text x="90" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Paired angular-contact ball bearings (O or X arrangement)</text>
+  <text x="90" y="264" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Or paired tapered roller bearings carrying ±Fa1 loads</text>
+  <text x="90" y="310" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Locks axial datum of worm thread relative to wheel</text>
+
+  <!-- Floating End Card -->
+  <rect x="620" y="125" width="520" height="235" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="650" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. Floating End: Thermal Growth Relief</text>
+  <text x="650" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Cylindrical roller bearing (NU/N) or sliding outer ring fit</text>
+  <text x="650" y="264" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Accommodates ΔL = α·L·ΔT under ΔT = 40–60°C heat rise</text>
+  <text x="650" y="310" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Double-fixed shafts risk thermal preload spike &amp; seizure</text>
+
+  <!-- Bottom Guidelines -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Worm Shaft Deflection (δw) &amp; Bearing Life Guidelines</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Keep worm bending deflection δw ≤ 0.01·mx to avoid edge contact</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Dominant Fa1 means locating-end bearing L10h governs reducer life</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Reversing servo drives require controlled axial preload &amp; zero endplay</text>
+</svg>

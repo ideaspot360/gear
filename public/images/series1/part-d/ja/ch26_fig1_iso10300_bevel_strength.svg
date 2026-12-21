@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第26章 ISO 10300 かさ歯車強度評価（仮想平歯車置換法）</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">平均円錐点(Pm)基準の仮想円筒歯車変換による歯面強さ(σH)・歯元曲げ(σF)検証</text>
+
+  <!-- Card 1 -->
+  <rect x="55" y="125" width="335" height="240" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="222" y="168" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 仮想円筒歯車への置換</text>
+  <text x="222" y="220" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">平均点 Pm の歯直角モジュール mmn</text>
+  <text x="222" y="268" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="14" font-weight="700">zv1 = z1 / (cos δ1 · cos³ βm)</text>
+  <text x="222" y="318" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">仮想歯幅 bv および正面かみあい率 εvα</text>
+
+  <!-- Card 2 -->
+  <rect x="432" y="125" width="336" height="240" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="168" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 歯面接触強さ (ISO 10300-2)</text>
+  <text x="600" y="220" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">σH0 = ZH·ZE·Zε·ZB·√(Ft / (dm1·bm·u_v))</text>
+  <text x="600" y="268" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">σH = σH0 · √(KA·Kv·KHβ·KHα) ≤ σHP</text>
+  <text x="600" y="318" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">ヘルツ接触面圧と安全率 SH 判定</text>
+
+  <!-- Card 3 -->
+  <rect x="810" y="125" width="335" height="240" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="977" y="168" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 歯元曲げ強さ (ISO 10300-3)</text>
+  <text x="977" y="220" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">σF0 = (Ft / (bm·mmn))·YFa·YSa·Yε·YK</text>
+  <text x="977" y="268" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">σF = σF0 · KA·Kv·KFβ·KFα ≤ σFP</text>
+  <text x="977" y="318" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">かさ歯車補正係数 YK と 30°接線応力</text>
+
+  <!-- Arrows -->
+  <line x1="390" y1="245" x2="424" y2="245" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
+  <line x1="768" y1="245" x2="802" y2="245" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <!-- Bottom Notes -->
+  <rect x="55" y="405" width="1090" height="245" rx="14" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="450" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">ISO 10300 主要荷重係数（動的・歯すじ荷重分布）</text>
+  <rect x="90" y="474" width="1020" height="46" rx="8" fill="#1e293b"/>
+  <text x="110" y="503" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• KA (使用係数): 原動機および被動機の衝撃特性を反映 (1.0 – 2.25)</text>
+  <rect x="90" y="532" width="1020" height="46" rx="8" fill="#1e293b"/>
+  <text x="110" y="561" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Kv (動荷重係数): 平均周速 v_m と歯車精度等級に基づくかみあい衝撃</text>
+  <rect x="90" y="590" width="1020" height="46" rx="8" fill="#1e293b"/>
+  <text x="110" y="619" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• KHβ, KFβ (歯すじ荷重分布係数): 軸受スパン・軸たわみ・取付誤差を反映</text>
+</svg>

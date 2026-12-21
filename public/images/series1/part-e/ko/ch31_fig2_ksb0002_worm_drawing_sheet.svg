@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제31장. KS B 0002 / ISO 2203 웜 및 웜휠 도면 요목표 &amp; 검사 실무</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">3핀 오버핀 측정(M), 웜휠 목부 반경(R_throat), 중심거리 공차 및 요목표 필수 항목</text>
+
+  <!-- Left Worm Table -->
+  <rect x="60" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="90" y="165" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">웜(Worm) 필수 요목표 항목</text>
+  <text x="90" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 치형 규격: ZA / ZN / ZI / ZK / ZC 명시</text>
+  <text x="90" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 축직각 모듈(mx) 및 줄수(z1), 직경계수(q)</text>
+  <text x="90" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 리드각(γ) 및 비틀림 방향 (RH / LH)</text>
+  <text x="90" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 3핀 오버핀 지름(M) 및 치형 공차 등급</text>
+
+  <!-- Right Wheel Table -->
+  <rect x="620" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="650" y="165" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">웜휠(Worm Wheel) 필수 요목표 항목</text>
+  <text x="650" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 기준원 지름(d2 = mx·z2) 및 잇수(z2)</text>
+  <text x="650" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 목부 반경(Throat Radius, Rk) 및 외경(da2)</text>
+  <text x="650" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 웜과의 중심거리(a) 및 법선 백래시(jn)</text>
+  <text x="650" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 청동 재질(CuSn12) 및 치접촉 패턴 기준</text>
+
+  <!-- Bottom Inspection Box -->
+  <rect x="60" y="465" width="1080" height="185" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="510" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">현장 검사 실무 포인트 (3-Wire Measurement &amp; Tooth Bearing)</text>
+  <rect x="95" y="532" width="1010" height="44" rx="8" fill="#1e293b"/>
+  <text x="115" y="559" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. 웜은 나사와 동일하게 3침법(Three-Wire Method)으로 피치원 이두께를 정밀 측정</text>
+  <rect x="95" y="588" width="1010" height="44" rx="8" fill="#1e293b"/>
+  <text x="115" y="615" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. 조립 후 광명단(Red Lead) 치접촉 패턴은 웜휠 출구측(Leaving Side)에 약 60% 치우치도록 세팅</text>
+</svg>

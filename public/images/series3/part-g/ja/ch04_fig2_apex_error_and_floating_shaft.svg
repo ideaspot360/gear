@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第3-04章 頂点位相誤差の不均衡荷重とフローティング軸自己調心</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">両軸固定時の微小誤差(25 μm)による67:33偏荷重とフローティング軸の50:50自動均等化</text>
+
+  <!-- Left Panel: Load-sharing bar comparison -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">左右バンク荷重配分比較 (Δsa = 25 μm)</text>
+
+  <!-- Case 1: Fixed-Fixed (67.2% / 32.8%) -->
+  <text x="100" y="222" fill="#fca5a5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">両軸固定 (Fixed–Fixed)</text>
+  <rect x="100" y="238" width="282" height="62" rx="6" fill="#ef4444" fill-opacity="0.72" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="241" y="275" text-anchor="middle" fill="#fef2f2" font-family="Consolas, sans-serif" font-size="16" font-weight="700">L: 67.2%</text>
+  <rect x="386" y="238" width="134" height="62" rx="6" fill="#f59e0b" fill-opacity="0.45" stroke="#fcd34d" stroke-width="1.8"/>
+  <text x="453" y="275" text-anchor="middle" fill="#fef3c7" font-family="Consolas, sans-serif" font-size="15" font-weight="700">R: 32.8%</text>
+  <text x="310" y="330" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">残留スラスト ΔFa = 9.9 kN 発生 (cos²αt 反映)</text>
+
+  <!-- Divider -->
+  <line x1="95" y1="368" x2="525" y2="368" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- Case 2: Floating Pinion (50% / 50%) -->
+  <text x="100" y="422" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">フローティング軸 (Floating)</text>
+  <rect x="100" y="438" width="208" height="62" rx="6" fill="#10b981" fill-opacity="0.65" stroke="#a7f3d0" stroke-width="1.8"/>
+  <text x="204" y="475" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, sans-serif" font-size="16" font-weight="700">L: 50.0%</text>
+  <rect x="312" y="438" width="208" height="62" rx="6" fill="#0ea5e9" fill-opacity="0.65" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="416" y="475" text-anchor="middle" fill="#f0f9ff" font-family="Consolas, sans-serif" font-size="16" font-weight="700">R: 50.0%</text>
+  <text x="310" y="530" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">ΔFa = 0 kN (Δsa/2 = 12.5 μm 自動移動)</text>
+
+  <!-- Bottom reference tag -->
+  <rect x="100" y="566" width="420" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="310" y="593" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="13">Ft = 50 kN  |  bh = 70 mm  |  β = 30°  |  cγ = 20 N/(mm·μm)</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 頂点(Apex)位相誤差の感度</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">ΔFt = 0.5 · kh · Δsa · tan β · cos²αt</text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">両軸拘束時は片側バンクへ荷重集中し KHα が急上昇</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. フローティング軸の必須原則</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="13.5" font-weight="700">円筒ころ軸受(自由) + スライド継手</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">ピニオン軸の軸方向拘束を外し自動で中央へ調心</text>
+
+  <rect x="595" y="486" width="550" height="158" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 高速振動と精度要件</text>
+  <text x="625" y="568" fill="#a7f3d0" font-family="Consolas, monospace" font-size="14" font-weight="700">ISO Grade 5–6  (軸振れ・頂点誤差抑制)</text>
+  <text x="625" y="608" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">軸方向慣性力 m·ẍ を抑えるため高精度加工が必須</text>
+</svg>

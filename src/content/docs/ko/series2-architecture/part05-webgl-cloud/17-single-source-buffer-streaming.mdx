@@ -1,0 +1,72 @@
+---
+title: "Ch 2-17. 백엔드-프론트엔드 단일 기하학 엔진 원천화 (Float32BufferGeometry 직결 스트리밍)"
+description: "웹 기반 3D CAE/CAD 플랫폼에서 백엔드 정밀 B-Rep 테셀레이션 결과를 프론트엔드 재계산 없이 Float32Array·Uint32Array 바이너리 패킷으로 직결 스트리밍하여 Three.js BufferGeometry에 Zero-Copy 업로드하는 아키텍처"
+sidebar:
+  order: 17
+  label: "2-17. 단일 기하학 엔진 & GPU 스트리밍"
+post_uid: "gear_20261221_ko_17-single-source-buffer-streaming"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_17-single-source-buffer-streaming"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "WebGL", "Three.js", "BufferGeometry", "binary-streaming", "single-source", "17-single-source-buffer-streaming"]
+status: PUBLISHED
+published_at: "2026-12-21 09:33:49"
+kernel_verified: true
+fact_check_sources:
+  - "Khronos WebGL 2.0 Specification"
+  - "Three.js BufferGeometry & InterleavedBuffer Docs"
+  - "ISO 10303-214 (STEP AP214)"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series2/part05/ko/ch17_fig1_single_source_streaming_arch.png"
+  - "/images/series2/part05/ko/ch17_fig2_float32_buffer_layout.png"
+series: architecture
+---
+웹 브라우저 기반 CAE/CAD 애플리케이션을 처음 설계할 때 가장 흔히 저지르는 아키텍처 실수가 바로 **이중 기하학 계산(Dual Geometry Computation)**이다. 백엔드 Python/C++ 커널이 정밀한 OpenCASCADE B-Rep 및 트로코이드 솔리드를 생성해 놓고도, 프론트엔드 Three.js 화면에 그릴 때는 자바스크립트로 대충 간이 인볼류트 2D 프로파일을 다시 그려 돌출(Extrude)시키는 방식이다. 이렇게 되면 화면에 보이는 3D 기어 형상과 실제 STEP 내보내기·LTCA 응력 해석 형상이 서로 달라지는 치명적 불일치가 발생한다.
+
+H-GEAR STUDIO의 제1원칙은 **단일 진실 공급원(Single Source of Truth)**이다. 기하학 연산은 오직 백엔드 커널 한 곳에서만 수행하며, 프론트엔드는 백엔드가 테셀레이션한 바이너리 삼각 메시를 파싱 없이 GPU 버퍼로 직결 업로드한다.
+
+![단일 기하학 엔진 원천화 & 바이너리 스트리밍 아키텍처](/images/series2/part05/ko/ch17_fig1_single_source_streaming_arch.png)
+
+## 1. JSON 직렬화의 병목과 Zero-Copy 바이너리 프로토콜
+
+정밀 헬리컬 기어 한 쌍과 치면 응력 컨투어(Contour)를 고해상도로 테셀레이션하면 정점(Vertex) 수가 10만 개, 삼각형 인덱스 수가 60만 개를 쉽게 넘어간다. 이를 JSON 텍스트 배열로 직렬화하면 페이로드 크기가 40 MB를 돌파하고, 브라우저의 `JSON.parse()` 과정에서 수백 밀리초의 메인 스레드 프리즈(Freeze)와 대규모 가비지 컬렉션(GC Stall)이 터진다.
+
+해법은 고정 길이 16바이트 헤더 뒤에 `Float32Array` 정점 버퍼와 `Uint32Array` 인덱스 버퍼를 바이트 정렬(4-Byte Aligned)하여 연달아 붙이는 **바이너리 스트리밍 패킷**이다.
+
+![Float32BufferGeometry 인터리브 바이너리 패킷 구조](/images/series2/part05/ko/ch17_fig2_float32_buffer_layout.png)
+
+| 전송 방식 | 10만 정점 페이로드 크기 | 브라우저 파싱 시간 | GC 힙 할당 | 형상 정합성 |
+| :--- | :---: | :---: | :---: | :--- |
+| 프론트엔드 JS 재계산 | N/A | 150–400 ms | 높음 | 백엔드 B-Rep와 불일치 위험 |
+| JSON 정점 배열 전송 | ~42 MB | 320–650 ms | 매우 높음 | 일치 |
+| **바이너리 TypedArray 직결** | **~5.2 MB (87% 절감)** | **< 2 ms (Zero-Parse)** | **0 B (뷰 매핑)** | **100% 단일 원천 일치** |
+
+## 2. 인터리브(Interleaved) 버퍼 레이아웃과 GPU 업로드
+
+백엔드는 각 정점에 대해 위치 $(x, y, z)$, 법선 $(n_x, n_y, n_z)$, 그리고 LTCA/FEM 스칼라 응력값 $\sigma$까지 총 7개의 `float32` (28바이트/정점)를 연속 메모리에 패킹한다.
+
+프론트엔드는 HTTP `ArrayBuffer` 응답을 받자마자 복사 없이 뷰(View)만 씌워 `THREE.InterleavedBuffer`로 GPU VBO에 즉시 바인딩한다.
+
+$$
+N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
+$$
+
+여기서 $V$는 정점 개수, $I$는 인덱스 개수이며, 모든 버퍼 오프셋은 4의 배수로 정렬되므로 `Uint32Array` 생성 시 `RangeError`가 발생하지 않는다.
+
+```python
+import struct
+import numpy as np
+
+def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: np.ndarray, indices: np.ndarray) -> bytes:
+    """정점(Position+Normal+Stress)과 인덱스를 Zero-Parse 바이너리 패킷으로 직렬화."""
+    v_count = vertices_xyz.shape[0]
+    i_count = indices.size
+    header = struct.pack("<IIII", v_count, i_count, 7, 0)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
+    idx_u32 = indices.astype(np.uint32, copy=False)
+    return header + interleaved.tobytes() + idx_u32.tobytes()
+```
+
+다음 장에서는 이 GPU 버퍼 위에 **치면 응력 컬러맵 셰이더(Custom GLSL)와 60fps 궤도/단면 렌더링 최적화**를 다룬다.
+
+[출처: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs (2026년 12월 기준)]

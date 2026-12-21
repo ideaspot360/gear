@@ -1,0 +1,158 @@
+---
+title: "Kap. 3-04. Doppelschräg- & Pfeilverzahnung: Axialkraft-Ausgleich"
+description: "Interner Axialschubausgleich (ΣFa = 0) durch gegenläufige RH/LH-Flankenhälften, Unterschiede zwischen Doppelschrägverzahnung mit Freidrehung (gr) und echter Pfeilverzahnung, Spitzenfehler-Lastungleichgewicht (Δsa) sowie schwimmende Wellenlagerung"
+sidebar:
+  order: 4
+  label: "3-04. Doppelschräg & Pfeilverzahnung"
+post_uid: "gear_20270111_de_04-double-helical-herringbone"
+pair_id: "gear_series3-advanced_part-g-special_04-double-helical-herringbone"
+category: "기어 공학 심화·특수 이론 (Series 3: Advanced)"
+tags: ["gear", "double-helical", "herringbone", "thrust-cancellation", "floating-shaft", "apex-error", "ISO 6336", "04-double-helical-herringbone"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 6336-1:2019 (Calculation of load capacity of spur and helical gears — Part 1: Basic principles, introduction and general influence factors)"
+  - "ISO 21771:2007 (Gears — Cylindrical involute gears and gear pairs — Concepts and geometry)"
+  - "AGMA 6011-J14 (Specification for High Speed Helical Gear Units)"
+verification_date: "2026-12-20"
+required_diagrams:
+  - "/images/series3/part-g/de/ch04_fig1_double_helical_thrust_cancellation.png"
+  - "/images/series3/part-g/de/ch04_fig2_apex_error_and_floating_shaft.png"
+series: advanced
+reserved_at: "2027-01-11 16:27:21"
+---
+In Megawatt-Turbinengetrieben, Schiffsantrieben und Zementmühlen steigert ein größerer Schrägungswinkel $\beta$ eines Einfach-Schrägstirnrads zwar Laufruhe und Tragfähigkeit, lässt aber den Axialschub $F_a = F_t \tan\beta$ stark anwachsen. Große Axiallager werden erforderlich, was Bauraum, Kosten und Reibungsverluste erhöht.
+
+Die geometrische Lösung besteht darin, zwei gegenläufige Flankenhälften (RH/LH) symmetrisch auf einer Welle zu vereinen: die <strong>Doppelschräg- oder Pfeilverzahnung</strong>. Im Idealfall hebt sich der äußere Axialschub vollständig auf und erlaubt große Schrägungswinkel ($\beta = 25^\circ\text{–}40^\circ$) ohne Axiallager-Nachteil. Werden jedoch beide Wellen axial fest gelagert, zerstört bereits ein winziger Spitzenfehler zwischen beiden Hälften das Gleichgewicht und erzeugt starke Überlast auf einer Seite.
+
+![Doppelschräg- und Pfeilverzahnung: Axialkraft-Ausgleich](/images/series3/part-g/de/ch04_fig1_double_helical_thrust_cancellation.png)
+
+## 1. Interner Axialschubausgleich ($\Sigma F_a = 0$) & Freidrehung
+
+Teilt man die Gesamtzahnbreite $b$ in zwei symmetrische Hälften $b_h = b / 2$, verteilt sich die Umfangskraft $F_t = 2 T_1 / d_1$ idealerweise gleichmäßig ($F_{t,h} = F_t / 2$). Durch die entgegengesetzten Steigungsrichtungen heben sich die internen Axialkräfte auf:
+
+$$
+F_{a,L} = +F_{t,h} \tan\beta, \qquad F_{a,R} = -F_{t,h} \tan\beta, \qquad \sum F_a = F_{a,L} + F_{a,R} = 0
+$$
+
+Ein Einfach-Schrägstirnrad mit gleichem Drehmoment und $\beta = 30^\circ$ leitet $F_a = F_t \tan\beta$ direkt in die Axiallager. Bei der Doppelschrägverzahnung bleibt diese Kraft als interne Zug-/Druckspannung im Radkörper geschlossen; die Lager tragen lediglich die Radialkraft $F_r = F_t \tan\alpha_t$.
+
+Je nach Ausbildung der Mitte unterscheidet man zwei Bauarten:
+
+| Merkmal | Doppelschräg (mit Freidrehung) | Echte Pfeilverzahnung (Apex) |
+| :--- | :--- | :--- |
+| **Zentrale Freidrehung ($g_r$)** | Vorhanden (Werkzeug-/Schleifauslauf) | Keine ($g_r = 0$, scharfe V-Spitze) |
+| **Hartfeinbearbeitung (Schleifen)** | Gut möglich (ISO Qualität 4–5) | Stark eingeschränkt |
+| **Axiale Bauraumnutzung** | Breiter um $g_r$ | Sehr kompakt (volle Breite) |
+| **Industrielle Verbreitung** | Dominierender Standard | Sonder-/Niedrigdrehzahl-Einsatz |
+
+Da schnell laufende einsatzgehärtete Getriebe ein abschließendes Flankenschleifen erfordern, dominiert in der Praxis die <strong>Doppelschrägverzahnung</strong> mit zentraler Freidrehung $g_r$.
+
+## 2. Große Schrägungswinkel & Sprungüberdeckung ($\varepsilon_\gamma$)
+
+Einfach-Schrägstirnräder werden meist auf $\beta = 8^\circ\text{–}18^\circ$ begrenzt. Ohne Axialschub-Nachteil erlauben Doppelschräggetriebe $\beta = 25^\circ\text{–}40^\circ$, wodurch die Sprungüberdeckung $\varepsilon_\beta$ je Hälfte stark steigt:
+
+$$
+\varepsilon_\beta = \frac{b_h \sin\beta}{\pi m_n}, \qquad \varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
+$$
+
+Eine Erhöhung von $\beta$ von $15^\circ$ auf $30^\circ$ vergrößert $\varepsilon_\beta$ um den Faktor $\sin 30^\circ / \sin 15^\circ \approx 1.93$ bei unveränderter Breite und Modul. Stabilere Eingriffslinien glätten die Verzahnungssteifigkeit und mindern das Laufgeräusch. Die Mittelnut verhindert zudem Ölstau (Oil Trapping) und senkt Planschverluste bei hohen Umfangsgeschwindigkeiten.
+
+## 3. Spitzenfehler ($\Delta s_a$) & schwimmende Lagerung
+
+Die häufigste Ausfallursache ist der <strong>Spitzenfehler</strong> (Apex-Phasenfehler, $\Delta s_a$). Sind linke und rechte Hälfte um $\Delta s_a$ versetzt und beide Wellen axial fixiert (Fest–Fest), entsteht ein wirksamer Stirnversatz $\delta_t = \Delta s_a \tan\beta$.
+
+![Spitzenfehler-Lastungleichgewicht und schwimmende Lagerung](/images/series3/part-g/de/ch04_fig2_apex_error_and_floating_shaft.png)
+
+Mit der tangentialen Steifigkeit einer Hälfte $k_{t,h} = c_\gamma b_h \cos^2\alpha_t$ (Projektion von ISO 6336-1:2019 $c_\gamma \approx 20\text{ N/(mm}\cdot\mu\text{m)}$ aus der Eingriffslinie) folgen Lastungleichgewicht $\Delta F_t$ und Restaxialkraft $\Delta F_a$:
+
+$$
+\Delta F_t = \frac{1}{2} k_{t,h} \delta_t = \frac{1}{2} k_{t,h} \Delta s_a \tan\beta, \qquad \Delta F_a = (F_{t,L} - F_{t,R})\tan\beta = 2 \Delta F_t \tan\beta
+$$
+
+Industriegetriebe lagern daher **eine Welle axial schwimmend** — meist die leichtere Ritzelwelle — auf Zylinderrollenlagern in Kombination mit einer axial nachgiebigen Kupplung. Im Gleichgewicht ($F_{a,L} = F_{a,R}$) verschiebt sich das Ritzel selbstständig um $\Delta s_a / 2$ und stellt exakt **50.0% : 50.0%** Lastverteilung her:
+
+$$
+\text{Floating Shaft Equilibrium:} \quad F_{a,L} = F_{a,R} \implies F_{t,L} = F_{t,R} = \frac{F_t}{2}, \quad \Delta F_a = 0
+$$
+
+Bei sehr hohen Drehzahlen regt der axiale Planschlag dynamische Massenkräfte $F_{\text{dyn}} = m \ddot{x}$ gegen die Reibungshysterese der Kupplung an. Daher gelten für Flanken, Schrägung und Laufgenauigkeit DIN/ISO Grad 5–6, während der Spitzenfehler $\Delta s_a$ gesondert nach Zeichnung oder AGMA 6011 toleriert wird.
+
+## 4. Berechnung von Lastverteilung & Restschub (Python)
+
+Das folgende Skript vergleicht die Lastverteilung und Restaxialkraft zwischen Festlagerung und schwimmendem Ritzel unter einem Spitzenfehler $\Delta s_a$.
+
+```python
+import math
+
+
+def analyze_double_helical(
+    torque_nm: float,
+    d1_mm: float,
+    b_total_mm: float,
+    beta_deg: float,
+    apex_error_um: float,
+    alpha_n_deg: float = 20.0,
+    c_gamma_n_per_mm_um: float = 20.0,
+) -> dict[str, float]:
+    """Vergleicht Festlagerung vs. Losritzel unter Spitzenfehler Δsa."""
+    if torque_nm <= 0 or d1_mm <= 0 or b_total_mm <= 0:
+        raise ValueError("Drehmoment, Durchmesser und Breite müssen positiv sein.")
+    if not (5.0 <= beta_deg <= 45.0):
+        raise ValueError("Empfohlener Schrägungswinkel β liegt zwischen 5° und 45°.")
+
+    beta = math.radians(beta_deg)
+    alpha_t = math.atan(math.tan(math.radians(alpha_n_deg)) / math.cos(beta))
+    ft_total = (2.0 * torque_nm * 1000.0) / d1_mm
+    ft_bank_nom = 0.5 * ft_total
+    fa_bank = ft_bank_nom * math.tan(beta)
+    fa_single_equiv = ft_total * math.tan(beta)
+
+    bh = 0.5 * b_total_mm
+    k_t_bank = c_gamma_n_per_mm_um * bh * (math.cos(alpha_t) ** 2)
+    delta_t_um = apex_error_um * math.tan(beta)
+    d_ft = 0.5 * k_t_bank * delta_t_um
+
+    # Beidseitige Begrenzung für statisches Gleichgewicht (Ft_L + Ft_R = Ft_total)
+    if d_ft >= ft_bank_nom:
+        ft_left, ft_right = ft_total, 0.0
+    elif -d_ft >= ft_bank_nom:
+        ft_left, ft_right = 0.0, ft_total
+    else:
+        ft_left = ft_bank_nom + d_ft
+        ft_right = ft_bank_nom - d_ft
+    residual_fa = (ft_left - ft_right) * math.tan(beta)
+
+    return {
+        "alpha_t_deg": round(math.degrees(alpha_t), 2),
+        "Ft_total_N": round(ft_total, 1),
+        "Fa_per_bank_N": round(fa_bank, 1),
+        "Fa_single_helical_equiv_N": round(fa_single_equiv, 1),
+        "k_t_bank_N_per_um": round(k_t_bank, 1),
+        "delta_t_um": round(delta_t_um, 2),
+        "fixed_Ft_L_N": round(ft_left, 1),
+        "fixed_Ft_R_N": round(ft_right, 1),
+        "fixed_share_L_pct": round(100.0 * ft_left / ft_total, 2),
+        "fixed_share_R_pct": round(100.0 * ft_right / ft_total, 2),
+        "fixed_residual_Fa_N": round(residual_fa, 1),
+        "floating_shift_um": round(0.5 * apex_error_um, 2),
+        "floating_residual_Fa_N": 0.0,
+    }
+
+
+if __name__ == "__main__":
+    res = analyze_double_helical(
+        torque_nm=4500.0,
+        d1_mm=180.0,
+        b_total_mm=140.0,
+        beta_deg=30.0,
+        apex_error_um=25.0,
+        alpha_n_deg=20.0,
+        c_gamma_n_per_mm_um=20.0,
+    )
+    print(res)
+```
+
+Für das Referenzbeispiel ($T_1 = 4,500\text{ N}\cdot\text{m}, d_1 = 180.0\text{ mm}, b = 140.0\text{ mm}, \beta = 30^\circ, \alpha_n = 20^\circ, \Delta s_a = 25.0\,\mu\text{m}, c_\gamma = 20.0\text{ N/(mm}\cdot\mu\text{m)}$) gilt $\alpha_t = 22.80^\circ$ ($\cos^2\alpha_t = 0.850$) und $F_t = 50,000.0\text{ N}$, während ein Einfach-Schrägstirnrad $28,867.5\text{ N}$ Außenschub erzeugen würde. Bei Festlagerung verschiebt ein $25.0\,\mu\text{m}$-Fehler die Last auf $67.17\% : 32.83\%$ ($33,586.9\text{ N}$ vs. $16,413.1\text{ N}$) mit $\Delta F_a = 9,915.3\text{ N}$ Restschub. Die schwimmende Lagerung gleicht dies durch $12.50\,\mu\text{m}$ Axialversatz exakt auf $50.0\% : 50.0\%$ und $\Delta F_a = 0.0\text{ N}$ aus.
+
+> Quelle: ISO 6336-1:2019, ISO 21771:2007, AGMA 6011-J14 (*Specification for High Speed Helical Gear Units*).

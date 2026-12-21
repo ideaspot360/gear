@@ -1,0 +1,169 @@
+---
+title: "Kap. 3-01. Hypoidrad-Achsabstand, Geometrie & Gleitverhalten"
+description: "Wälzhyperboloide und Achsversatz (av) nach ISO 23509:2016, Ritzelvergrößerung durch asymmetrische Spiralwinkel (βm1 ≠ βm2), Längsgleitgeschwindigkeit (vgl), Wirkungsgrad-Kompromiss und API-GL-5-EP-Schmierung"
+sidebar:
+  order: 1
+  label: "3-01. Hypoidrad-Geometrie & Gleiten"
+post_uid: "gear_20270108_de_01-hypoid-offset-geometry"
+pair_id: "gear_series3-advanced_part-g-special_01-hypoid-offset-geometry"
+category: "기어 공학 심화·특수 이론 (Series 3: Advanced)"
+tags: ["gear", "hypoid", "offset-geometry", "sliding-velocity", "ISO 23509", "ISO 10300", "GL-5", "01-hypoid-offset-geometry"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1/2/3:2023 (Calculation of load capacity of bevel and hypoid gears)"
+  - "https://www.iso.org/standard/62903.html"
+verification_date: "2026-12-20"
+required_diagrams:
+  - "/images/series3/part-g/de/ch01_fig1_hypoid_offset_geometry.png"
+  - "/images/series3/part-g/de/ch01_fig2_hypoid_sliding_velocity_and_mesh.png"
+series: advanced
+reserved_at: "2027-01-08 12:24:46"
+---
+Beim Entwurf einer Hinterachse für Pkw oder Nutzfahrzeuge erzwingt ein klassisches Spiralkegelrad eine hochliegende Kardanwelle und begrenzt zugleich die Ritzel-Fußfestigkeit. Versetzt man die Ritzelachse senkrecht um den Betrag $a_v$ (in mancher Literatur $E$) gegenüber der Tellerradachse, entsteht das <strong>Hypoidrad</strong> – mit abgesenktem Antriebsstrang, vergrößertem Ritzeldurchmesser und höherer Gesamtüberdeckung.
+
+Sobald sich die Achsen nicht mehr schneiden, sondern kreuzen (geschränkte Achslage), ändert sich die Kinematik grundlegend. Die Wälzkegel werden zu einschaligen Hyperboloiden, die Spiralwinkel von Ritzel und Tellerrad werden asymmetrisch, und es tritt eine <strong>ständige Längsgleitgeschwindigkeit</strong> entlang der Zahnspur auf. Im Prüfstand führt schon der Einsatz von GL-4-Öl oder eine falsche Versatzrichtung rasch zu thermischem Fressen oder Kantenträgern.
+
+![Hypoidrad-Achsabstand & asymmetrische Spiralwinkel](/images/series3/part-g/de/ch01_fig1_hypoid_offset_geometry.png)
+
+## 1. Wälzhyperboloide & geometrische Notwendigkeit des Versatzes ($a_v$)
+
+Beim rechtwinkligen Spiralkegelrad ($\Sigma = 90^\circ, a_v = 0$) schneiden sich beide Achsen in der Kegelspitze $O$, sodass die Umfangsgeschwindigkeiten am Mittelpunkt $P_m$ exakt gleichgerichtet sind. Durch den Achsversatz $a_v$ ersetzen zwei sich berührende <strong>einschalige Hyperboloide</strong> die theoretischen Wälzkegel.
+
+ISO 23509:2016 approximiert die Hyperboloide lokal am mittleren Berechnungspunkt $P_m$ durch berührende Kegel. Der <strong>Versatzwinkel</strong> $\varepsilon'$ verknüpft den Achsversatz $a_v$ mit dem mittleren Teilkreisradius $r_{m2} = d_{m2}/2 = R_{m2}\sin\delta_2$ ($R_{m2}$: mittlere Kegeldistanz):
+
+$$
+\sin\varepsilon' \approx \frac{a_v}{r_{m2}} = \frac{2a_v}{d_{m2}} = \frac{a_v}{R_{m2}\sin\delta_2} \quad (\text{Näherung für große Übersetzungen: } \sin\delta_2 \approx 1 \implies r_{m2} \approx R_{m2}) \tag{1}
+$$
+
+Dieser Winkel erzwingt eine exakte Asymmetrie zwischen dem Ritzel-Spiralwinkel $\beta_{m1}$ und dem Tellerrad-Spiralwinkel $\beta_{m2}$, um das Verzahnungsgesetz einzuhalten:
+
+$$
+\beta_{m1} - \beta_{m2} = \varepsilon' \tag{2}
+$$
+
+Daraus resultiert der zentrale Festigkeitsvorteil des Hypoidrades. Bei festem Tellerraddurchmesser $d_{m2}$ und Übersetzung $u = z_2 / z_1$ verlangt der gemeinsame Normalmodul $m_{mn}$ die Bedingung $m_{mt1} \cos\beta_{m1} = m_{mt2} \cos\beta_{m2}$, sodass sich der mittlere Ritzeldurchmesser $d_{m1,\text{hyp}}$ vergrößert:
+
+$$
+\frac{d_{m1,\text{hyp}}}{d_{m1,\text{bev}}} = \frac{m_{mt1,\text{hyp}}}{m_{mt2}} = \frac{\cos\beta_{m2}}{\cos\beta_{m1}} = k_{d1} > 1 \tag{3}
+$$
+
+Für typische Pkw-Werte ($\beta_{m2} = 30^\circ$, $\varepsilon' = 20^\circ$, $\beta_{m1} = 50^\circ$) ergibt sich $k_{d1} = \cos 30^\circ / \cos 50^\circ \approx 0{,}8660 / 0{,}6428 \approx 1{,}347$. Das Ritzel wächst bei identischem Tellerrad um **34,7 %** im Durchmesser und erlaubt robuste 6- bis 9-zähnige Ritzel ohne Unterschnitt.
+
+## 2. Längsgleitgeschwindigkeit ($v_{gl}$) & Fressgefahr
+
+Die höhere Tragfähigkeit und Laufruhe werden durch erhöhtes Gleiten erkauft: Hypoidräder liegen tribologisch <strong>zwischen Spiralkegel- und Schneckenrad</strong>. Da sich die Umfangsgeschwindigkeiten $v_1$ und $v_2$ unter dem Winkel $\varepsilon'$ treffen, entsteht eine dauerhafte Gleitkomponente in Zahnlängsrichtung.
+
+![Längsgleitgeschwindigkeit & GL-5-EP-Schmierung bei Hypoidrädern](/images/series3/part-g/de/ch01_fig2_hypoid_sliding_velocity_and_mesh.png)
+
+Mit $v_1 = \pi d_{m1} n_1 / 60000$ und $v_2 = \pi d_{m2} n_2 / 60000$ ($\text{m/s}$) lautet die Längsgleitgeschwindigkeit:
+
+$$
+v_{gl} = v_1 \sin\beta_{m1} - v_2 \sin\beta_{m2} \tag{4}
+$$
+
+Aus der Normalbedingung $v_1 \cos\beta_{m1} = v_2 \cos\beta_{m2}$ folgt unmittelbar, dass $v_{gl}$ proportional zu $\tan\beta_{m1} - \tan\beta_{m2}$ ist. Überlagert mit dem Profilgleiten $v_{gp}$ ergibt sich die resultierende Gleitgeschwindigkeit $v_g$:
+
+$$
+v_g = \sqrt{v_{gl}^2 + v_{gp}^2} = \sqrt{\left[v_1 \cos\beta_{m1} \left(\tan\beta_{m1} - \tan\beta_{m2}\right)\right]^2 + \left[(\omega_{v1} + \omega_{v2})\, s\right]^2} \tag{5}
+$$
+
+Selbst am Wälzpunkt ($s = 0$) fällt die Gleitgeschwindigkeit **niemals auf null**. Dadurch steigt die Blitz- und Integral-Öltemperatur deutlich stärker an als bei Spiralkegelrädern.
+
+| Merkmal | Spiralkegelrad ($a_v = 0$) | Hypoidrad ($0 < a_v \le 0{,}25 d_{e2}$) | Schneckengetriebe ($a_v = a$) |
+| :--- | :--- | :--- | :--- |
+| **Achslage** | Schneidend ($\Sigma = 90^\circ$) | Geschränkt (Hypoidversatz) | Geschränkt (großer Versatz) |
+| **Wälzfläche** | Kegel | Einschaliges Hyperboloid | Zylinder / Globoid |
+| **Spiral-/Steigungswinkel** | $\beta_{m1} = \beta_{m2}$ | $\beta_{m1} - \beta_{m2} = \varepsilon'$ | $\gamma_1 = \beta_2$ ($\gamma_1 + \beta_1 = 90^\circ$) |
+| **Gleiten am Wälzpunkt** | $0$ (reines Rollen) | $v_{gl} > 0$ (Längsgleiten) | $v_g = v_1 / \cos\gamma_1$ (dominant) |
+| **Stufenwirkungsgrad** | 98,0–99,0 % | 94,0–97,0 % | 50,0–92,0 % |
+| **Schmierstoffnorm** | API GL-4 / ISO VG EP | <strong>API GL-5 EP zwingend</strong> | PAG/PAO-Spezialöl |
+
+## 3. Versatzrichtung, asymmetrische Eingriffswinkel & Axialschub
+
+Versatzseite (unter/über Tellerradmitte) und Spiralrichtung (rechts/links) müssen auf die **Hauptzugflanke** abgestimmt sein. Beim tief liegenden Pkw-Ritzel wird die Richtung so gewählt, dass die **konkave Ritzelflanke im Vorwärtsbetrieb die konvexe Tellerradflanke treibt** und das Ritzel von der Kegelspitze wegdrückt ($+F_{a1}$). Bei umgekehrter Richtung wird das Ritzel eingezogen ($-F_{a1}$), wodurch Lagerspiel verloren geht und vorzeitige Grübchenbildung droht.
+
+Durch den großen Spiralwinkel $\beta_{m1} \approx 45^\circ\text{–}55^\circ$ steigt der Axialschub $F_{a1}$ spürbar an, während der Wirkungsgrad entsprechend sinkt:
+
+$$
+F_{a1} = \frac{F_{t1}}{\cos\beta_{m1}}\left(\tan\alpha_{nd}\sin\delta_1 \pm \sin\beta_{m1}\cos\delta_1\right), \qquad \eta_{\text{hyp}} \approx 1 - \frac{\mu}{\cos\alpha_{nd}} \frac{\sqrt{v_{gl}^2 + v_{gp,\text{avg}}^2}}{v_1 \cos\beta_{m1}} \tag{6}
+$$
+
+ISO 23509 nutzt daher asymmetrische Eingriffswinkel zwischen Zugflanke ($\alpha_{nd} \approx 19^\circ\text{–}21^\circ$) und Schubflanke ($\alpha_{nc} \approx 22^\circ\text{–}25^\circ$), um Fuß- und Flankentragfähigkeit auszugleichen.
+
+*(Werte berechnet aus Gl. (1)–(3) bei $\beta_{m2} = 30^\circ$ und $d_{m2} = 0{,}85\,d_{e2}$.)*
+
+| Versatzverhältnis ($a_v / d_{e2}$) | Versatzwinkel $\varepsilon'$ | Ritzel-Faktor $k_{d1}$ | Wirkungsgrad | Einsatzfeld & Hinweis |
+| :---: | :---: | :---: | :---: | :--- |
+| **0,00** (Referenz) | $0{,}0^\circ$ | $1{,}000\times$ | 98,0–99,0 % | Schnelle Industrie-Spiralkegelräder |
+| **0,10** | $13{,}6^\circ$ | $1{,}196\times$ | 96,5–97,5 % | E-Achsen & Robotik (effizienzorientiert) |
+| **0,16** | $22{,}1^\circ$ | $1{,}410\times$ | 94,5–96,5 % | Standard-Pkw-/Nfz-Achsen (GL-5 Pflicht) |
+| **0,20** | $28{,}1^\circ$ | $1{,}638\times$ | 92,5–94,5 % | Niederflurbusse & Schwerlast (Ölkühler) |
+
+## 4. Quantitative Hypoid-Berechnung (Python)
+
+Das folgende Skript berechnet Versatzwinkel $\varepsilon'$, Spiralwinkel $\beta_{m1}$, Ritzel-Vergrößerungsfaktor $k_{d1}$, Längsgleitgeschwindigkeit $v_{gl}$ und Wirkungsgradnäherung nach ISO 23509.
+
+```python
+import math
+
+
+def analyze_hypoid_offset(
+    ring_dm2_mm: float,
+    offset_av_mm: float,
+    beta_m2_deg: float,
+    z1: int,
+    z2: int,
+    n1_rpm: float,
+    mu_friction: float = 0.045,
+) -> dict[str, float]:
+    """Berechnet Hypoid-Versatzgeometrie und Längsgleitgeschwindigkeit nach ISO 23509."""
+    if offset_av_mm < 0 or offset_av_mm >= 0.45 * ring_dm2_mm:
+        raise ValueError("Offset av must be non-negative and physically bounded below 0.45 * dm2.")
+
+    # Näherung für Versatzwinkel und asymmetrische Spiralwinkel
+    rm2 = 0.5 * ring_dm2_mm
+    eps_rad = math.asin(min(0.95, offset_av_mm / rm2))
+    beta_m2 = math.radians(beta_m2_deg)
+    beta_m1 = beta_m2 + eps_rad
+    if beta_m1 >= math.radians(85.0):
+        raise ValueError("Resulting pinion spiral angle βm1 exceeds practical limit (85°).")
+
+    # Ritzel-Vergrößerungsfaktor und Umfangsgeschwindigkeiten
+    k_d1 = math.cos(beta_m2) / math.cos(beta_m1)
+    dm1_bevel = ring_dm2_mm * (z1 / z2)
+    dm1_hypoid = dm1_bevel * k_d1
+
+    v1 = (math.pi * dm1_hypoid * n1_rpm) / 60000.0
+    v_normal = v1 * math.cos(beta_m1)
+    v2 = v_normal / math.cos(beta_m2)
+    v_gl = v1 * math.sin(beta_m1) - v2 * math.sin(beta_m2)
+
+    # Wirkungsgradverlust durch Längsgleitanteil (α_nd = 20°)
+    mu_eff = mu_friction / math.cos(math.radians(20.0))
+    mesh_loss_frac = mu_eff * (abs(v_gl) / max(v_normal, 1e-9))
+    eta_pct = (1.0 - mesh_loss_frac) * 100.0
+
+    return {
+        "offset_angle_deg": round(math.degrees(eps_rad), 3),
+        "beta_m1_deg": round(math.degrees(beta_m1), 3),
+        "pinion_enlargement_kd1": round(k_d1, 3),
+        "dm1_hypoid_mm": round(dm1_hypoid, 2),
+        "v1_m_s": round(v1, 3),
+        "v_gl_sliding_m_s": round(v_gl, 3),
+        "eta_lengthwise_approx_pct": round(eta_pct, 2),
+    }
+
+
+if __name__ == "__main__":
+    print(analyze_hypoid_offset(ring_dm2_mm=180.0, offset_av_mm=30.0, beta_m2_deg=30.0, z1=9, z2=37, n1_rpm=2400.0))
+```
+
+## 5. Praxis-Checkliste: GL-5-Schmierung & Einlaufverhalten
+
+1. **Extreme-Pressure-Additivierung**: Schwefel-Phosphor-legiertes **API-GL-5-Getriebeöl** ist zwingend gegen Fressen. Bei gemeinsamen Ölhaushalten mit Buntmetall-Synchronringen muss die MT-1-Verträglichkeit geprüft werden.
+2. **Einlauf-Wärmemanagement**: Auf den ersten 50–100 km liegt die Sumpftemperatur oft $15\text{–}25\text{ K}$ höher. Manganphosphat-Beschichtungen verbessern die anfängliche Fresssicherheit signifikant.
+3. **Lagervorspannung & Tragbild**: Fliegend gelagerte Ritzel erfordern vorgespannte Kegelrollenlager in O-Anordnung, damit das unter Last verschobene Tragbild (Ease-Off) zentriert bleibt.
+
+[Quelle: ISO 23509:2016 und ISO 10300-1/2/3:2023 (Stand Dezember 2026)]

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7b7"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="24" font-weight="700">제3-01장. 하이포이드(Hypoid) 오프셋 기하학 및 나선각 비대칭 (β<tspan baseline-shift="sub" font-size="72%">m1</tspan> ≠ β<tspan baseline-shift="sub" font-size="72%">m2</tspan>)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14.5">스파이럴 베벨 (a<tspan baseline-shift="sub" font-size="72%">v</tspan> = 0) 대비 엇갈린 축 오프셋 (a<tspan baseline-shift="sub" font-size="72%">v</tspan>) 도입에 따른 피니언 직경 증대 원리</text>
+
+  <!-- Left Schematic Panel -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="17" font-weight="700">엇갈린 축 오프셋 (a<tspan baseline-shift="sub" font-size="72%">v</tspan>) 배치 개념</text>
+
+  <!-- Ring Gear Circle (centered at 335, 355) -->
+  <circle cx="335" cy="355" r="140" fill="#1e293b" fill-opacity="0.55" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="335" cy="355" r="85" fill="#0f172a" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Ring Axis horizontal -->
+  <line x1="130" y1="355" x2="520" y2="355" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8,5"/>
+  <!-- Leader from Ring Gear Axis label directly to dashed axis -->
+  <line x1="382" y1="196" x2="496" y2="348" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arrL)"/>
+  <text x="372" y="198" text-anchor="end" fill="#7dd3fc" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14" font-weight="700">링 기어 축</text>
+
+  <!-- Pinion Shaft offset below (y = 455) -->
+  <rect x="270" y="425" width="130" height="60" rx="8" fill="#334155" stroke="#10b981" stroke-width="2.5"/>
+  <line x1="130" y1="455" x2="520" y2="455" stroke="#10b981" stroke-width="2" stroke-dasharray="8,5"/>
+  <!-- Leader from Pinion Axis label directly to dashed axis -->
+  <line x1="418" y1="546" x2="482" y2="462" stroke="#6ee7b7" stroke-width="1.4" marker-end="url(#arrG)"/>
+  <text x="410" y="556" text-anchor="end" fill="#6ee7b7" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14" font-weight="700">피니언 축 (오프셋 하강)</text>
+
+  <!-- Offset Dimension Line & Unified Label -->
+  <line x1="158" y1="362" x2="158" y2="448" stroke="#f59e0b" stroke-width="2.5" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+  <rect x="74" y="390" width="76" height="30" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="112" y="410" text-anchor="middle" fill="#fde68a" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="13" font-weight="700">a<tspan baseline-shift="sub" font-size="72%">v</tspan></text>
+  <text x="112" y="440" text-anchor="middle" fill="#fde68a" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700">오프셋 a<tspan baseline-shift="sub" font-size="72%">v</tspan></text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="168" fill="#7dd3fc" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="17" font-weight="700">1. 쌍곡면 피치면 (Pitch Hyperboloids)</text>
+  <text x="625" y="218" fill="#e2e8f0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14">축이 교차하지 않아 원추 대신 한 엽 쌍곡면이 서로 선접촉</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="345" fill="#fcd34d" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="17" font-weight="700">2. 나선각 비대칭 관계 (ISO 23509)</text>
+  <text x="625" y="388" fill="#fde68a" font-family="Consolas, Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14.5" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> − β<tspan baseline-shift="sub" font-size="72%">m2</tspan> = ε′   (ε′ ≈ 15°–25° 오프셋각)</text>
+  <text x="625" y="428" fill="#e2e8f0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14">통상 <tspan font-family="Consolas, sans-serif">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> ≈ 50°</tspan>, <tspan font-family="Consolas, sans-serif">β<tspan baseline-shift="sub" font-size="72%">m2</tspan> ≈ 25°–35°</tspan> 로 설계</text>
+
+  <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="528" fill="#6ee7b7" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="17" font-weight="700">3. 피니언 직경 증대 효과</text>
+  <text x="625" y="571" fill="#fde68a" font-family="Consolas, Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14.5" font-weight="700">d<tspan baseline-shift="sub" font-size="72%">m1,hyp</tspan> / d<tspan baseline-shift="sub" font-size="72%">m1,bev</tspan> ≈ cos β<tspan baseline-shift="sub" font-size="72%">m2</tspan> / cos β<tspan baseline-shift="sub" font-size="72%">m1</tspan></text>
+  <text x="625" y="611" fill="#e2e8f0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="14">동일 감속비·링기어 외경에서 피니언 굽힘 강도 대폭 상승</text>
+</svg>

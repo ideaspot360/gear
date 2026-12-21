@@ -1,0 +1,102 @@
+---
+title: "Chapter 17. Internal Gear Involute Geometry & Concave Flank Contact"
+description: "Inverted tip/root geometry of internal gears, negative tooth-count sign convention per ISO 21771, center distance a = m(z2 - z1)/2, and Hertzian contact stress reduction via convex-concave meshing"
+sidebar:
+  order: 17
+  label: "17. Internal Gear Geometry"
+post_uid: "gear_20261212_en_17-internal-gear-geometry"
+pair_id: "gear_series1-theory_part-c-internal_17-internal-gear-geometry"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "ring-gear", "concave-contact", "hertzian-stress", "ISO 21771", "ISO 6336", "17-internal-gear-geometry"]
+status: PUBLISHED
+published_at: "2026-12-12 14:43:08"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007"
+  - "ISO 6336-2:2019"
+  - "DIN 3960"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series1/part-c/en/ch17_fig1_internal_gear_kinematics.png"
+  - "/images/series1/part-c/en/ch17_fig2_concave_hertz_contact.png"
+series: theory
+---
+When engineers first lay out a planetary gearbox and apply external-gear habits to the ring gear, the CAD model immediately inverts or throws self-intersection errors. On an external gear, increasing radius moves toward the tooth tip; on an internal gear, moving inward toward the bore approaches the tip, while moving outward toward the rim approaches the root.
+
+To unify this inverted geometry without branching every formula, ISO 21771 and DIN 3960 adopt a consistent sign convention: treating the internal gear tooth count $z_2$ as negative ($z_2 < 0$). Under this convention, center distance, contact ratio, and curvature equations remain algebraically continuous across external and internal mesh pairs.
+
+![Internal Gear Geometry: Internal Pitch & Center Distance](/images/series1/part-c/en/ch17_fig1_internal_gear_kinematics.png)
+
+## 1. Inverted Radii and Center Distance Equation
+
+Given reference pitch diameters $d_1 = m z_1$ (external pinion, $z_1 > 0$) and $d_2 = m |z_2|$ (internal ring gear, $|z_2| > z_1$), the standard center distance $a$ is determined by the difference rather than the sum of pitch radii:
+
+$$
+a_{\text{int}} = \frac{m (|z_2| - z_1)}{2}
+$$
+
+If we assign a negative sign $z_2' = -|z_2|$ per ISO 21771, the reference diameter becomes $d_2' = m z_2' < 0$, and the center distance formula preserves the unified form $a = \frac{m (z_1 + z_2)}{2}$ in signed coordinates.
+
+The tip diameter $d_{a2}$ and root diameter $d_{f2}$ of an internal gear reverse their radial direction relative to an external gear. With standard proportions ($h_a^* = 1.0$, $c^* = 0.25$) and profile shift $x_2$:
+
+$$
+d_{a2} = d_2 - 2 m (h_a^* - x_2), \qquad d_{f2} = d_2 + 2 m (h_a^* + c^* + x_2)
+$$
+
+| Geometric Parameter | External Pinion ($z_1 > 0$) | Internal Ring Gear ($z_2 > 0$, magnitude) | Notes |
+| :--- | :--- | :--- | :--- |
+| Reference Diameter | $d_1 = m z_1$ | $d_2 = m z_2$ | $z_2 > z_1$ |
+| Tip Diameter | $d_{a1} = d_1 + 2 m (h_a^* + x_1)$ | $d_{a2} = d_2 - 2 m (h_a^* - x_2)$ | Inward toward bore |
+| Root Diameter | $d_{f1} = d_1 - 2 m (h_a^* + c^* - x_1)$ | $d_{f2} = d_2 + 2 m (h_a^* + c^* + x_2)$ | Outward toward rim |
+| Flank Curvature | Convex | Concave | Opposite sign |
+
+## 2. Convex-Concave Contact and Hertzian Stress Reduction
+
+The primary reason internal gearsets achieve superior power density is **concave flank contact**. In an external gearset, two convex flanks press against each other, so their curvatures add. In an internal gearset, the convex pinion flank nests into the concave ring-gear flank, causing their curvatures to subtract.
+
+![External (Convex-Convex) vs Internal (Convex-Concave) Contact](/images/series1/part-c/en/ch17_fig2_concave_hertz_contact.png)
+
+At any contact point $Y$ along the line of action, let $\rho_1$ and $\rho_2$ be the radii of curvature of the pinion and ring gear. The equivalent radius of curvature $\rho_{\text{eq}}$ is:
+
+$$
+\frac{1}{\rho_{\text{eq}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_1 \rho_2}
+$$
+
+Because the numerator shrinks to $\rho_2 - \rho_1$, $\rho_{\text{eq}}$ is several times larger than in an equivalent external pair ($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$). From Hertzian contact theory $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$, the contact band widens and peak contact stress $\sigma_H$ drops substantially under identical normal load $F_n$ and facewidth $b$.
+
+## 3. Geometric Constraints: Interference and Trimming
+
+While internal meshing improves pitting resistance, it introduces specific interference modes absent in external gears:
+
+1. **Trochoid Interference**: The pinion tip fouls the ring-gear tooth tip corner when the tooth-count difference $z_2 - z_1$ is too small. At $\alpha = 20^\circ$, $z_2 - z_1 \ge 8$ is typically required.
+2. **Involute Interference**: Occurs when the pinion tip circle $d_{a1}$ penetrates inside the ring-gear base circle $d_{b2}$, requiring $d_{a2} > d_{b2}$.
+3. **Tip Pointing & Trimming**: Excessive positive profile shift $x_2$ or generating an internal gear with a pinion cutter of insufficient tooth-count difference can trim away the involute profile.
+
+```python
+import math
+
+def internal_gear_geometry(m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0):
+    alpha = math.radians(alpha_deg)
+    d1 = m * z1
+    d2 = m * z2
+    a = m * (z2 - z1) / 2.0
+    da1 = d1 + 2.0 * m * (1.0 + x1)
+    da2 = d2 - 2.0 * m * (1.0 - x2)
+    db1 = d1 * math.cos(alpha)
+    db2 = d2 * math.cos(alpha)
+    # Radii of curvature at pitch point
+    rho1 = 0.5 * d1 * math.sin(alpha)
+    rho2 = 0.5 * d2 * math.sin(alpha)
+    rho_eq_internal = (rho1 * rho2) / (rho2 - rho1)
+    rho_eq_external = (rho1 * rho2) / (rho1 + rho2)
+    return {
+        "a": a,
+        "da1": da1,
+        "da2": da2,
+        "db2": db2,
+        "rho_eq_internal": rho_eq_internal,
+        "rho_eq_external": rho_eq_external,
+    }
+```
+
+In the next chapter, we derive the exact analytical limits for minimum tooth-count difference, trochoid interference, and cutter trimming.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 31. Fünf Schneckenflankenformen (ZA, ZN, ZI, ZK, ZC) nach DIN 3975</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Einteilung nach Werkzeuggeometrie (Axial-, Normal-, Evolventen-, Kegel- &amp; Cavexform)</text>
+
+  <!-- 5 Profile Rows -->
+  <rect x="60" y="115" width="1080" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="152" fill="#e0f2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZA (Archimedes): Gerade im Achsschnitt; gedreht für einfache Antriebe</text>
+
+  <rect x="60" y="190" width="1080" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="227" fill="#e0f2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZN (Normal-Gerad): Gerade im Normalschnitt; ideal für mehrgängige Schnecken</text>
+
+  <rect x="60" y="265" width="1080" height="62" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="90" y="302" fill="#d1fae5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZI (Evolvente): Echte Schrägverzahnung; höchste Präzision beim Schleifen</text>
+
+  <rect x="60" y="340" width="1080" height="62" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="377" fill="#fef3c7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZK (Kegelscheibe): Mit Doppelkegelscheibe geschliffen; Industriestandard</text>
+
+  <rect x="60" y="415" width="1080" height="62" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="90" y="452" fill="#e0e7ff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700">ZC (Cavex / Hohlflanke): Konkave Flanke; geringere Pressung &amp; höherer Wirkungsgrad</text>
+
+  <!-- Compatibility Warning -->
+  <rect x="60" y="502" width="1080" height="155" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <text x="90" y="542" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">Kompatibilitätsregel (Schnecke &amp; Wälzfräser)</text>
+  <text x="90" y="582" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Flankenform der Schnecke (z. B. ZI oder ZK) muss exakt zum Fräser passen</text>
+  <text x="90" y="618" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Mischung von ZA-Schnecke und ZI-Rad führt zu Kantenträgern und Verschleiß</text>
+</svg>

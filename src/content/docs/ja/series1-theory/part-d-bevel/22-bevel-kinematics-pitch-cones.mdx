@@ -1,0 +1,89 @@
+---
+title: "第22章. かさ歯車の運動学：円すいピッチ面・ピッチ角・円すい距離"
+description: "交差軸かさ歯車の円すいピッチ面、軸角 Σ に応じたピッチ角 δ1・δ2 方程式、外円すい距離 Re、およびトレッドゴールド（Tredgold）の背円すい近似による仮想平歯車歯数 zv の導出"
+sidebar:
+  order: 22
+  label: "22. かさ歯車の運動学"
+post_uid: "gear_20261222_ja_22-bevel-kinematics-pitch-cones"
+pair_id: "gear_series1-theory_part-d-bevel_22-bevel-kinematics-pitch-cones"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "pitch-cone", "cone-distance", "Tredgold", "ISO 23509", "ISO 10300", "22-bevel-kinematics-pitch-cones"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "DIN 3971"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-d/ja/ch22_fig1_bevel_pitch_cones_geometry.png"
+  - "/images/series1/part-d/ja/ch22_fig2_tredgold_back_cone_approximation.png"
+series: theory
+reserved_at: "2026-12-22 12:33:15"
+---
+平歯車やはすば歯車では平行な2軸の円筒面上で転がり接触が生じるが、デファレンシャルギヤのように2軸が1点 $O$ で**交差する**場合は**円すい面**がピッチ面となる。両円すいの頂点が軸交差点 $O$ に厳密一致して初めて歯幅全体で純粋転がり運動が成立する。
+
+本章ではISO 23509に基づくかさ歯車のピッチ円すい角 $\delta_1, \delta_2$、外円すい距離 $R_e$、および**トレッドゴールドの背円すい近似**を整理する。
+
+![かさ歯車の運動学：円すいピッチ面・ピッチ角・円すい距離](/images/series1/part-d/ja/ch22_fig1_bevel_pitch_cones_geometry.png)
+
+## 1. ピッチ円すい角 ($\delta_1, \delta_2$) と外円すい距離 ($R_e$)
+
+ピニオン歯数 $z_1$ とギヤ歯数 $z_2$ が軸角 $\Sigma = \delta_1 + \delta_2$ でかみ合うとき、ピッチ角は次式で与えられる。
+
+$$
+\tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
+$$
+
+直交軸（$\Sigma = 90^\circ$）では $\tan\delta_1 = z_1 / z_2$ となる。大端基準円直径 $d_{e1} = m_e z_1$ を用いると、**外円すい距離** $R_e$ は次式で決まる。
+
+$$
+R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
+$$
+
+| 幾何変数 | 定義 | 直交軸 ($\Sigma = 90^\circ$) | 設計指針 |
+| :--- | :--- | :--- | :--- |
+| ピッチ角 $\delta_1, \delta_2$ | 軸線とピッチ母線の角 | $\arctan(z_1/z_2)$, $90^\circ - \delta_1$ | $\delta_1 + \delta_2 = \Sigma$ |
+| 外円すい距離 $R_e$ | 頂点 $O$ から大端までの距離 | $\frac{m_e}{2}\sqrt{z_1^2 + z_2^2}$ | 歯幅 $b \le 0.3\,R_e$ 推奨 |
+| 中央円すい距離 $R_m$ | 歯幅中央の位置 | $R_e - 0.5\,b$ | 中央モジュール $m_m$ の基準 |
+
+## 2. トレッドゴールドの背円すい近似と仮想平歯車
+
+球面インボリュートを直接扱う代わりに、ピッチ円すいに直交する**背円すい**を平面展開して等価な平歯車へ置換するのがトレッドゴールドの近似法である。
+
+![トレッドゴールド (Tredgold) の背円すい近似と仮想平歯車](/images/series1/part-d/ja/ch22_fig2_tredgold_back_cone_approximation.png)
+
+$$
+r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
+$$
+
+$\cos\delta_1 < 1$ により仮想歯数 $z_{v1}$ が増えるため、直交かさ歯車のピニオンは13〜14枚でも切り下げ限界（$z_{v1} \ge 17$）を回避できる。
+
+```python
+import math
+
+def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+    """ISO 23509 すぐばかさ歯車のピッチ角・Re・中央モジュール mm・仮想歯数 zv を算出."""
+    sigma = math.radians(sigma_deg)
+    delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
+    delta2 = sigma - delta1
+    de1 = m_e * z1
+    re = de1 / (2.0 * math.sin(delta1))
+    rm = re - 0.5 * b
+    m_m = m_e * (rm / re)
+    zv1 = z1 / math.cos(delta1)
+    zv2 = z2 / math.cos(delta2)
+    return {
+        "delta1_deg": math.degrees(delta1),
+        "delta2_deg": math.degrees(delta2),
+        "Re": re,
+        "Rm": rm,
+        "m_m": m_m,
+        "zv1": zv1,
+        "zv2": zv2,
+    }
+```
+
+次章では、すぐばかさ歯車の振動・騒音限界を克服する**まがりばかさ歯車（スパイラルベベル）とハイポイドギヤの幾何学**を扱う。
+
+[出典: ISO 23509:2016 / ISO 10300-1:2014]

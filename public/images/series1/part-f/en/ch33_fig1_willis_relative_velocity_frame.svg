@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 33. Willis Relative-Velocity Frame Transformation &amp; Fundamental Equation</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Stepping onto the Carrier (-ωc) Reduces Epicyclic Motion to an Ordinary Fixed-Axis Train</text>
+
+  <!-- 3 Steps Vertical Pipeline -->
+  <rect x="60" y="115" width="1080" height="92" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="152" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 1. Absolute Inertial Frame</text>
+  <text x="90" y="186" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Sun (ωs), Ring (ωr), and Carrier (ωc) all orbit simultaneously</text>
+
+  <line x1="600" y1="207" x2="600" y2="233" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <rect x="60" y="238" width="1080" height="92" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="275" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 2. Carrier-Fixed Frame (Subtract ωc)</text>
+  <text x="90" y="309" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Subtracting ωc freezes the carrier (ωc' = 0) into a simple gear train</text>
+
+  <line x1="600" y1="330" x2="600" y2="356" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <rect x="60" y="361" width="1080" height="92" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="90" y="398" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 3. Willis Fundamental Equation</text>
+  <text x="90" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="15.5" font-weight="700">(ωr - ωc)/(ωs - ωc) = -z_s / z_r  →  ωs + k·ωr - (1+k)·ωc = 0</text>
+
+  <!-- Bottom Note -->
+  <rect x="60" y="482" width="1080" height="170" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="525" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Linear Speed-Ratio Invariant (Basic Ratio k = z_r / z_s)</text>
+  <rect x="95" y="545" width="1010" height="42" rx="8" fill="#1e293b"/>
+  <text x="115" y="572" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• ωs + (z_r / z_s)·ωr - (1 + z_r / z_s)·ωc = 0 holds for every 1-DOF or 2-DOF state</text>
+  <rect x="95" y="597" width="1010" height="42" rx="8" fill="#1e293b"/>
+  <text x="115" y="624" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Planet tooth count z_p cancels out in (-z_s/z_p)·(+z_p/z_r), leaving only the minus sign</text>
+</svg>

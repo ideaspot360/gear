@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第32章 遊星歯車の1自由度作動モードおよび2自由度動力分割比較</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">固定要素の切替えによる減速・逆転(1-DOF)およびハイブリッドe-CVT(2-DOF)構成</text>
+
+  <!-- 4 Mode Rows -->
+  <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 1: 内歯車固定 (R = 0, 標準プラネタリ)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: キャリア(C) | 減速比 i = 1 + z_r / z_s (同方向減速)</text>
+
+  <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 2: キャリア固定 (C = 0, スター型)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: 内歯車(R) | 減速比 i = -z_r / z_s (逆転出力)</text>
+
+  <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 3: 太陽歯車固定 (S = 0)</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 内歯車(R) → 出力: キャリア(C) | 減速比 i = 1 + z_s / z_r</text>
+
+  <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
+  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 4: 2自由度 差動・動力分割モード (全3軸回転)</text>
+  <text x="90" y="610" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">エンジン(C) + モータ(S) の2入力により無段変速(e-CVT)および差動配分を実現</text>
+</svg>

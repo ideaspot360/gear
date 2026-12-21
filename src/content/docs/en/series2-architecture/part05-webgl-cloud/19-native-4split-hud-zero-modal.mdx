@@ -1,0 +1,69 @@
+---
+title: "Ch 2-19. Next.js 14 / React 4-Split Native HUD & Zero-Modal UI"
+description: "Eliminating blocking dialog popups in web CAE workbenches with a 4-split native HUD layout, unidirectional state sync, AbortController race-condition prevention, and URL snapshot sharing"
+sidebar:
+  order: 19
+  label: "2-19. 4-Split HUD & Zero-Modal"
+post_uid: "gear_20261225_en_19-native-4split-hud-zero-modal"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_19-native-4split-hud-zero-modal"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "Next.js", "React", "HUD", "zero-modal", "AbortController", "19-native-4split-hud-zero-modal"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "https://nextjs.org/docs"
+  - "https://react.dev/reference/react"
+  - "ISO 9241-110 (Ergonomics of human-system interaction)"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series2/part05/en/ch19_fig1_4split_native_hud_layout.png"
+  - "/images/series2/part05/en/ch19_fig2_zero_modal_state_sync.png"
+series: architecture
+reserved_at: "2026-12-25 21:10:31"
+---
+Traditional desktop CAE tools force engineers through modal dialogs whenever a profile shift or facewidth changes, hiding the 3D flank and safety factors behind a blocking popup. This breaks visual feedback and wastes dozens of clicks per design iteration.
+
+H-GEAR STUDIO enforces a **Zero-Modal 4-Split Native HUD**: left parameter controls, center 3D GPU viewport, right ISO/LTCA metrics, and bottom TE spectrum timeline—all synchronized live without blocking overlays.
+
+![4-Split Native CAE HUD Layout (Zero-Modal)](/images/series2/part05/en/ch19_fig1_4split_native_hud_layout.png)
+
+## 1. 4-Split Native HUD Governance
+
+Inside Next.js 14 App Router, the workbench locks to `100dvh` with `overflow: hidden` and CSS Grid splitters.
+
+| Pane | Responsibility | Update Cadence | Governance Rule |
+| :--- | :--- | :--- | :--- |
+| **Left (Parameters)** | Teeth, module, shift, 111 micro-mods | Immediate (local) | No modal dialogs |
+| **Center (3D Viewport)** | Three.js BufferGeometry + stress shader | 60fps (`rAF`) | No full-screen spinners |
+| **Right (Metrics HUD)** | ISO 6336 $S_F, S_H$, contact ratio | On solver response | No forced tab switching |
+| **Bottom (TE Timeline)** | STE waveform, FFT orders, phase scrubber | Scrub-linked | No popup chart modals |
+
+## 2. AbortController Race-Condition Prevention
+
+Dragging a slider fires rapid solver requests. Without cancellation, an older slow response can overwrite newer results. Calling `AbortController.abort()` on every superseded request guarantees unidirectional consistency:
+
+![Zero-Modal Unidirectional State Sync & AbortController](/images/series2/part05/en/ch19_fig2_zero_modal_state_sync.png)
+
+$$
+T_{\text{effective}} = \Delta t_{\text{debounce}} + T_{\text{solver}}(\theta_{\text{latest}}) + T_{\text{gpu\_upload}}
+$$
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class RequestTracker:
+    """Monotonic sequence guard invalidating stale slider requests."""
+    latest_seq: int = 0
+
+    def next_token(self) -> int:
+        self.latest_seq += 1
+        return self.latest_seq
+
+    def should_commit(self, token: int) -> bool:
+        return token == self.latest_seq
+```
+
+In the final chapter of Series 2, we cover **production cloud architecture, distributed worker queues, and zero-downtime deployment**.
+
+[Source: https://nextjs.org/docs / ISO 9241-110]

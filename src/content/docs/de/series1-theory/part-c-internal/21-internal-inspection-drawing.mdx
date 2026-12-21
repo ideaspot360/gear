@@ -1,0 +1,83 @@
+---
+title: "Kap. 21. Zweikugel-/Zweistiftmaß Innenverzahnung & Verzahnungstabelle"
+description: "Berechnung des Zweikugel- und Zweistiftmaßes (Mr) für Hohlräder ohne Zahnweitenmessung Wk, Korrektur für gerade/ungerade Zähnezahlen, Messstiftwahl und Verzahnungstabelle nach ISO 1328-1"
+sidebar:
+  order: 21
+  label: "21. Hohlrad-Messtechnik & Tabelle"
+post_uid: "gear_20261220_de_21-internal-inspection-drawing"
+pair_id: "gear_series1-theory_part-c-internal_21-internal-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "metrology", "between-pins", "over-ball", "ISO 1328-1", "DIN 3960", "21-internal-inspection-drawing"]
+status: PUBLISHED
+published_at: "2026-12-20 17:07:51"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 3960"
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-c/de/ch21_fig1_internal_between_pins_mr.png"
+  - "/images/series1/part-c/de/ch21_fig2_internal_gear_drawing_table.png"
+series: theory
+---
+Während Außenverzahnungen schnell über die Zahnweite ($W_k$) geprüft werden können, ist das Innere eines Hohlrads für Tellermikrometer unzugänglich. Die Zahnlückenprüfung beruht daher vollständig auf dem **Zweikugel- oder Zweistiftmaß ($M_r$)**.
+
+Dieses Kapitel leitet die geschlossene Berechnung des Innenmaßes $M_r$ für gerade und ungerade Zähnezahlen her und fasst die Pflichtangaben der Hohlrad-Verzahnungstabelle zusammen.
+
+![Zweikugel-/Zweistiftmaß Innenverzahnung (Mr)](/images/series1/part-c/de/ch21_fig1_internal_between_pins_mr.png)
+
+## 1. Geschlossene Berechnung des Zweistiftmaßes ($M_r$)
+
+Liegen zwei Messstifte vom Durchmesser $d_M$ in gegenüberliegenden Zahnlücken eines Hohlrads ($m, z_2, \alpha, x_2$), erfüllt der Eingriffswinkel $\alpha_M$ am Stiftmittelpunktradius $r_M$:
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+$$
+
+Mit $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ folgt das Innenmaß $M_r$ je nach Zähnezahl:
+
+$$
+M_r = \begin{cases} 2 r_M - d_M & (\text{gerades } z_2) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (\text{ungerades } z_2) \end{cases}
+$$
+
+## 2. Stiftwahl & Verzahnungstabelle
+
+Der Messstiftdurchmesser wird typischerweise im Bereich $d_M \approx 1.44 m$ bis $1.60 m$ gewählt.
+
+![Verzahnungstabelle für Hohlrad-Zeichnungen](/images/series1/part-c/de/ch21_fig2_internal_gear_drawing_table.png)
+
+| Tabellenfeld | Empfohlene Angabe | Fertigungshinweis | Norm |
+| :--- | :--- | :--- | :--- |
+| Zähnezahl &amp; Verschiebung | $z_2 = -60$, $x_2 = +0.15$ | Vorzeichenkonvention angeben | ISO 21771 |
+| Zweistiftmaß $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | Stiftdurchmesser $d_M$ stets nennen | DIN 3960 |
+| Kopfkreisdurchmesser $d_{a2}$ | $116.600\text{ H8}$ | Bezugsbohrung für Rundlauf | ISO 1328-1 |
+| Verzahnungsqualität | ISO 1328-1 Klasse 6 ($F_p, F_\alpha, F_\beta$) | Schneidrad $z_0$ dokumentieren | ISO 1328-1 |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def internal_between_pins_mr(
+    m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
+) -> float:
+    """Berechnung des Zweistiftmaßes Mr für gerade und ungerade Hohlräder."""
+    alpha = math.radians(alpha_deg)
+    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
+    alpha_m = alpha
+    for _ in range(30):
+        f = math.tan(alpha_m) - alpha_m - target_inv
+        alpha_m -= f / (math.tan(alpha_m) ** 2)
+        if abs(f) < 1e-12:
+            break
+    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
+    if z2 % 2 == 0:
+        return 2.0 * r_m - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+```
+
+Im nächsten Kapitel beginnt Teil D: **Montage- und Nachbarschaftsbedingungen von Planetengetrieben sowie der Lastverteilungsfaktor ($K_\gamma$)**.
+
+[Quelle: DIN 3960 / ISO 1328-1:2013]

@@ -1,0 +1,99 @@
+---
+title: "Kap. 2-14. Diskretisierung der Eingriffsebene & Nichtlinearer LTCA-Löser"
+description: "Diskretisierung wandernder Berührlinien auf der Eingriffsebene für Stirn- und Schrägstirnräder, nichtlineares Hertz-Update und Active-Set-QP-Löser für Lastverteilung und Drehwegfehler (TE)"
+sidebar:
+  order: 14
+  label: "2-14. Eingriffsebenen-LTCA"
+post_uid: "gear_20261215_de_14-plane-of-action-ltca-solver"
+pair_id: "gear_series2-architecture_part04-fem-ltca_14-plane-of-action-ltca-solver"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "plane-of-action", "active-set-QP", "load-sharing", "transmission-error", "14-plane-of-action-ltca-solver"]
+status: PUBLISHED
+published_at: "2026-12-15 21:28:12"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 6336-1:2019"
+  - "ISO 21771:2007"
+  - "Palmgren (1959), Ball and Roller Bearing Engineering"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series2/part04/de/ch14_fig1_plane_of_action_discretization.png"
+  - "/images/series2/part04/de/ch14_fig2_nonlinear_load_sharing_te.png"
+series: architecture
+---
+Die Weber-Banaschek-Matrix $[C]$ eines einzelnen Zahns bildet nur die Grundlage. Im realen Betrieb greifen mehrere Zahnpaare gleichzeitig auf der **Eingriffsebene** ein, wobei schrägverzahnte Berührlinien unter dem Grundschrägungswinkel $\beta_b$ über die Zahnbreite wandern.
+
+Dieses Kapitel beschreibt die Diskretisierung der Eingriffsebene, das nichtlineare **Hertz-Steifigkeitsupdate** und den **Active-Set-QP-Löser** zur Berechnung von Lastverteilung und Drehwegfehler (TE).
+
+![Diskretisierung der Eingriffsebene & Berührlinien](/images/series2/part04/de/ch14_fig1_plane_of_action_discretization.png)
+
+## 1. Diskretisierung der Eingriffsebene
+
+Jeder Evolventenkontakt findet auf der gemeinsamen Tangentialebene der Grundzylinder statt (Breite $b$, Eingriffslänge $L_a = \varepsilon_\alpha p_{bt}$).
+
+1. **Scheibeneinteilung**: Zerlegung von $z \in [0, b]$ in $M$ Scheiben.
+2. **Berührlinienbahn**: Bei Ritzelwinkel $\theta$ gilt für das $k$-te Zahnpaar:
+   $$
+   s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
+   $$
+3. **Kandidatenknoten**: Alle Schnittpunkte mit $0 \le s_k(z_m, \theta) \le L_a$ bilden die aktive Menge $\mathcal{I}(\theta)$.
+
+| Diskretisierungsparameter | Bedeutung | Empfohlener Bereich | Hinweis |
+| :--- | :--- | :--- | :--- |
+| Scheibenanzahl $M$ | Breitenauflösung | 21–51 Scheiben | Erfasst Balligkeit und Schrägungsfehler |
+| Winkelschritte $N_\theta$ | Teilungsauflösung | 32–64 Schritte | Löst 3.+ Zahneingriffsharmonische auf |
+| Toleranz $\epsilon_{\text{tol}}$ | Hertz-Konvergenz | $10^{-6}$ relativ | Meist 4–7 äußere Iterationen |
+
+## 2. Nichtlineares Hertz-Update & Active-Set-QP
+
+Während $[C_{\text{tooth}}]$ linear ist, hängt die lokale Hertzsche Abplattung $\delta_H$ nichtlinear von der Kraft ab ($\delta_H \propto F^{0.9}$).
+
+![Nichtlinearer Lastverteilungslöser & Drehwegfehler](/images/series2/part04/de/ch14_fig2_nonlinear_load_sharing_te.png)
+
+Die äußere Schleife aktualisiert $C_{H,ii}(F_i^{(k)})$, während der innere Active-Set-QP-Löser $F_i \ge 0$ und das Kräftegleichgewicht erzwingt:
+
+$$
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} = \{\Delta\} \quad \text{s.t.}\; F_i^{(k+1)} \ge 0,\; \sum F_i^{(k+1)} = F_{\text{total}}
+$$
+
+Da $\delta_{0,i}$ Profilrücknahme, Breitenballigkeit und Achsabweichung enthält, fallen unbelastete Randknoten automatisch aus der aktiven Menge ($F_i = 0$).
+
+```python
+import numpy as np
+
+def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
+    """Active-Set-LTCA-Löser mit F_i >= 0 und Kraftgleichgewicht sum(F_i) = f_total."""
+    n = len(delta0)
+    active = np.ones(n, dtype=bool)
+    f = np.zeros(n)
+    delta_rigid = 0.0
+
+    for _ in range(max_iter):
+        idx = np.where(active)[0]
+        m = len(idx)
+        C_sub = C[np.ix_(idx, idx)]
+        # KKT-System: [C_sub, -1; 1^T, 0] [F_sub; delta_rigid] = [-delta0_sub; f_total]
+        K = np.zeros((m + 1, m + 1))
+        K[:m, :m] = C_sub
+        K[:m, m] = -1.0
+        K[m, :m] = 1.0
+        rhs = np.concatenate([-delta0[idx], [f_total]])
+        sol = np.linalg.solve(K, rhs)
+
+        f_sub = sol[:m]
+        delta_rigid = float(sol[m])
+        f_new = np.zeros(n)
+        f_new[idx] = f_sub
+
+        if np.all(f_sub >= -1e-12):
+            f = np.maximum(f_new, 0.0)
+            break
+        worst = idx[int(np.argmin(f_sub))]
+        active[worst] = False
+
+    return f, delta_rigid
+```
+
+Im nächsten Kapitel koppeln wir die 3D-Lastverteilung $F_i$ mit der **hybriden FEM-Zahnfußspannungsberechnung**.
+
+[Quelle: ISO 6336-1:2019 / ISO 21771:2007]

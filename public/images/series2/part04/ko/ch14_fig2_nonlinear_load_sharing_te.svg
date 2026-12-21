@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">비선형 하중 분배 솔버 수렴 루프 및 TE 산출</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">비선형 헤르츠 강성 K_H(F) 갱신 + 비음수 활성집합(Active-Set) QP</text>
+
+  <rect x="140" y="150" width="920" height="90" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="180" y="203" fill="#e2e8f0" font-family="sans-serif" font-size="20" font-weight="bold">1. 초기 간극 {δ_0} 및 강성 초기화</text>
+
+  <line x1="600" y1="240" x2="600" y2="275" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="140" y="275" width="920" height="90" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="180" y="328" fill="#fcd34d" font-family="sans-serif" font-size="20" font-weight="bold">2. 비음수 QP 풀이: [C(F)]{F} + {δ_0} = {Δ}</text>
+
+  <line x1="600" y1="365" x2="600" y2="400" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="140" y="400" width="920" height="90" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+  <text x="180" y="453" fill="#fda4af" font-family="sans-serif" font-size="20" font-weight="bold">3. 헤르츠 컴플라이언스 갱신 &amp; 수렴 판정</text>
+
+  <line x1="600" y1="490" x2="600" y2="525" stroke="#10b981" stroke-width="3"/>
+  <rect x="140" y="525" width="920" height="90" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="180" y="578" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">출력: 치면 하중 분포 p(y,z), 전달오차 TE(θ)</text>
+</svg>

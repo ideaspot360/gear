@@ -1,0 +1,95 @@
+---
+title: "Ch 26. Bevel Gear Strength Evaluation (ISO 10300) & Engineering Drawing Data Table"
+description: "Evaluating bevel gear pitting (σH) and root bending (σF) load capacity via ISO 10300 virtual cylindrical gear mapping at mean point Pm, alongside mounting distance (MD) and ISO 2203 drawing data table standards"
+sidebar:
+  order: 26
+  label: "26. ISO 10300 & Gear Drawing"
+post_uid: "gear_20261229_en_26-iso10300-bevel-strength-drawing"
+pair_id: "gear_series1-theory_part-d-bevel_26-iso10300-bevel-strength-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "ISO 10300", "KS B 0002", "gear-drawing", "pitting-stress", "bending-stress", "26-iso10300-bevel-strength-drawing"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 10300-1:2014 (Calculation of load capacity of bevel gears — Introduction)"
+  - "ISO 10300-2:2014 (Calculation of surface durability / pitting)"
+  - "ISO 10300-3:2014 (Calculation of tooth root strength)"
+  - "ISO 2203:1973 / KS B 0002 (Technical drawings — Conventional representation of gears)"
+  - "https://www.iso.org/standard/57315.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-d/en/ch26_fig1_iso10300_bevel_strength.png"
+  - "/images/series1/part-d/en/ch26_fig2_ksb0002_bevel_drawing_sheet.png"
+series: theory
+reserved_at: "2026-12-29 15:47:15"
+---
+Because a bevel gear's module and tooth profile taper continuously along the cone generator, plugging bevel dimensions directly into spur-gear ISO 6336 formulas dangerously overestimates pitting and root-bending safety factors. Instead, **ISO 10300** maps the 3D conical gear onto an equivalent **virtual cylindrical gear** at the mean cone point $P_m$, then applies bevel-specific face load distribution factors ($K_{H\beta}, K_{F\beta}$) and the bevel correction factor ($Y_K$).
+
+Even when a bevel pair passes ISO 10300 calculations, omitting the **Mounting Distance (MD)** or back-face runout tolerances on the engineering drawing causes severe edge contact and premature failure on the shop floor. This chapter covers the ISO 10300 rating pipeline and ISO 2203 / KS B 0002 drawing documentation.
+
+![ISO 10300 Bevel Gear Strength Evaluation (Virtual Cylindrical Gear)](/images/series1/part-d/en/ch26_fig1_iso10300_bevel_strength.png)
+
+## 1. ISO 10300 Virtual Cylindrical Mapping, Pitting & Root Bending
+
+ISO 10300-1 unifies straight and spiral bevel gears by computing the virtual tooth count $z_{v1}$ and virtual gear ratio $u_v$ at the mean pitch diameter $d_{m1}$ using pitch angle $\delta_1$ and mean spiral angle $\beta_m$:
+
+$$
+z_{v1} = \frac{z_1}{\cos\delta_1 \cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
+$$
+
+Contact stress $\sigma_H$ (ISO 10300-2) and root bending stress $\sigma_F$ (ISO 10300-3) are evaluated from the mean tangential force $F_{mt}$ and effective facewidth $b_m$:
+
+$$
+\sigma_H = Z_H Z_E Z_\varepsilon Z_B \sqrt{\frac{F_{mt}}{d_{m1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+$$
+
+Because $K_{H\beta}$ and $K_{F\beta}$ are highly sensitive to bearing span stiffness and mounting deviations ($E, P, \Sigma$), they must be coupled with the 3-axis force analysis and housing deflection.
+
+| Evaluation Stage | Standard | Key Geometry / Load Factors | Practical Design Note |
+| :--- | :--- | :--- | :--- |
+| **Virtual Mapping** | ISO 10300-1 | $z_{v1}, d_{v1}, m_{mn}, \varepsilon_{v\alpha}$ | Uses normal module $m_{mn}$ at mean point $P_m$ |
+| **Surface Pitting** | ISO 10300-2 | $Z_H, Z_E, Z_\varepsilon, K_{H\beta}$ | Verify case-hardening depth against spalling |
+| **Root Bending** | ISO 10300-3 | $Y_{Fa}, Y_{Sa}, Y_\varepsilon, Y_K, K_{F\beta}$ | Check both toe and heel stress concentration |
+
+## 2. Engineering Drawing Representation & Data Table (ISO 2203 / KS B 0002)
+
+Unlike cylindrical gears, bevel gear drawings center on the **Mounting Distance (MD)** from the pitch apex $O$ to the locating back face, together with back-face perpendicularity and radial runout. During assembly, shims adjust the mounting distance to center the tooth contact pattern; therefore, the drawing must specify MD tolerance (typically within $\pm 0.03\text{ mm}$), outer cone distance $R_e$, and outer tip diameter $d_{ae}$.
+
+![KS B 0002 / ISO 2203 Bevel Gear Drawing & Data Table Standard](/images/series1/part-d/en/ch26_fig2_ksb0002_bevel_drawing_sheet.png)
+
+```python
+import math
+
+
+def compute_iso10300_virtual_geometry(
+    z1: int,
+    z2: int,
+    m_et_mm: float,
+    facewidth_mm: float,
+    beta_m_deg: float = 35.0,
+) -> dict[str, float]:
+    """Compute ISO 10300-1 mean-point parameters and virtual tooth count for 90-deg bevel gears."""
+    delta1 = math.atan2(z1, z2)
+    de1 = z1 * m_et_mm
+    re = de1 / (2.0 * math.sin(delta1))
+    rm = re - 0.5 * facewidth_mm
+    dm1 = de1 * (rm / re)
+    mmn = m_et_mm * (rm / re) * math.cos(math.radians(beta_m_deg))
+    zv1 = z1 / (math.cos(delta1) * (math.cos(math.radians(beta_m_deg)) ** 3))
+    return {
+        "delta1_deg": round(math.degrees(delta1), 3),
+        "dm1_mm": round(dm1, 3),
+        "mmn_mm": round(mmn, 4),
+        "zv1": round(zv1, 2),
+    }
+
+
+if __name__ == "__main__":
+    print(compute_iso10300_virtual_geometry(z1=13, z2=41, m_et_mm=4.5, facewidth_mm=32.0))
+```
+
+## 3. Contact Pattern Verification and Complete Gear Data Block
+
+The gear data table on the drawing must list outer transverse module $m_e$, tooth counts, shaft angle $\Sigma = 90^\circ$, pitch/face/root cone angles ($\delta, \delta_a, \delta_f$), mean spiral angle $\beta_m$ and hand (RH/LH), normal backlash $j_n$, and unloaded tooth-bearing inspection criteria (centered 40–50% facewidth ellipse). This completes Part D (Bevel Gears) from kinematics through ISO 10300 rating and production drawing practice.
+
+[Source: ISO 10300-1/2/3:2014 and ISO 2203 / KS B 0002 (December 2026)]

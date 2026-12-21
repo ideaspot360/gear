@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제29장. 직교 웜-웜휠 3축 하중 상호작용 (Ft, Fa, Fr 작용-반작용)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">웜 축방향 추력(Fa1)이 웜휠 접선력(Ft2)으로 전환되는 90° 힘 교환 매트릭스</text>
+
+  <!-- Left Worm Card -->
+  <rect x="60" y="125" width="490" height="235" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">구동 웜 (Worm, 입력 토크 T1)</text>
+  <text x="90" y="218" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">접선력 Ft1 = 2000·T1 / d1</text>
+  <text x="90" y="264" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">축방향 스러스트 Fa1 = Ft1 / tan(γ + ρ)</text>
+  <text x="90" y="310" fill="#cbd5e1" font-family="Consolas, monospace" font-size="14" font-weight="700">반경력 Fr1 = Ft1 · tan αn / sin(γ + ρ) · cos ρ</text>
+
+  <!-- Exchange Arrow -->
+  <line x1="555" y1="242" x2="645" y2="242" stroke="#38bdf8" stroke-width="3" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+
+  <!-- Right Wheel Card -->
+  <rect x="650" y="125" width="490" height="235" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="680" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">종동 웜휠 (Worm Wheel, 출력 토크 T2)</text>
+  <text x="680" y="218" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">접선력 Ft2 = Fa1 (주 구동 추력!)</text>
+  <text x="680" y="264" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">축방향 스러스트 Fa2 = Ft1 (미약함)</text>
+  <text x="680" y="310" fill="#cbd5e1" font-family="Consolas, monospace" font-size="14" font-weight="700">반경력 Fr2 = Fr1 (상호 분리 하중)</text>
+
+  <!-- Bottom Notes -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">핵심 역학 통찰 (Force Coupling Invariant)</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 웜의 축방향 스러스트(Fa1)는 감속비와 효율을 거쳐 웜휠을 돌리는 주력(Ft2)이 됨</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 리드각 γ 가 작을수록 Fa1 이 Ft1 보다 3~8배 이상 커지므로 웜 축 스러스트 베어링이 지배</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 출력 토크 T2 = Ft2 · d2 / 2 = T1 · (z2 / z1) · η 관계로 효율 η 가 직접 반영됨</text>
+</svg>

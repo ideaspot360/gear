@@ -1,0 +1,83 @@
+---
+title: "第21章. 内歯車の寸法測定（オーバーピン内径測定）と図面要目表"
+description: "またぎ歯厚 Wk 測定が不可能な内歯車のオーバーピン・オーバーボール内径測定（Mr）方程式、偶数歯・奇数歯の補正、ピン径選定、およびISO 1328-1に基づく内歯車図面要目表の作成実務"
+sidebar:
+  order: 21
+  label: "21. 内歯車測定と図面要目表"
+post_uid: "gear_20261220_ja_21-internal-inspection-drawing"
+pair_id: "gear_series1-theory_part-c-internal_21-internal-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "metrology", "between-pins", "over-ball", "ISO 1328-1", "DIN 3960", "21-internal-inspection-drawing"]
+status: PUBLISHED
+published_at: "2026-12-20 17:07:51"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 3960"
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-c/ja/ch21_fig1_internal_between_pins_mr.png"
+  - "/images/series1/part-c/ja/ch21_fig2_internal_gear_drawing_table.png"
+series: theory
+---
+外歯車では歯厚マイクロメータによるまたぎ歯厚（$W_k$）測定が一般的であるが、内側に歯が向いた内歯車（リングギヤ）では測定アンビルを挿入できないため $W_k$ 測定が物理的に不可能である。そのため、内歯車の歯厚（歯溝幅）管理は100%**オーバーピン・オーバーボール内径測定**（$M_r$）に依存する。
+
+本章では、内歯車の歯溝に直径 $d_M$ の測定ピンを挿入した際の接触圧力角 $\alpha_M$ とピン間内径 $M_r$ の閉じた方程式、および内歯車図面要目表の記載実務を整理する。
+
+![内歯車オーバーピン内径測定 (Between-Pins, Mr)](/images/series1/part-c/ja/ch21_fig1_internal_between_pins_mr.png)
+
+## 1. 内歯車オーバーピン内径 ($M_r$) の閉じた方程式
+
+モジュール $m$、歯数 $z_2$、圧力角 $\alpha$、転位係数 $x_2$ の内歯車において、測定ピン中心半径 $r_M$ での圧力角 $\alpha_M$ は次式を満たす。
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+$$
+
+内歯車では凹歯面に内側からピンが接触するため $d_M / (m z_2 \cos\alpha)$ 項の符号が負となる。$\alpha_M$ を求めれば $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ が決まり、歯数の偶奇に応じて内径寸法 $M_r$ が求まる。
+
+$$
+M_r = \begin{cases} 2 r_M - d_M & (z_2\text{ 偶数}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (z_2\text{ 奇数}) \end{cases}
+$$
+
+## 2. 測定ピン径の選定と図面要目表の実務
+
+測定ピン径は $d_M \approx 1.44 m \sim 1.60 m$ 付近から選定し、歯先や歯底に干渉しないことを確認する。
+
+![内歯車図面要目表 (Gear Data Table) 必須記載項目](/images/series1/part-c/ja/ch21_fig2_internal_gear_drawing_table.png)
+
+| 要目表項目 | 推奨記載仕様 | 現場実務の注意点 | 規格 |
+| :--- | :--- | :--- | :--- |
+| 歯数・転位係数 | $z_2 = -60$, $x_2 = +0.15$ | 負の歯数符号規約を明記 | ISO 21771 |
+| オーバーピン内径 $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | 使用ピン径 $d_M$ を併記 | DIN 3960 |
+| 歯先円内径 $d_{a2}$ | $116.600\text{ H8}$ | 基準内径および振れ基準 | ISO 1328-1 |
+| 精度等級 | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | 加工用カッタ歯数 $z_0$ を参考記載 | ISO 1328-1 |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def internal_between_pins_mr(
+    m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
+) -> float:
+    """内歯車のオーバーピン内径測定値 Mr を算出する（偶数・奇数歯対応）."""
+    alpha = math.radians(alpha_deg)
+    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
+    alpha_m = alpha
+    for _ in range(30):
+        f = math.tan(alpha_m) - alpha_m - target_inv
+        alpha_m -= f / (math.tan(alpha_m) ** 2)
+        if abs(f) < 1e-12:
+            break
+    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
+    if z2 % 2 == 0:
+        return 2.0 * r_m - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+```
+
+次章からはPart Dに入り、**遊星歯車装置の組付条件・等配条件・隣接条件および荷重分担係数（$K_\gamma$）**を解説する。
+
+[出典: DIN 3960 / ISO 1328-1:2013]

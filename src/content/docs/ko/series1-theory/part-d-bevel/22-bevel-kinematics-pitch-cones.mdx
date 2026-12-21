@@ -1,0 +1,93 @@
+---
+title: "제22장. 베벨 기어의 기구학: 원추 피치면, 피치각 및 원추 거리"
+description: "교차축(Intersecting Axes) 베벨 기어의 원추 피치면(Pitch Cone), 축각 Σ에 따른 피치각 δ1·δ2 방정식, 외원추 거리 Re, 그리고 트레드골드(Tredgold) 배면원추 근사 및 가상 평치차 잇수 zv 유도"
+sidebar:
+  order: 22
+  label: "22. 베벨 기어의 기구학"
+post_uid: "gear_20261222_ko_22-bevel-kinematics-pitch-cones"
+pair_id: "gear_series1-theory_part-d-bevel_22-bevel-kinematics-pitch-cones"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "pitch-cone", "cone-distance", "Tredgold", "ISO 23509", "ISO 10300", "22-bevel-kinematics-pitch-cones"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "DIN 3971"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-d/ko/ch22_fig1_bevel_pitch_cones_geometry.png"
+  - "/images/series1/part-d/ko/ch22_fig2_tredgold_back_cone_approximation.png"
+series: theory
+reserved_at: "2026-12-22 12:33:15"
+---
+평치차와 헬리컬 기어는 두 회전축이 평행한 원통(Cylinder) 위에서 구름 접촉을 하지만, 자동차 디퍼렌셜이나 산업용 직교 감속기처럼 두 축이 한 점 $O$에서 **교차(Intersecting Axes)**하는 경우에는 원통이 아니라 **원추(Cone)**가 피치면이 된다. 이때 두 원추의 정점(Apex)이 축 교차점 $O$와 정확히 일치해야만 치폭 전체에 걸쳐 순수 구름 운동(Pure Rolling)이 성립하며 미끄럼 손실과 편마모가 발생하지 않는다.
+
+이 장에서는 ISO 23509 규격에 따른 베벨 기어(Bevel Gear)의 원추 피치면 기구학, 축각 $\Sigma$와 피치각 $\delta_1, \delta_2$의 관계, 그리고 구면 치형을 평면 평치차로 환산하는 **트레드골드(Tredgold) 배면원추 근사**를 정리한다.
+
+![베벨 기어 원추 피치면, 피치각(δ1, δ2) 및 원추 거리(Re)](/images/series1/part-d/ko/ch22_fig1_bevel_pitch_cones_geometry.png)
+
+## 1. 원추 피치각($\delta_1, \delta_2$)과 외원추 거리($R_e$) 방정식
+
+피니언 잇수 $z_1$, 링기어 잇수 $z_2$가 축각 $\Sigma$로 맞물릴 때, 두 피치 원추의 반정각(Pitch Angle) $\delta_1, \delta_2$는 $\delta_1 + \delta_2 = \Sigma$를 만족하며 각속도비 $u = z_2 / z_1 = \sin\delta_2 / \sin\delta_1$로부터 다음과 같이 유도된다.
+
+$$
+\tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
+$$
+
+가장 빈번한 직교축($\Sigma = 90^\circ$)에서는 식이 $\tan\delta_1 = z_1 / z_2$, $\tan\delta_2 = z_2 / z_1$로 단순화된다.
+
+베벨 기어의 대단(Heel) 기준원 직경 $d_{e1} = m_e z_1$, $d_{e2} = m_e z_2$를 정하면, 원추 정점 $O$에서 대단 피치원까지의 거리인 **외원추 거리**(Outer Cone Distance) $R_e$는 다음과 같이 확정된다.
+
+$$
+R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
+$$
+
+| 기하 변수 | 정의 | 직교축($\Sigma = 90^\circ$) 식 | 설계 제한 기준 |
+| :--- | :--- | :--- | :--- |
+| 피치각 $\delta_1, \delta_2$ | 축선과 피치 모선 사이 각 | $\arctan(z_1/z_2)$, $90^\circ - \delta_1$ | $\delta_1 + \delta_2 = \Sigma$ |
+| 외원추 거리 $R_e$ | 정점 $O$에서 대단까지 거리 | $\frac{m_e}{2}\sqrt{z_1^2 + z_2^2}$ | 치폭 $b \le 0.3\,R_e$ 권장 |
+| 중원추 반경 $R_m$ | 치폭 중앙 위치 원추 거리 | $R_e - 0.5\,b$ | 강도·모듈($m_m$) 기준 |
+
+## 2. 트레드골드(Tredgold) 배면원추 근사와 가상 평치차
+
+베벨 기어의 실제 인볼류트 치형은 구면(Sphere) 위에서 생성되는 **구면 인볼류트** (Spherical Involute)이지만, 구면 방정식을 직접 풀어 굽힘·면압 강도를 계산하기는 매우 번거롭다. 19세기 말 Tredgold가 제안한 근사법은 대단(또는 중원추) 피치 원추에 수직으로 접하는 **배면원추** (Back Cone)를 평면으로 펼쳐 등가 평치차로 치환한다.
+
+![트레드골드(Tredgold) 배면원추 근사 및 가상 평치차](/images/series1/part-d/ko/ch22_fig2_tredgold_back_cone_approximation.png)
+
+배면원추의 반경 $r_{v}$와 가상 잇수 $z_v$는 피치각 $\delta$의 코사인에 반비례하여 증가한다.
+
+$$
+r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
+$$
+
+이 가상 잇수 $z_{v1}, z_{v2}$를 이용하면, 평치차에서 유도한 언더컷 한계 잇수($z_{\min} = 17$)가 베벨 기어에서는 $z_{v1} = z_1 / \cos\delta_1 \ge 17$로 완화되므로 직교 베벨 피니언은 13~14매의 적은 잇수로도 언더컷 없이 설계할 수 있다.
+
+```python
+import math
+
+def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+    """ISO 23509 직선 베벨 기어 피치각, 외원추거리 Re, 중원추모듈 mm, 가상잇수 zv 계산."""
+    sigma = math.radians(sigma_deg)
+    delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
+    delta2 = sigma - delta1
+    de1 = m_e * z1
+    re = de1 / (2.0 * math.sin(delta1))
+    rm = re - 0.5 * b
+    m_m = m_e * (rm / re)
+    zv1 = z1 / math.cos(delta1)
+    zv2 = z2 / math.cos(delta2)
+    return {
+        "delta1_deg": math.degrees(delta1),
+        "delta2_deg": math.degrees(delta2),
+        "Re": re,
+        "Rm": rm,
+        "m_m": m_m,
+        "zv1": zv1,
+        "zv2": zv2,
+    }
+```
+
+다음 장에서는 직선 베벨의 소음·충격 한계를 극복하는 **스파이럴 베벨(Spiral Bevel)과 하이포이드(Hypoid) 기어의 기하학**을 다룬다.
+
+[출처: ISO 23509:2016 / ISO 10300-1:2014 (2026년 12월 기준)]

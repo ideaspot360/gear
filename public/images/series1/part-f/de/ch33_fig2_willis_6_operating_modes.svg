@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 33. Sechs Übersetzungsmodi aus der Willis-Gleichung (k = z_r / z_s)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Vollständige Matrix für Unter-, Über- und Rückwärtsübersetzung</text>
+  <rect x="60" y="118" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="160" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">1. R fest | S → C : i = 1 + k  (Standard-Untersetzung, gleichsinnig, max. Moment)</text><rect x="60" y="206" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="248" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">2. R fest | C → S : i = 1 / (1 + k)  (Standard-Übersetzung ins Schnelle)</text><rect x="60" y="294" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="336" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. S fest | R → C : i = 1 + 1/k  (Leichte Untersetzung, gleichsinnig, 1 &lt; i &lt; 2)</text><rect x="60" y="382" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="424" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">4. S fest | C → R : i = k / (1 + k)  (Leichte Übersetzung ins Schnelle)</text><rect x="60" y="470" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="512" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">5. C fest | S → R : i = -k  (Rückwärts-Untersetzung, Standgetriebe)</text><rect x="60" y="558" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="600" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">6. C fest | R → S : i = -1 / k  (Rückwärts-Übersetzung ins Schnelle)</text>
+</svg>

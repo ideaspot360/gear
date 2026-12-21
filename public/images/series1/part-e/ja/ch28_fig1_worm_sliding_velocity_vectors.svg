@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第28章 ウォーム歯面の相対すべり速度 (vg) ベクトル三角形</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">直交軸角(Σ = 90°)におけるウォーム周速(v1)とホイール周速(v2)のベクトル合成</text>
+
+  <!-- Left Vector Triangle Panel -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">速度ベクトル三角形</text>
+
+  <!-- Vectors: Origin (130, 490) -->
+  <!-- v1 horizontal -->
+  <line x1="130" y1="490" x2="450" y2="490" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#arrCyan)"/>
+  <text x="290" y="528" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">ウォーム周速 v1</text>
+
+  <!-- v2 vertical (from v1 tip up) -->
+  <line x1="450" y1="490" x2="450" y2="275" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <text x="450" y="250" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">ホイール周速 v2</text>
+
+  <!-- vg hypotenuse -->
+  <line x1="130" y1="490" x2="444" y2="279" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#arrAmber)"/>
+  <text x="235" y="340" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">すべり速度 vg = v1 / cos γ</text>
+
+  <!-- Right 3 Formula Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 歯面相対すべり速度 (vg)</text>
+  <text x="625" y="200" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">vg = v1 / cos γ = (π·d1·n1) / (60000·cos γ)</text>
+  <text x="625" y="240" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">平歯車より大幅に高い純すべり接触が支配的</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. ISO 14521 摩擦係数 (μz) 特性</text>
+  <text x="625" y="383" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">μz = f(vg, 油粘度, リン青銅材, 表面粗さ)</text>
+  <text x="625" y="423" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">vg 増加によりEHL油膜が形成され摩擦係数が低下</text>
+
+  <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 摩擦発熱損失 (PV)</text>
+  <text x="625" y="566" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">PV = Pin · (1 - η)</text>
+  <text x="625" y="606" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">潤滑油温度上昇およびスコーリング限界を支配</text>
+</svg>

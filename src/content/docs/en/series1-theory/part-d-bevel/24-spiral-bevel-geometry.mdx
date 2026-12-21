@@ -1,0 +1,86 @@
+---
+title: "Chapter 24. Spiral Bevel Gear Geometry & Circular-Arc Generation"
+description: "Circular-arc tooth trace geometry of spiral bevel gears overcoming straight-bevel noise limits, face-milling cutter radius rc vs. spiral angle βm, face contact ratio εvβ, and direction-dependent thrust loads"
+sidebar:
+  order: 24
+  label: "24. Spiral Bevel Geometry"
+post_uid: "gear_20261226_en_24-spiral-bevel-geometry"
+pair_id: "gear_series1-theory_part-d-bevel_24-spiral-bevel-geometry"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "spiral-bevel", "face-milling", "ISO 23509", "ISO 10300", "contact-ratio", "24-spiral-bevel-geometry"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "Gleason Spiral Bevel Design Manual"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-d/en/ch24_fig1_spiral_bevel_cutter_arc.png"
+  - "/images/series1/part-d/en/ch24_fig2_spiral_angle_and_contact_ratio.png"
+series: theory
+reserved_at: "2026-12-26 11:36:49"
+---
+Because straight bevel teeth engage and disengage simultaneously across their entire facewidth, impact noise and NVH rise steeply above $10\text{ m/s}$ pitch-line velocity. Just as helical gears smooth spur meshing, **spiral bevel gears** curve the tooth trace along a circular arc or epicycloid to achieve gradual engagement.
+
+This chapter derives the face-milling cutter geometry ($r_c, \beta_m$), virtual face contact ratio ($\varepsilon_{v\beta}$), and direction-dependent axial thrust ($F_a$).
+
+![Spiral Bevel Circular-Arc Tooth & Face-Milling Cutter](/images/series1/part-d/en/ch24_fig1_spiral_bevel_cutter_arc.png)
+
+## 1. Face-Milling Circular-Arc Kinematics
+
+In Gleason face milling, a circular cutter of radius $r_c$ generates the tooth slot on the flattened crown gear at machine center distance $R_c$:
+
+$$
+R_c^2 = R_m^2 + r_c^2 - 2 R_m r_c \sin\beta_m
+$$
+
+Automotive and industrial drives typically standardize around $\beta_m \approx 35^\circ$ to balance quiet meshing against bearing thrust loads.
+
+## 2. Face Contact Ratio ($\varepsilon_{v\beta}$) & Axial Thrust
+
+Adding spiral angle $\beta_m$ introduces a **virtual face contact ratio** $\varepsilon_{v\beta}$:
+
+![Spiral Angle (βm) Effect on Face Contact Ratio & Thrust](/images/series1/part-d/en/ch24_fig2_spiral_angle_and_contact_ratio.png)
+
+$$
+\varepsilon_{v\beta} = \frac{b \tan\beta_m}{\pi\, m_{mn}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
+$$
+
+| Bevel Architecture | Spiral Angle $\beta_m$ | Face Contact Ratio $\varepsilon_{v\beta}$ | Key Trait |
+| :--- | :---: | :---: | :--- |
+| Straight Bevel | $0^\circ$ | $0$ | Simultaneous line contact, low speed |
+| Zerol Bevel | $0^\circ$ (curved) | $0$ | Grindable drop-in for straight bevel |
+| **Spiral Bevel** | **$30^\circ\text{–}38^\circ$** | **$1.2\text{–}2.0$** | **Gradual multi-tooth overlap, high speed** |
+
+Because axial thrust $F_a$ reverses sign with hand of spiral and drive direction, the hand of spiral is chosen so forward torque pushes the pinion outward from the apex:
+
+$$
+F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \tan\beta_m \cos\delta \right)
+$$
+
+```python
+import math
+
+def spiral_bevel_forces_and_cr(
+    ft: float, b: float, m_mn: float, alpha_n_deg: float, beta_m_deg: float, delta_deg: float, eps_va: float
+) -> dict[str, float]:
+    """Compute spiral bevel face contact ratio and forward/reverse axial thrust Fa."""
+    an = math.radians(alpha_n_deg)
+    bm = math.radians(beta_m_deg)
+    dl = math.radians(delta_deg)
+    eps_vb = (b * math.tan(bm)) / (math.pi * m_mn)
+    eps_vg = math.hypot(eps_va, eps_vb)
+    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.tan(bm) * math.cos(dl))
+    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.tan(bm) * math.cos(dl))
+    return {
+        "eps_v_beta": eps_vb,
+        "eps_v_gamma": eps_vg,
+        "fa_push_out_N": fa_away,
+        "fa_pull_in_N": fa_toward,
+    }
+```
+
+In the next chapter, we examine **hypoid gear offset kinematics and worm-gear sliding mechanics**.
+
+[Source: ISO 23509:2016 / ISO 10300-1:2014]

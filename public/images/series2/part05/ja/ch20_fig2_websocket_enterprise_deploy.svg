@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="52" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 2-20. リアルタイムWebSocketストリーミングとエンタープライズ本番配備</text>
+  <text x="600" y="82" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">TLS終端リバースプロキシ・バイナリメッシュ配信・コンテナ可観測性構成</text>
+
+  <!-- 4 Topology Cards -->
+  <rect x="60" y="140" width="245" height="145" rx="12" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="182" y="185" text-anchor="middle" fill="#ecfeff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">1. TLS / Edgeプロキシ</text>
+  <text x="182" y="218" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">Nginx WSSアップグレード</text>
+  <text x="182" y="242" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">レート制限 • ヘルス確認</text>
+
+  <rect x="338" y="140" width="245" height="145" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="460" y="185" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">2. WebSocketハブ</text>
+  <text x="460" y="218" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">進捗JSONフレーム</text>
+  <text x="460" y="242" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">バイナリメッシュ配信</text>
+
+  <rect x="616" y="140" width="245" height="145" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="738" y="185" text-anchor="middle" fill="#eef2ff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. Multi-Stage Docker</text>
+  <text x="738" y="218" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">Non-Root UID分離</text>
+  <text x="738" y="242" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">軽量不変イメージ</text>
+
+  <rect x="894" y="140" width="245" height="145" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="1016" y="185" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">4. 可観測性基盤</text>
+  <text x="1016" y="218" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">Prometheusメトリクス</text>
+  <text x="1016" y="242" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5">OpenTelemetryトレース</text>
+
+  <!-- Connectors -->
+  <line x1="305" y1="212" x2="330" y2="212" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <line x1="583" y1="212" x2="608" y2="212" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <line x1="861" y1="212" x2="886" y2="212" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+  <!-- Sequence Box -->
+  <rect x="60" y="340" width="1079" height="295" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="95" y="385" fill="#22d3ee" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">リアルタイムソルバー配信シーケンス (低遅延バイナリパイプライン)</text>
+  <rect x="95" y="415" width="1009" height="52" rx="8" fill="#1e293b"/>
+  <text x="115" y="447" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">1. パラメータ変更 → WS購読(job_id) → 2. 分離ワーカーが非同期解析を開始</text>
+  <rect x="95" y="483" width="1009" height="52" rx="8" fill="#1e293b"/>
+  <text x="115" y="515" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">3. 残差・進捗(%)を100ms間隔でプッシュ → 4. Float32メッシュチャンク配信</text>
+  <rect x="95" y="551" width="1009" height="52" rx="8" fill="#1e293b"/>
+  <text x="115" y="583" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">5. 切断時は指数バックオフで自動再接続しチェックポイントから復帰</text>
+</svg>

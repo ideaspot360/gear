@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 33. Six Planetary Speed-Ratio Modes via Willis Equation (k = z_r / z_s)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Complete Reduction, Overdrive &amp; Reversal Matrix Across Held/Input/Output Ports</text>
+  <rect x="60" y="118" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="160" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">1. Hold R | S → C : i = 1 + k  (Standard reduction, same direction, highest torque)</text><rect x="60" y="206" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="248" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">2. Hold R | C → S : i = 1 / (1 + k)  (Standard overdrive, same direction)</text><rect x="60" y="294" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="336" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. Hold S | R → C : i = 1 + 1/k  (Mild reduction, same direction, 1 &lt; i &lt; 2)</text><rect x="60" y="382" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="424" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">4. Hold S | C → R : i = k / (1 + k)  (Mild overdrive, same direction)</text><rect x="60" y="470" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="512" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">5. Hold C | S → R : i = -k  (Reversed reduction, Star gear arrangement)</text><rect x="60" y="558" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="600" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">6. Hold C | R → S : i = -1 / k  (Reversed overdrive)</text>
+</svg>

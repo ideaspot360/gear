@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第30章 DIN 3996 / ISO 14521 ウォーム減速機 4大破損モード検証</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">青銅ホイール歯面摩耗・ピッチング・歯元折損および熱平衡限界の統合評価</text>
+
+  <!-- 2x2 Grid of Failure Modes -->
+  <rect x="60" y="120" width="520" height="150" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="168" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">1. 歯面摩耗 (Wear, SW ≥ 1.1)</text>
+  <text x="90" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">すべり距離とEHL油膜厚さ(hmin)からリン青銅摩耗量を予測</text>
+
+  <rect x="620" y="120" width="520" height="150" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="650" y="168" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">2. ピッチング (Pitting, SH ≥ 1.0)</text>
+  <text x="650" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">平均ヘルツ接触面圧 σHm と青銅許容面圧 σHG を比較</text>
+
+  <rect x="60" y="295" width="520" height="150" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">3. 歯元折損 (Breakage, SF ≥ 1.1)</text>
+  <text x="90" y="393" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">ホイール歯元せん断応力 τF と材料疲労限度 τFG を検証</text>
+
+  <rect x="620" y="295" width="520" height="150" rx="12" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+  <text x="650" y="343" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">4. 熱的安全性 (Thermal, ST ≥ 1.0)</text>
+  <text x="650" y="393" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">摩擦損失発熱 PV とハウジング放熱能力の熱平衡を検証</text>
+
+  <!-- Bottom Note -->
+  <rect x="60" y="475" width="1080" height="175" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="518" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">実務設計の鉄則 (熱容量が定格を支配する理由)</text>
+  <rect x="95" y="538" width="1010" height="42" rx="8" fill="#1e293b"/>
+  <text x="115" y="564" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• ウォーム減速機は機械的強度より油温上昇(熱定格)で連続出力が制限されやすい</text>
+  <rect x="95" y="590" width="1010" height="42" rx="8" fill="#1e293b"/>
+  <text x="115" y="616" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 強制ファンやオイルクーラ無しでは連続運転油温が90°Cを超過する危険</text>
+</svg>

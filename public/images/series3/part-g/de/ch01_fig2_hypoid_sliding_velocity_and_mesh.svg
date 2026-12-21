@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <marker id="arrG2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrW2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e2e8f0"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 3-01. Längsgleitgeschwindigkeit (v<tspan baseline-shift="sub" font-size="72%">gl</tspan>) &amp; GL-5-EP-Schmierung</text>
+  <text x="600" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Vektorzerlegung des Längsgleitens (v<tspan baseline-shift="sub" font-size="72%">gl</tspan>) und Fressschutz bei Hypoidrädern</text>
+
+  <!-- Left Panel: Real Velocity Vector Diagram -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Geschwindigkeitsdreieck am Punkt P<tspan baseline-shift="sub" font-size="72%">m</tspan></text>
+
+  <!-- Common tooth trace horizontal line at y = 260 -->
+  <line x1="95" y1="260" x2="525" y2="260" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <!-- Common normal vn (vertical upward from Pm at (210, 465)) -->
+  <line x1="210" y1="465" x2="210" y2="266" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrW2)"/>
+  <text x="195" y="365" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">n</tspan></text>
+
+  <!-- v2 (ring gear, smaller spiral angle βm2) -->
+  <line x1="210" y1="465" x2="318" y2="264" stroke="#38bdf8" stroke-width="3.2" marker-end="url(#arrB2)"/>
+  <text x="272" y="325" text-anchor="end" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+
+  <!-- v1 (pinion, larger spiral angle βm1) -->
+  <line x1="210" y1="465" x2="462" y2="264" stroke="#10b981" stroke-width="3.2" marker-end="url(#arrG2)"/>
+  <text x="382" y="380" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+
+  <!-- v_gl sliding vector between tips -->
+  <line x1="324" y1="260" x2="456" y2="260" stroke="#f59e0b" stroke-width="3.4" marker-start="url(#arrA2)" marker-end="url(#arrA2)"/>
+  <rect x="355" y="214" width="70" height="30" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="390" y="234" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">gl</tspan></text>
+
+  <!-- Spiral angle arcs measured from common normal v_n -->
+  <!-- βm2 arc: from (210,395) on vn to (243.4,403.0) on v2 (radius 70) -->
+  <path d="M 210 395 A 70 70 0 0 1 243.4 403.0" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
+  <text x="220" y="382" font-family="Consolas, sans-serif" fill="#7dd3fc" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m2</tspan></text>
+  <!-- βm1 arc: from (210,350) on vn to (299.6,393.3) on v1 (radius 115) -->
+  <path d="M 210 350 A 115 115 0 0 1 299.6 393.3" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
+  <text x="276" y="352" font-family="Consolas, sans-serif" fill="#6ee7b7" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan></text>
+
+  <!-- Mean point Pm -->
+  <circle cx="210" cy="465" r="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="210" y="495" text-anchor="middle" fill="#fef08a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">P<tspan baseline-shift="sub" font-size="72%">m</tspan></text>
+
+  <!-- Summary pill -->
+  <rect x="90" y="538" width="440" height="60" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+  <text x="310" y="574" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">1</tspan>·cos β<tspan baseline-shift="sub" font-size="72%">m1</tspan> = v<tspan baseline-shift="sub" font-size="72%">2</tspan>·cos β<tspan baseline-shift="sub" font-size="72%">m2</tspan>   |   β<tspan baseline-shift="sub" font-size="72%">m1</tspan> − β<tspan baseline-shift="sub" font-size="72%">m2</tspan> = ε′</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="160" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">A. Längsgleitgeschwindigkeit</text>
+  <text x="625" y="204" fill="#fde68a" font-family="Consolas, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">gl</tspan> = v<tspan baseline-shift="sub" font-size="72%">1</tspan> · sin β<tspan baseline-shift="sub" font-size="72%">m1</tspan> − v<tspan baseline-shift="sub" font-size="72%">2</tspan> · sin β<tspan baseline-shift="sub" font-size="72%">m2</tspan></text>
+  <text x="625" y="244" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Größeres ε′ erhöht das kontinuierliche Gleiten</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="340" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">B. Hypoidrad vs. Spiralkegelrad</text>
+  <text x="625" y="376" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">• Festigkeit / NVH : Hypoid im Vorteil (größeres Ritzel)</text>
+  <text x="625" y="406" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">• Wirkungsgrad     : Spiralkegelrad (98 %+ vs 94–97 %)</text>
+  <text x="625" y="436" fill="#a7f3d0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">• Schmierung       : API GL-5 EP-Öl zwingend</text>
+
+  <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="534" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">C. Praxisgrenzen (d<tspan baseline-shift="sub" font-size="72%">e2</tspan> &amp; Zugflanke)</text>
+  <text x="625" y="586" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Versatz 12 %–20 % von d<tspan baseline-shift="sub" font-size="72%">e2</tspan> (max. ~25 %); Hohlflanke treibt</text>
+</svg>

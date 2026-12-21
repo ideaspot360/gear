@@ -11,7 +11,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
  */
 const technicalPaperSchema = z.object({
   readingTime: z.string().optional().describe('문서 예상 독서 시간/분량 (예: 15분 독서 또는 총 35개 장)'),
-  series: z.enum(['theory', 'architecture']).default('theory').describe('발행 시리즈 구분 (theory: 순수 기어 공학, architecture: CAE/CAD 개발자 아키텍처)'),
+  series: z.enum(['theory', 'architecture', 'advanced']).default('theory').describe('발행 시리즈 구분 (theory: 순수 기어 공학, architecture: CAE/CAD 개발자 아키텍처, advanced: 기어 공학 심화·특수 이론)'),
   part: z.number().int().min(1).optional().describe('도서 Part 번호 (예: 1)'),
   chapter: z.number().int().min(1).optional().describe('도서 Chapter 번호 (예: 1)'),
   gear_type: z.enum([

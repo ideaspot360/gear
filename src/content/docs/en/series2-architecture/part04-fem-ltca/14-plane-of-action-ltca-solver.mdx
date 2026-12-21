@@ -1,0 +1,99 @@
+---
+title: "Ch 2-14. Plane-of-Action Discretization & Nonlinear Multi-Pair LTCA Solver"
+description: "Discretization of moving inclined contact lines on the Plane of Action for spur and helical gears, nonlinear Hertzian stiffness updates, and Active-Set QP load-sharing solver for Transmission Error (TE)"
+sidebar:
+  order: 14
+  label: "2-14. Plane-of-Action LTCA Solver"
+post_uid: "gear_20261215_en_14-plane-of-action-ltca-solver"
+pair_id: "gear_series2-architecture_part04-fem-ltca_14-plane-of-action-ltca-solver"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "plane-of-action", "active-set-QP", "load-sharing", "transmission-error", "14-plane-of-action-ltca-solver"]
+status: PUBLISHED
+published_at: "2026-12-15 21:28:12"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 6336-1:2019"
+  - "ISO 21771:2007"
+  - "Palmgren (1959), Ball and Roller Bearing Engineering"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series2/part04/en/ch14_fig1_plane_of_action_discretization.png"
+  - "/images/series2/part04/en/ch14_fig2_nonlinear_load_sharing_te.png"
+series: architecture
+---
+Deriving the single-tooth Weber-Banaschek compliance matrix $[C]$ is only half of an LTCA engine. During operation, multiple tooth pairs enter and exit mesh simultaneously along the **Plane of Action**. In helical gears, each contact line inclines across the facewidth at the base helix angle $\beta_b$, creating 3D edge-loading variations from tip to root.
+
+This chapter structures the full LTCA solver loop: discretizing moving contact lines across the Plane of Action, updating load-dependent **nonlinear Hertzian contact compliance**, and solving for multi-pair load distribution and Transmission Error (TE) via an **Active-Set non-negative QP solver**.
+
+![Plane-of-Action Moving Contact Line Discretization](/images/series2/part04/en/ch14_fig1_plane_of_action_discretization.png)
+
+## 1. Plane-of-Action Contact Line Discretization
+
+All active involute contact occurs on the common tangent plane of the two base cylinders—spanning facewidth $b$ and active path length $L_a = \varepsilon_\alpha p_{bt}$.
+
+1. **Axial Slicing**: Partition facewidth $z \in [0, b]$ into $M$ uniform slices.
+2. **Contact Line Trajectory**: At pinion rotation angle $\theta$, the position $s_k(z, \theta)$ of tooth pair $k$ varies linearly with $\tan\beta_b$:
+   $$
+   s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
+   $$
+3. **Candidate Node Extraction**: Only slice intersections satisfying $0 \le s_k(z_m, \theta) \le L_a$ enter the active candidate set $\mathcal{I}(\theta)$.
+
+| Discretization Parameter | Physical Role | Recommended Range | Notes |
+| :--- | :--- | :--- | :--- |
+| Axial slices $M$ | Facewidth load resolution | 21–51 slices | Captures crowning and lead error |
+| Mesh steps $N_\theta$ | Single-pitch angular resolution | 32–64 steps | Resolves 3rd+ GMF harmonics |
+| Nonlinear tolerance $\epsilon_{\text{tol}}$ | Hertzian iteration convergence | $10^{-6}$ relative | Typically 4–7 outer iterations |
+
+## 2. Nonlinear Hertzian Update & Active-Set QP Loop
+
+While bending, shear, and foundation compliance $[C_{\text{tooth}}]$ is linear, local Hertzian contact deformation $\delta_H$ varies nonlinearly with load ($\delta_H \propto F^{0.9}$).
+
+![Nonlinear Load-Sharing Solver Loop & TE Extraction](/images/series2/part04/en/ch14_fig2_nonlinear_load_sharing_te.png)
+
+The outer Picard/Newton loop updates the diagonal Hertzian compliance $C_{H,ii}(F_i^{(k)})$, while the inner Active-Set QP enforces non-negative contact forces ($F_i \ge 0$) and equilibrium:
+
+$$
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} = \{\Delta\} \quad \text{s.t.}\; F_i^{(k+1)} \ge 0,\; \sum F_i^{(k+1)} = F_{\text{total}}
+$$
+
+Because $\delta_{0,i}$ encodes tip relief, lead crowning, and shaft misalignment, unloaded nodes naturally drop from the active set ($F_i = 0$).
+
+```python
+import numpy as np
+
+def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
+    """Active-Set LTCA solver enforcing F_i >= 0 and total force equilibrium sum(F_i) = f_total."""
+    n = len(delta0)
+    active = np.ones(n, dtype=bool)
+    f = np.zeros(n)
+    delta_rigid = 0.0
+
+    for _ in range(max_iter):
+        idx = np.where(active)[0]
+        m = len(idx)
+        C_sub = C[np.ix_(idx, idx)]
+        # KKT system: [C_sub, -1; 1^T, 0] [F_sub; delta_rigid] = [-delta0_sub; f_total]
+        K = np.zeros((m + 1, m + 1))
+        K[:m, :m] = C_sub
+        K[:m, m] = -1.0
+        K[m, :m] = 1.0
+        rhs = np.concatenate([-delta0[idx], [f_total]])
+        sol = np.linalg.solve(K, rhs)
+
+        f_sub = sol[:m]
+        delta_rigid = float(sol[m])
+        f_new = np.zeros(n)
+        f_new[idx] = f_sub
+
+        if np.all(f_sub >= -1e-12):
+            f = np.maximum(f_new, 0.0)
+            break
+        worst = idx[int(np.argmin(f_sub))]
+        active[worst] = False
+
+    return f, delta_rigid
+```
+
+In the next chapter, we connect the resulting 3D load distribution $F_i$ to **hybrid FEM root bending stress evaluation**.
+
+[Source: ISO 6336-1:2019 / ISO 21771:2007]

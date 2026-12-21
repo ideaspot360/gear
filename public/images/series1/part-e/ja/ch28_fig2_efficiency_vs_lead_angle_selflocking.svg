@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第28章 リード角(γ)と摩擦角(ρ)によるウォーム駆動効率およびセルフロック境界</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">正転(ウォーム駆動)と逆転(ホイール駆動)の効率式および γ ≤ ρ 逆転防止則</text>
+
+  <!-- Forward Card -->
+  <rect x="60" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. 正転効率 (ウォーム駆動)</text>
+  <text x="90" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η = tan γ / tan(γ + ρ)</text>
+  <text x="90" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">多条ウォーム(γ = 15°～25°)ではかみあい効率 85%～93% を達成</text>
+
+  <!-- Reverse Card -->
+  <rect x="620" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+  <text x="650" y="170" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. 逆転効率 (ホイール逆駆動)</text>
+  <text x="650" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η' = tan(γ - ρ) / tan γ</text>
+  <text x="650" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">静止摩擦角 ρs ≈ 3°～6° 以下(γ ≤ ρs)で逆転が阻止される</text>
+
+  <!-- Bottom Warning Box -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">安全設計上の重要警告 (動的セルフロックの落とし穴)</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. 静止摩擦係数(μs ≈ 0.12)と運転中動摩擦係数(μd ≈ 0.04)は約3倍の差がある</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. 振動・衝撃で静的セルフロックが解除され得るため安全ブレーキ併用が必須</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">3. 換算摩擦角 ρ = arctan(μz / cos αn) には歯直角圧力角 αn も直接寄与</text>
+</svg>

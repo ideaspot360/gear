@@ -1,0 +1,159 @@
+---
+title: "Kap. 3-05. Zahnstangenantriebe & spielfreie Vorspannmechanismen"
+description: "Kinematik schrägverzahnter Zahnstangenantriebe (z2 → ∞) mit exakter metrischer Teilung (pt = 10 mm), Unterschnittgrenze und Profilverschiebung, Teilungs-Gesamtabweichung (Fp) sowie elektrische Master–Slave-Doppelritzel-Vorspannung (jt = 0)"
+sidebar:
+  order: 5
+  label: "3-05. Zahnstange & Spielausgleich"
+post_uid: "gear_20270112_de_05-rack-pinion-anti-backlash"
+pair_id: "gear_series3-advanced_part-g-special_05-rack-pinion-anti-backlash"
+category: "기어 공학 심화·특수 이론 (Series 3: Advanced)"
+tags: ["gear", "rack-and-pinion", "anti-backlash", "dual-pinion", "CNC", "gantry", "ISO 21771", "05-rack-pinion-anti-backlash"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007 (Gears — Cylindrical involute gears and gear pairs)"
+  - "DIN 3960 / DIN 3962 (Definitions and tolerances for cylindrical gears)"
+  - "Litvin, F. L. & Fuentes, A., Gear Geometry and Applied Theory (2nd ed., Cambridge University Press)"
+verification_date: "2026-12-20"
+required_diagrams:
+  - "/images/series3/part-g/de/ch05_fig1_helical_rack_pinion_kinematics.png"
+  - "/images/series3/part-g/de/ch05_fig2_dual_pinion_preload_anti_backlash.png"
+series: advanced
+reserved_at: "2027-01-12 15:26:45"
+---
+Bei Verfahrwegen über rund $3\text{ m}$ — etwa in Portalbearbeitungszentren, Laserschneidanlagen und der Luftfahrtfertigung — stoßen Kugelgewindetriebe rasch an physikalische Grenzen. Kritische Biegedrehzahlen, Durchhang und Wärmeausdehnung begrenzen Dynamik und Genauigkeit. Hier übernimmt der <strong>schrägverzahnte Zahnstangenantrieb</strong>, der Drehbewegung direkt in beliebig lange Linearbewegungen umwandelt.
+
+Geometrisch bildet die Zahnstange den Grenzfall eines Evolventenrades mit unendlicher Zähnezahl ($z_2 \to \infty$) und besitzt daher vollständig <strong>gerade Zahnflanken</strong>. Entscheidend für hochgenaue Vorschubachsen sind zwei Themen: eine exakte metrische Teilung mit geringer Teilungs-Gesamtabweichung ($F_p$) sowie spielfreie Vorspannkonzepte gegen Umkehrspiel.
+
+![Schräg-Zahnstangenantrieb: Kinematik und Kraftzerlegung](/images/series3/part-g/de/ch05_fig1_helical_rack_pinion_kinematics.png)
+
+## 1. Exakte metrische Teilung ($p_t = 10\text{ mm}$) & Vorschubkinematik
+
+Für eine schrägverzahnte Zahnstange mit Normalmodul $m_n$ und Schrägungswinkel $\beta$ ergeben sich Stirnteilung $p_t$ und Vorschub je Ritzelumdrehung $L$ zu:
+
+$$
+p_t = \frac{\pi m_n}{\cos\beta}, \qquad d_1 = \frac{m_n z_1}{\cos\beta}, \qquad L = \pi d_1 = p_t z_1
+$$
+
+Im Werkzeugmaschinenbau wird bei Standardmodul $m_n = 3.0\text{ mm}$ oft der Winkel $\beta = 19.528^\circ$ ($19^\circ 31' 41"$) gewählt: Damit gilt $\cos\beta = 0.942478$ und exakt $p_t = 10.000\text{ mm}$. Mit $z_1 = 24$ entsteht ein sauberer Hub von $L = 240.00\text{ mm}$ je Umdrehung.
+
+Stirneingriffswinkel $\alpha_t$ und Unterschnittgrenze ohne Profilverschiebung ($h_{aP}^* = 1.0$) lauten:
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}, \qquad z_{\min} = \frac{2 h_{aP}^* \cos\beta}{\sin^2\alpha_t} = \frac{2\cos\beta}{\sin^2\alpha_t}
+$$
+
+Für $\alpha_n = 20^\circ$ und $\beta = 19.528^\circ$ ergeben sich $\alpha_t = 21.12^\circ$ und $z_{\min} = 14.52$ — also mindestens 15 Zähne ohne Verschiebung. Bei kleineren Ritzeln (12–14 Zähne) schützt eine positive Profilverschiebung ($x_1 > 0$) vor Unterschnitt.
+
+## 2. Dreiachsige Kräfte & Teilungs-Gesamtabweichung ($F_p$)
+
+Neben der Vorschubkraft $F_t = 2 T_1 / d_1$ wirken auf Ritzelträger und Führungen stets die Radialkraft $F_r$ und der Axialschub $F_a$:
+
+$$
+F_r = F_t \tan\alpha_t, \qquad F_a = F_t \tan\beta
+$$
+
+Gibt die Ritzelkonsole unter $F_r$ elastisch nach, öffnet sich der Achsabstand und das Spiel wächst unter Schnittlast sprunghaft an. Über mehrere Meter Verfahrweg bestimmt vor allem die <strong>Teilungs-Gesamtabweichung</strong> ($F_p$) die Positioniergenauigkeit. Präzisionsportale setzen daher einsatzgehärtete und geschliffene Zahnstangen der Qualität DIN/ISO 5–6 ein und richten Stoßstellen mit einer Montagelehre phasengenau aus. *(Die Q-Klassen unten übertragen DIN 3962 auf eine Bezugslänge von 1000 mm.)*
+
+| Verzahnungsqualität (DIN/ISO) | Fertigungsverfahren | $F_p$ je 1000 mm | Typischer Einsatz |
+| :--- | :--- | :---: | :--- |
+| **Q9–Q10 (Standard)** | Wälzfräsen | $120\text{–}200\,\mu\text{m}$ | Einfache Fördertechnik |
+| **Q7–Q8 (Mittel)** | Induktionsgehärtet | $45\text{–}75\,\mu\text{m}$ | Allgemeine Automation / Plasma |
+| **Q5–Q6 (Präzision)** | Einsatzgehärtet & geschliffen | $18\text{–}35\,\mu\text{m}$ | CNC-Portale & Laserschneider |
+| **Q4 oder feiner** | Feinstgeschliffen (klimatisiert) | $< 15\,\mu\text{m}$ | Luftfahrt & Optikmaschinen |
+
+## 3. Spielausgleich: Geteiltes Ritzel vs. Doppelritzel-Vorspannung
+
+Bei dynamischer Richtungsumkehr verursacht Umkehrspiel $j_t$ Regelinstabilität und Konturfehler. Zwei Prinzipien haben sich etabliert:
+
+![Doppelritzel-Vorspannung Master-Slave gegen Umkehrspiel](/images/series3/part-g/de/ch05_fig2_dual_pinion_preload_anti_backlash.png)
+
+Das <strong>mechanisch geteilte Ritzel</strong> besteht aus zwei axial getrennten Hälften, die über eine Feder gegeneinander verspannt sind. Es benötigt nur einen Motor, verliert aber seine Spielfreiheit, sobald die Außenlast die Federkraft überschreitet.
+
+Der Industriestandard für schwere CNC-Portale ist die <strong>elektrische Doppelritzel-Vorspannung</strong> (Master–Slave). Zwei Servoantriebe greifen in dieselbe Zahnstange ein und halten eine entgegengesetzte Vorspannkraft $F_{\text{pre}}$ ($10\%\text{–}25\%$ des Nennmoments) aufrecht:
+
+$$
+F_{\text{master}} = F_{\text{feed}} + F_{\text{pre}}, \qquad F_{\text{slave}} = -F_{\text{pre}}, \qquad F_{\text{net}} = F_{\text{feed}} \quad (F_{\text{feed}} \ge 0)
+$$
+
+Bei Rückwärtsbewegung ($F_{\text{feed}} < 0$) tauscht die Steuerung die Rollen automatisch ($F_1 = +F_{\text{pre}}$, $F_2 = F_{\text{feed}} - F_{\text{pre}}$). Im Stillstand ($F_{\text{feed}} = 0$) wie beim Richtungswechsel liegen beide Flanken spielfrei an ($j_t = 0$), was die Regelbandbreite deutlich erhöht.
+
+| Merkmal | Federgeteiltes Ritzel | Elektrisches Doppelritzel (Master/Slave) |
+| :--- | :--- | :--- |
+| **Vorspannquelle** | Torsions-/Tellerfeder | Regelbares Servomoment |
+| **Belastungsgrenze** | Federvorspannkraft | Volles Motor-Spitzenmoment |
+| **Umkehrsteifigkeit** | Mittel (federbegrenzt) | <strong>Sehr hoch (ohne Totzone)</strong> |
+| **Verschleißausgleich** | Manuelles Nachstellen | Automatischer Strom-Offset |
+| **Einsatzgebiet** | Leichte Handhabung/Optik | Schwere CNC-Portale |
+
+## 4. Berechnung von Teilung & Doppelritzel-Vorspannung (Python)
+
+Das folgende Skript berechnet Schrägungswinkel $\beta$, Hub $L$, Master/Slave-Drehmomente sowie die Radial- und Axialkräfte am Master-Ritzel.
+
+```python
+import math
+
+
+def analyze_rack_pinion_dual_drive(
+    mn_mm: float,
+    target_pt_mm: float,
+    z1: int,
+    alpha_n_deg: float,
+    f_feed_n: float,
+    f_preload_n: float,
+) -> dict[str, float]:
+    """Berechnet metrische Teilungsgeometrie und Doppelritzel-Vorspannkräfte."""
+    cos_beta = (math.pi * mn_mm) / target_pt_mm
+    if not (0.5 < cos_beta < 1.0):
+        raise ValueError("Ziel-Stirnteilung liegt außerhalb des gültigen Bereichs.")
+
+    beta = math.acos(cos_beta)
+    alpha_n = math.radians(alpha_n_deg)
+    alpha_t = math.atan(math.tan(alpha_n) / cos_beta)
+
+    d1 = (mn_mm * z1) / cos_beta
+    stroke_per_rev = math.pi * d1
+    z_min_no_shift = (2.0 * cos_beta) / (math.sin(alpha_t) ** 2)
+
+    if f_feed_n >= 0:
+        f_master = f_feed_n + f_preload_n
+        f_slave = -f_preload_n
+    else:
+        f_master = f_preload_n
+        f_slave = f_feed_n - f_preload_n
+    t_master_nm = (f_master * d1) / 2000.0
+    t_slave_nm = (abs(f_slave) * d1) / 2000.0
+
+    f_sep_master = f_master * math.tan(alpha_t)
+    f_ax_master = f_master * math.tan(beta)
+
+    return {
+        "beta_deg": round(math.degrees(beta), 3),
+        "alpha_t_deg": round(math.degrees(alpha_t), 2),
+        "d1_mm": round(d1, 2),
+        "stroke_per_rev_mm": round(stroke_per_rev, 2),
+        "z_min_no_shift": round(z_min_no_shift, 2),
+        "F_master_N": round(f_master, 1),
+        "F_slave_N": round(f_slave, 1),
+        "T_master_Nm": round(t_master_nm, 2),
+        "T_slave_Nm": round(t_slave_nm, 2),
+        "F_sep_master_N": round(f_sep_master, 1),
+        "F_ax_master_N": round(f_ax_master, 1),
+    }
+
+
+if __name__ == "__main__":
+    res = analyze_rack_pinion_dual_drive(
+        mn_mm=3.0,
+        target_pt_mm=10.0,
+        z1=24,
+        alpha_n_deg=20.0,
+        f_feed_n=12000.0,
+        f_preload_n=2500.0,
+    )
+    print(res)
+```
+
+Für das CNC-Portalbeispiel ($m_n = 3.0\text{ mm}, p_t = 10.0\text{ mm}, z_1 = 24, \alpha_n = 20^\circ, F_{\text{feed}} = 12000.0\text{ N}, F_{\text{pre}} = 2500.0\text{ N}$) ergeben sich $\beta = 19.528^\circ$, $\alpha_t = 21.12^\circ$, $d_1 = 76.39\text{ mm}$, $z_{\min} = 14.52$ ($z_1 \ge 15$) und $L = 240.00\text{ mm}$. Das Master-Ritzel trägt $14500.0\text{ N}$ ($T_{\text{master}} = 553.86\text{ N}\cdot\text{m}$), der Slave $-2500.0\text{ N}$ ($|T_{\text{slave}}| = 95.49\text{ N}\cdot\text{m}$); die Master-Lagerung muss $F_r = 5599.7\text{ N}$ und $F_a = 5142.7\text{ N}$ aufnehmen.
+
+> Quelle: ISO 21771:2007, DIN 3960 / DIN 3962, Litvin & Fuentes (*Gear Geometry and Applied Theory*, 2nd ed., Cambridge University Press).

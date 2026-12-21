@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 28. Wirkungsgrad &amp; Selbsthemmungsgrenze über dem Steigungswinkel (γ)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Vorwärts- vs. Rückwärtswirkungsgrad sowie Selbsthemmung bei γ ≤ ρ</text>
+
+  <!-- Forward Card -->
+  <rect x="60" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. Vorwärtswirkungsgrad (Schnecke treibt Rad)</text>
+  <text x="90" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η = tan γ / tan(γ + ρ)</text>
+  <text x="90" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Mehrgängige Schnecken (γ = 15°–25°) erreichen 85 %–93 % Wirkungsgrad</text>
+
+  <!-- Reverse Card -->
+  <rect x="620" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+  <text x="650" y="170" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. Rückwärtswirkungsgrad (Rad treibt Schnecke)</text>
+  <text x="650" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η' = tan(γ - ρ) / tan γ</text>
+  <text x="650" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Für γ ≤ ρs (ρs ≈ 3°–6°) tritt statische Selbsthemmung auf</text>
+
+  <!-- Bottom Warning Box -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Sicherheitshinweis (Dynamische Selbsthemmung)</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. Haftreibung (μs ≈ 0,12) liegt bis zu 3x höher als EHD-Gleitreibung (μd ≈ 0,04)</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. Vibrationen können statische Selbsthemmung lösen; Haltebremse vorsehen</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">3. Wirksamer Reibungswinkel ρ = arctan(μz / cos αn) berücksichtigt Eingriffswinkel αn</text>
+</svg>

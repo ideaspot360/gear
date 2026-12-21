@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第3-02章 フェースギヤの創成幾何学と有効歯幅限界(R1–R2)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">インボリュートピニオン(z1)とピニオンカッタ(zs = z1 + Δz)による直交創成原理</text>
+
+  <!-- Left Schematic Panel -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">直交フェースギヤ対と有効半径区間</text>
+
+  <!-- Face Gear Annulus (flat disk section at bottom) -->
+  <line x1="310" y1="190" x2="310" y2="495" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="7,5"/>
+  <!-- Outer blank of face gear -->
+  <rect x="115" y="425" width="390" height="56" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+  <!-- Inner bore cutout -->
+  <rect x="275" y="425" width="70" height="56" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+  <!-- Usable toothed zones (left & right) -->
+  <rect x="135" y="405" width="88" height="22" rx="3" fill="#0ea5e9" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="397" y="405" width="88" height="22" rx="3" fill="#0ea5e9" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8"/>
+
+  <!-- Spur Pinion meshing on right side (axis extended to intersect face gear axis at 310,322) -->
+  <line x1="310" y1="322" x2="535" y2="322" stroke="#10b981" stroke-width="1.8" stroke-dasharray="7,5"/>
+  <circle cx="310" cy="322" r="4" fill="#fde68a"/>
+  <rect x="397" y="255" width="88" height="134" rx="6" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="2.2"/>
+  <!-- Shaft -->
+  <rect x="485" y="302" width="52" height="40" rx="4" fill="#334155" stroke="#10b981" stroke-width="1.8"/>
+  <!-- Mesh contact highlight -->
+  <line x1="402" y1="397" x2="480" y2="397" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Labels for Pinion & Face Gear (clear of centerlines) -->
+  <text x="441" y="232" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">平歯ピニオン (z1, Fa1 = 0)</text>
+  <rect x="230" y="502" width="160" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="310" y="521" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">フェースギヤ (z2)</text>
+
+  <!-- Radial dimension lines on left side with ISO 6px extension gaps -->
+  <line x1="310" y1="548" x2="223" y2="548" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="223" y1="487" x2="223" y2="554" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="223" y="576" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R1 (アンダーカット)</text>
+
+  <line x1="310" y1="598" x2="135" y2="598" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr1)"/>
+  <line x1="135" y1="487" x2="135" y2="604" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="150" y="624" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R2 (歯先尖り)</text>
+
+  <!-- Usable face width b bracket on left -->
+  <line x1="138" y1="382" x2="220" y2="382" stroke="#10b981" stroke-width="2.2" marker-start="url(#arr1g)" marker-end="url(#arr1g)"/>
+  <text x="179" y="366" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">有効歯幅 b = R2 - R1</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. カッタ歯数差 (Δz = zs - z1)</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="15" font-weight="700">zs = z1 + Δz   (Δz = 1–3)</text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">点接触の局所化で組立誤差・軸たわみ時の片当たり防止</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 内側アンダーカット限界 (R1)</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="15" font-weight="700">R1 ≥ R1,min(z2, α0, Δz)</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">中心側ほど圧力角が小さくなり歯元干渉が発生</text>
+
+  <rect x="595" y="486" width="550" height="158" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 外側歯先尖り限界 (R2)</text>
+  <text x="625" y="568" fill="#a7f3d0" font-family="Consolas, monospace" font-size="15" font-weight="700">sa2(R2) ≥ 0.25·m  (sa2 → 0 回避)</text>
+  <text x="625" y="608" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">外径側ほど圧力角が増大し歯先厚が急減する</text>
+</svg>

@@ -1,0 +1,101 @@
+---
+title: "Ch 2-20. FastAPI Async Worker Process Isolation, Real-Time WebSocket Streaming & Enterprise Deployment"
+description: "Preventing asyncio event-loop stalls and cascading OOM failures in web CAE backends via ProcessPoolExecutor worker isolation, real-time WebSocket residual and mesh streaming, and zero-downtime Nginx/Docker deployment"
+sidebar:
+  order: 20
+  label: "2-20. FastAPI & WebSocket Deploy"
+post_uid: "gear_20261227_en_20-fastapi-async-worker-websocket"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_20-fastapi-async-worker-websocket"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "FastAPI", "WebSocket", "asyncio", "ProcessPoolExecutor", "Docker", "20-fastapi-async-worker-websocket"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "https://fastapi.tiangolo.com/advanced/websockets/"
+  - "https://docs.python.org/3/library/concurrent.futures.html"
+  - "RFC 6455 (The WebSocket Protocol)"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series2/part05/en/ch20_fig1_fastapi_worker_isolation.png"
+  - "/images/series2/part05/en/ch20_fig2_websocket_enterprise_deploy.png"
+series: architecture
+reserved_at: "2026-12-27 09:14:12"
+---
+One of the most damaging mistakes when building a web-based CAE backend is invoking NumPy, SciPy, or C++ gear solvers directly inside an `async def` FastAPI route. Python's `asyncio` event loop multiplexes thousands of HTTP and WebSocket connections on a single thread; the instant one request runs an 800 ms LTCA contact-stiffness solve synchronously, every engineer's WebSocket heartbeat and readiness probe on that worker freezes simultaneously.
+
+An even sharper hazard lies in memory and native extension stability. When a high-resolution 3D tooth mesh generation or nonlinear contact pass triggers an Out-Of-Memory (OOM) kill or segmentation fault, running the solver in-process tears down the entire API gateway and drops all active sessions. H-GEAR STUDIO enforces **physical process isolation between the async event loop and CPU-bound solver workers** as a foundational backend invariant.
+
+![FastAPI Async Event Loop & CAE Worker Process Isolation](/images/series2/part05/en/ch20_fig1_fastapi_worker_isolation.png)
+
+## 1. Event-Loop Stalls and OS-Level Worker Isolation
+
+Under Python's GIL, `ThreadPoolExecutor` cannot deliver true multi-core CPU scaling or crash containment for native C++ gear kernels. Instead, the FastAPI gateway handles only non-blocking I/O, schema validation, and session routing, while offloading numerical computation to isolated child processes managed by `ProcessPoolExecutor` or a bounded worker pool.
+
+| Layer | Execution Context | Permitted Workload | Failure Blast Radius |
+| :--- | :--- | :--- | :--- |
+| **API Gateway** | Uvicorn `asyncio` event loop | Pydantic validation, JWT auth, WS relay | Zero downtime (no CPU solves) |
+| **Task Queue / Broker** | Async semaphore + priority queue | Concurrency cap, backpressure control | Immediate `429` when saturated |
+| **CAE Solver Worker** | Isolated OS child process | LTCA contact solve, 3D mesh gen, ISO 6336 | Contained to single `job_id` + respawn |
+| **Observability Agent** | Async metrics exporter | Prometheus scrape, OTel trace export | Independent of solver path |
+
+Given a maximum worker concurrency $N_{\text{workers}}$ and per-job timeout $T_{\max}$, the sustainable throughput ceiling $\lambda_{\max}$ and total memory envelope $M_{\text{total}}$ are bounded as follows:
+
+$$
+\lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
+$$
+
+## 2. Real-Time WebSocket Progress and Binary Mesh Streaming
+
+Polling REST endpoints for multi-second nonlinear load distribution (LTCA) or full 3D tooth surface tessellation wastes bandwidth and adds tail latency. Over a single full-duplex RFC 6455 WebSocket channel, H-GEAR STUDIO multiplexes lightweight JSON control frames (residuals, iteration count, completion percentage) alongside `Float32Array`-ready binary mesh chunks.
+
+![Real-Time WebSocket Streaming & Enterprise Deployment Topology](/images/series2/part05/en/ch20_fig2_websocket_enterprise_deploy.png)
+
+If a client connection drops mid-solve, the isolated worker continues computing and retains checkpoints. Upon reconnecting, the client uses exponential backoff $\Delta t_k$ to resubscribe to the same `job_id` stream without restarting the solve.
+
+$$
+\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k\right) + \eta_{\text{jitter}}
+$$
+
+```python
+import asyncio
+from concurrent.futures import ProcessPoolExecutor
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+
+app = FastAPI(title="H-GEAR CAE Streaming Gateway")
+solver_pool = ProcessPoolExecutor(max_workers=4)
+
+
+def run_isolated_ltca(payload: dict) -> dict:
+    # Execute NumPy/C++ solver kernels strictly inside an isolated OS process.
+    teeth = int(payload["teeth"])
+    torque_nm = float(payload["torque_nm"])
+    root_stress_mpa = round((torque_nm * 1.42) / max(teeth, 8), 3)
+    return {"status": "done", "root_stress_mpa": root_stress_mpa}
+
+
+@app.websocket("/ws/solve/{job_id}")
+async def stream_solver(websocket: WebSocket, job_id: str) -> None:
+    await websocket.accept()
+    loop = asyncio.get_running_loop()
+    try:
+        payload = await websocket.receive_json()
+        await websocket.send_json({"job_id": job_id, "progress": 10, "stage": "queued"})
+        result = await asyncio.wait_for(
+            loop.run_in_executor(solver_pool, run_isolated_ltca, payload),
+            timeout=15.0,
+        )
+        await websocket.send_json({"job_id": job_id, "progress": 100, **result})
+    except WebSocketDisconnect:
+        return
+    except asyncio.TimeoutError:
+        await websocket.send_json({"job_id": job_id, "error": "SOLVER_TIMEOUT"})
+        await websocket.close(code=1011)
+```
+
+## 3. Enterprise Deployment Checklist (Nginx TLS + Docker + Observability)
+
+Deploying a CAE backend into production requires careful reverse-proxy tuning and container hardening. Leaving Nginx's `proxy_read_timeout` at its 60-second default causes long-running solver streams to be severed prematurely as idle sockets. Pairing TLS termination with Multi-Stage Docker builds (stripping build toolchains and running under a non-root UID) ensures predictable memory footprints and clean supply-chain isolation.
+
+With this final chapter, the 20-part Series 2 architecture—spanning numerical precision (Part 1), solver engines (Part 2), CAD geometry bridges (Part 3), data performance (Part 4), and WebGL cloud deployment (Part 5)—completes an end-to-end enterprise CAE/CAD engineering platform.
+
+[Source: FastAPI Official WebSocket Documentation and Python concurrent.futures Standard Library Specification (December 2026)]

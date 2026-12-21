@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="toothGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第3-02章 局所接触楕円(TCA)と非対称スラスト荷重特性</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">半径方向の歯形テーパ、Δzによる中央接触設計、ピニオン軸力ゼロ(Fa1 = 0)の利点</text>
+
+  <!-- Left Panel: Radial Tooth Taper & Contact Ellipse -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">半径方向フェースギヤ歯形変化と接触楕円</text>
+
+  <!-- Tapered tooth top-land polygon (wider at R1, pointed at R2) -->
+  <polygon points="105,270 515,320 515,358 105,408" fill="url(#toothGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Centerline -->
+  <line x1="90" y1="339" x2="530" y2="339" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- Boundary vertical lines -->
+  <line x1="125" y1="220" x2="125" y2="460" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="310" y1="220" x2="310" y2="460" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="495" y1="220" x2="495" y2="460" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <!-- Localized contact ellipse at Rm -->
+  <ellipse cx="310" cy="339" rx="76" ry="26" fill="#10b981" fill-opacity="0.55" stroke="#a7f3d0" stroke-width="2.5"/>
+  <circle cx="310" cy="339" r="5" fill="#f8fafc"/>
+
+  <!-- Boundary labels -->
+  <text x="125" y="492" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R1 (アンダーカット)</text>
+  <text x="310" y="492" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">Rm (局所接触楕円)</text>
+  <text x="495" y="492" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R2 (歯先尖り)</text>
+
+  <!-- Thrust Force Banner -->
+  <rect x="85" y="540" width="450" height="58" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="310" y="575" text-anchor="middle" fill="#fde68a" font-family="Consolas, Segoe UI, sans-serif" font-size="13.5" font-weight="700">ピニオン Fa1 = 0  |  フェースギヤ Fa2 = Ft · tan αr</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 非対称スラスト荷重配分</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="15" font-weight="700">Fa1 = 0,   Fa2 = Ft · tan αr</text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">平歯ピニオンは軸力ゼロで軸受構成を大幅に簡素化可能</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. Δz局所接触パターン (TCA)</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, monospace" font-size="14.5" font-weight="700">Δq, Δγ 誤差許容  →  片当たり回避</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">カッタ歯数+1〜3枚で歯幅中央に安定した楕円接触を形成</text>
+
+  <rect x="595" y="486" width="550" height="158" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. スプリットトルク応用</text>
+  <text x="625" y="568" fill="#a7f3d0" font-family="Consolas, monospace" font-size="14" font-weight="700">i = 4:1–6:1  (単一ピニオン → 上下2枚噛合)</text>
+  <text x="625" y="608" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">ヘリコプタ主減速機で重量比トルク密度を最大化</text>
+</svg>

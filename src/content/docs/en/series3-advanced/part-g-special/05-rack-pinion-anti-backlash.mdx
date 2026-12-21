@@ -1,0 +1,159 @@
+---
+title: "Ch 3-05. Advanced Rack & Pinion Drives & Anti-Backlash Mechanisms"
+description: "CNC helical rack and pinion kinematics with straight flanks (z2 → ∞) and exact metric pitch (pt = 10 mm), undercut limits and profile shift, long-stroke cumulative pitch error (Fp), and Master–Slave dual-pinion electrical preload for zero lost motion (jt = 0)"
+sidebar:
+  order: 5
+  label: "3-05. Rack & Pinion & Anti-Backlash"
+post_uid: "gear_20270112_en_05-rack-pinion-anti-backlash"
+pair_id: "gear_series3-advanced_part-g-special_05-rack-pinion-anti-backlash"
+category: "기어 공학 심화·특수 이론 (Series 3: Advanced)"
+tags: ["gear", "rack-and-pinion", "anti-backlash", "dual-pinion", "CNC", "gantry", "ISO 21771", "05-rack-pinion-anti-backlash"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771:2007 (Gears — Cylindrical involute gears and gear pairs)"
+  - "DIN 3960 / DIN 3962 (Definitions and tolerances for cylindrical gears)"
+  - "Litvin, F. L. & Fuentes, A., Gear Geometry and Applied Theory (2nd ed., Cambridge University Press)"
+verification_date: "2026-12-20"
+required_diagrams:
+  - "/images/series3/part-g/en/ch05_fig1_helical_rack_pinion_kinematics.png"
+  - "/images/series3/part-g/en/ch05_fig2_dual_pinion_preload_anti_backlash.png"
+series: advanced
+reserved_at: "2027-01-12 15:26:45"
+---
+Once axis travel exceeds roughly $3\text{ m}$—as in large gantry machining centers, high-speed laser cutters, and aerospace skin mills—ball screws run into hard physical limits. Longer shafts force lower speeds to avoid critical whirl vibration, while bending sag and thermal growth erode both stiffness and positioning accuracy. That long-stroke domain belongs to the <strong>helical rack and pinion</strong>, which converts rotary motion directly into virtually unlimited linear travel.
+
+Geometrically, a rack is the limiting involute gear with infinite tooth count ($z_2 \to \infty$), yielding completely <strong>straight flat flanks</strong>. Behind that simplicity sit two decisive engineering challenges: exact metric feed kinematics governed by cumulative pitch error ($F_p$), and preload architectures that eliminate backlash dead-zone during high-acceleration reversals.
+
+![Helical rack and pinion feed kinematics and force balance](/images/series3/part-g/en/ch05_fig1_helical_rack_pinion_kinematics.png)
+
+## 1. Exact Metric Pitch ($p_t = 10\text{ mm}$) & Feed Kinematics
+
+For a helical rack with normal module $m_n$ and helix angle $\beta$, transverse pitch $p_t$ and linear travel per pinion revolution $L$ satisfy:
+
+$$
+p_t = \frac{\pi m_n}{\cos\beta}, \qquad d_1 = \frac{m_n z_1}{\cos\beta}, \qquad L = \pi d_1 = p_t z_1
+$$
+
+Machine-tool builders frequently specify standard $m_n = 3.0\text{ mm}$ with a helix angle of $\beta = 19.528^\circ$ ($19^\circ 31' 41"$) so that $\cos\beta = 0.942478$ and transverse pitch lands precisely on $p_t = 10.000\text{ mm}$. Pairing that rack with a $z_1 = 24$ pinion produces an exact stroke of $L = 240.00\text{ mm}$ per revolution, simplifying encoder scaling and CNC pitch-error compensation.
+
+The transverse pressure angle $\alpha_t$ and undercut limit for a zero-shift pinion (standard normal addendum factor $h_{aP}^* = 1.0$) follow:
+
+$$
+\tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta}, \qquad z_{\min} = \frac{2 h_{aP}^* \cos\beta}{\sin^2\alpha_t} = \frac{2\cos\beta}{\sin^2\alpha_t}
+$$
+
+At $\alpha_n = 20^\circ$ and $\beta = 19.528^\circ$, $\alpha_t = 21.12^\circ$ and $z_{\min} = 14.52$, requiring at least 15 teeth without profile shift. When compact drives demand 12–14 teeth, positive profile shift ($x_1 > 0$) prevents root undercutting and increases bending capacity.
+
+## 2. Three-Axis Forces & Cumulative Pitch Accuracy ($F_p$)
+
+Under linear feed force $F_t = 2 T_1 / d_1$, the pinion bracket and linear guides must absorb separating force $F_r$ and axial thrust $F_a$ simultaneously:
+
+$$
+F_r = F_t \tan\alpha_t, \qquad F_a = F_t \tan\beta
+$$
+
+If the pinion mounting bracket flexes under $F_r$, center distance opens elastically and effective backlash spikes right under cutting load. Over multi-meter strokes, positioning error is dominated by <strong>cumulative pitch error</strong> ($F_p$) across joined rack segments. Precision gantries therefore use DIN/ISO Class 5–6 hardened-and-ground racks and align adjacent segments with a precision gauge block bridging the joint. *(Q-grades below apply cylindrical-gear DIN 3962 tolerances normalized per 1,000 mm rack length as industry convention.)*
+
+| Quality Grade (DIN/ISO) | Manufacturing Process | Cumulative Pitch Error ($F_p$ / 1,000 mm) | Typical Application |
+| :--- | :--- | :---: | :--- |
+| **Q9–Q10 (Standard)** | Hobbed / Milled | $120\text{–}200\,\mu\text{m}$ | Material handling & lifts |
+| **Q7–Q8 (Medium)** | Hard-cut / Induction | $45\text{–}75\,\mu\text{m}$ | General automation & plasma |
+| **Q5–Q6 (Precision)** | Carburized & Ground | $18\text{–}35\,\mu\text{m}$ | CNC gantries & laser cutters |
+| **Q4 or finer** | Temperature-controlled grinding | $< 15\,\mu\text{m}$ | Aerospace composites & optics |
+
+## 3. Anti-Backlash: Split Pinion vs. Dual-Pinion Electrical Preload
+
+In rapidly reversing CNC axes, backlash $j_t$ excites servo loop instability and reversal spikes. Two primary mechanisms eliminate it:
+
+![Dual-pinion electrical preload Master-Slave anti-backlash layout](/images/series3/part-g/en/ch05_fig2_dual_pinion_preload_anti_backlash.png)
+
+First, a <strong>mechanical split pinion</strong> slices one pinion axially into two halves preloaded by an internal torsion or Belleville spring so both flanks contact the rack simultaneously. It needs only one motor, making it compact for light-duty instruments, yet backlash reopens the moment external load exceeds the spring preload.
+
+Second, the industrial standard for heavy CNC gantries is <strong>dual-pinion electrical preload</strong> (Master–Slave Dual-Drive). Two independent servo-gearbox-pinion units mesh with the same rack while the controller maintains an opposing preload force $F_{\text{pre}}$ (typically $10\%\text{–}25\%$ of rated torque):
+
+$$
+F_{\text{master}} = F_{\text{feed}} + F_{\text{pre}}, \qquad F_{\text{slave}} = -F_{\text{pre}}, \qquad F_{\text{net}} = F_{\text{feed}} \quad (F_{\text{feed}} \ge 0)
+$$
+
+For negative feed ($F_{\text{feed}} < 0$), the controller automatically swaps roles ($F_1 = +F_{\text{pre}}$, $F_2 = F_{\text{feed}} - F_{\text{pre}}$). Thus at both idle ($F_{\text{feed}} = 0$) and reversal, neither flank unloads—holding theoretical backlash strictly at $j_t = 0$ and boosting servo contouring bandwidth.
+
+| Attribute | Mechanical Split Pinion | Electrical Dual-Pinion (Master/Slave) |
+| :--- | :--- | :--- |
+| **Preload Source** | Internal torsion / disc spring | Programmable servo torque |
+| **Max Load Capacity** | Limited by spring preload | Up to full motor peak torque |
+| **Reversal Stiffness** | Moderate (spring-limited) | <strong>Very high (zero dead-zone)</strong> |
+| **Wear Compensation** | Manual spring reset | Automatic electronic offset |
+| **Primary Applications** | Light robotics & scanners | Heavy CNC gantries & aerospace mills |
+
+## 4. Metric Pitch & Dual-Drive Preload Sizing (Python)
+
+The script below evaluates the exact helix angle $\beta$, stroke per revolution $L$, Master/Slave torque demands, and Master separating/axial bearing loads.
+
+```python
+import math
+
+
+def analyze_rack_pinion_dual_drive(
+    mn_mm: float,
+    target_pt_mm: float,
+    z1: int,
+    alpha_n_deg: float,
+    f_feed_n: float,
+    f_preload_n: float,
+) -> dict[str, float]:
+    """Compute exact metric pitch geometry and dual-pinion preload loads."""
+    cos_beta = (math.pi * mn_mm) / target_pt_mm
+    if not (0.5 < cos_beta < 1.0):
+        raise ValueError("Target transverse pitch is out of valid geometric range.")
+
+    beta = math.acos(cos_beta)
+    alpha_n = math.radians(alpha_n_deg)
+    alpha_t = math.atan(math.tan(alpha_n) / cos_beta)
+
+    d1 = (mn_mm * z1) / cos_beta
+    stroke_per_rev = math.pi * d1
+    z_min_no_shift = (2.0 * cos_beta) / (math.sin(alpha_t) ** 2)
+
+    if f_feed_n >= 0:
+        f_master = f_feed_n + f_preload_n
+        f_slave = -f_preload_n
+    else:
+        f_master = f_preload_n
+        f_slave = f_feed_n - f_preload_n
+    t_master_nm = (f_master * d1) / 2000.0
+    t_slave_nm = (abs(f_slave) * d1) / 2000.0
+
+    f_sep_master = f_master * math.tan(alpha_t)
+    f_ax_master = f_master * math.tan(beta)
+
+    return {
+        "beta_deg": round(math.degrees(beta), 3),
+        "alpha_t_deg": round(math.degrees(alpha_t), 2),
+        "d1_mm": round(d1, 2),
+        "stroke_per_rev_mm": round(stroke_per_rev, 2),
+        "z_min_no_shift": round(z_min_no_shift, 2),
+        "F_master_N": round(f_master, 1),
+        "F_slave_N": round(f_slave, 1),
+        "T_master_Nm": round(t_master_nm, 2),
+        "T_slave_Nm": round(t_slave_nm, 2),
+        "F_sep_master_N": round(f_sep_master, 1),
+        "F_ax_master_N": round(f_ax_master, 1),
+    }
+
+
+if __name__ == "__main__":
+    res = analyze_rack_pinion_dual_drive(
+        mn_mm=3.0,
+        target_pt_mm=10.0,
+        z1=24,
+        alpha_n_deg=20.0,
+        f_feed_n=12000.0,
+        f_preload_n=2500.0,
+    )
+    print(res)
+```
+
+For the CNC gantry example ($m_n = 3.0\text{ mm}, p_t = 10.0\text{ mm}, z_1 = 24, \alpha_n = 20^\circ, F_{\text{feed}} = 12,000.0\text{ N}, F_{\text{pre}} = 2,500.0\text{ N}$), the solver returns $\beta = 19.528^\circ$, $\alpha_t = 21.12^\circ$, $d_1 = 76.39\text{ mm}$, $z_{\min} = 14.52$ ($z_1 \ge 15$), and exact stroke $L = 240.00\text{ mm}$. During steady feed, the Master pinion carries $14,500.0\text{ N}$ ($T_{\text{master}} = 553.86\text{ N}\cdot\text{m}$) while the Slave holds $-2,500.0\text{ N}$ ($|T_{\text{slave}}| = 95.49\text{ N}\cdot\text{m}$), imposing $F_r = 5,599.7\text{ N}$ separating force and $F_a = 5,142.7\text{ N}$ axial thrust on the Master support bracket.
+
+> Source: ISO 21771:2007, DIN 3960 / DIN 3962, Litvin & Fuentes (*Gear Geometry and Applied Theory*, 2nd ed., Cambridge University Press).

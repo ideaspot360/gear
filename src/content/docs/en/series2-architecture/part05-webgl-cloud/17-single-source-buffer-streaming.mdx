@@ -1,0 +1,70 @@
+---
+title: "Ch 2-17. Single-Source Geometry Engine & Binary GPU Buffer Streaming"
+description: "Eliminating frontend geometry duplication in web CAE/CAD platforms by streaming exact backend B-Rep tessellations via 4-byte aligned Float32Array and Uint32Array binary packets directly into Three.js BufferGeometry"
+sidebar:
+  order: 17
+  label: "2-17. Single-Source GPU Streaming"
+post_uid: "gear_20261221_en_17-single-source-buffer-streaming"
+pair_id: "gear_series2-architecture_part05-webgl-cloud_17-single-source-buffer-streaming"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "WebGL", "Three.js", "BufferGeometry", "binary-streaming", "single-source", "17-single-source-buffer-streaming"]
+status: PUBLISHED
+published_at: "2026-12-21 09:33:49"
+kernel_verified: true
+fact_check_sources:
+  - "Khronos WebGL 2.0 Specification"
+  - "Three.js BufferGeometry & InterleavedBuffer Docs"
+  - "ISO 10303-214 (STEP AP214)"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series2/part05/en/ch17_fig1_single_source_streaming_arch.png"
+  - "/images/series2/part05/en/ch17_fig2_float32_buffer_layout.png"
+series: architecture
+---
+The most damaging architectural mistake in a web-based CAE/CAD application is **dual geometry computation**: generating exact OpenCASCADE B-Rep solids on the backend while re-approximating a simplified extruded gear in JavaScript on the frontend. Whenever the two diverge, the 3D viewport stops matching the exported STEP file and LTCA stress mesh.
+
+H-GEAR STUDIO enforces a strict **Single Source of Truth**: all geometry lives exclusively in the backend kernel, and the browser uploads pre-tessellated binary buffers straight to the GPU without re-parsing.
+
+![Single-Source Geometry Engine & Binary Streaming](/images/series2/part05/en/ch17_fig1_single_source_streaming_arch.png)
+
+## 1. Avoiding JSON Bottlenecks with Zero-Parse Binary Packets
+
+A high-resolution helical gear pair with stress contours easily exceeds 100,000 vertices and 600,000 triangle indices. Serializing those arrays as JSON balloons payloads past 40 MB and triggers severe `JSON.parse()` main-thread freezes and GC stalls.
+
+Packing a 16-byte header followed by 4-byte aligned `Float32Array` vertex data and `Uint32Array` indices eliminates parsing overhead completely.
+
+![Float32BufferGeometry Interleaved Binary Layout](/images/series2/part05/en/ch17_fig2_float32_buffer_layout.png)
+
+| Transport Strategy | 100k-Vertex Payload | Browser Parse Time | GC Heap Pressure | Geometry Parity |
+| :--- | :---: | :---: | :---: | :--- |
+| Frontend JS Recompute | N/A | 150–400 ms | High | Diverges from B-Rep |
+| JSON Vertex Arrays | ~42 MB | 320–650 ms | Very High | Exact |
+| **Binary TypedArray Direct** | **~5.2 MB (87% smaller)** | **< 2 ms (Zero-Parse)** | **0 B (View only)** | **100% Single-Source** |
+
+## 2. Interleaved Vertex Layout & GPU Upload
+
+Each vertex packs 7 `float32` scalars (28 bytes): position $(x,y,z)$, normal $(n_x,n_y,n_z)$, and LTCA/FEM stress $\sigma$:
+
+$$
+N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
+$$
+
+where $V$ is vertex count and $I$ is index count. Because every segment is 4-byte aligned, the frontend wraps the `ArrayBuffer` directly in `THREE.InterleavedBuffer` and uploads it to a WebGL VBO.
+
+```python
+import struct
+import numpy as np
+
+def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: np.ndarray, indices: np.ndarray) -> bytes:
+    """Serialize vertices (Position+Normal+Stress) and indices into a zero-parse binary packet."""
+    v_count = vertices_xyz.shape[0]
+    i_count = indices.size
+    header = struct.pack("<IIII", v_count, i_count, 7, 0)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
+    idx_u32 = indices.astype(np.uint32, copy=False)
+    return header + interleaved.tobytes() + idx_u32.tobytes()
+```
+
+In the next chapter, we layer **custom GLSL stress-contour shaders and 60fps instanced rendering** onto this binary pipeline.
+
+[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

@@ -1,0 +1,98 @@
+---
+title: "제27장. 웜 기어의 기구학: 리드각, 축각 및 모듈 변환 체계"
+description: "직교 축각(Σ=90°) 웜 기어쌍의 리드(Pz)와 리드각(γ) 전개 기하학, 직경 계수(q) 기반 중심거리 산정, 그리고 축직각 모듈(mx)과 치직각 모듈(mn) 혼용 방지를 위한 변환 체계"
+sidebar:
+  order: 27
+  label: "27. 웜 기어 기구학 & 모듈"
+post_uid: "gear_20261230_ko_27-worm-kinematics-lead-angle"
+pair_id: "gear_series1-theory_part-e-worm_27-worm-kinematics-lead-angle"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "worm-gear", "lead-angle", "axial-module", "normal-module", "ISO 14521", "DIN 3975", "27-worm-kinematics-lead-angle"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
+  - "https://www.iso.org/standard/70671.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-e/ko/ch27_fig1_worm_lead_helix_geometry.png"
+  - "/images/series1/part-e/ko/ch27_fig2_worm_module_system_conversion.png"
+series: theory
+reserved_at: "2026-12-30 12:43:44"
+---
+단일 감속 단에서 10:1에서 100:1에 이르는 고감속비를 구현해야 할 때, 스퍼 기어나 헬리컬 기어는 3~4단 다단 감속이 필요하지만 **웜 기어(Worm Gear)** 는 단 한 쌍으로 직교 동력 전달과 고감속을 동시에 달성한다. 그러나 현장에서는 웜 나사를 선반으로 깎을 때 적용한 축직각 모듈($m_x$)과 웜휠을 호빙할 때 사용한 기성 호브의 치직각 모듈($m_n$)이 서로 어긋나 조립 자체가 되지 않거나 치면이 편마모되는 사고가 잦다.
+
+웜 기어의 기구학은 나사(Screw)의 리드 기하학과 헬리컬 기어의 맞물림 조건이 결합된 형태다. 본 장에서는 직교 축각($\Sigma = 90^\circ$) 기준 리드각 $\gamma$ 와 직경 계수 $q$, 그리고 축직각 모듈과 치직각 모듈의 엄밀한 변환 체계를 정리한다.
+
+![웜(Worm) 리드각 γ, 리드(Pz) 및 헬릭스 기하학 관계](/images/series1/part-e/ko/ch27_fig1_worm_lead_helix_geometry.png)
+
+## 1. 리드각($\gamma$), 직경 계수($q$) 및 직교 축각 맞물림 조건
+
+웜의 줄수(Starts)를 $z_1$, 축직각 모듈을 $m_x$ 라 하면, 웜이 1회전할 때 나사산이 축방향으로 전진하는 거리인 **리드(Lead)** $P_z$ 는 축직각 피치 $p_x = \pi m_x$ 에 줄수 $z_1$ 을 곱한 값이다. 피치 원통면($\pi d_1$)을 평면으로 펼친 직각삼각형에서 리드각 $\gamma$ 와 직경 계수 $q = d_1 / m_x$ 는 다음과 같이 연결된다.
+
+$$
+P_z = \pi m_x z_1, \qquad \tan\gamma = \frac{P_z}{\pi d_1} = \frac{m_x z_1}{d_1} = \frac{z_1}{q}
+$$
+
+직교 축각($\Sigma = 90^\circ$)으로 맞물리는 웜 기어쌍에서는 웜의 리드각 $\gamma$ 와 웜휠의 피치원 비틀림각 $\beta_2$ 가 크기가 같고 비틀림 방향(우나선 RH / 좌나선 LH)도 동일해야 한다($\gamma = \beta_2$). 이때 웜과 웜휠의 중심거리 $a$ 와 감속비 $i$ 는 다음과 같다.
+
+$$
+C_w = 0.5(d_1 + d_2) = 0.5\,m_x (q + z_2), \qquad i = \frac{z_2}{z_1}
+$$
+
+| 기구학 파라미터 | 기호 | 축직각 모듈 기준식 | 공학적 의미 |
+| :--- | :--- | :--- | :--- |
+| **직경 계수** | $q$ | $d_1 / m_x$ | 웜 축의 굽힘 강성과 리드각 결정 (통상 $8 \le q \le 16$) |
+| **리드각** | $\gamma$ | $\arctan(z_1 / q)$ | 효율과 자동잠금(Self-locking) 여부를 지배 |
+| **웜휠 피치원 지름** | $d_2$ | $m_x \cdot z_2$ | 웜휠의 정면(Transverse) 피치와 웜의 축피치 일치 |
+
+## 2. 모듈 변환 체계: 축직각 모듈($m_x$) vs 치직각 모듈($m_n$)
+
+웜 기어는 절삭 공구와 가공기 종류에 따라 두 가지 모듈 체계가 공존한다. **축직각 모듈($m_x$) 방식**은 웜 축단면의 피치($p_x = \pi m_x$)를 표준 모듈로 잡는 방식으로, ISO 14521 및 DIN 3975의 기본 규격이며 선반 나사 절삭 기어비 설정과 중심거리 계산이 정수비로 깔끔하게 떨어진다. 반면 **치직각 모듈($m_n$) 방식**은 치직각 단면의 피치($p_n = \pi m_n$)를 표준으로 맞춰 기존 헬리컬 호브 커터를 재활용할 수 있게 한다.
+
+![웜 기어 모듈 변환 체계 (축직각 mx vs 치직각 mn) 및 ISO 14521 기준](/images/series1/part-e/ko/ch27_fig2_worm_module_system_conversion.png)
+
+두 체계 사이에는 리드각 $\gamma$ 의 코사인 관계가 성립하므로, 도면과 발주서에서 모듈 기준이 바뀔 때는 반드시 아래 변환식을 적용해야 한다.
+
+$$
+m_n = m_x \cos\gamma, \qquad m_x = \frac{m_n}{\cos\gamma}
+$$
+
+```python
+import math
+
+
+def compute_worm_kinematics(
+    z1: int,
+    z2: int,
+    mx_mm: float,
+    q_factor: float,
+) -> dict[str, float]:
+    """ISO 14521 / DIN 3975 축직각 모듈(mx) 기준 웜 기어 기구학 제원을 계산한다."""
+    gamma_rad = math.atan2(z1, q_factor)
+    d1 = mx_mm * q_factor
+    d2 = mx_mm * z2
+    center_dist = 0.5 * (d1 + d2)
+    mn_mm = mx_mm * math.cos(gamma_rad)
+    lead_mm = math.pi * mx_mm * z1
+    return {
+        "gamma_deg": round(math.degrees(gamma_rad), 3),
+        "mn_mm": round(mn_mm, 4),
+        "d1_mm": round(d1, 3),
+        "d2_mm": round(d2, 3),
+        "center_distance_mm": round(center_dist, 3),
+        "lead_mm": round(lead_mm, 3),
+        "ratio": round(z2 / z1, 3),
+    }
+
+
+if __name__ == "__main__":
+    print(compute_worm_kinematics(z1=2, z2=40, mx_mm=4.0, q_factor=10.0))
+```
+
+## 3. 다조 웜 설계 시 $\cos\gamma$ 보정과 중심거리 표준화
+
+단조 웜($z_1 = 1, q = 10$)에서는 $\gamma \approx 5.71^\circ$ 이므로 $\cos\gamma \approx 0.995$ 로 차이가 0.5% 수준에 머물지만, 고효율 동력 전달을 위해 다조 웜($z_1 = 3$ 또는 $4$)을 채택하면 $\gamma$ 가 $15^\circ \text{–} 25^\circ$ 까지 올라가며 $\cos\gamma$ 가 $0.90 \text{–} 0.96$ 수준으로 떨어진다. 이때 $m_x$ 와 $m_n$ 을 혼동하면 웜휠 치폭 전체에서 1피치 이상의 누적 오차가 발생해 치면이 물리지 않으므로, 도면 요목표에는 모듈 기호($m_x$ 또는 $m_n$)와 리드각 $\gamma$ 를 반드시 병기해야 한다.
+
+[출처: ISO 14521:2020 및 DIN 3975-1:2017 규격 (2026년 12월 기준)]

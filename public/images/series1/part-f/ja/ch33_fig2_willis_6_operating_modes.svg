@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第33章 ウィリス方程式による6種類の遊星変速比マトリックス (k = z_r / z_s)</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">固定・入力・出力ポートの組合せによる減速・増速・逆転レンジ一覧</text>
+  <rect x="60" y="118" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="160" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">1. R固定 | S → C : i = 1 + k  (標準減速・同方向回転・最大トルク倍率)</text><rect x="60" y="206" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="90" y="248" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">2. R固定 | C → S : i = 1 / (1 + k)  (標準増速・同方向回転)</text><rect x="60" y="294" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="336" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. S固定 | R → C : i = 1 + 1/k  (小幅減速・同方向・1 &lt; i &lt; 2)</text><rect x="60" y="382" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="424" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">4. S固定 | C → R : i = k / (1 + k)  (小幅増速・同方向)</text><rect x="60" y="470" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="512" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">5. C固定 | S → R : i = -k  (逆転減速・スター型配置)</text><rect x="60" y="558" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="90" y="600" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">6. C固定 | R → S : i = -1 / k  (逆転増速)</text>
+</svg>

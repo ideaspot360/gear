@@ -1,0 +1,94 @@
+---
+title: "Ch 2-12. 샤프트 보어/키홈 불리언 연산 및 무손실 STEP / 바이너리 STL 직렬화"
+description: "OpenCASCADE 기반 기어 솔리드에 DIN 6885-1 / ISO 773 축 보어와 단일/이중 키홈을 공면 퇴화 없이 불리언 차집합하고, 무손실 STEP AP214 및 84 + 50*N 바이트 IEEE 754 바이너리 STL로 직렬화하는 커널 파이프라인 백서"
+sidebar:
+  order: 12
+  label: "2-12. 보어 불리언 & STEP/STL"
+post_uid: "gear_20261211_ko_12-boolean-keyway-step-stl-export"
+pair_id: "gear_series2-architecture_part03-occ-brep_12-boolean-keyway-step-stl-export"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+fact_check_sources: ["ISO 10303-214 (STEP AP214)", "DIN 6885-1", "OpenCASCADE BRepAlgoAPI_Cut Documentation"]
+verification_date: "2026-12-10"
+tags: ["gear", "architecture", "OCCT", "boolean-cut", "DIN 6885-1", "STEP AP214", "binary-stl", "12-boolean-keyway-step-stl-export"]
+status: PUBLISHED
+published_at: "2026-12-11 14:31:10"
+kernel_verified: true
+required_diagrams:
+  - "/images/series2/part03/ko/ch12_fig1_bore_keyway_boolean_cut.png"
+  - "/images/series2/part03/ko/ch12_fig2_step_ap214_vs_binary_stl.png"
+  - "/images/series2/part03/ko/ch12_fig3_binary_stl_byte_layout.png"
+series: architecture
+---
+3대 하드 게이트를 통과한 기어 블랭크 솔리드에 축 보어(Bore)와 키홈(Keyway)을 뚫는 순간, 커널에서 가장 빈번히 터지는 오류가 <strong>공면(Coplanar) 불리언 퇴화</strong>다. 보어 실린더의 높이를 기어 치폭 $b$와 정확히 일치시키면 상·하단 평면 캡과 커팅 툴 끝면이 부동소수점 반올림 오차 수준에서 겹치며 슬리버 페이스(Sliver Face)를 남기고 <code>BRepCheck_Analyzer::IsValid()</code> 실패를 유발한다.
+
+실제 커널 워커(<code>occ_cad_worker.py</code>)는 이를 원천 차단하기 위해 보어·키홈 툴을 축방향 양단으로 연장한 뒤 단일 솔리드로 언래핑하고, 검증을 마친 최종 솔리드를 무손실 STEP AP214와 초경량 IEEE 754 바이너리 STL로 분기 직렬화한다.
+
+## 1. DIN 6885-1 보어·키홈 융합 툴과 축방향 오버슈트
+
+기어 솔리드 $S_{\text{gear}}$에서 축 구멍 실린더 $C_{\text{bore}}$와 키홈 박스 $B_{\text{keyway}}$를 제거할 때, 두 커팅 툴을 개별 차집합하지 않고 먼저 합집합으로 융합한 뒤 1회 차집합을 수행한다:
+
+$$
+S_{\text{final}} = S_{\text{gear}} \setminus \left( C_{\text{bore}} \cup B_{\text{keyway}} \right)
+$$
+
+![축 보어 및 DIN 6885-1 키홈 불리언 차집합과 축방향 오버슈트](/images/series2/part03/ko/ch12_fig1_bore_keyway_boolean_cut.png)
+
+커팅 실린더와 키홈 박스는 기어 치폭 $b$보다 양단 각각 $2.0\,\text{mm}$씩 길게 생성해 공면 접촉 가능성을 물리적으로 제거한다. 90도 이중 키홈 옵션(<code>kw_cnt == 2</code>)이 활성화되면 직교 키홈 박스를 추가 융합하며, 차집합 결과가 단일 솔리드를 감싼 <code>Compound</code>로 반환될 때는 즉시 내부 솔리드를 추출한다:
+
+$$
+h_{\text{ext}} = b + 4.0\,\text{mm}, \qquad z_{\text{start}} = -\frac{b}{2} - 2.0\,\text{mm}
+$$
+
+보어 및 키홈이 추가되면 원통면과 평면 측벽이 유입되므로, 하드 게이트 3의 기준 면 수 상한 또한 보어·키홈 보정항($+10$)을 반영하여 감시한다:
+
+$$
+F_{\text{expected}}(z) = 6\,z + 2 + 10, \qquad F_{\text{max}} = F_{\text{expected}}(z) + 10
+$$
+
+## 2. 무손실 STEP AP214 vs IEEE 754 바이너리 STL 직렬화
+
+검증이 끝난 솔리드는 목적에 따라 두 경로로 직렬화된다. CAM 가공·상용 CAD 연동용 STEP AP214(<code>STEPControl_Writer</code>) 경로는 B-Rep의 <code>Geom_BSplineSurface</code>와 평면 캡을 수학적 원형 그대로 보존해 이산화 오차 $0\,\mu\text{m}$를 유지한다. 반면 뷰어·적층제조용 STL 경로는 선형 편차 $0.08\,\text{mm}$, 각도 편차 $0.15\,\text{rad}$ 기준으로 삼각망을 생성한 뒤 <strong>바이너리 STL(Binary STL)</strong> 로만 출력한다.
+
+![무손실 STEP AP214 B-Rep 교환 vs 바이너리 STL 이산화 분기](/images/series2/part03/ko/ch12_fig2_step_ap214_vs_binary_stl.png)
+
+ASCII STL은 정점 좌표를 텍스트 문자열로 반복 기록하므로 패싯 12만 개 수준에서도 파일 크기가 $198\,\text{MB}$까지 팽창하지만, 바이너리 STL은 80바이트 헤더, 4바이트 패싯 개수 정수, 그리고 패싯당 고정 50바이트(법선 $12\,\text{B}$, 정점 $36\,\text{B}$, 속성 $2\,\text{B}$)만 기록한다:
+
+$$
+\text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
+$$
+
+![IEEE 754 바이너리 STL 84 + 50*N 바이트 구조 및 용량 비교](/images/series2/part03/ko/ch12_fig3_binary_stl_byte_layout.png)
+
+다음 파이썬 검증 커널은 $z = 21$, $b = 28.0\,\text{mm}$ 조건에서 불리언 오버슈트 치수, 게이트 3 면 수 상한, 그리고 $N = 120{,}000$ 패싯 기준 바이너리 STL 용량 절감률을 검산한다:
+
+```python
+z_teeth = 21
+face_width = 28.0
+overshoot = 2.0
+
+h_ext = face_width + 2.0 * overshoot
+z_start = -(face_width / 2.0) - overshoot
+expected_faces = 6 * z_teeth + 2 + 10
+max_faces_gate3 = expected_faces + 10
+
+n_facets = 120000
+binary_bytes = 80 + 4 + 50 * n_facets
+binary_mb_dec = binary_bytes / 1e6
+ascii_mb_dec = 198.0
+reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
+
+print(
+    f"h_ext={h_ext:.1f} mm | z_start={z_start:.1f} mm | "
+    f"expected_faces={expected_faces} (max={max_faces_gate3}) | "
+    f"bin={binary_mb_dec:.3f} MB | reduction={reduction_pct:.2f}%"
+)
+```
+
+## 3. 직렬화 파이프라인 엔지니어링 요약
+
+| 직렬화 단계 / 출력 형식 | 핵심 구현 파라미터 | 기준치 ($z=21, b=28\,\text{mm}$) | 방지되는 커널 결함 |
+| :--- | :--- | :--- | :--- |
+| <strong>보어·키홈 불리언 툴</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | 공면 슬리버 페이스 생성 차단 |
+| <strong>하드 게이트 3 면 수 감사</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | 기준 $138$면 (상한 $148$면) | 불리언 후 다면체 패싯 폭증 탐지 |
+| <strong>STEP AP214 교환</strong> | <code>STEPControl_AsIs</code> | B-Rep 원형 보존 (오차 $0\,\mu\text{m}$) | 자유곡면 CAM 정밀도 손실 방지 |
+| <strong>IEEE 754 바이너리 STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ (ASCII $198\,\text{MB}$ 대비 $96.97\%$ 절감) | 대용량 ASCII I/O 병목 원천 차단 |

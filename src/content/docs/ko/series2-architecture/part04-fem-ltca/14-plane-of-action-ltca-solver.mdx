@@ -1,0 +1,99 @@
+---
+title: "Ch 2-14. 작용면 이동 접촉선 이산화 및 다중 치아 쌍 비선형 하중 분배 솔버"
+description: "헬리컬·스퍼 기어의 작용면(Plane of Action) 경사 접촉선 슬라이스 이산화, 비선형 헤르츠 접촉 강성 갱신, 그리고 활성 집합(Active-Set) 비음수 QP 기반 다중 치아 쌍 하중 분배 및 전달 오차(TE) 솔버 아키텍처"
+sidebar:
+  order: 14
+  label: "2-14. 작용면 LTCA 하중분배 솔버"
+post_uid: "gear_20261215_ko_14-plane-of-action-ltca-solver"
+pair_id: "gear_series2-architecture_part04-fem-ltca_14-plane-of-action-ltca-solver"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "plane-of-action", "active-set-QP", "load-sharing", "transmission-error", "14-plane-of-action-ltca-solver"]
+status: PUBLISHED
+published_at: "2026-12-15 21:28:12"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 6336-1:2019"
+  - "ISO 21771:2007"
+  - "Palmgren (1959), Ball and Roller Bearing Engineering"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series2/part04/ko/ch14_fig1_plane_of_action_discretization.png"
+  - "/images/series2/part04/ko/ch14_fig2_nonlinear_load_sharing_te.png"
+series: architecture
+---
+단일 치아의 Weber-Banaschek 컴플라이언스 행렬 $[C]$를 유도했더라도, 실제 기어박스 운전 중에는 여러 쌍의 이빨이 동시에 물리고 떨어지며 접촉선이 **작용면** (Plane of Action) 위를 시시각각 가로지른다. 특히 헬리컬 기어에서는 접촉선이 치폭을 따라 기초원 나선각 $\beta_b$만큼 기울어진 경사 직선(Inclined Line)을 이루므로, 한쪽 끝단은 이끝(Tip) 근처에서 고하중을 받고 반대쪽 끝단은 이뿌리(Root) 근처에서 하중이 0으로 떨어지는 3차원 편하중이 발생한다.
+
+이 장에서는 회전 위상각 $\theta$에 따라 작용면 위를 이동하는 다중 접촉선을 이산화하고, 하중 $F_i$에 의존하는 **비선형 헤르츠 접촉 컴플라이언스**와 **활성 집합(Active-Set) 비음수 QP 솔버**를 결합하여 수렴시키는 전체 LTCA 루프 아키텍처를 설계한다.
+
+![작용면(Plane of Action) 이동 접촉선 이산화](/images/series2/part04/ko/ch14_fig1_plane_of_action_discretization.png)
+
+## 1. 작용면 경사 접촉선 이산화와 위상각 매핑
+
+평치차와 헬리컬 기어의 모든 유효 접촉은 두 기초원통에 접하는 공통 접평면인 **작용면** 위에서 일어난다. 작용면의 가로 길이는 치폭 $b$, 세로 길이는 물림 길이 $L_a = \varepsilon_\alpha p_{bt}$이다.
+
+1. **슬라이스 분할**: 치폭 $z \in [0, b]$를 $M$개의 균일 슬라이스로 나눈다.
+2. **접촉선 방정식**: 피니언 회전각 $\theta$에서 $k$번째 치아 쌍의 접촉선 위치 $s_k(z, \theta)$는 기초원 나선각 $\beta_b$를 따라 선형으로 변한다.
+   $$
+   s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
+   $$
+3. **활성 후보 노드 추출**: $0 \le s_k(z_m, \theta) \le L_a$ 조건을 만족하는 슬라이스 교점들만 현재 위상 $\theta$의 접촉 후보 노드 집합 $\mathcal{I}(\theta)$로 수집한다.
+
+| 이산화 파라미터 | 물리적 의미 | 권장 해상도 | 비고 |
+| :--- | :--- | :--- | :--- |
+| 축방향 슬라이스 수 $M$ | 치폭 방향 하중 분해능 | 21–51 슬라이스 | 크라우닝/헬릭스 보정 반영 |
+| 회전 위상 스텝 $N_\theta$ | 1피치 물림 주기 분해능 | 32–64 스텝 | FFT 차수 해석(GMF 3차 이상) |
+| 비선형 허용 오차 $\epsilon_{\text{tol}}$ | 헤르츠 강성 반복 수렴 기준 | $10^{-6}$ (상대 오차) | 보통 4–7회 반복 내 수렴 |
+
+## 2. 비선형 헤르츠 강성 갱신과 활성 집합(Active-Set) QP 루프
+
+치아 굽힘·전단·기초부 유연도 $[C_{\text{tooth}}]$는 하중 크기와 무관한 선형 행렬이지만, 치면 국소 접촉 변형 $\delta_H$는 하중에 대해 비선형($\delta_H \propto F^{0.9}$ 또는 Palmgren/Lundberg 선접촉 로그 식)으로 거동한다.
+
+![비선형 하중 분배 솔버 수렴 루프 및 TE 산출](/images/series2/part04/ko/ch14_fig2_nonlinear_load_sharing_te.png)
+
+따라서 솔버는 외부 피카르(Picard) 또는 뉴턴-랩슨 반복 루프 안에서 국소 헤르츠 대각 컴플라이언스 $C_{H,ii}(F_i^{(k)})$를 갱신하고, 내부 루프에서 다음 선형 상보 문제(LCP) / 비음수 QP를 푼다.
+
+$$
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} = \{\Delta\} \quad \text{s.t.}\; F_i^{(k+1)} \ge 0,\; \sum F_i^{(k+1)} = F_{\text{total}}
+$$
+
+초기 간극 $\delta_{0,i}$에는 치형 크라우닝(Tip Relief), 리드 크라우닝(Lead Crowning), 그리고 조립 축 어긋남(Misalignment)이 모두 포함되므로, 접촉하지 않는 모서리 노드는 활성 집합에서 자동 탈락($F_i = 0$)하여 물리적 편하중과 접촉 폭 축소를 정확하게 재현한다.
+
+```python
+import numpy as np
+
+def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
+    """비음수 조건(F_i >= 0)과 총 하중 평형(sum F_i = f_total)을 만족하는 Active-Set LTCA 솔버."""
+    n = len(delta0)
+    active = np.ones(n, dtype=bool)
+    f = np.zeros(n)
+    delta_rigid = 0.0
+
+    for _ in range(max_iter):
+        idx = np.where(active)[0]
+        m = len(idx)
+        C_sub = C[np.ix_(idx, idx)]
+        # KKT 시스템 조립: [C_sub, -1; 1^T, 0] [F_sub; delta_rigid] = [-delta0_sub; f_total]
+        K = np.zeros((m + 1, m + 1))
+        K[:m, :m] = C_sub
+        K[:m, m] = -1.0
+        K[m, :m] = 1.0
+        rhs = np.concatenate([-delta0[idx], [f_total]])
+        sol = np.linalg.solve(K, rhs)
+
+        f_sub = sol[:m]
+        delta_rigid = float(sol[m])
+        f_new = np.zeros(n)
+        f_new[idx] = f_sub
+
+        if np.all(f_sub >= -1e-12):
+            f = np.maximum(f_new, 0.0)
+            break
+        worst = idx[int(np.argmin(f_sub))]
+        active[worst] = False
+
+    return f, delta_rigid
+```
+
+다음 장에서는 이 LTCA 솔버에서 산출된 3차원 하중 분포 $F_i$와 **응력 집중 및 치근 굽힘 응력(FEM 하이브리드) 연계**를 다룬다.
+
+[출처: ISO 6336-1:2019 / ISO 21771:2007]

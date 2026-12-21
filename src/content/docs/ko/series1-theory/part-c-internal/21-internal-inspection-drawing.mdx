@@ -1,0 +1,83 @@
+---
+title: "제21장. 내치차 치수 측정(오버볼/핀 내경 측정) 및 도면 요목표 실무"
+description: "걸치기 이두께 측정이 불가능한 내치차의 오버볼·오버핀 내경 측정(Between-Pins, Mr) 방정식, 짝수/홀수 잇수 보정, 측정 핀 직경 선정, 그리고 ISO 1328-1 등급 및 내치차 도면 요목표 작성 실무"
+sidebar:
+  order: 21
+  label: "21. 내치차 측정 및 도면 요목표"
+post_uid: "gear_20261220_ko_21-internal-inspection-drawing"
+pair_id: "gear_series1-theory_part-c-internal_21-internal-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "metrology", "between-pins", "over-ball", "ISO 1328-1", "DIN 3960", "21-internal-inspection-drawing"]
+status: PUBLISHED
+published_at: "2026-12-20 17:07:51"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 3960"
+  - "ISO 1328-1:2013"
+  - "ISO 21771:2007"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-c/ko/ch21_fig1_internal_between_pins_mr.png"
+  - "/images/series1/part-c/ko/ch21_fig2_internal_gear_drawing_table.png"
+series: theory
+---
+외치차는 디스크 마이크로미터로 여러 개의 이빨을 한 번에 집는 걸치기 이두께($W_k$) 측정이 가장 간편하지만, 이빨이 안쪽으로 향한 내치차(링기어)는 링 내부에 마이크로미터 앤빌이 진입할 수 없어 $W_k$ 측정 자체가 물리적으로 불가능하다. 따라서 내치차의 이두께(정확히는 치홈 폭) 관리와 가공 중 셋업 검사는 100% **내경 오버핀·오버볼 측정** (Between-Pins / Between-Balls Measurement, $M_r$)에 의존한다.
+
+이 장에서는 내치차 치홈에 정밀 핀(직경 $d_M$) 두 개를 대칭으로 삽입했을 때의 접촉 압력각 $\alpha_M$과 내측 거리 $M_r$ 방정식, 그리고 현장에서 혼동하기 쉬운 내치차 도면 요목표(Gear Data Table) 기입 규격을 정리한다.
+
+![내치차 내경 오버핀 측정 (Between-Pins, Mr)](/images/series1/part-c/ko/ch21_fig1_internal_between_pins_mr.png)
+
+## 1. 내치차 오버핀 내경 측정($M_r$) 닫힌 방정식
+
+모듈 $m$, 잇수 $z_2$, 압력각 $\alpha$, 전위계수 $x_2$인 내치차의 치홈에 직경 $d_M$인 원통 핀(또는 구형 볼)을 삽입하면, 핀 중심이 놓이는 반경 $r_M$에서의 압력각 $\alpha_M$은 오목 치면과의 기하학적 접선 조건으로부터 다음과 같이 결정된다.
+
+$$
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+$$
+
+외치차 오버핀 방정식과 달리, 내치차는 치홈 안쪽에서 핀이 바깥쪽 오목 치면에 닿으므로 $d_M / (m z_2 \cos\alpha)$ 항의 부호가 음수($-$)가 된다. $\alpha_M$을 뉴턴-랩슨 법으로 구하면 핀 중심원 반경 $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$이 확정되며, 잇수 $z_2$의 홀짝 여부에 따라 내측 거리 $M_r$은 다음과 같이 계산된다.
+
+$$
+M_r = \begin{cases} 2 r_M - d_M & (z_2\text{ 짝수}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (z_2\text{ 홀수}) \end{cases}
+$$
+
+## 2. 측정 핀 직경($d_M$) 선정과 도면 요목표 실무
+
+내치차 측정용 핀 직경은 대략 $d_M \approx 1.44 m \sim 1.60 m$ 범위에서 선정하며, 핀이 내치차 치끝원($d_{a2}$) 바깥으로 빠져나오거나 이뿌리원($d_{f2}$) 바닥에 닿지 않아야 한다.
+
+![내치차 도면 요목표(Gear Data Table) 필수 기입 항목](/images/series1/part-c/ko/ch21_fig2_internal_gear_drawing_table.png)
+
+| 요목표 항목 | 권장 기입 규격 | 현장 실무 주의사항 | 관련 규격 |
+| :--- | :--- | :--- | :--- |
+| 잇수 및 전위 | $z_2 = -60$, $x_2 = +0.15$ | 음(-)의 잇수 부호 규약 명시 필수 | ISO 21771 |
+| 오버핀 내경 $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | 핀 경(dM)과 상·하한 공차 병기 | DIN 3960 |
+| 치끝원 내경 $d_{a2}$ | $116.600\text{ H8}$ | 리밍/선삭 가공 기준 내경 공차 지정 | ISO 1328-1 |
+| 정밀도 등급 | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | 셰이핑 커터 잇수($z_0$) 참고 기입 | ISO 1328-1 |
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def internal_between_pins_mr(
+    m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
+) -> float:
+    """내치차 오버핀 내경 측정치 Mr 계산 (짝수/홀수 잇수 자동 분기)."""
+    alpha = math.radians(alpha_deg)
+    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
+    alpha_m = alpha
+    for _ in range(30):
+        f = math.tan(alpha_m) - alpha_m - target_inv
+        alpha_m -= f / (math.tan(alpha_m) ** 2)
+        if abs(f) < 1e-12:
+            break
+    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
+    if z2 % 2 == 0:
+        return 2.0 * r_m - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+```
+
+다음 장부터는 Part D로 넘어가, 내치차와 외치차가 결합된 **유성기어(Planetary Gear) 조립 조건, 동배 조건 및 토크 분배율($K_\gamma$)**을 다룬다.
+
+[출처: DIN 3960 / ISO 1328-1:2013 (2026년 12월 기준)]

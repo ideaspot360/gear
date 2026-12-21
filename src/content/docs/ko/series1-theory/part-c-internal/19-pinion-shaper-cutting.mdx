@@ -1,0 +1,95 @@
+---
+title: "제19장. 피니언 커터 셰이핑(Shaping) 창성 가공학과 공구 치수 결정"
+description: "내치차 가공을 위한 피니언 커터 셰이핑(Gear Shaping) 창성 원리, 가공 압력각 α0 및 가공 중심거리 a0 방정식, 커터 재연마(Resharpening)에 따른 유효 전위 변화 및 이뿌리원 df2·트림밍 검증 실무"
+sidebar:
+  order: 19
+  label: "19. 피니언 커터 셰이핑 가공"
+post_uid: "gear_20261216_ko_19-pinion-shaper-cutting"
+pair_id: "gear_series1-theory_part-c-internal_19-pinion-shaper-cutting"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "gear-shaping", "pinion-cutter", "resharpening", "DIN 1829", "ISO 21771", "19-pinion-shaper-cutting"]
+status: PUBLISHED
+published_at: "2026-12-16 16:46:24"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 1829-1 (Schneidräder für Stirnräder)"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series1/part-c/ko/ch19_fig1_pinion_shaper_kinematics.png"
+  - "/images/series1/part-c/ko/ch19_fig2_shaper_tool_life_and_trimming.png"
+series: theory
+---
+외치차는 랙 커터(Rack Cutter)와 동일한 원리의 호브(Hob)로 연속 창성 가공할 수 있지만, 안쪽으로 오목하게 패인 내치차는 호브가 진입할 공간 자체가 없다. 양산 현장에서는 브로칭(Broaching)을 쓰기도 하지만, 다품종 소량 생산이나 단차가 있는 유성기어 링기어에서는 **피니언 커터 셰이핑** (Pinion Cutter Shaping)이 사실상 유일한 범용 정밀 창성 가공법이다.
+
+문제는 피니언 커터가 단순한 일회용 공구가 아니라는 데 있다. 커터 날이 무뎌지면 상면을 재연마(Resharpening)하여 다시 쓰는데, 이때 테이퍼진 여유각(Relief Angle) 때문에 커터의 이두께와 치끝원 직경 $d_{a0}$, 즉 **유효 전위계수 $x_0$**가 연마 횟수에 따라 계속 변한다. 커터 재연마 상태를 고려하지 않고 도면만 보고 가공하면 내치차의 이뿌리원 $d_{f2}$가 작아져 피니언 이끝이 링기어 이뿌리에 바닥을 치는(Bottoming) 간섭 사고가 발생한다.
+
+![피니언 커터 셰이핑 창성 가공 기구학](/images/series1/part-c/ko/ch19_fig1_pinion_shaper_kinematics.png)
+
+## 1. 셰이핑 창성 맞물림 압력각($\alpha_0$)과 가공 중심거리($a_0$)
+
+잇수 $z_0$, 전위계수 $x_0$인 피니언 커터로 잇수 $z_2$, 전위계수 $x_2$인 내치차를 절삭할 때, 가공 중 커터와 공작물은 서로 이두께와 치홈 폭이 무백래시(Zero-Backlash)로 맞물리는 **가공 물림 압력각** $\alpha_0$에서 창성 운동을 수행한다. 내치차와 외치차 커터의 관계이므로 인벌류트 함수 방정식은 다음과 같이 성립한다.
+
+$$
+\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha - \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
+$$
+
+가공 물림 압력각 $\alpha_0$가 결정되면, 커터 축과 내치차 축 사이의 가공 중심거리 $a_0$는 다음과 같이 확정된다.
+
+$$
+a_0 = \frac{m (z_2 - z_0)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_0}
+$$
+
+이때 절삭된 내치차의 이뿌리원 직경 $d_{f2}$는 커터의 치끝원 직경 $d_{a0}$와 가공 중심거리 $a_0$에 의해 물리적으로 결정된다.
+
+$$
+d_{f2} = 2 a_0 + d_{a0}
+$$
+
+## 2. 커터 재연마(Resharpening)에 따른 치형 변화와 공구 선정 기준
+
+신품 피니언 커터는 일반적으로 양전위($x_0 > 0$, 예: $+0.25 \sim +0.35$) 상태로 제작되며, 재연마를 거듭할수록 이두께가 얇아져 중립($x_0 = 0$)을 거쳐 음전위($x_0 < 0$) 상태로 수명이 다한다.
+
+![커터 재연마에 따른 치형 및 이뿌리 변화](/images/series1/part-c/ko/ch19_fig2_shaper_tool_life_and_trimming.png)
+
+| 공구 파라미터 | 신품 커터 ($x_0 > 0$) | 재연마 한계 ($x_0 < 0$) | 내치차 품질 영향 |
+| :--- | :--- | :--- | :--- |
+| 커터 치끝원 $d_{a0}$ | 최대 | 축소 | 재연마 시 내치차 $d_{f2}$ 축소 |
+| 가공 중심거리 $a_0$ | 감소 ($x_2 - x_0$ 변화) | 증가 | 이뿌리 필렛 곡률 변화 |
+| 트림밍 위험 | 낮음 | $z_2 - z_0$ 작을수록 상승 | 커터 잇수 $z_0$ 선정 필수 |
+
+따라서 공구 치수 결정 시 다음 3가지 원칙을 반드시 검증해야 한다.
+1. **잇수 차 한계**: 작동 피니언 잇수 $z_1$과 별개로, 가공용 커터 잇수 $z_0$ 역시 트림밍 방지를 위해 $z_2 - z_0 \ge 8$ ($\alpha = 20^\circ$ 기준) 이상을 확보해야 한다.
+2. **이뿌리 여유 검증**: 재연마 한계 상태($x_{0,\min}$)에서 생성된 내치차 이뿌리원 $d_{f2}$가 작동 피니언의 치끝원 $d_{a1}$보다 충분히 큰지($d_{f2} > d_{a1} + 2 c_{\min}$) 확인해야 한다.
+3. **인벌류트 유효 시작점 ($d_{\text{Ff2}}$) 확인**: 커터로 절삭된 이뿌리 필렛이 내치차의 유효 치면 끝단($d_{\text{Fa2}}$)을 침범하지 않는지 검증한다.
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def solve_alpha_from_inv(target_inv: float, alpha_init_rad: float) -> float:
+    alpha = alpha_init_rad
+    for _ in range(30):
+        f = math.tan(alpha) - alpha - target_inv
+        df = math.tan(alpha) ** 2
+        alpha -= f / df
+        if abs(f) < 1e-12:
+            break
+    return alpha
+
+def shaping_kinematics(m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0):
+    alpha = math.radians(alpha_deg)
+    inv_alpha0 = inv(alpha) - 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
+    alpha0 = solve_alpha_from_inv(inv_alpha0, alpha)
+    a0 = 0.5 * m * (z2 - z0) * (math.cos(alpha) / math.cos(alpha0))
+    da0 = m * (z0 + 2.5 + 2.0 * x0)
+    df2 = 2.0 * a0 + da0
+    return {"alpha0_deg": math.degrees(alpha0), "a0": a0, "da0": da0, "df2": df2}
+```
+
+다음 장에서는 이러한 내치차 가공 및 간섭 조건이 모두 결합되는 **유성기어(Planetary Gear) 조립 조건, 동위상 조건 및 전위 배분**을 다룬다.
+
+[출처: DIN 1829-1 / ISO 21771:2007]

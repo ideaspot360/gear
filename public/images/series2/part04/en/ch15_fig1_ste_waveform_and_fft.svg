@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Static Transmission Error (STE) Waveform &amp; FFT Spectrum</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">Peak-to-Peak TE (ΔTE_pp) &amp; 1st/2nd/3rd Gear Mesh Frequency (GMF)</text>
+
+  <!-- Left: TE Waveform -->
+  <rect x="60" y="150" width="520" height="460" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="195" fill="#38bdf8" font-family="sans-serif" font-size="19" font-weight="bold">Periodic TE(θ) Waveform (μm or arcsec)</text>
+  <path d="M 95 390 Q 160 280 225 390 T 355 390 T 485 390 T 550 340" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+  <line x1="95" y1="335" x2="550" y2="335" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="95" y1="445" x2="550" y2="445" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="105" y="545" fill="#cbd5e1" font-family="monospace" font-size="18">ΔTE_pp = max(TE) - min(TE)</text>
+
+  <!-- Right: FFT Spectrum -->
+  <rect x="620" y="150" width="520" height="460" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="650" y="195" fill="#f59e0b" font-family="sans-serif" font-size="19" font-weight="bold">FFT Harmonics: 1x, 2x, 3x GMF Amplitudes</text>
+  <rect x="700" y="250" width="55" height="240" fill="#f59e0b"/>
+  <rect x="830" y="340" width="55" height="150" fill="#fbbf24"/>
+  <rect x="960" y="405" width="55" height="85" fill="#fcd34d"/>
+  <text x="705" y="520" fill="#e2e8f0" font-family="monospace" font-size="16">1xGMF</text>
+  <text x="835" y="520" fill="#e2e8f0" font-family="monospace" font-size="16">2xGMF</text>
+  <text x="965" y="520" fill="#e2e8f0" font-family="monospace" font-size="16">3xGMF</text>
+</svg>

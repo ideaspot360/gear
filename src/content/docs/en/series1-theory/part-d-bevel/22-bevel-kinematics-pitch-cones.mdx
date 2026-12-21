@@ -1,0 +1,89 @@
+---
+title: "Chapter 22. Bevel Gear Kinematics: Pitch Cones, Angles & Cone Distance"
+description: "Pitch-cone geometry of intersecting-axis bevel gears per ISO 23509, pitch angle equations δ1 and δ2 vs. shaft angle Σ, outer cone distance Re, and Tredgold back-cone virtual spur gear approximation"
+sidebar:
+  order: 22
+  label: "22. Bevel Gear Kinematics"
+post_uid: "gear_20261222_en_22-bevel-kinematics-pitch-cones"
+pair_id: "gear_series1-theory_part-d-bevel_22-bevel-kinematics-pitch-cones"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "pitch-cone", "cone-distance", "Tredgold", "ISO 23509", "ISO 10300", "22-bevel-kinematics-pitch-cones"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "DIN 3971"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-d/en/ch22_fig1_bevel_pitch_cones_geometry.png"
+  - "/images/series1/part-d/en/ch22_fig2_tredgold_back_cone_approximation.png"
+series: theory
+reserved_at: "2026-12-22 12:33:15"
+---
+While parallel-axis spur and helical gears roll along cylindrical pitch surfaces, intersecting-axis drives—such as automotive differentials and right-angle gearboxes—require **conical pitch surfaces**. Pure rolling across the entire facewidth holds only when both pitch cones share the exact same apex $O$ at the shaft intersection point.
+
+This chapter derives the pitch-cone kinematics, pitch angles $\delta_1, \delta_2$, outer cone distance $R_e$, and **Tredgold's back-cone approximation** per ISO 23509.
+
+![Bevel Gear Pitch Cones, Pitch Angles & Cone Distance](/images/series1/part-d/en/ch22_fig1_bevel_pitch_cones_geometry.png)
+
+## 1. Pitch Angles ($\delta_1, \delta_2$) & Outer Cone Distance ($R_e$)
+
+For a bevel pinion ($z_1$) and gear ($z_2$) meshing at shaft angle $\Sigma = \delta_1 + \delta_2$, the pitch angles follow from the angular-velocity ratio:
+
+$$
+\tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
+$$
+
+At $\Sigma = 90^\circ$, this simplifies to $\tan\delta_1 = z_1 / z_2$. Given outer reference diameter $d_{e1} = m_e z_1$, the **outer cone distance** $R_e$ is:
+
+$$
+R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
+$$
+
+| Parameter | Definition | $90^\circ$ Shafts | Design Guideline |
+| :--- | :--- | :--- | :--- |
+| Pitch Angles $\delta_1, \delta_2$ | Half-cone angles | $\arctan(z_1/z_2)$, $90^\circ - \delta_1$ | $\delta_1 + \delta_2 = \Sigma$ |
+| Outer Cone Distance $R_e$ | Apex $O$ to heel pitch | $\frac{m_e}{2}\sqrt{z_1^2 + z_2^2}$ | Limit facewidth $b \le 0.3\,R_e$ |
+| Mean Cone Distance $R_m$ | Mid-face cone distance | $R_e - 0.5\,b$ | Basis for mean module $m_m$ |
+
+## 2. Tredgold's Back-Cone Approximation & Virtual Spur Gear
+
+True bevel teeth follow spherical involutes, which are cumbersome for closed-form stress rating. Tredgold's approximation unfolds the **back cone**—perpendicular to the pitch cone—into an equivalent virtual spur gear:
+
+![Tredgold Back-Cone Approximation & Virtual Spur Gear](/images/series1/part-d/en/ch22_fig2_tredgold_back_cone_approximation.png)
+
+$$
+r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
+$$
+
+Because $\cos\delta_1 < 1$ increases $z_{v1}$, a right-angle bevel pinion can avoid undercut with only 13–14 teeth while still satisfying $z_{v1} \ge 17$.
+
+```python
+import math
+
+def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+    """Compute ISO 23509 straight bevel pitch angles, Re, mean module mm, and virtual teeth zv."""
+    sigma = math.radians(sigma_deg)
+    delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
+    delta2 = sigma - delta1
+    de1 = m_e * z1
+    re = de1 / (2.0 * math.sin(delta1))
+    rm = re - 0.5 * b
+    m_m = m_e * (rm / re)
+    zv1 = z1 / math.cos(delta1)
+    zv2 = z2 / math.cos(delta2)
+    return {
+        "delta1_deg": math.degrees(delta1),
+        "delta2_deg": math.degrees(delta2),
+        "Re": re,
+        "Rm": rm,
+        "m_m": m_m,
+        "zv1": zv1,
+        "zv2": zv2,
+    }
+```
+
+In the next chapter, we extend this framework to **spiral bevel and hypoid gear geometry**.
+
+[Source: ISO 23509:2016 / ISO 10300-1:2014]

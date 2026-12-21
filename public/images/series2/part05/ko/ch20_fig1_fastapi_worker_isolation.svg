@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <text x="600" y="52" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 2-20. FastAPI 비동기 이벤트 루프와 CAE 워커 프로세스 격리 아키텍처</text>
+  <text x="600" y="82" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Asyncio Non-Blocking I/O와 ProcessPoolExecutor 기반 CPU-Bound 솔버 격리</text>
+
+  <!-- Client -->
+  <rect x="60" y="140" width="240" height="110" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="180" y="185" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">클라이언트 (Next.js / WebGL HUD)</text>
+  <text x="180" y="215" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">HTTP/2 REST + WebSocket 스트림</text>
+
+  <!-- FastAPI Event Loop -->
+  <rect x="360" y="140" width="280" height="110" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="500" y="185" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">FastAPI 비동기 이벤트 루프 (Uvicorn)</text>
+  <text x="500" y="215" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">논블로킹 I/O • 요청 검증 • 세션 라우팅</text>
+
+  <!-- Queue -->
+  <rect x="340" y="305" width="300" height="100" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+  <text x="490" y="348" text-anchor="middle" fill="#e0e7ff" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">작업 브로커 / 백프레셔 큐</text>
+  <text x="490" y="376" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5">최대 동시성 제한 • 우선순위 스케줄링</text>
+
+  <!-- Workers -->
+  <rect x="730" y="125" width="400" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="930" y="162" text-anchor="middle" fill="#fef3c7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">워커 프로세스 #1 (PID 1041)</text>
+  <text x="930" y="190" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">LTCA 접촉 해석 • 독립 메모리 2GB 상한</text>
+
+  <rect x="730" y="242" width="400" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="930" y="279" text-anchor="middle" fill="#fef3c7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">워커 프로세스 #2 (PID 1042)</text>
+  <text x="930" y="307" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">3D 치형 메시 생성 • C++ 확장 격리</text>
+
+  <rect x="730" y="359" width="400" height="92" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="930" y="396" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">워커 프로세스 #N (PID 104N)</text>
+  <text x="930" y="424" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">장애 격리 (Crash 시 자동 재스폰)</text>
+
+  <!-- Arrows -->
+  <line x1="300" y1="195" x2="352" y2="195" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="500" y1="250" x2="500" y2="297" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="335" x2="722" y2="175" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="640" y1="355" x2="722" y2="288" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="640" y1="375" x2="722" y2="405" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+  <!-- Rules Box -->
+  <rect x="60" y="485" width="1070" height="165" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="90" y="520" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">핵심 격리 원칙 (Process Isolation)</text>
+  <text x="90" y="555" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">1. 이벤트 루프 내 동기 CPU 연산(NumPy/SciPy) 직접 실행 금지</text>
+  <text x="90" y="587" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">2. 단일 워커 OOM/Segfault 발생 시 메인 API 서버 무중단 유지</text>
+  <text x="90" y="619" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">3. 타임아웃(T_max) 초과 시 SIGTERM → SIGKILL 강제 회수</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">QUAD8 セレンディピティ要素とガウス積分点配置</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">8節点2次形状関数 N_i(ξ,η) と 2x2 低減積分による歯元メッシュ</text>
+
+  <!-- QUAD8 Square -->
+  <rect x="140" y="180" width="340" height="340" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <!-- 8 Nodes -->
+  <circle cx="140" cy="180" r="8" fill="#f59e0b"/>
+  <circle cx="310" cy="180" r="8" fill="#f59e0b"/>
+  <circle cx="480" cy="180" r="8" fill="#f59e0b"/>
+  <circle cx="480" cy="350" r="8" fill="#f59e0b"/>
+  <circle cx="480" cy="520" r="8" fill="#f59e0b"/>
+  <circle cx="310" cy="520" r="8" fill="#f59e0b"/>
+  <circle cx="140" cy="520" r="8" fill="#f59e0b"/>
+  <circle cx="140" cy="350" r="8" fill="#f59e0b"/>
+  <!-- 2x2 Gauss Points -->
+  <rect x="235" y="275" width="12" height="12" fill="#10b981"/>
+  <rect x="373" y="275" width="12" height="12" fill="#10b981"/>
+  <rect x="235" y="413" width="12" height="12" fill="#10b981"/>
+  <rect x="373" y="413" width="12" height="12" fill="#10b981"/>
+
+  <rect x="560" y="180" width="560" height="340" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <circle cx="595" cy="240" r="7" fill="#f59e0b"/>
+  <text x="615" y="246" fill="#e2e8f0" font-family="sans-serif" font-size="17">自然座標 (ξ, η ∈ [-1, 1]) -&gt; 曲面歯元フィレット写像</text>
+  <rect x="589" y="293" width="12" height="12" fill="#10b981"/>
+  <text x="615" y="305" fill="#34d399" font-family="sans-serif" font-size="17">ガウス積分点 (2x2 低減積分でせん断ロッキング回避)</text>
+  <text x="590" y="385" fill="#7dd3fc" font-family="monospace" font-size="17">x(ξ,η) = Σ N_i(ξ,η) x_i  (i = 1..8)</text>
+  <text x="590" y="435" fill="#cbd5e1" font-family="monospace" font-size="17">K_e = ∫ B^T D_ep B det(J) dξ dη</text>
+</svg>

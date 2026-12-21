@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제28장. 리드각(γ)과 마찰각(ρ)에 따른 웜 구동 효율 및 자동잠금(Self-Locking) 경계</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">정동력(웜 구동) vs 역동력(웜휠 구동) 효율 공식 및 γ ≤ ρ 구간 역구동 차단 원리</text>
+
+  <!-- Forward Card -->
+  <rect x="60" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="90" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">A. 정동력 구동 효율 (웜 → 웜휠)</text>
+  <text x="90" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η = tan γ / tan(γ + ρ)</text>
+  <text x="90" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">다조 웜(γ = 15°~25°) 설계 시 치합 효율 85%~93% 달성 가능</text>
+
+  <!-- Reverse Card -->
+  <rect x="620" y="125" width="520" height="230" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
+  <text x="650" y="170" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">B. 역동력 구동 효율 (웜휠 → 웜)</text>
+  <text x="650" y="222" fill="#f8fafc" font-family="Consolas, monospace" font-size="19" font-weight="700">η' = tan(γ - ρ) / tan γ</text>
+  <text x="650" y="280" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">정지 마찰각 ρs ≈ 3°~6° 이하(γ ≤ ρs)에서 역구동 0 (자동잠금 성립)</text>
+
+  <!-- Bottom Warning Box -->
+  <rect x="60" y="395" width="1080" height="250" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="440" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">현장 안전 설계 경고 (Dynamic Self-Locking Pitfall)</text>
+  <rect x="95" y="465" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="494" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. 정지 마찰계수(μs ≈ 0.12)와 운전 중 동마찰계수(μd ≈ 0.04)는 3배 가까이 차이</text>
+  <rect x="95" y="523" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="552" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. 진동·충격이 가해지면 정적 자동잠금이 풀릴 수 있으므로 안전 제동 장치(Brake) 병행 필수</text>
+  <rect x="95" y="581" width="1010" height="46" rx="8" fill="#1e293b"/>
+  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">3. 마찰각 ρ = arctan(μz / cos αn) 에서 치직각 압력각 αn 도 마찰력에 직접 기여</text>
+</svg>

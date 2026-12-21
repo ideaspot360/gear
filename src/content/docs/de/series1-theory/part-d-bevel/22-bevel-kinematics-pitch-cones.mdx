@@ -1,0 +1,89 @@
+---
+title: "Kap. 22. Kegelrad-Kinematik: Teilkegel, Kegelwinkel & Kegellänge"
+description: "Teilkegelgeometrie sich schneidender Achsen nach ISO 23509, Kegelwinkel δ1 und δ2 in Abhängigkeit vom Achswinkel Σ, äußere Kegellänge Re sowie Tredgold-Ergänzungskegel und Ersatzzähnezahl zv"
+sidebar:
+  order: 22
+  label: "22. Kegelrad-Kinematik"
+post_uid: "gear_20261222_de_22-bevel-kinematics-pitch-cones"
+pair_id: "gear_series1-theory_part-d-bevel_22-bevel-kinematics-pitch-cones"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "bevel-gear", "pitch-cone", "cone-distance", "Tredgold", "ISO 23509", "ISO 10300", "22-bevel-kinematics-pitch-cones"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
+  - "ISO 10300-1:2014"
+  - "DIN 3971"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series1/part-d/de/ch22_fig1_bevel_pitch_cones_geometry.png"
+  - "/images/series1/part-d/de/ch22_fig2_tredgold_back_cone_approximation.png"
+series: theory
+reserved_at: "2026-12-22 12:33:15"
+---
+Während Stirnradgetriebe auf zylindrischen Wälzflächen abrollen, erfordern sich schneidende Achsen **kegelförmige Wälzflächen**. Reines Abrollen über die gesamte Zahnbreite entsteht nur, wenn beide Teilkegel exakt dieselbe Kegelspitze $O$ im Achsenschnittpunkt besitzen.
+
+Dieses Kapitel behandelt Teilkegelwinkel $\delta_1, \delta_2$, äußere Kegellänge $R_e$ und die **Tredgold-Näherung über den Ergänzungskegel** nach ISO 23509.
+
+![Kegelrad-Kinematik: Teilkegel, Kegelwinkel & Kegellänge](/images/series1/part-d/de/ch22_fig1_bevel_pitch_cones_geometry.png)
+
+## 1. Teilkegelwinkel ($\delta_1, \delta_2$) & Äußere Kegellänge ($R_e$)
+
+Für Ritzel ($z_1$) und Tellerrad ($z_2$) unter dem Achswinkel $\Sigma = \delta_1 + \delta_2$ gilt:
+
+$$
+\tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
+$$
+
+Bei $\Sigma = 90^\circ$ vereinfacht sich dies zu $\tan\delta_1 = z_1 / z_2$. Mit $d_{e1} = m_e z_1$ folgt die **äußere Kegellänge** $R_e$:
+
+$$
+R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
+$$
+
+| Größe | Definition | $90^\circ$-Getriebe | Auslegungsrichtwert |
+| :--- | :--- | :--- | :--- |
+| Teilkegelwinkel $\delta_1, \delta_2$ | Halbe Kegelwinkel | $\arctan(z_1/z_2)$, $90^\circ - \delta_1$ | $\delta_1 + \delta_2 = \Sigma$ |
+| Äußere Kegellänge $R_e$ | Spitze $O$ bis Außendurchmesser | $\frac{m_e}{2}\sqrt{z_1^2 + z_2^2}$ | Zahnbreite $b \le 0.3\,R_e$ |
+| Mittlere Kegellänge $R_m$ | Kegelmitte | $R_e - 0.5\,b$ | Basis für Mittelmodul $m_m$ |
+
+## 2. Tredgold-Ergänzungskegel & Ersatzstirnrad
+
+Tredgold projiziert den senkrecht zum Teilkegel stehenden **Ergänzungskegel** in die Ebene eines Ersatzstirnrads:
+
+![Tredgold-Ergänzungskegel & Ersatzstirnrad](/images/series1/part-d/de/ch22_fig2_tredgold_back_cone_approximation.png)
+
+$$
+r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
+$$
+
+Da $\cos\delta_1 < 1$ die Ersatzzähnezahl $z_{v1}$ vergrößert, bleibt ein $90^\circ$-Kegelritzel bereits ab 13–14 Zähnen unterschnittfrei ($z_{v1} \ge 17$).
+
+```python
+import math
+
+def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+    """Berechnet Teilkegelwinkel, Re, Mittelmodul mm und Ersatzzähnezahlen zv nach ISO 23509."""
+    sigma = math.radians(sigma_deg)
+    delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
+    delta2 = sigma - delta1
+    de1 = m_e * z1
+    re = de1 / (2.0 * math.sin(delta1))
+    rm = re - 0.5 * b
+    m_m = m_e * (rm / re)
+    zv1 = z1 / math.cos(delta1)
+    zv2 = z2 / math.cos(delta2)
+    return {
+        "delta1_deg": math.degrees(delta1),
+        "delta2_deg": math.degrees(delta2),
+        "Re": re,
+        "Rm": rm,
+        "m_m": m_m,
+        "zv1": zv1,
+        "zv2": zv2,
+    }
+```
+
+Im nächsten Kapitel erweitern wir diese Geometrie auf **Spiral- und Hypoidkegelräder**.
+
+[Quelle: ISO 23509:2016 / ISO 10300-1:2014]

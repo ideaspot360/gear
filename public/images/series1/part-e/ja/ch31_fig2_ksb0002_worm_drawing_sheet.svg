@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg2)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第31章 KS B 0002 / JIS B 0003 ウォーム・ホイール図面要目表と検査実務</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">三針法オーバーピン径(M)・ホイール喉円弧半径(Rk)・中心距離公差および要目表必須項目</text>
+
+  <!-- Left Worm Table -->
+  <rect x="60" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="90" y="165" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">ウォーム図面 要目表の必須項目</text>
+  <text x="90" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 歯形規格: ZA / ZN / ZI / ZK / ZC を明記</text>
+  <text x="90" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 軸直角モジュール(mx)・条数(z1)・直径係数(q)</text>
+  <text x="90" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• リード角(γ) およびねじれ方向 (右 / 左)</text>
+  <text x="90" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 三針法測定寸法(M) および歯車精度等級</text>
+
+  <!-- Right Wheel Table -->
+  <rect x="620" y="120" width="520" height="310" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="650" y="165" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">ウォームホイール図面 要目表の必須項目</text>
+  <text x="650" y="218" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 基準円直径(d2 = mx·z2) および歯数(z2)</text>
+  <text x="650" y="268" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 喉円弧半径(Rk) および外径(da2)</text>
+  <text x="650" y="318" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 中心距離(a) および法線バックラッシ(jn)</text>
+  <text x="650" y="368" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 青銅材質(CuSn12) および歯当り検査基準</text>
+
+  <!-- Bottom Inspection Box -->
+  <rect x="60" y="465" width="1080" height="185" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="95" y="510" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">現場検査実務 (三針法測定および出口側歯当り調整)</text>
+  <rect x="95" y="532" width="1010" height="44" rx="8" fill="#1e293b"/>
+  <text x="115" y="559" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">1. ウォームの歯厚はねじ測定と同じく三針法(Three-Wire Method)で精密管理</text>
+  <rect x="95" y="588" width="1010" height="44" rx="8" fill="#1e293b"/>
+  <text x="115" y="615" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">2. 無負荷歯当りは油膜くさび導入のため出口側(Leaving Side)へ約60%寄せて調整</text>
+</svg>

@@ -11,14 +11,19 @@ export default defineConfig({
 	redirects: {
 		'/series1': '/en/series1-theory/',
 		'/series2': '/en/series2-architecture/',
+		'/series3': '/en/series3-advanced/',
 		'/ko/series1': '/ko/series1-theory/',
 		'/ko/series2': '/ko/series2-architecture/',
+		'/ko/series3': '/ko/series3-advanced/',
 		'/en/series1': '/en/series1-theory/',
 		'/en/series2': '/en/series2-architecture/',
+		'/en/series3': '/en/series3-advanced/',
 		'/de/series1': '/de/series1-theory/',
 		'/de/series2': '/de/series2-architecture/',
+		'/de/series3': '/de/series3-advanced/',
 		'/ja/series1': '/ja/series1-theory/',
 		'/ja/series2': '/ja/series2-architecture/',
+		'/ja/series3': '/ja/series3-advanced/',
 		'/ko/part1-kinematics/01-conjugate-action': '/ko/series1-theory/part-a-spur/01-why-gears',
 		'/ko/part1-kinematics/01-why-gears': '/ko/series1-theory/part-a-spur/01-why-gears',
 		'/en/part1-kinematics/01-conjugate-action': '/en/series1-theory/part-a-spur/01-why-gears',
@@ -184,6 +189,18 @@ export default defineConfig({
 						},
 					],
 				},
+				{
+					label: 'Series 3: Advanced Gear Theory',
+					collapsed: true,
+					translations: {
+						ko: '시리즈 3: 기어 공학 심화·특수 이론',
+						de: 'Serie 3: Spezielle & Fortgeschrittene Zahnradtechnik',
+						ja: 'シリーズ3: 歯車工学深化・特殊理論',
+					},
+					items: [
+						{ autogenerate: { directory: 'series3-advanced' } },
+					],
+				},
 			],
 		}),
 		sitemap({
@@ -191,7 +208,8 @@ export default defineConfig({
 				!page.includes('/part1-kinematics/') &&
 				!page.includes('/part01-kinematics/') &&
 				!page.endsWith('/series1/') &&
-				!page.endsWith('/series2/'),
+				!page.endsWith('/series2/') &&
+				!page.endsWith('/series3/'),
 			i18n: {
 				defaultLocale: 'en',
 				locales: {

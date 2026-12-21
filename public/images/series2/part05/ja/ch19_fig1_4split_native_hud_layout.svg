@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#0f172a"/>
+  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">4分割ネイティブ CAE HUD レイアウト (Zero-Modal)</text>
+  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">モーダル禁止：左パラメータ・中央 3D WebGL・右解析表・下 TE タイムライン</text>
+
+  <!-- Left Panel -->
+  <rect x="60" y="140" width="260" height="360" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="80" y="185" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">左: 歯車設計パラメータ</text>
+  <text x="80" y="240" fill="#cbd5e1" font-family="monospace" font-size="16">z1=21, z2=47</text>
+  <text x="80" y="280" fill="#cbd5e1" font-family="monospace" font-size="16">mn=2.5, β=15°</text>
+
+  <!-- Center 3D Viewport -->
+  <rect x="340" y="140" width="520" height="360" rx="10" fill="#020617" stroke="#10b981" stroke-width="2.5"/>
+  <text x="365" y="185" fill="#34d399" font-family="sans-serif" font-size="19" font-weight="bold">中央: 3D GPU ビューポート (60fps)</text>
+  <circle cx="545" cy="330" r="72" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="670" cy="330" r="52" fill="none" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Right Metrics Panel -->
+  <rect x="880" y="140" width="260" height="360" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="900" y="185" fill="#fcd34d" font-family="sans-serif" font-size="18" font-weight="bold">右: ISO 強度 / LTCA 結果</text>
+  <text x="900" y="240" fill="#cbd5e1" font-family="monospace" font-size="16">SF = 1.62 PASS</text>
+  <text x="900" y="280" fill="#cbd5e1" font-family="monospace" font-size="16">SH = 1.38 PASS</text>
+
+  <!-- Bottom Timeline -->
+  <rect x="60" y="520" width="1080" height="120" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <text x="90" y="568" fill="#e2e8f0" font-family="sans-serif" font-size="18" font-weight="bold">下: TE スペクトル &amp; 位相スライダ</text>
+  <line x1="90" y1="605" x2="1100" y2="605" stroke="#38bdf8" stroke-width="3"/>
+</svg>

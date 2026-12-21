@@ -1,0 +1,93 @@
+---
+title: "第19章. ピニオンカッタによるシェーピング創成加工と工具諸元決定"
+description: "内歯車加工に用いるピニオンカッタ（ギヤシェーパ）の創成原理、加工圧力角 α0 および加工中心距離 a0 の方程式、カッタ再研削に伴う転位係数 x0 の変化と歯底円 df2・トリミング検証"
+sidebar:
+  order: 19
+  label: "19. シェーピング創成加工"
+post_uid: "gear_20261216_ja_19-pinion-shaper-cutting"
+pair_id: "gear_series1-theory_part-c-internal_19-pinion-shaper-cutting"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "internal-gear", "gear-shaping", "pinion-cutter", "resharpening", "DIN 1829", "ISO 21771", "19-pinion-shaper-cutting"]
+status: PUBLISHED
+published_at: "2026-12-16 16:46:24"
+kernel_verified: true
+fact_check_sources:
+  - "DIN 1829-1 (Schneidräder für Stirnräder)"
+  - "ISO 21771:2007"
+  - "DIN 3960"
+verification_date: "2026-12-11"
+required_diagrams:
+  - "/images/series1/part-c/ja/ch19_fig1_pinion_shaper_kinematics.png"
+  - "/images/series1/part-c/ja/ch19_fig2_shaper_tool_life_and_trimming.png"
+series: theory
+---
+外歯車はホブ盤で連続創成できるが、内側に歯が向いた内歯車ではホブを挿入する空間そのものが存在しない。段付きリングギヤや中少量生産において、**ピニオンカッタによるシェーピング加工**は最も汎用的な精密創成法である。
+
+注意すべき点は、ピニオンカッタが再研削（Resharpening）を繰り返して使用される工具である点だ。逃げ角が付いているため、再研削を重ねるごとにカッタの歯厚と歯先円直径 $d_{a0}$ が減少し、実効転位係数 $x_0$ が正から負へ移行する。これを無視すると内歯車の歯底円 $d_{f2}$ が小さくなり、相手ピニオンの歯先が歯底に底付きする干渉を引き起こす。
+
+![ピニオンカッタによるシェーピング創成加工機構](/images/series1/part-c/ja/ch19_fig1_pinion_shaper_kinematics.png)
+
+## 1. 創成圧力角 ($\alpha_0$) と加工中心距離 ($a_0$)
+
+歯数 $z_0$・転位 $x_0$ のカッタで歯数 $z_2$・転位 $x_2$ の内歯車を創成するとき、バックラッシゼロのかみ合い圧力角 $\alpha_0$ は次式を満たす。
+
+$$
+\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha - \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
+$$
+
+加工中心距離 $a_0$ と創成される内歯車の歯底円直径 $d_{f2}$ は次式で決まる。
+
+$$
+a_0 = \frac{m (z_2 - z_0)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_0}
+$$
+
+$$
+d_{f2} = 2 a_0 + d_{a0}
+$$
+
+## 2. カッタ再研削に伴う変化と工具選定基準
+
+新品カッタは通常 $x_0 \approx +0.25 \sim +0.35$ で製作され、再研削によって負転位限界に達するまで使用される。
+
+![カッタ再研削に伴う転位量 x0 と歯底円 df2 の変化](/images/series1/part-c/ja/ch19_fig2_shaper_tool_life_and_trimming.png)
+
+| 工具状態 | 新品カッタ ($x_0 > 0$) | 再研削限界 ($x_0 < 0$) | 内歯車への影響 |
+| :--- | :--- | :--- | :--- |
+| カッタ歯先円 $d_{a0}$ | 最大 | 縮小 | 内歯車の歯底円 $d_{f2}$ が縮小 |
+| 加工中心距離 $a_0$ | 小さい | 増大 | 歯元フィレット曲率が変化 |
+| トリミング危険性 | 低い | $z_2 - z_0$ 小で上昇 | $z_2 - z_0 \ge 8$ の確保が必須 |
+
+工具選定時の3大確認事項：
+1. **歯数差条件**: トリミング防止のため $z_2 - z_0 \ge 8$（$\alpha = 20^\circ$ 基準）を確保する。
+2. **歯底クリアランス**: 最悪の再研削限界 $x_{0,\min}$ においても $d_{f2} > d_{a1} + 2 c_{\min}$ を満たすか確認する。
+3. **有効歯形開始点**: 創成された歯元フィレットが有効インボリュート開始径 $d_{\text{Fa2}}$ を侵食しないか検証する。
+
+```python
+import math
+
+def inv(alpha_rad: float) -> float:
+    return math.tan(alpha_rad) - alpha_rad
+
+def solve_alpha_from_inv(target_inv: float, alpha_init_rad: float) -> float:
+    alpha = alpha_init_rad
+    for _ in range(30):
+        f = math.tan(alpha) - alpha - target_inv
+        df = math.tan(alpha) ** 2
+        alpha -= f / df
+        if abs(f) < 1e-12:
+            break
+    return alpha
+
+def shaping_kinematics(m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0):
+    alpha = math.radians(alpha_deg)
+    inv_alpha0 = inv(alpha) - 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
+    alpha0 = solve_alpha_from_inv(inv_alpha0, alpha)
+    a0 = 0.5 * m * (z2 - z0) * (math.cos(alpha) / math.cos(alpha0))
+    da0 = m * (z0 + 2.5 + 2.0 * x0)
+    df2 = 2.0 * a0 + da0
+    return {"alpha0_deg": math.degrees(alpha0), "a0": a0, "da0": da0, "df2": df2}
+```
+
+次章では、これらの条件がすべて統合される**遊星歯車の組付条件・等配条件および転位配分**を解説する。
+
+[出典: DIN 1829-1 / ISO 21771:2007]

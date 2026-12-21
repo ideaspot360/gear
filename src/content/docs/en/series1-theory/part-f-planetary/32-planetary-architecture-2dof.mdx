@@ -1,0 +1,90 @@
+---
+title: "Ch 32. Planetary Gear Elements & 2-DOF Epicyclic Kinematics"
+description: "Coaxial power-splitting architecture of Sun (S), Planet (P), Ring (R) and Carrier (C), Grubler 2-DOF kinematic analysis, and 1-DOF reduction vs. 2-DOF hybrid e-CVT operating modes"
+sidebar:
+  order: 32
+  label: "32. Planetary 2-DOF Kinematics"
+post_uid: "gear_20270104_en_32-planetary-architecture-2dof"
+pair_id: "gear_series1-theory_part-f-planetary_32-planetary-architecture-2dof"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "planetary-gear", "2-DOF", "sun-planet-ring", "e-CVT", "ISO 6336", "DIN 3990", "32-planetary-architecture-2dof"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "ISO 21771-1:2025 (Cylindrical involute gears and gear pairs — Concepts and geometry)"
+  - "AGMA 6123-C16 (Design Manual for Enclosed Epicyclic Gear Drives)"
+  - "https://www.iso.org/standard/80157.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-f/en/ch32_fig1_planetary_4_elements_2dof.png"
+  - "/images/series1/part-f/en/ch32_fig2_planetary_dof_and_torque_split.png"
+series: theory
+reserved_at: "2027-01-04 09:31:56"
+---
+In a simple external spur gear pair, a single mesh carries the entire transmitted load, causing gearbox volume and mass to balloon at high torque. By contrast, a **planetary (epicyclic) gear train**—used at the heart of wind turbine drives, robotic actuators, and hybrid transmissions—surrounds a central sun gear with $N$ planet gears that share torque across multiple parallel meshes, achieving more than triple the torque density of parallel-shaft reducers.
+
+Equally fundamental is that an epicyclic stage is inherently a **two-degree-of-freedom (2-DOF)** mechanism. This chapter defines its four core elements, coaxial closure constraints, Grubler DOF derivation, and operating mode switching.
+
+![Four Core Elements of a Planetary Gear Train & 2-DOF Architecture](/images/series1/part-f/en/ch32_fig1_planetary_4_elements_2dof.png)
+
+## 1. Four Core Elements & Coaxial Assembly Closure
+
+A simple planetary gear set consists of four members: **Sun ($S$)**, **Planet ($P$)**, **Ring ($R$)**, and **Planet Carrier ($C$)**. Because $S$, $R$, and $C$ share a single central axis, standard unshifted gears must obey the coaxial pitch-radius closure equation:
+
+$$
+r_s + 2 r_p = r_r \implies z_r = z_s + 2 z_p
+$$
+
+Applying Grubler's planar mobility equation $F = 3(n - 1) - 2j_1 - j_2$ with $n = 5$ links (ground, sun, ring, carrier, planet), $j_1 = 4$ revolute pairs, and $j_2 = 2$ gear-mesh half-joints confirms exactly **2 degrees of freedom**:
+
+$$
+F = 3(5 - 1) - 2(4) - 2 = 2
+$$
+
+| Member | Kinematic Role | Mesh Type | Torque / Speed Trait |
+| :--- | :--- | :--- | :--- |
+| **Sun ($S$)** | Central external gear | External mesh with planets | High-speed, low-torque port |
+| **Planet ($P$)** | Simultaneous spin & orbit | Meshes with Sun & Ring | Splits torque across $N$ paths |
+| **Ring ($R$)** | Outer internal gear | Internal mesh with planets | Large pitch radius, high capacity |
+| **Carrier ($C$)** | Planet pin support frame | No gear teeth (pure link) | Low-speed, high-torque coaxial port |
+
+## 2. 1-DOF Fixed-Member Modes vs. 2-DOF Power-Split Operation
+
+Having 2 DOF means **fixing or prescribing velocities on any two of the three coaxial ports ($S, R, C$) uniquely determines the third**. Holding one port stationary yields a 1-DOF reducer or overdrive; driving two ports independently (e.g., an internal combustion engine on $C$ and an electric motor on $S$) creates a stepless 2-DOF power-split e-CVT.
+
+![Planetary 1-DOF Operating Modes vs. 2-DOF Power-Split Architecture](/images/series1/part-f/en/ch32_fig2_planetary_dof_and_torque_split.png)
+
+```python
+def planetary_1dof_ratio(
+    z_sun: int,
+    z_ring: int,
+    fixed_member: str = "ring",
+) -> dict[str, float | str]:
+    """Compute 1-DOF planetary transmission ratio from sun/ring teeth and held member."""
+    if z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("Coaxial condition z_r = z_s + 2*z_p violated.")
+    z_planet = (z_ring - z_sun) // 2
+    if fixed_member == "ring":
+        ratio = 1.0 + (z_ring / z_sun)
+        desc = "Sun input -> Carrier output (same direction)"
+    elif fixed_member == "carrier":
+        ratio = -(z_ring / z_sun)
+        desc = "Sun input -> Ring output (reversed)"
+    elif fixed_member == "sun":
+        ratio = 1.0 + (z_sun / z_ring)
+        desc = "Ring input -> Carrier output (same direction)"
+    else:
+        raise ValueError(f"Unsupported fixed_member: {fixed_member}")
+    return {"z_planet": z_planet, "ratio": round(ratio, 4), "mode": desc}
+
+
+if __name__ == "__main__":
+    for m in ("ring", "carrier", "sun"):
+        print(m, planetary_1dof_ratio(z_sun=24, z_ring=72, fixed_member=m))
+```
+
+## 3. Load Sharing Among Planets ($K_\gamma$)
+
+Ideally, $N$ planets divide torque equally by $1/N$. In practice, carrier pin pitch errors and housing eccentricity unbalance the meshes, requiring the mesh load-sharing factor $K_\gamma$ (typically $1.0\text{–}1.1$ for $N = 3$, and $1.1\text{–}1.25$ for $N \ge 4$ with a floating sun) in ISO 6336 / AGMA 6123 strength ratings.
+
+[Source: ISO 21771-1:2025 and AGMA 6123-C16 (December 2026)]

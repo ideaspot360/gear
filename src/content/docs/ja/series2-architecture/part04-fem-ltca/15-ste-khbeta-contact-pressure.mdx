@@ -1,0 +1,90 @@
+---
+title: "Ch 2-15. 静的伝達誤差(STE)、歯幅方向荷重分布(KHbeta)およびHertz接触圧力解析"
+description: "LTCAソルバーの3大後処理指標：静的伝達誤差(STE)波形とFFT次数スペクトル、歯幅方向荷重分布係数(KHβ)の逆算、およびスライス別等価曲率半径に基づく局所Hertz接触圧力評価"
+sidebar:
+  order: 15
+  label: "2-15. STE・KHβ・Hertz圧力"
+post_uid: "gear_20261217_ja_15-ste-khbeta-contact-pressure"
+pair_id: "gear_series2-architecture_part04-fem-ltca_15-ste-khbeta-contact-pressure"
+category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
+tags: ["gear", "CAE", "LTCA", "transmission-error", "KHbeta", "hertzian-pressure", "FFT", "15-ste-khbeta-contact-pressure"]
+status: PUBLISHED
+published_at: "2026-12-17 19:10:44"
+kernel_verified: true
+fact_check_sources:
+  - "ISO 6336-1:2019"
+  - "ISO 6336-2:2019"
+  - "ISO 21771:2007"
+verification_date: "2026-12-16"
+required_diagrams:
+  - "/images/series2/part04/ja/ch15_fig1_ste_waveform_and_fft.png"
+  - "/images/series2/part04/ja/ch15_fig2_khbeta_and_hertz_pressure.png"
+series: architecture
+---
+作用面LTCAソルバーが各位相 $\theta_k$ で節点荷重 $F_i(\theta_k)$ と剛体接近量 $\Delta(\theta_k)$ を収束させても、生の数値配列のままでは設計判断に使えない。NVH設計者は**静的伝達誤差(STE)**のPeak-to-Peak値とかみ合い周波数(GMF) 1〜3次高調波スペクトルを必要とし、強度設計者はISO 6336の**歯幅方向荷重分布係数($K_{H\beta}$)**と最大**Hertz接触圧力($p_0$)**を即座に読み取る必要がある。
+
+本章では、LTCAの収束解からこれらの設計指標を抽出する3段階の後処理パイプラインを定義する。
+
+![静的伝達誤差 (STE) 波形と FFT 次数スペクトル](/images/series2/part04/ja/ch15_fig1_ste_waveform_and_fft.png)
+
+## 1. 静的伝達誤差(STE)波形の抽出とFFT高調波分解
+
+静的伝達誤差（Static Transmission Error, $\text{STE}$）は、駆動側の等速回転に対する従動側の進み・遅れを基礎円接線方向の線形変位（$\mu\text{m}$）として表したものである。
+
+$$
+\text{STE}(\theta) = \Delta(\theta) = r_{b1}\theta_1 - r_{b2}\theta_2 \quad [\mu\text{m}]
+$$
+
+1ピッチ（$\Delta\theta_p = 2\pi / z_1$）を $N_\theta$ ステップで離散化した波形から次を算出する。
+1. **Peak-to-Peak STE ($\Delta\text{TE}_{\text{pp}}$)**: $\max(\text{STE}) - \min(\text{STE})$。ギヤホイン騒音の総加振エネルギーを表す。
+2. **FFT次数スペクトル**: 離散フーリエ変換により1次・2次・3次GMF成分を分離し、ハウジング共振次数を選択的に低減する歯形修整に用いる。
+
+## 2. 歯幅方向荷重分布係数($K_{H\beta}$)と局所Hertz接触圧力
+
+歯幅方向スライス $m = 1, \dots, M$ における最大線荷重と平均線荷重の比として、3次元**歯幅方向荷重分布係数** $K_{H\beta}$ が得られる。
+
+![歯幅方向荷重分布係数 (KHβ) と局所ヘルツ接触圧力](/images/series2/part04/ja/ch15_fig2_khbeta_and_hertz_pressure.png)
+
+$$
+K_{H\beta} = \frac{\max_{m,k} \left( F_{m}(\theta_k) / \Delta b_m \right)}{F_n / b}
+$$
+
+各活性節点 $i$ における等価曲率半径 $\rho_{\text{eq},i}$ と換算弾性係数 $E^*$ から、最大Hertz接触圧力 $p_{0,i}$ が決まる。
+
+$$
+p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}
+$$
+
+| 後処理指標 | 定義式 | 設計目安 | 活用領域 |
+| :--- | :--- | :--- | :--- |
+| $\Delta\text{TE}_{\text{pp}}$ | $\max(\text{STE}) - \min(\text{STE})$ | EV減速機では $< 1.0\,\mu\text{m}$ | NVH 騒音低減 |
+| $K_{H\beta}$ | $q_{\max} / q_{\text{avg}}$ | 最適クラウニング時 $1.03\text{–}1.15$ | 歯筋修整・片当たり対策 |
+| $p_{0,\max}$ | $\max_i \sqrt{w_{n,i} E^* / (\pi \rho_{\text{eq},i})}$ | ISO 6336-2 $\sigma_{HP}$ 以下 | ピッチング寿命評価 |
+
+```python
+import numpy as np
+
+def postprocess_ste_and_khbeta(
+    ste_um: np.ndarray,
+    slice_forces_n: np.ndarray,
+    slice_width_mm: float,
+    total_force_n: float,
+    total_width_mm: float,
+) -> dict[str, float | np.ndarray]:
+    """STEのPeak-to-Peak値、1x-3x GMF高調波およびKHbetaを算出する."""
+    te_pp = float(np.max(ste_um) - np.min(ste_um))
+    n = len(ste_um)
+    fft_amp = 2.0 * np.abs(np.fft.rfft(ste_um - np.mean(ste_um))) / n
+    q_avg = total_force_n / total_width_mm
+    q_max = float(np.max(slice_forces_n) / slice_width_mm)
+    kh_beta = q_max / q_avg
+    return {
+        "te_pp_um": te_pp,
+        "gmf_harmonics_um": fft_amp[1:4],
+        "kh_beta": kh_beta,
+    }
+```
+
+次章では、このLTCA荷重分布を用いた**ハイブリッドFEM歯元曲げ応力解析**を扱う。
+
+[出典: ISO 6336-1:2019 / ISO 6336-2:2019]

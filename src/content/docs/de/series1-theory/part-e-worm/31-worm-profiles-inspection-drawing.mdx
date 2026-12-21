@@ -1,0 +1,96 @@
+---
+title: "Kap. 31. Schneckenflankenformen (ZA, ZN, ZI, ZK, ZC) & Zeichnungsangaben"
+description: "Geometrische Unterschiede der fünf DIN 3975 Schneckenflankenformen (ZA, ZN, ZI, ZK, ZC), Dreidraht-Prüfmaß (M), Hohlkehlradius (Rk) sowie normgerechte Datentabelle nach ISO 2203"
+sidebar:
+  order: 31
+  label: "31. Flankenformen & Zeichnung"
+post_uid: "gear_20270103_de_31-worm-profiles-inspection-drawing"
+pair_id: "gear_series1-theory_part-e-worm_31-worm-profiles-inspection-drawing"
+category: "기어 공학 이론 (Series 1: Theory)"
+tags: ["gear", "worm-gear", "DIN 3975", "ZA-ZN-ZI-ZK-ZC", "three-wire-method", "KS B 0002", "gear-drawing", "31-worm-profiles-inspection-drawing"]
+status: RESERVED
+kernel_verified: true
+fact_check_sources:
+  - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
+  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "ISO 2203:1973 / KS B 0002 (Technical drawings — Conventional representation of gears)"
+  - "https://www.iso.org/standard/70671.html"
+verification_date: "2026-12-17"
+required_diagrams:
+  - "/images/series1/part-e/de/ch31_fig1_worm_tooth_profiles_za_zn_zi_zk_zc.png"
+  - "/images/series1/part-e/de/ch31_fig2_ksb0002_worm_drawing_sheet.png"
+series: theory
+reserved_at: "2027-01-03 09:19:45"
+---
+Enthält eine Fertigungszeichnung lediglich „Schneckengetriebe Modul 4, zweigängig“, drohen kostspielige Abweichungen: Während ein Betrieb ZA-Flanken dreht, schleift ein anderer ZK-Flanken mit einer Doppelkegelscheibe. Anders als bei Stirnrädern hängt die Schneckenflanke direkt vom Erzeugungswerkzeug ab, woraus die **fünf Flankenformen nach DIN 3975 (ZA, ZN, ZI, ZK, ZC)** entstehen.
+
+Stimmen Schneckenflanke und Schneckenrad-Wälzfräser nicht 1:1 überein, verlagert sich die Berührlinie und verursacht Kantenträger. Dieses Kapitel vergleicht die fünf Formen, erläutert das Dreidrahtmaß ($M$) und fasst die Zeichnungsangaben nach ISO 2203 zusammen.
+
+![Fünf Schneckenflankenformen (ZA, ZN, ZI, ZK, ZC) nach DIN 3975](/images/series1/part-e/de/ch31_fig1_worm_tooth_profiles_za_zn_zi_zk_zc.png)
+
+## 1. Fünf Schneckenflankenformen nach DIN 3975 (ZA, ZN, ZI, ZK, ZC)
+
+Die Einteilung richtet sich nach dem geraden oder gekrümmten Schnitt des Erzeugungswerkzeugs:
+
+| Flankenform | Werkzeug & Bezugsschnitt | Geometrisches Merkmal | Typisches Einsatzfeld |
+| :--- | :--- | :--- | :--- |
+| **ZA (Archimedes)** | Drehmeißel, gerade im Achsschnitt | Archimedische Spirale im Stirnschnitt | Langsamlaufende Standardantriebe |
+| **ZN (Normal)** | Zweischneidiges Werkzeug, Normalschnitt | Geringere Werkzeugstörung bei Mehrgängigkeit | Mehrgängige Schnecken mittlerer Drehzahl |
+| **ZI (Evolvente)** | Wälzfräsen/Schleifen, Grundzylindertangente | Identisch mit schrägverzahntem Stirnrad | Präzisions-Servo- & Schnelllaufantriebe |
+| **ZK (Kegelscheibe)** | Doppelkegel-Schleifscheibe | Leicht balliger Achsschnitt | Industrieller Hochleistungsstandard |
+| **ZC (Cavex)** | Kreisbogenprofil, konkave Flanke | Günstige Schmiegung senkt Hertz-Pressung | Hochwirkungsgrad- & Schwerlastgetriebe |
+
+Da die **ZI-Schnecke** einen echten Grundkreisdurchmesser $d_{b1}$ und Grundsteigungswinkel $\gamma_b$ besitzt, lässt sie sich präzise auf Stirnradschleifmaschinen und KMG prüfen:
+
+$$
+d_{b1} = \frac{m_x z_1}{\tan\gamma_b}, \qquad \cos\gamma_b = \cos\gamma \cdot \cos\alpha_n
+$$
+
+## 2. Dreidraht-Prüfmaß ($M$) & Zeichnungsangaben nach ISO 2203
+
+Wegen der schraubenförmigen Gänge greift keine Zahnweitenmessung; stattdessen wird die Zahndicke über das **Dreidrahtmaß ($M$)** mit Messdrahtdurchmesser $d_D$ und Axial-Eingriffswinkel $\alpha_x$ geprüft:
+
+![Schnecken- & Schneckenrad-Zeichnungsangaben nach ISO 2203](/images/series1/part-e/de/ch31_fig2_ksb0002_worm_drawing_sheet.png)
+
+$$
+M \approx d_1 + d_D \left(1 + \frac{1}{\sin\alpha_x}\right) - \frac{s_{x,\text{space}}}{\tan\alpha_x}, \qquad R_k = \frac{d_1}{2} - m_x
+$$
+
+Dabei bezeichnet $R_k$ den **Hohlkehlradius** des Schneckenrades. Bei der lastfreien Tragbildprüfung wird das Tragbild bewusst zu ca. 60 % auf die Auslaufseite verlagert, um unter Last eine zentrierte Ölkeilbildung zu sichern.
+
+```python
+import math
+
+
+def compute_worm_three_wire_approx(
+    mx_mm: float,
+    q_factor: float,
+    z1: int,
+    alpha_n_deg: float = 20.0,
+) -> dict[str, float]:
+    """Berechnet Hohlkehlradius Rk und genähertes Dreidraht-Prüfmaß M."""
+    d1 = mx_mm * q_factor
+    gamma = math.atan2(z1, q_factor)
+    alpha_x = math.atan(math.tan(math.radians(alpha_n_deg)) / math.cos(gamma))
+    d_pin = 1.67 * mx_mm * math.cos(gamma)
+    space_x = 0.5 * math.pi * mx_mm
+    m_wire = d1 + d_pin * (1.0 + 1.0 / math.sin(alpha_x)) - space_x / math.tan(alpha_x)
+    throat_radius = 0.5 * d1 - mx_mm
+    return {
+        "d1_mm": round(d1, 3),
+        "alpha_x_deg": round(math.degrees(alpha_x), 3),
+        "pin_diameter_mm": round(d_pin, 3),
+        "M_three_wire_mm": round(m_wire, 3),
+        "throat_radius_Rk_mm": round(throat_radius, 3),
+    }
+
+
+if __name__ == "__main__":
+    print(compute_worm_three_wire_approx(mx_mm=4.0, q_factor=10.0, z1=2))
+```
+
+## 3. Checkliste der vollständigen Verzahnungsdatentabelle
+
+Eine fertigungsreife Zeichnung nach ISO 2203 enthält zwingend: Flankenform (ZA/ZN/ZI/ZK/ZC), Axialmodul ($m_x$), Gang-/Zähnezahl ($z_1, z_2$), Formzahl ($q$), Steigungswinkel ($\gamma$) samt Gangrichtung, Dreidrahtmaß ($M$), Flankenspiel ($j_n$) sowie Hohlkehlradius ($R_k$) und Werkstoff CuSn12.
+
+[Quelle: DIN 3975-1:2017, ISO 14521:2020 und ISO 2203 / KS B 0002 (Stand Dezember 2026)] [Source: DIN 3975 & ISO 2203]
