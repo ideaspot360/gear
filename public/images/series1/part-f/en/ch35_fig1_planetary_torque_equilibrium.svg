@@ -6,30 +6,30 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 35. Planetary 3-Port Torque Equilibrium (Ts + Tr + Tc = 0)</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">Ch 35. Planetary 3-Port Torque Equilibrium (T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0)</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Static Torque Ratios Across Sun, Ring, Carrier &amp; Tangential Force Balance on N Planets</text>
 
   <!-- 3 Cards -->
   <rect x="55" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="80" y="170" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. Sun Gear Torque (Ts)</text>
-  <text x="80" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">Ts = N · Ft,sp · r_s</text>
+  <text x="80" y="170" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. Sun Gear Torque (T<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
+  <text x="80" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">s</tspan> = N · F<tspan baseline-shift="sub" font-size="72%">t,sp</tspan> · r<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
   <text x="80" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">N parallel sun-planet meshes</text>
 
   <rect x="430" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="455" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. Ring Gear Torque (Tr)</text>
-  <text x="455" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">Tr = (z_r / z_s) · Ts = k · Ts</text>
-  <text x="455" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Same sign as Ts (reaction)</text>
+  <text x="455" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. Ring Gear Torque (T<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
+  <text x="455" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">r</tspan> = (z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>) · T<tspan baseline-shift="sub" font-size="72%">s</tspan> = k · T<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+  <text x="455" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Same sign as T<tspan baseline-shift="sub" font-size="72%">s</tspan> (reaction)</text>
 
   <rect x="805" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="830" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. Carrier Torque (Tc)</text>
-  <text x="830" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">Tc = -(1 + z_r / z_s) · Ts = -(Ts + Tr)</text>
-  <text x="830" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Opposes Ts + Tr (high torque)</text>
+  <text x="830" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. Carrier Torque (T<tspan baseline-shift="sub" font-size="72%">c</tspan>)</text>
+  <text x="830" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">c</tspan> = -(1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>) · T<tspan baseline-shift="sub" font-size="72%">s</tspan> = -(T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
+  <text x="830" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">Opposes T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan> (high torque)</text>
 
   <!-- Bottom Equations -->
   <rect x="55" y="445" width="1090" height="200" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
   <text x="90" y="490" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Torque &amp; Power Conservation Invariants</text>
   <rect x="90" y="515" width="1020" height="46" rx="8" fill="#1e293b"/>
-  <text x="110" y="544" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Static torque balance: Ts + Tr + Tc = 0   (exact neglecting friction)</text>
+  <text x="110" y="544" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Static torque balance: T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0   (exact neglecting friction)</text>
   <rect x="90" y="575" width="1020" height="46" rx="8" fill="#1e293b"/>
-  <text x="110" y="604" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Power conservation: Ts·ωs + Tr·ωr + Tc·ωc = 0   (dual of Willis equation)</text>
+  <text x="110" y="604" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Power conservation: T<tspan baseline-shift="sub" font-size="72%">s</tspan>·ω<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan>·ω<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan>·ω<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0   (dual of Willis equation)</text>
 </svg>

@@ -6,24 +6,24 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第34章 遊星歯車装置の3大幾何学的組立て条件（同軸・等配・隣接）</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">第34章 遊星歯車装置の3大幾何学的組立て条件（同軸・等配・隣接）</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">1つでも破綻すれば組立て不能となる3つの厳密な数学的拘束条件</text>
 
   <!-- Card 1 -->
   <rect x="60" y="120" width="1080" height="158" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="95" y="164" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">1. 同軸条件 (Coaxial Condition)</text>
-  <text x="95" y="206" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">a_sp = a_pr  →  z_r = z_s + 2·z_p (標準歯車)</text>
-  <text x="95" y="248" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">太陽-遊星の中心距離(a_sp)と遊星-内歯車の中心距離(a_pr)の厳密な一致</text>
+  <text x="95" y="164" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">1. 同軸条件</text>
+  <text x="95" y="206" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">a<tspan baseline-shift="sub" font-size="72%">sp</tspan> = a<tspan baseline-shift="sub" font-size="72%">pr</tspan>  →  z<tspan baseline-shift="sub" font-size="72%">r</tspan> = z<tspan baseline-shift="sub" font-size="72%">s</tspan> + 2·z<tspan baseline-shift="sub" font-size="72%">p</tspan> (標準歯車)</text>
+  <text x="95" y="248" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">太陽-遊星(a<tspan baseline-shift="sub" font-size="72%">sp</tspan>)と遊星-内歯車(a<tspan baseline-shift="sub" font-size="72%">pr</tspan>)の中心距離一致（転位時 a<tspan baseline-shift="sub" font-size="72%">w,sp</tspan> = a<tspan baseline-shift="sub" font-size="72%">w,pr</tspan>）</text>
 
   <!-- Card 2 -->
   <rect x="60" y="302" width="1080" height="158" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="95" y="346" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">2. 等配組立て条件 (Assembly Condition)</text>
-  <text x="95" y="388" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">(z_s + z_r) / N = 整数 (Integer)</text>
+  <text x="95" y="346" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">2. 等配組立て条件</text>
+  <text x="95" y="388" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">(z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>) / N = 整数</text>
   <text x="95" y="430" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">N個の遊星歯車を等角度(2π/N)配置した際、全歯溝の位相が同時にかみあう条件</text>
 
   <!-- Card 3 -->
   <rect x="60" y="484" width="1080" height="158" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="95" y="528" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">3. 隣接干渉条件 (Adjacent Clearance)</text>
-  <text x="95" y="570" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">d_ap &lt; 2·a_sp·sin(π / N)</text>
-  <text x="95" y="612" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">隣り合う2つの遊星歯車の歯先円(d_ap)が互いに接触・干渉しない幾何限界</text>
+  <text x="95" y="528" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">3. 隣接干渉条件</text>
+  <text x="95" y="570" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">d<tspan baseline-shift="sub" font-size="72%">ap</tspan> &lt; 2·a<tspan baseline-shift="sub" font-size="72%">sp</tspan>·sin(π / N)</text>
+  <text x="95" y="612" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">隣り合う2つの遊星歯車の歯先円(d<tspan baseline-shift="sub" font-size="72%">ap</tspan>)が互いに接触・干渉しない幾何限界</text>
 </svg>

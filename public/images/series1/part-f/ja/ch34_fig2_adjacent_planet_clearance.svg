@@ -6,8 +6,8 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第34章 隣接遊星干渉幾何学および不等配角（Unequal-Spacing）設計</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">等配条件 (z_s + z_r)/N が非整数でも組立てを可能にする位相角オフセット原理</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">第34章 隣接遊星干渉幾何学および不等配角設計</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">等配条件 (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>)/N が非整数でも組立てを可能にする位相角オフセット原理</text>
 
   <!-- Left Geometric Diagram -->
   <rect x="55" y="120" width="490" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
@@ -26,24 +26,27 @@
   <circle cx="420" cy="440" r="5" fill="#fde68a"/>
   <circle cx="270" cy="290" r="5" fill="#fde68a"/>
 
-  <!-- Cleanly placed labels -->
-  <text x="325" y="505" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">中心距離 a_sp</text>
-  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">歯先円直径 d_ap</text>
-  <text x="248" y="455" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
+  <!-- Angle arc for 2π / N between the two blue radial lines -->
+  <path d="M 271.4,487.2 A 75 75 0 0 0 222.5,438.5" fill="none" stroke="#10b981" stroke-width="2"/>
+  <!-- Cleanly placed labels (a_sp moved down-right completely clear of sun center dot AND orange circle!) -->
+  <rect x="218" y="528" width="144" height="26" rx="5" fill="#0f172a"/>
+  <text x="290" y="546" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">中心距離 a<tspan baseline-shift="sub" font-size="72%">sp</tspan></text>
+  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">歯先円直径 d<tspan baseline-shift="sub" font-size="72%">ap</tspan></text>
+  <text x="268" y="446" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
 
   <!-- Right Rules Card -->
   <rect x="575" y="120" width="570" height="525" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
   <text x="605" y="168" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">遊星数(N)のトレードオフと不等配解法</text>
 
   <rect x="605" y="205" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• N が増えるほど sin(π/N) が減少し、許容最大遊星歯数 z_p が縮小</text>
+  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• N が増えるほど sin(π/N) が減少し、許容最大遊星歯数 z<tspan baseline-shift="sub" font-size="72%">p</tspan> が縮小</text>
 
   <rect x="605" y="307" width="510" height="82" rx="10" fill="#1e293b"/>
   <text x="625" y="354" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 例: N=3 (sin 60° = 0.866) vs N=5 (sin 36° = 0.588)</text>
 
   <rect x="605" y="409" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• (z_s + z_r)/N が非整数の場合でもキャリアピン角度を不等配化すれば組立て可能</text>
+  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• 非整数時はピン角度を不等配化すれば組立て可能</text>
 
   <rect x="605" y="511" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="558" fill="#7dd3fc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">• 位相一致角: θ_i = 2π·k_i / (z_s + z_r) (整数 k_i による歯位相合わせ)</text>
+  <text x="625" y="558" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700">• 位相一致角: θ<tspan baseline-shift="sub" font-size="72%">i</tspan> = 2π·k<tspan baseline-shift="sub" font-size="72%">i</tspan> / (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>) (整数 k<tspan baseline-shift="sub" font-size="72%">i</tspan>)</text>
 </svg>

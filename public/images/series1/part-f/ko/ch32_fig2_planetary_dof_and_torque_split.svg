@@ -12,17 +12,17 @@
   <!-- 4 Mode Rows -->
   <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 1: 링 기어 고정 (R=0)</text>
-  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 선(S) → 출력: 캐리어(C) | 감속비 i = 1 + z_r / z_s (동일 방향 고감속)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 선(S) → 출력: 캐리어(C) | 감속비 i = 1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (동일 방향 고감속)</text>
 
   <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 2: 캐리어 고정 (C=0, Star Gear)</text>
-  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 선(S) → 출력: 링(R) | 감속비 i = -z_r / z_s (역방향 회전 출력)</text>
+  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 2: 캐리어 고정 (C=0, 스타 기어)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 선(S) → 출력: 링(R) | 감속비 i = -z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (역방향 회전 출력)</text>
 
   <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
   <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 3: 선 기어 고정 (S=0)</text>
-  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 링(R) → 출력: 캐리어(C) | 감속비 i = 1 + z_s / z_r (소폭 감속)</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">입력: 링(R) → 출력: 캐리어(C) | 감속비 i = 1 + z<tspan baseline-shift="sub" font-size="72%">s</tspan> / z<tspan baseline-shift="sub" font-size="72%">r</tspan> (소폭 감속)</text>
 
   <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
-  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 4: 2자유도 차동·파워 스플릿 (No Fixed Member)</text>
+  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">모드 4: 2자유도 차동·파워 스플릿 (고정 요소 없음)</text>
   <text x="90" y="610" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">엔진(C) + 모터(S) 동시 입력으로 연속 가변 변속(e-CVT) 및 차동 배분 구현</text>
 </svg>

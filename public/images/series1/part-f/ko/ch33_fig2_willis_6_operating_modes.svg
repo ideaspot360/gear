@@ -6,12 +6,12 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제33장. 윌리스 방정식 기반 6가지 작동 모드 변속비 매트릭스 (k = z_r / z_s)</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제33장. 윌리스 방정식 기반 6가지 작동 모드 변속비 매트릭스 (k = z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">고정·입력·출력 포트 조합에 따른 감속·증속·역전 범위 및 토크 배율</text>
   <rect x="60" y="118" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
 <text x="90" y="160" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">1. R 고정 | S 입력 → C 출력 : i = 1 + k  (표준 감속, 동방향, 최대 토크 배율)</text><rect x="60" y="206" width="1080" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
 <text x="90" y="248" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">2. R 고정 | C 입력 → S 출력 : i = 1 / (1 + k)  (표준 증속, 동방향)</text><rect x="60" y="294" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-<text x="90" y="336" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. S 고정 | R 입력 → C 출력 : i = 1 + 1/k  (소폭 감속, 동방향, i ∈ (1, 2))</text><rect x="60" y="382" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="90" y="336" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">3. S 고정 | R 입력 → C 출력 : i = 1 + 1/k  (소폭 감속, 동방향, 1 &lt; i &lt; 2)</text><rect x="60" y="382" width="1080" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
 <text x="90" y="424" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">4. S 고정 | C 입력 → R 출력 : i = k / (1 + k)  (소폭 증속, 동방향)</text><rect x="60" y="470" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
 <text x="90" y="512" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">5. C 고정 | S 입력 → R 출력 : i = -k  (역전 감속, 스타 기어 배치)</text><rect x="60" y="558" width="1080" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
 <text x="90" y="600" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700">6. C 고정 | R 입력 → S 출력 : i = -1 / k  (역전 증속)</text>

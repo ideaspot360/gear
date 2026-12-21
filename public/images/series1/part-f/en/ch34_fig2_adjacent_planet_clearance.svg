@@ -6,8 +6,8 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Ch 34. Adjacent Planet Clearance Geometry &amp; Unequal-Spacing Phasing</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Geometric Limit on Planet Count N and Phase-Angle Offset When (z_s + z_r)/N Is Non-Integer</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">Ch 34. Adjacent Planet Clearance Geometry &amp; Unequal-Spacing Phasing</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Geometric Limit on Planet Count N and Phase-Angle Offset When (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>)/N Is Non-Integer</text>
 
   <!-- Left Geometric Diagram -->
   <rect x="55" y="120" width="490" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
@@ -26,24 +26,27 @@
   <circle cx="420" cy="440" r="5" fill="#fde68a"/>
   <circle cx="270" cy="290" r="5" fill="#fde68a"/>
 
-  <!-- Cleanly placed labels -->
-  <text x="325" y="505" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Center Dist. a_sp</text>
-  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Tip Dia. d_ap</text>
-  <text x="248" y="455" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
+  <!-- Angle arc for 2π / N between the two blue radial lines -->
+  <path d="M 271.4,487.2 A 75 75 0 0 0 222.5,438.5" fill="none" stroke="#10b981" stroke-width="2"/>
+  <!-- Cleanly placed labels (a_sp moved down-right completely clear of sun center dot AND orange circle!) -->
+  <rect x="218" y="528" width="144" height="26" rx="5" fill="#0f172a"/>
+  <text x="290" y="546" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Center Dist. a<tspan baseline-shift="sub" font-size="72%">sp</tspan></text>
+  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Tip Dia. d<tspan baseline-shift="sub" font-size="72%">ap</tspan></text>
+  <text x="268" y="446" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
 
   <!-- Right Rules Card -->
   <rect x="575" y="120" width="570" height="525" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
   <text x="605" y="168" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Planet Count (N) Trade-Off &amp; Unequal Phasing</text>
 
   <rect x="605" y="205" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Larger N shrinks sin(π/N), capping max planet teeth z_p</text>
+  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Larger N shrinks sin(π/N), capping max planet teeth z<tspan baseline-shift="sub" font-size="72%">p</tspan></text>
 
   <rect x="605" y="307" width="510" height="82" rx="10" fill="#1e293b"/>
   <text x="625" y="354" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Example: N=3 (sin 60° = 0.866) vs. N=5 (sin 36° = 0.588)</text>
 
   <rect x="605" y="409" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• If (z_s+z_r)/N ≠ int, unequal pin angles still assemble</text>
+  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• If (z<tspan baseline-shift="sub" font-size="72%">s</tspan>+z<tspan baseline-shift="sub" font-size="72%">r</tspan>)/N ≠ int, unequal pin angles still assemble</text>
 
   <rect x="605" y="511" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="558" fill="#7dd3fc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">• Exact phase angle: θ_i = 2π·k_i / (z_s + z_r)</text>
+  <text x="625" y="558" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700">• Exact phase angle: θ<tspan baseline-shift="sub" font-size="72%">i</tspan> = 2π·k<tspan baseline-shift="sub" font-size="72%">i</tspan> / (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
 </svg>

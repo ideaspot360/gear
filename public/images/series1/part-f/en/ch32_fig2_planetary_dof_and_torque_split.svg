@@ -12,15 +12,15 @@
   <!-- 4 Mode Rows -->
   <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 1: Ring Fixed (R = 0, Standard Planetary)</text>
-  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Sun (S) → Output: Carrier (C) | Ratio i = 1 + z_r / z_s (same direction)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Sun (S) → Output: Carrier (C) | Ratio i = 1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (same direction)</text>
 
   <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
   <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 2: Carrier Fixed (C = 0, Star Arrangement)</text>
-  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Sun (S) → Output: Ring (R) | Ratio i = -z_r / z_s (reversed output)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Sun (S) → Output: Ring (R) | Ratio i = -z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (reversed output)</text>
 
   <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
   <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 3: Sun Fixed (S = 0)</text>
-  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Ring (R) → Output: Carrier (C) | Ratio i = 1 + z_s / z_r (mild reduction)</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Input: Ring (R) → Output: Carrier (C) | Ratio i = 1 + z<tspan baseline-shift="sub" font-size="72%">s</tspan> / z<tspan baseline-shift="sub" font-size="72%">r</tspan> (mild reduction)</text>
 
   <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
   <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 4: 2-DOF Differential / Power-Split (All 3 Rotating)</text>

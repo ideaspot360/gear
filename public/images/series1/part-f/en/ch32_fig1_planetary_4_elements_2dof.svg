@@ -11,16 +11,16 @@
 
   <!-- 2x2 Elements -->
   <rect x="60" y="120" width="520" height="145" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="90" y="166" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">1. Sun Gear (S, z_s)</text>
+  <text x="90" y="166" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">1. Sun Gear (S, z<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
   <text x="90" y="216" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Central external gear (high-speed, low-torque port)</text>
 
   <rect x="620" y="120" width="520" height="145" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="650" y="166" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">2. Planet Gears (P, z_p)</text>
+  <text x="650" y="166" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">2. Planet Gears (P, z<tspan baseline-shift="sub" font-size="72%">p</tspan>)</text>
   <text x="650" y="216" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">N planets share torque (simultaneous spin &amp; orbit)</text>
 
   <rect x="60" y="290" width="520" height="145" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="90" y="336" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">3. Ring Gear (R, z_r)</text>
-  <text x="90" y="386" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Internal gear annulus (basic ratio ρ = z_r / z_s)</text>
+  <text x="90" y="336" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">3. Ring Gear (R, z<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
+  <text x="90" y="386" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Internal gear annulus (basic ratio ρ = z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
 
   <rect x="620" y="290" width="520" height="145" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
   <text x="650" y="336" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">4. Planet Carrier (C)</text>
@@ -30,7 +30,7 @@
   <rect x="60" y="465" width="1080" height="185" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
   <text x="95" y="510" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Coaxial Assembly &amp; 2-DOF Kinematic Invariants</text>
   <rect x="95" y="532" width="1010" height="44" rx="8" fill="#1e293b"/>
-  <text x="115" y="560" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Coaxial center-distance closure: r_s + 2·r_p = r_r  →  z_r = z_s + 2·z_p (standard teeth)</text>
+  <text x="115" y="560" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Coaxial center-distance closure: r<tspan baseline-shift="sub" font-size="72%">s</tspan> + 2·r<tspan baseline-shift="sub" font-size="72%">p</tspan> = r<tspan baseline-shift="sub" font-size="72%">r</tspan>  →  z<tspan baseline-shift="sub" font-size="72%">r</tspan> = z<tspan baseline-shift="sub" font-size="72%">s</tspan> + 2·z<tspan baseline-shift="sub" font-size="72%">p</tspan> (standard teeth)</text>
   <rect x="95" y="588" width="1010" height="44" rx="8" fill="#1e293b"/>
   <text x="115" y="616" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Grubler's DOF = 2: fixing any 1 of {S, R, C} yields a 1-DOF reducer; 2 inputs = differential</text>
 </svg>

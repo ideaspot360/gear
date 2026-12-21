@@ -6,24 +6,24 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제34장. 유성기어 장치 3대 기하학적 조립 조건 (동축·등분·인접)</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">제34장. 유성기어 장치 3대 기하학적 조립 조건 (동축·등분·인접)</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">단 1개라도 어긋나면 조립 자체가 불가능한 3대 수학적 불변 조건</text>
 
   <!-- Card 1 -->
   <rect x="60" y="120" width="1080" height="158" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="95" y="164" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">1. 동축 조건 (Coaxial Condition)</text>
-  <text x="95" y="206" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">r_s + r_p = r_r - r_p  →  z_r = z_s + 2·z_p (표준)</text>
-  <text x="95" y="248" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">선-유성 중심거리(a_sp)와 유성-링 중심거리(a_pr)의 엄밀 일치 (전위 시 a_w,sp = a_w,pr)</text>
+  <text x="95" y="164" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">1. 동축 조건</text>
+  <text x="95" y="206" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">r<tspan baseline-shift="sub" font-size="72%">s</tspan> + r<tspan baseline-shift="sub" font-size="72%">p</tspan> = r<tspan baseline-shift="sub" font-size="72%">r</tspan> - r<tspan baseline-shift="sub" font-size="72%">p</tspan>  →  z<tspan baseline-shift="sub" font-size="72%">r</tspan> = z<tspan baseline-shift="sub" font-size="72%">s</tspan> + 2·z<tspan baseline-shift="sub" font-size="72%">p</tspan> (표준)</text>
+  <text x="95" y="248" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">선-유성 중심거리(a<tspan baseline-shift="sub" font-size="72%">sp</tspan>)와 유성-링 중심거리(a<tspan baseline-shift="sub" font-size="72%">pr</tspan>)의 엄밀 일치 (전위 시 a<tspan baseline-shift="sub" font-size="72%">w,sp</tspan> = a<tspan baseline-shift="sub" font-size="72%">w,pr</tspan>)</text>
 
   <!-- Card 2 -->
   <rect x="60" y="302" width="1080" height="158" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="95" y="346" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">2. 등분 조립 조건 (Assembly / Mesh Condition)</text>
-  <text x="95" y="388" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">(z_s + z_r) / N = 정수 (Integer)</text>
+  <text x="95" y="346" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">2. 등분 조립 조건</text>
+  <text x="95" y="388" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">(z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>) / N = 정수</text>
   <text x="95" y="430" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">N개 유성 기어를 원주 등각도(2π/N)로 배치했을 때 모든 치홈 위상이 동시에 맞물리는 조건</text>
 
   <!-- Card 3 -->
   <rect x="60" y="484" width="1080" height="158" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="95" y="528" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">3. 인접 간섭 조건 (Adjacent Planet Clearance)</text>
-  <text x="95" y="570" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">d_ap &lt; 2·(r_s + r_p)·sin(π / N) = 2·a_sp·sin(π / N)</text>
-  <text x="95" y="612" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">인접한 두 유성 기어의 이끝원(d_ap)이 서로 부딪히지 않기 위한 최소 중심각 간극</text>
+  <text x="95" y="528" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700">3. 인접 간섭 조건</text>
+  <text x="95" y="570" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">d<tspan baseline-shift="sub" font-size="72%">ap</tspan> &lt; 2·(r<tspan baseline-shift="sub" font-size="72%">s</tspan> + r<tspan baseline-shift="sub" font-size="72%">p</tspan>)·sin(π / N) = 2·a<tspan baseline-shift="sub" font-size="72%">sp</tspan>·sin(π / N)</text>
+  <text x="95" y="612" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">인접한 두 유성 기어의 이끝원(d<tspan baseline-shift="sub" font-size="72%">ap</tspan>)이 서로 부딪히지 않기 위한 최소 중심각 간극</text>
 </svg>

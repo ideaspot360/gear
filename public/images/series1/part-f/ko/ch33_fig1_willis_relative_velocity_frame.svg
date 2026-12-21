@@ -10,30 +10,30 @@
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
   <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제33장. 윌리스(Willis) 상대속도 좌표계 변환 및 기본방정식 유도</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">캐리어(C)에 올라탄 관찰자 시점(-ωc)으로 변환하여 일반 기어열과 동일하게 해석</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">캐리어(C)에 올라탄 관찰자 시점(-ω<tspan baseline-shift="sub" font-size="72%">c</tspan>)으로 변환하여 일반 기어열과 동일하게 해석</text>
 
   <!-- 3 Steps Vertical Pipeline -->
   <rect x="60" y="115" width="1080" height="92" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="90" y="152" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 1. 절대 좌표계 (지상 관측)</text>
-  <text x="90" y="186" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">선(ωs), 링(ωr), 캐리어(ωc)가 모두 회전하여 직관적 해석 불가</text>
+  <text x="90" y="152" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">단계 1. 절대 좌표계 (지상 관측)</text>
+  <text x="90" y="186" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">선(ω<tspan baseline-shift="sub" font-size="72%">s</tspan>), 링(ω<tspan baseline-shift="sub" font-size="72%">r</tspan>), 캐리어(ω<tspan baseline-shift="sub" font-size="72%">c</tspan>)가 모두 회전하여 직관적 해석 불가</text>
 
   <line x1="600" y1="207" x2="600" y2="233" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
 
   <rect x="60" y="238" width="1080" height="92" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="90" y="275" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 2. 캐리어 고정 좌표계 (-ωc 가산)</text>
-  <text x="90" y="309" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">모든 요소에서 ωc 를 빼면 캐리어 정지(ωc' = 0) → 일반 기어열화!</text>
+  <text x="90" y="275" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">단계 2. 캐리어 고정 좌표계 (-ω<tspan baseline-shift="sub" font-size="72%">c</tspan> 가산)</text>
+  <text x="90" y="309" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">모든 요소에서 ω<tspan baseline-shift="sub" font-size="72%">c</tspan> 를 빼면 캐리어 정지(ω<tspan baseline-shift="sub" font-size="72%">c</tspan>' = 0) → 일반 기어열화!</text>
 
   <line x1="600" y1="330" x2="600" y2="356" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
 
   <rect x="60" y="361" width="1080" height="92" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-  <text x="90" y="398" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Step 3. 윌리스 기본방정식 완성</text>
-  <text x="90" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="15.5" font-weight="700">(ωr - ωc) / (ωs - ωc) = i0 = -z_s / z_r  →  ωs + k·ωr - (1+k)·ωc = 0</text>
+  <text x="90" y="398" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">단계 3. 윌리스 기본방정식 완성</text>
+  <text x="90" y="432" fill="#fde68a" font-family="Consolas, monospace" font-size="15.5" font-weight="700">(ω<tspan baseline-shift="sub" font-size="72%">r</tspan> - ω<tspan baseline-shift="sub" font-size="72%">c</tspan>)/(ω<tspan baseline-shift="sub" font-size="72%">s</tspan> - ω<tspan baseline-shift="sub" font-size="72%">c</tspan>) = -z<tspan baseline-shift="sub" font-size="72%">s</tspan> / z<tspan baseline-shift="sub" font-size="72%">r</tspan>  →  ω<tspan baseline-shift="sub" font-size="72%">s</tspan> + k·ω<tspan baseline-shift="sub" font-size="72%">r</tspan> - (1+k)·ω<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0</text>
 
   <!-- Bottom Note -->
   <rect x="60" y="482" width="1080" height="170" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
-  <text x="95" y="525" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">선형 변속비 항등식 (Linear Speed-Ratio Invariant, k = z_r / z_s)</text>
+  <text x="95" y="525" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">선형 변속비 항등식 (기본 잇수비 k = z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
   <rect x="95" y="545" width="1010" height="42" rx="8" fill="#1e293b"/>
-  <text x="115" y="572" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• ωs + (z_r / z_s)·ωr - (1 + z_r / z_s)·ωc = 0  (선·링·캐리어 속도의 엄밀한 선형 결합)</text>
+  <text x="115" y="572" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• ω<tspan baseline-shift="sub" font-size="72%">s</tspan> + (z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>)·ω<tspan baseline-shift="sub" font-size="72%">r</tspan> - (1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>)·ω<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0  (선·링·캐리어 속도의 엄밀한 선형 결합)</text>
   <rect x="95" y="597" width="1010" height="42" rx="8" fill="#1e293b"/>
-  <text x="115" y="624" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 유성 기어 잇수 z_p 는 외접(-z_s/z_p)과 내접(+z_p/z_r) 곱에서 소거되며 부호(-)만 보존됨</text>
+  <text x="115" y="624" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 유성 기어 잇수 z<tspan baseline-shift="sub" font-size="72%">p</tspan> 는 외접(-z<tspan baseline-shift="sub" font-size="72%">s</tspan>/z<tspan baseline-shift="sub" font-size="72%">p</tspan>)과 내접(+z<tspan baseline-shift="sub" font-size="72%">p</tspan>/z<tspan baseline-shift="sub" font-size="72%">r</tspan>) 곱에서 소거되며 부호(-)만 보존됨</text>
 </svg>

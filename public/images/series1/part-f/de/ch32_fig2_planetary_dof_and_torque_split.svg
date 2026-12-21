@@ -12,15 +12,15 @@
   <!-- 4 Mode Rows -->
   <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 1: Hohlrad fest (R = 0, Standard-Planetengetriebe)</text>
-  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Steg (C) | i = 1 + z_r / z_s (gleichsinnig)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Steg (C) | i = 1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (gleichsinnig)</text>
 
   <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
   <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 2: Steg fest (C = 0, Standgetriebe)</text>
-  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Hohlrad (R) | i = -z_r / z_s (Drehrichtungsumkehr)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Sonne (S) → Abtrieb: Hohlrad (R) | i = -z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (Drehrichtungsumkehr)</text>
 
   <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
   <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 3: Sonnenrad fest (S = 0)</text>
-  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Hohlrad (R) → Abtrieb: Steg (C) | i = 1 + z_s / z_r</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Antrieb: Hohlrad (R) → Abtrieb: Steg (C) | i = 1 + z<tspan baseline-shift="sub" font-size="72%">s</tspan> / z<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
 
   <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
   <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Modus 4: 2-DOF-Überlagerungsgetriebe (Alle 3 Wellen drehen)</text>

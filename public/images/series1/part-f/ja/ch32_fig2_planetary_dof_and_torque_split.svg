@@ -11,18 +11,18 @@
 
   <!-- 4 Mode Rows -->
   <rect x="60" y="120" width="1080" height="115" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 1: 内歯車固定 (R = 0, 標準プラネタリ)</text>
-  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: キャリア(C) | 減速比 i = 1 + z_r / z_s (同方向減速)</text>
+  <text x="90" y="162" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">モード 1: 内歯車固定 (R = 0, 標準プラネタリ)</text>
+  <text x="90" y="204" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: キャリア(C) | 減速比 i = 1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (同方向減速)</text>
 
   <rect x="60" y="255" width="1080" height="115" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 2: キャリア固定 (C = 0, スター型)</text>
-  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: 内歯車(R) | 減速比 i = -z_r / z_s (逆転出力)</text>
+  <text x="90" y="297" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">モード 2: キャリア固定 (C = 0, スター型)</text>
+  <text x="90" y="339" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 太陽(S) → 出力: 内歯車(R) | 減速比 i = -z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan> (逆転出力)</text>
 
   <rect x="60" y="390" width="1080" height="115" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-  <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 3: 太陽歯車固定 (S = 0)</text>
-  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 内歯車(R) → 出力: キャリア(C) | 減速比 i = 1 + z_s / z_r</text>
+  <text x="90" y="432" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">モード 3: 太陽歯車固定 (S = 0)</text>
+  <text x="90" y="474" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">入力: 内歯車(R) → 出力: キャリア(C) | 減速比 i = 1 + z<tspan baseline-shift="sub" font-size="72%">s</tspan> / z<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
 
   <rect x="60" y="525" width="1080" height="120" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>
-  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Mode 4: 2自由度 差動・動力分割モード (全3軸回転)</text>
+  <text x="90" y="568" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">モード 4: 2自由度 差動・動力分割モード (全3軸回転)</text>
   <text x="90" y="610" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">エンジン(C) + モータ(S) の2入力により無段変速(e-CVT)および差動配分を実現</text>
 </svg>

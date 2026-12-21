@@ -6,20 +6,20 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 35. Wälzleistungs-Wirkungsgrad &amp; Lastaufteilung (Kγ) im Planetengetriebe</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Ableitung des Gesamtwirkungsgrades η aus Standverlust ψ0 &amp; Beherrschung von Kγ</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">Kap. 35. Wälzleistungs-Wirkungsgrad &amp; Lastaufteilung (Kγ) im Planetengetriebe</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Ableitung des Gesamtwirkungsgrades η aus Standverlust ψ<tspan baseline-shift="sub" font-size="72%">0</tspan> &amp; Beherrschung von Kγ</text>
 
   <!-- Top Card A -->
   <rect x="60" y="115" width="1080" height="162" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
   <text x="90" y="156" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">A. Wälzleistungs-Methode im Stegsystem</text>
-  <text x="90" y="194" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Wälzleistung (Zahneingriff): Pw = |Ts · (ωs - ωc)|</text>
-  <text x="90" y="226" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Hohlrad fest (S → C): η = (1 + k·η0) / (1 + k)   [η0 = η_sp · η_pr]</text>
-  <text x="90" y="258" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Steg fest (S → R): η = η0   (100 % Wälzleistungsanteil)</text>
+  <text x="90" y="194" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Wälzleistung (Zahneingriff): P<tspan baseline-shift="sub" font-size="72%">w</tspan> = |T<tspan baseline-shift="sub" font-size="72%">s</tspan> · (ω<tspan baseline-shift="sub" font-size="72%">s</tspan> - ω<tspan baseline-shift="sub" font-size="72%">c</tspan>)|</text>
+  <text x="90" y="226" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Hohlrad fest (S → C): η = (1 + k·η<tspan baseline-shift="sub" font-size="72%">0</tspan>) / (1 + k)   [η<tspan baseline-shift="sub" font-size="72%">0</tspan> = η<tspan baseline-shift="sub" font-size="72%">sp</tspan> · η<tspan baseline-shift="sub" font-size="72%">pr</tspan>]</text>
+  <text x="90" y="258" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Steg fest (S → R): η = η<tspan baseline-shift="sub" font-size="72%">0</tspan>   (100 % Wälzleistungsanteil)</text>
 
   <!-- Middle Card B -->
   <rect x="60" y="295" width="1080" height="162" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="90" y="336" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">B. Lastaufteilungsfaktor (Kγ nach ISO 6336 / AGMA 6123)</text>
-  <text x="90" y="374" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Ideal: Ft,ges / N  →  Auslegungsspitze: Ft,max = Kγ · (Ft,ges / N)</text>
+  <text x="90" y="374" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Ideal: F<tspan baseline-shift="sub" font-size="72%">t,ges</tspan> / N  →  Auslegungsspitze: F<tspan baseline-shift="sub" font-size="72%">t,max</tspan> = Kγ · (F<tspan baseline-shift="sub" font-size="72%">t,ges</tspan> / N)</text>
   <text x="90" y="406" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• N = 3 mit schwimmender Sonne: Kγ ≈ 1,00–1,05 (statisch bestimmt)</text>
   <text x="90" y="438" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• N ≥ 4 überbestimmt: Kγ = 1,15–1,35 (enge Bolzenteilungstoleranz nötig)</text>
 
@@ -27,7 +27,7 @@
   <rect x="60" y="478" width="1080" height="175" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
   <text x="90" y="520" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Fazit für hocheffiziente Planetengetriebe (Abschluss Serie 1)</text>
   <rect x="90" y="540" width="1020" height="42" rx="8" fill="#1e293b"/>
-  <text x="110" y="566" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">1. Bei festem Hohlrad fließt nur ein Teil als Wälzleistung, sodass η &gt; η0 (z. B. 98,5 %+) wird</text>
+  <text x="110" y="566" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">1. Bei festem Hohlrad fließt nur ein Teil als Wälzleistung, sodass η &gt; η<tspan baseline-shift="sub" font-size="72%">0</tspan> (z. B. 98,5 %+) wird</text>
   <rect x="90" y="592" width="1020" height="42" rx="8" fill="#1e293b"/>
   <text x="110" y="618" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">2. Blindleistungs-Kreisläufe erhöhen die Wälzleistung über die Antriebsleistung hinaus</text>
 </svg>

@@ -6,8 +6,8 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 34. Nachbarschafts-Geometrie &amp; ungleichmäßige Planetenteilung</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Grenze der Planetenzahl N und Phasenversatz bei nichtganzzahligem (z_s + z_r)/N</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">Kap. 34. Nachbarschafts-Geometrie &amp; ungleichmäßige Planetenteilung</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Grenze der Planetenzahl N und Phasenversatz bei nichtganzzahligem (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>)/N</text>
 
   <!-- Left Geometric Diagram -->
   <rect x="55" y="120" width="490" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
@@ -26,24 +26,27 @@
   <circle cx="420" cy="440" r="5" fill="#fde68a"/>
   <circle cx="270" cy="290" r="5" fill="#fde68a"/>
 
-  <!-- Cleanly placed labels -->
-  <text x="325" y="505" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Achsabstand a_sp</text>
-  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Kopfkreis d_ap</text>
-  <text x="248" y="455" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
+  <!-- Angle arc for 2π / N between the two blue radial lines -->
+  <path d="M 271.4,487.2 A 75 75 0 0 0 222.5,438.5" fill="none" stroke="#10b981" stroke-width="2"/>
+  <!-- Cleanly placed labels (a_sp moved down-right completely clear of sun center dot AND orange circle!) -->
+  <rect x="218" y="528" width="144" height="26" rx="5" fill="#0f172a"/>
+  <text x="290" y="546" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Achsabstand a<tspan baseline-shift="sub" font-size="72%">sp</tspan></text>
+  <text x="270" y="245" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Kopfkreis d<tspan baseline-shift="sub" font-size="72%">ap</tspan></text>
+  <text x="268" y="446" text-anchor="start" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">2π / N</text>
 
   <!-- Right Rules Card -->
   <rect x="575" y="120" width="570" height="525" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
   <text x="605" y="168" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Einfluss von N &amp; ungleiche Stegteilung</text>
 
   <rect x="605" y="205" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Größeres N verkleinert sin(π/N) und begrenzt maximal zulässiges z_p</text>
+  <text x="625" y="252" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Größeres N verkleinert sin(π/N) und begrenzt maximal zulässiges z<tspan baseline-shift="sub" font-size="72%">p</tspan></text>
 
   <rect x="605" y="307" width="510" height="82" rx="10" fill="#1e293b"/>
   <text x="625" y="354" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Beispiel: N=3 (sin 60° = 0,866) vs. N=5 (sin 36° = 0,588)</text>
 
   <rect x="605" y="409" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Ist (z_s + z_r)/N nicht ganzzahlig, hilft gezielt ungleiche Bolzenteilung</text>
+  <text x="625" y="456" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">• Ist (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>)/N nicht ganzzahlig, hilft gezielt ungleiche Bolzenteilung</text>
 
   <rect x="605" y="511" width="510" height="82" rx="10" fill="#1e293b"/>
-  <text x="625" y="558" fill="#7dd3fc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">• Exakter Teilungswinkel: θ_i = 2π·k_i / (z_s + z_r) mit ganzzahligem k_i</text>
+  <text x="625" y="558" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700">• Teilungswinkel: θ<tspan baseline-shift="sub" font-size="72%">i</tspan> = 2π·k<tspan baseline-shift="sub" font-size="72%">i</tspan> / (z<tspan baseline-shift="sub" font-size="72%">s</tspan> + z<tspan baseline-shift="sub" font-size="72%">r</tspan>) (k<tspan baseline-shift="sub" font-size="72%">i</tspan> ∈ ℤ)</text>
 </svg>

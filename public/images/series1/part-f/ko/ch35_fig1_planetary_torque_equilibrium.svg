@@ -6,30 +6,30 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">제35장. 유성기어 3포트 토크 평형 (Ts + Tr + Tc = 0) 및 접선력 분배</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Noto Sans CJK JP, Meiryo, Yu Gothic, Segoe UI, sans-serif" font-size="24" font-weight="700">제35장. 유성기어 3포트 토크 평형 (T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0) 및 접선력 분배</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">선(S)·링(R)·캐리어(C) 사이의 정적 토크 비례식과 유성 핀(N개) 반력 평형</text>
 
   <!-- 3 Cards -->
   <rect x="55" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="80" y="170" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 선 기어 토크 (Sun, Ts)</text>
-  <text x="80" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">Ts = N · Ft,sp · r_s</text>
-  <text x="80" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">N개 유성 기어와 동시에 접선력 Ft,sp 로 맞물려 토크 분할</text>
+  <text x="80" y="170" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 선 기어 토크 (T<tspan baseline-shift="sub" font-size="72%">s</tspan>)</text>
+  <text x="80" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="15" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">s</tspan> = N · F<tspan baseline-shift="sub" font-size="72%">t,sp</tspan> · r<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+  <text x="80" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">N개 유성에 접선력 F<tspan baseline-shift="sub" font-size="72%">t,sp</tspan> 로 분할</text>
 
   <rect x="430" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="455" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 링 기어 토크 (Ring, Tr)</text>
-  <text x="455" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">Tr = (z_r / z_s) · Ts = k · Ts</text>
-  <text x="455" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">선 기어와 동일 부호(+)로 작용하며 반력 토크 지지</text>
+  <text x="455" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. 링 기어 토크 (T<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
+  <text x="455" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="14.5" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">r</tspan> = (z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>) · T<tspan baseline-shift="sub" font-size="72%">s</tspan> = k · T<tspan baseline-shift="sub" font-size="72%">s</tspan></text>
+  <text x="455" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">선 기어와 동일 부호(+) 반력 지지</text>
 
   <rect x="805" y="125" width="340" height="285" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="830" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 캐리어 토크 (Carrier, Tc)</text>
-  <text x="830" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">Tc = -(1 + z_r / z_s) · Ts = -(Ts + Tr)</text>
-  <text x="830" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">선·링 토크의 합과 크기가 같고 방향이 반대인 출력 토크</text>
+  <text x="830" y="170" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. 캐리어 토크 (T<tspan baseline-shift="sub" font-size="72%">c</tspan>)</text>
+  <text x="830" y="235" fill="#f8fafc" font-family="Consolas, monospace" font-size="13.5" font-weight="700">T<tspan baseline-shift="sub" font-size="72%">c</tspan> = -(1 + z<tspan baseline-shift="sub" font-size="72%">r</tspan> / z<tspan baseline-shift="sub" font-size="72%">s</tspan>) · T<tspan baseline-shift="sub" font-size="72%">s</tspan> = -(T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan>)</text>
+  <text x="830" y="305" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13">-(T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan>) 반대 방향 고토크 출력</text>
 
   <!-- Bottom Equations -->
   <rect x="55" y="445" width="1090" height="200" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
-  <text x="90" y="490" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">유성기어 토크·동력 불변 방정식 (Torque &amp; Virtual Power Balance)</text>
+  <text x="90" y="490" fill="#c7d2fe" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">유성기어 토크·동력 불변 방정식</text>
   <rect x="90" y="515" width="1020" height="46" rx="8" fill="#1e293b"/>
-  <text x="110" y="544" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 정적 토크 평형: Ts + Tr + Tc = 0   (외부 마찰 무시 시 항상 성립)</text>
+  <text x="110" y="544" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 정적 토크 평형: T<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0   (외부 마찰 무시 시 항상 성립)</text>
   <rect x="90" y="575" width="1020" height="46" rx="8" fill="#1e293b"/>
-  <text x="110" y="604" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 가상 동력 평형: Ts·ωs + Tr·ωr + Tc·ωc = 0   (윌리스 방정식의 쌍대 관계)</text>
+  <text x="110" y="604" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• 가상 동력 평형: T<tspan baseline-shift="sub" font-size="72%">s</tspan>·ω<tspan baseline-shift="sub" font-size="72%">s</tspan> + T<tspan baseline-shift="sub" font-size="72%">r</tspan>·ω<tspan baseline-shift="sub" font-size="72%">r</tspan> + T<tspan baseline-shift="sub" font-size="72%">c</tspan>·ω<tspan baseline-shift="sub" font-size="72%">c</tspan> = 0   (윌리스 방정식의 쌍대 관계)</text>
 </svg>
