@@ -102,13 +102,34 @@ const toolsI18n = {
     label.textContent = `${progress}%`;
   }
 
+  function sanitizeTocKatex() {
+    const links = document.querySelectorAll('starlight-toc a, mobile-starlight-toc a');
+    links.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#') || href === '#_top') return;
+      const targetId = decodeURIComponent(href.slice(1));
+      const heading = document.getElementById(targetId);
+      if (!heading || !heading.querySelector('.katex')) return;
+      const clone = heading.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('.katex-mathml, .sl-anchor-link').forEach((el) => el.remove());
+      const cleanSpan = link.querySelector('span');
+      const targetEl = cleanSpan || link;
+      targetEl.innerHTML = clone.innerHTML.trim();
+    });
+  }
+
+  function initSidebar() {
+    updateProgress();
+    sanitizeTocKatex();
+  }
+
   window.addEventListener('scroll', updateProgress, { passive: true });
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateProgress);
+    document.addEventListener('DOMContentLoaded', initSidebar);
   } else {
-    updateProgress();
+    initSidebar();
   }
-  document.addEventListener('astro:page-load', updateProgress);
+  document.addEventListener('astro:page-load', initSidebar);
 </script>
 
 <style>

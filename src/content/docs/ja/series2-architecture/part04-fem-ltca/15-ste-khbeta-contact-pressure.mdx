@@ -21,7 +21,7 @@ required_diagrams:
   - "/images/series2/part04/ja/ch15_fig2_khbeta_and_hertz_pressure.png"
 series: architecture
 ---
-作用面LTCAソルバーが各位相 $\theta_k$ で節点荷重 $F_i(\theta_k)$ と剛体接近量 $\Delta(\theta_k)$ を収束させても、生の数値配列のままでは設計判断に使えない。NVH設計者は**静的伝達誤差(STE)**のPeak-to-Peak値とかみ合い周波数(GMF) 1〜3次高調波スペクトルを必要とし、強度設計者はISO 6336の**歯幅方向荷重分布係数($K_{H\beta}$)**と最大**Hertz接触圧力($p_0$)**を即座に読み取る必要がある。
+作用面LTCAソルバーが各位相 $\theta_k$ で節点荷重 $F_i(\theta_k)$ と剛体接近量 $\Delta(\theta_k)$ を収束させても、生の数値配列のままでは設計判断に使えない。NVH設計者は<strong>静的伝達誤差(STE)</strong>のPeak-to-Peak値とかみ合い周波数(GMF) 1〜3次高調波スペクトルを必要とし、強度設計者はISO 6336の<strong>歯幅方向荷重分布係数(</strong>$K_{H\beta}$<strong>)</strong>と最大<strong>Hertz接触圧力(</strong>$p_0$<strong>)</strong>を即座に読み取る必要がある。
 
 本章では、LTCAの収束解からこれらの設計指標を抽出する3段階の後処理パイプラインを定義する。
 

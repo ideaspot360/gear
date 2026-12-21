@@ -633,4 +633,38 @@ starlight-toc ul ul {
   margin: 0.2rem 0 0.2rem 0.35rem !important;
 }
 
+/* 8. Korean typography & visual QA polish (Gate 4 Playwright fixes) */
+.hero h1,
+.hero .tagline,
+.card .title,
+.card .body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.card-grid.stagger > :nth-child(even) {
+  transform: none !important;
+}
+
+.sl-markdown-content p .katex {
+  margin-right: 0.1em;
+}
+
+[data-theme='light'] .badge-standard {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+[data-theme='light'] .badge-rigor {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+[data-theme='light'] .badge-time {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
 

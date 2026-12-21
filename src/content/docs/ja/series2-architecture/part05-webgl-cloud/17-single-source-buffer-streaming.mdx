@@ -23,7 +23,7 @@ series: architecture
 ---
 Webブラウザ上で動作するCAE/CADアプリケーションを設計する際、最も深刻な設計ミスが**幾何学計算の二重実装**である。バックエンドが精密なB-Repソリッドを生成しているにもかかわらず、フロントエンドのThree.js側で簡易的な押し出し形状を再計算して描画すると、表示形状とSTEP出力・LTCA解析メッシュが乖離する致命的不整合が生じる。
 
-H-GEAR STUDIOでは**単一真実供給源（Single Source of Truth）**を徹底し、フロントエンドはバックエンドが生成したバイナリメッシュをパースなしでGPUバッファへ直結転送する。
+H-GEAR STUDIOでは<strong>単一真実供給源（Single Source of Truth）</strong>を徹底し、フロントエンドはバックエンドが生成したバイナリメッシュをパースなしでGPUバッファへ直結転送する。
 
 ![単一幾何学エンジン化 & バイナリストリーミング構成](/images/series2/part05/ja/ch17_fig1_single_source_streaming_arch.png)
 
