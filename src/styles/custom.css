@@ -146,9 +146,21 @@
   }
 }
 
-/* 3. 사이드바 스크롤바 미세화 및 여백 정돈 */
+/* 3. 사이드바 스크롤바 미세화 및 여백 정돈 (CJK 긴 제목 줄바꿈 보장) */
 .custom-sidebar {
   padding: 0.5rem 0.5rem 2.5rem 0.5rem;
+}
+.custom-sidebar .sublist-link,
+.custom-sidebar .leaf-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.custom-sidebar .part-label,
+.custom-sidebar .group-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 @media (max-width: 50rem) {
   .custom-sidebar {
