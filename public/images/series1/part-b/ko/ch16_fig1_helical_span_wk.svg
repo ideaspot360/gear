@@ -15,85 +15,73 @@
     </marker>
   </defs>
   <rect width="1200" height="700" fill="url(#bg16)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="25" font-weight="700">제16장. 헬리컬 기어 법선 걸치기(Wₖ) 및 최소 치폭 조건</text>
-  <text x="600" y="79" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="15">mₙ = 3.0 mm, z = 23, αₙ = 20°, β = 18° (우향), βᵦ = 16.8808° — 치면에 평행한 앤빌 법선 접촉 기하</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="24" font-weight="700">제16장. 헬리컬 기어 법선 걸치기(Wₖ) 및 최소 치폭 조건</text>
+  <text x="600" y="79" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5">mₙ = 3.0 mm, z = 23, αₙ = 20°, β = 18° (우향), βᵦ = 16.8808° — 치면에 평행한 앤빌 법선 접촉 기하</text>
 
-  <!-- Left Panel: Top View of Helical Face Width & Anvil Contact -->
+  <!-- Left Panel -->
   <rect x="50" y="112" width="630" height="538" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="365" y="148" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="17" font-weight="700">치폭 평면도: 치면 법선(Wₖ) 및 앤빌(Anvil) 경사 접촉</text>
+  <text x="365" y="148" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">치폭 평면도: 치면 법선(Wₖ) 및 앤빌(Anvil) 경사 접촉</text>
 
-  <!-- Gear face width rectangle -->
   <rect x="195.0" y="245.0" width="340.0" height="220.0" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-
-  <!-- Gear axis line (vertical center dashed) -->
   <line x1="365.0" y1="215.0" x2="365.0" y2="495.0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="10,5,2,5"/>
   <text x="365.0" y="517.0" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">회전축 (Axis)</text>
 
-  <!-- Helical teeth lines -->
   <line x1="205.6" y1="245.0" x2="272.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="247.6" y1="245.0" x2="314.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="289.6" y1="245.0" x2="356.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="331.6" y1="245.0" x2="398.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="373.6" y1="245.0" x2="440.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="415.6" y1="245.0" x2="482.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="457.6" y1="245.0" x2="524.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/>
   <line x1="268.6" y1="245.0" x2="335.4" y2="465.0" stroke="#38bdf8" stroke-width="3.2"/><line x1="394.6" y1="245.0" x2="461.4" y2="465.0" stroke="#38bdf8" stroke-width="3.2"/>
 
-  <!-- Extension lines & Wk dimension line (clear above the gear teeth) -->
   <line x1="307.3" y1="372.5" x2="279.4" y2="280.6" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
   <line x1="422.7" y1="337.5" x2="394.8" y2="245.6" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
   <line x1="282.9" y1="292.1" x2="398.3" y2="257.1" stroke="#10b981" stroke-width="2.6" marker-start="url(#arrGrn)" marker-end="url(#arrGrn)"/>
 
-  <!-- Clean Wk callout badge OUTSIDE tooth lines -->
   <line x1="340.6" y1="274.6" x2="462" y2="196" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/>
   <rect x="448" y="170" width="208" height="36" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.8"/>
   <text x="552" y="194" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700">Wₖ = 23.769 mm (k = 3)</text>
 
-  <!-- Flat micrometer anvils (parallel to flanks, perpendicular to Wk) -->
   <polygon points="292.2,322.7 322.4,422.3 312.8,425.2 282.6,325.7" fill="#ef4444" fill-opacity="0.82" stroke="#fca5a5" stroke-width="1.6"/>
   <polygon points="407.6,287.7 437.8,387.3 447.4,384.3 417.2,284.8" fill="#ef4444" fill-opacity="0.82" stroke="#fca5a5" stroke-width="1.6"/>
   <line x1="297.7" y1="375.4" x2="253.7" y2="388.8" stroke="#fca5a5" stroke-width="4" stroke-linecap="round"/>
   <line x1="432.3" y1="334.6" x2="476.3" y2="321.2" stroke="#fca5a5" stroke-width="4" stroke-linecap="round"/>
 
-  <!-- Contact points P_L, P_R -->
   <circle cx="307.3" cy="372.5" r="5" fill="#fef08a" stroke="#ef4444" stroke-width="1.8"/>
   <circle cx="422.7" cy="337.5" r="5" fill="#fef08a" stroke="#ef4444" stroke-width="1.8"/>
 
-  <!-- Anvil label callout -->
   <line x1="253.7" y1="388.8" x2="145" y2="545" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <rect x="74" y="545" width="212" height="34" rx="7" fill="#450a0a" stroke="#ef4444" stroke-width="1.6"/>
-  <text x="180" y="567" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700">평면 앤빌 (치면 평행 · 법선 직교)</text>
+  <rect x="70" y="545" width="228" height="34" rx="7" fill="#450a0a" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="184" y="567" text-anchor="middle" fill="#fecaca" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8" font-weight="700">평면 앤빌 (치면 평행 · 법선 직교)</text>
 
-  <!-- Face width b dimension line (left edge) -->
   <line x1="157.0" y1="245.0" x2="157.0" y2="465.0" stroke="#38bdf8" stroke-width="2.2" marker-start="url(#arrSky)" marker-end="url(#arrSky)"/>
   <line x1="149.0" y1="245.0" x2="191.0" y2="245.0" stroke="#38bdf8" stroke-width="1.2"/>
   <line x1="149.0" y1="465.0" x2="191.0" y2="465.0" stroke="#38bdf8" stroke-width="1.2"/>
-  <rect x="72" y="335" width="76" height="40" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="110" y="352" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700">치폭 b</text>
-  <text x="110" y="368" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="11.5">28 mm</text>
+  <rect x="68" y="335" width="82" height="40" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="109" y="352" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12" font-weight="700">치폭 b</text>
+  <text x="109" y="368" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="11.5">28 mm</text>
 
-  <!-- Minimum axial projection b_min label (bottom right of gear) -->
   <line x1="422.7" y1="372.5" x2="422.7" y2="337.5" stroke="#f59e0b" stroke-width="2.2" marker-start="url(#arrAmb)" marker-end="url(#arrAmb)"/>
   <line x1="307.3" y1="372.5" x2="426.7" y2="372.5" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"/>
   <line x1="426.7" y1="337.5" x2="464.7" y2="337.5" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"/>
-  <rect x="435" y="545" width="218" height="34" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="1.6"/>
-  <text x="544" y="567" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13.5" font-weight="700">최소 치폭 bₘᵢₙ = 6.902 mm</text>
+  <rect x="430" y="545" width="228" height="34" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="544" y="567" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8" font-weight="700">최소 치폭 bₘᵢₙ = 6.902 mm</text>
   <line x1="424.7" y1="355.0" x2="544" y2="545" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
 
-  <!-- Base helix angle βb note -->
-  <rect x="74" y="170" width="160" height="36" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
-  <text x="154" y="193" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13" font-weight="700">기초원 나선각 βᵦ = 16.88°</text>
+  <rect x="70" y="170" width="184" height="36" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="162" y="193" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700">기초원 나선각 βᵦ = 16.88°</text>
 
-  <!-- Right Panel: 3 Engineering Equation Cards -->
+  <!-- Right 3 Equation Cards -->
   <rect x="710" y="112" width="440" height="162" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-  <text x="738" y="150" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">1. 법선 걸치기 이두께 닫힌 해 (Wₖ)</text>
+  <text x="738" y="150" fill="#6ee7b7" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16" font-weight="700">1. 법선 걸치기 이두께 닫힌 해 (Wₖ)</text>
   <text x="738" y="190" fill="#fde68a" font-family="Consolas, Noto Sans, monospace" font-size="13.5" font-weight="700">Wₖ = mₙ·cos αₙ [π(k − 0.5) + z·inv αₜ]</text>
   <text x="738" y="216" fill="#fde68a" font-family="Consolas, Noto Sans, monospace" font-size="13.5" font-weight="700">     + 2·xₙ·mₙ·sin αₙ = 23.7690 mm</text>
-  <text x="738" y="250" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">가상 잇수 근사 없이 실제 z, αₜ 로 정확히 계산</text>
+  <text x="738" y="250" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8">가상 잇수 근사 없이 실제 z, αₜ 로 정확히 계산</text>
 
   <rect x="710" y="300" width="440" height="162" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="738" y="338" fill="#fcd34d" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">2. 최소 치폭 구속 조건 (b &gt; bₘᵢₙ)</text>
+  <text x="738" y="338" fill="#fcd34d" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16" font-weight="700">2. 최소 치폭 구속 조건 (b &gt; bₘᵢₙ)</text>
   <text x="738" y="382" fill="#fde68a" font-family="Consolas, Noto Sans, monospace" font-size="14.5" font-weight="700">bₘᵢₙ = Wₖ · sin βᵦ = 6.9021 mm</text>
-  <text x="738" y="424" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">실제 치폭 b = 28 mm &gt; bₘᵢₙ (이탈 방지 충족)</text>
-  <text x="738" y="446" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.5">미달 시 앤빌이 단면을 벗어나 구형 볼(M<tspan dy="3" font-size="9.5">dK</tspan><tspan dy="-3">) 측정 사용</tspan></text>
+  <text x="738" y="424" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8">실제 치폭 b = 28 mm &gt; bₘᵢₙ (이탈 방지 충족)</text>
+  <text x="738" y="446" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.2">미달 시 앤빌이 단면을 벗어나 구형 볼(M<tspan dy="3" font-size="9.5">dK</tspan><tspan dy="-3">) 측정 사용</tspan></text>
 
   <rect x="710" y="488" width="440" height="162" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="738" y="526" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">3. 적용 기어 제원 및 걸치기 잇수</text>
+  <text x="738" y="526" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16" font-weight="700">3. 적용 기어 제원 및 걸치기 잇수</text>
   <text x="738" y="566" fill="#e2e8f0" font-family="Consolas, Noto Sans, monospace" font-size="13.5" font-weight="700">mₙ = 3.0 mm | z = 23 | xₙ = +0.25</text>
   <text x="738" y="594" fill="#e2e8f0" font-family="Consolas, Noto Sans, monospace" font-size="13.5" font-weight="700">αₙ = 20° | αₜ = 20.9419° | k = 3</text>
-  <text x="738" y="628" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">ISO 21771 / DIN 3960 헬리컬 치면 기준계</text>
+  <text x="738" y="628" fill="#cbd5e1" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8">ISO 21771 / DIN 3960 헬리컬 치면 기준계</text>
 </svg>
