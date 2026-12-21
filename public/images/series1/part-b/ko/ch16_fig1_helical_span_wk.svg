@@ -20,11 +20,11 @@
 
   <!-- Left Panel -->
   <rect x="50" y="112" width="630" height="538" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="365" y="148" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">치폭 평면도: 치면 법선(Wₖ) 및 앤빌(Anvil) 경사 접촉</text>
+  <text x="365" y="148" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="16.5" font-weight="700">치폭 평면도: 치면 법선(Wₖ) 및 앤빌 경사 접촉</text>
 
   <rect x="195.0" y="245.0" width="340.0" height="220.0" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
   <line x1="365.0" y1="215.0" x2="365.0" y2="495.0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="10,5,2,5"/>
-  <text x="365.0" y="517.0" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">회전축 (Axis)</text>
+  <text x="365.0" y="517.0" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="13">회전축</text>
 
   <line x1="205.6" y1="245.0" x2="272.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="247.6" y1="245.0" x2="314.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="289.6" y1="245.0" x2="356.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="331.6" y1="245.0" x2="398.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="373.6" y1="245.0" x2="440.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="415.6" y1="245.0" x2="482.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/><line x1="457.6" y1="245.0" x2="524.4" y2="465.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7,5"/>
   <line x1="268.6" y1="245.0" x2="335.4" y2="465.0" stroke="#38bdf8" stroke-width="3.2"/><line x1="394.6" y1="245.0" x2="461.4" y2="465.0" stroke="#38bdf8" stroke-width="3.2"/>
@@ -61,7 +61,7 @@
   <line x1="426.7" y1="337.5" x2="464.7" y2="337.5" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"/>
   <rect x="430" y="545" width="228" height="34" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="1.6"/>
   <text x="544" y="567" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.8" font-weight="700">최소 치폭 bₘᵢₙ = 6.902 mm</text>
-  <line x1="424.7" y1="355.0" x2="544" y2="545" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polyline points="434.7,355.0 615,355.0 615,545" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,2"/>
 
   <rect x="70" y="170" width="184" height="36" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"/>
   <text x="162" y="193" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700">기초원 나선각 βᵦ = 16.88°</text>

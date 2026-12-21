@@ -1,16 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="27" font-weight="bold">스파이럴 베벨 원호 치형 및 페이스 밀링 커터 기하학</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">커터 반경 rc, 중원추 거리 Rm 및 스파이럴 각도 βm 의 기하 관계</text>
+  <text x="60" y="56" fill="#f8fafc" font-family="sans-serif" font-size="25" font-weight="bold">스파이럴 베벨 원호 치형 및 페이스 밀링 커터 기하학</text>
+  <text x="60" y="89" fill="#94a3b8" font-family="sans-serif" font-size="17">커터 반경 r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan>, 중원추 거리 R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> 및 스파이럴 각도 β<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> 의 기하 관계</text>
 
-  <circle cx="430" cy="430" r="6" fill="#f43f5e"/>
-  <line x1="150" y1="430" x2="620" y2="430" stroke="#64748b" stroke-width="2" stroke-dasharray="6,5"/>
-  <circle cx="490" cy="285" r="145" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8,5"/>
-  <path d="M 355 340 A 145 145 0 0 1 560 410" fill="none" stroke="#10b981" stroke-width="4.5"/>
+  <!-- Left Geometric Panel -->
+  <rect x="60" y="135" width="540" height="500" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="86" y="176" fill="#7dd3fc" font-family="sans-serif" font-size="17.5" font-weight="bold">페이스 밀링 커터 원호 전개도 (O–Pₘ–C 삼각형)</text>
 
-  <rect x="660" y="170" width="480" height="350" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <text x="690" y="230" fill="#fcd34d" font-family="sans-serif" font-size="19" font-weight="bold">페이스 밀링 커터 (반경 rc)</text>
-  <text x="690" y="285" fill="#7dd3fc" font-family="sans-serif" font-size="19" font-weight="bold">피치 원추 정점 O -&gt; 중원추 Rm</text>
-  <text x="690" y="355" fill="#cbd5e1" font-family="monospace" font-size="16">Rc² = Rm² + rc² - 2 Rm rc sin βm</text>
-  <text x="690" y="405" fill="#34d399" font-family="monospace" font-size="16">βm ≈ 35° (Standard Automotive)</text>
+  <!-- Cutter Circle (centered at C, radius rc) -->
+  <circle cx="324.0" cy="337.1" r="150.0" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="8,5"/>
+
+  <!-- Green Curved Tooth Trace (EXACTLY on cutter circle!) -->
+  <path d="M 457.6,405.2 A 150.0 150.0 0 0 1 342.2,486.0" fill="none" stroke="#10b981" stroke-width="5"/>
+  <text x="328.2" y="516.0" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="14" font-weight="bold">원호 치줄</text>
+
+  <!-- Triangle O - Pm - C -->
+  <line x1="145.0" y1="460.0" x2="505.0" y2="460.0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="145.0" y1="460.0" x2="410.0" y2="460.0" stroke="#38bdf8" stroke-width="3.2"/>
+  <line x1="410.0" y1="460.0" x2="324.0" y2="337.1" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="145.0" y1="460.0" x2="324.0" y2="337.1" stroke="#a78bfa" stroke-width="2.6" stroke-dasharray="6,4"/>
+
+  <!-- Tangent Ray at Pm & Spiral Angle beta_m -->
+  <line x1="410.0" y1="460.0" x2="483.7" y2="408.4" stroke="#34d399" stroke-width="2" stroke-dasharray="4,3"/>
+  <path d="M 468.0,460.0 A 58.0 58.0 0 0 0 457.5,426.7" fill="none" stroke="#34d399" stroke-width="2"/>
+  <text x="478.0" y="444.0" fill="#34d399" font-family="sans-serif" font-size="16" font-weight="bold">β<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Side Labels -->
+  <rect x="180" y="470.0" width="32" height="24" rx="4" fill="#1e293b"/>
+  <text x="196" y="488.0" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="17" font-weight="bold">R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+  <text x="379.0" y="394.6" fill="#fcd34d" font-family="sans-serif" font-size="17" font-weight="bold">r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan></text>
+  <text x="216.5" y="390.6" text-anchor="end" fill="#c4b5fd" font-family="sans-serif" font-size="17" font-weight="bold">R<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Key Points -->
+  <circle cx="145.0" cy="460.0" r="6" fill="#f43f5e"/>
+  <text x="145.0" y="488.0" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="15" font-weight="bold">정점 O</text>
+  <circle cx="410.0" cy="460.0" r="6" fill="#10b981"/>
+  <text x="410.0" y="488.0" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="15" font-weight="bold">P<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+  <circle cx="324.0" cy="337.1" r="6" fill="#f59e0b"/>
+  <text x="324.0" y="323.1" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="15" font-weight="bold">커터 중심 C</text>
+
+  <text x="86" y="608" fill="#cbd5e1" font-family="sans-serif" font-size="13.5">치줄은 중심 C, 반경 r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan> 인 커터 원호를 따라 생성된다.</text>
+
+  <!-- Right Formula Card (generous padding for DE!) -->
+  <rect x="630" y="135" width="510" height="500" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="662" y="182" fill="#f8fafc" font-family="sans-serif" font-size="19" font-weight="bold">코사인 법칙 기하 관계 (ISO 23509)</text>
+  <line x1="662" y1="198" x2="1108" y2="198" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="662" y="260" fill="#fcd34d" font-family="sans-serif" font-size="18" font-weight="bold">페이스 밀링 커터 (반경 r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan>)</text>
+  <text x="662" y="318" fill="#7dd3fc" font-family="sans-serif" font-size="17.5" font-weight="bold">피치 정점 O → 중원추 거리 R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+
+  <rect x="662" y="370" width="446" height="84" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="885" y="420" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold">R<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan>² = R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan>² + r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan>² − 2 R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> r<tspan dy="4" font-size="72%">c</tspan><tspan dy="-4"></tspan> sin β<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+
+  <rect x="662" y="486" width="446" height="60" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="885" y="523" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="18" font-weight="bold">βₘ ≈ 35° (자동차 표준)</text>
 </svg>

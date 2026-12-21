@@ -6,32 +6,45 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 25. Spiralrichtung &amp; Drehrichtung: Axialschub-Umkehr &amp; Lageranordnung</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 25. Spiralrichtung &amp; Drehrichtung: Axialschub &amp; Lageranordnung</text>
   <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Unterscheidung von Zug- und Druckschub sowie Kegelrollenlager-Anordnung</text>
 
   <!-- Case A -->
-  <rect x="60" y="125" width="520" height="225" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="90" y="170" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Fall A: Ritzel wird herausgedrückt (+Fa, Bevorzugt)</text>
-  <text x="90" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Spiralrichtung drückt Ritzel von der Kegelspitze O weg</text>
-  <text x="90" y="255" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Flankenspiel bleibt stabil; Kegelrollenlager stützen sicher ab</text>
-  <rect x="90" y="285" width="460" height="40" rx="8" fill="#064e3b"/>
-  <text x="320" y="311" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, monospace" font-size="14" font-weight="700">+Fa  →  Away from Apex O (Safe Backlash)</text>
+  <rect x="60" y="118" width="520" height="196" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2.2"/>
+  <text x="88" y="156" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">Fall A: Ritzel herausgedrückt (+F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan>, Bevorzugt)</text>
+  <text x="88" y="194" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Spiralrichtung drückt Ritzel von Spitze O weg</text>
+  <text x="88" y="226" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Flankenspiel stabil; Kegelrollenlager stützen sicher</text>
+  <rect x="88" y="252" width="464" height="40" rx="8" fill="#064e3b"/>
+  <text x="320" y="278" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">+F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> → Weg von Spitze O (Sicheres Spiel)</text>
 
   <!-- Case B -->
-  <rect x="620" y="125" width="520" height="225" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.5"/>
-  <text x="650" y="170" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">Fall B: Ritzel wird eingezogen (-Fa, Klemmgefahr)</text>
-  <text x="650" y="218" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Rückwärtsbetrieb zieht Ritzel in Richtung Kegelspitze O</text>
-  <text x="650" y="255" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Zu großes Axialspiel führt zu Zahnklemmen, Spielverlust &amp; Fressen</text>
-  <rect x="650" y="285" width="460" height="40" rx="8" fill="#4c0519"/>
-  <text x="880" y="311" text-anchor="middle" fill="#fecdd3" font-family="Consolas, monospace" font-size="14" font-weight="700">-Fa  ←  Toward Apex O (Wedging Risk)</text>
+  <rect x="620" y="118" width="520" height="196" rx="14" fill="#1e293b" stroke="#f43f5e" stroke-width="2.2"/>
+  <text x="648" y="156" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17.5" font-weight="700">Fall B: Ritzel eingezogen (−F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan>, Klemmgefahr)</text>
+  <text x="648" y="194" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14">Rückwärtsbetrieb zieht Ritzel zu Spitze O hin</text>
+  <text x="648" y="226" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Großes Axialspiel führt zu Klemmen &amp; Fressen</text>
+  <rect x="648" y="252" width="464" height="40" rx="8" fill="#4c0519"/>
+  <text x="880" y="278" text-anchor="middle" fill="#fecdd3" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">−F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> ← Zu Spitze O (Klemmgefahr)</text>
+
+  <!-- 2x2 Thrust Direction Matrix Table -->
+  <rect x="60" y="340" width="1080" height="158" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="90" y="374" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16.5" font-weight="700">Axialschub-Matrix für Antriebsritzel (Hand × Drehung)</text>
+  <rect x="90" y="388" width="1020" height="32" rx="6" fill="#1e293b"/>
+  <text x="260" y="409" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Spiralrichtung</text>
+  <text x="600" y="409" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Rechtslauf (CW)</text>
+  <text x="940" y="409" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Linkslauf (CCW)</text>
+  <!-- Row 1 -->
+  <text x="260" y="444" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="600">Rechtsgängig (RH)</text>
+  <text x="600" y="444" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">+F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> (Heraus)</text>
+  <text x="940" y="444" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">−F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> (Einzug)</text>
+  <line x1="90" y1="454" x2="1110" y2="454" stroke="#334155" stroke-width="1"/>
+  <!-- Row 2 -->
+  <text x="260" y="480" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="600">Linksgängig (LH)</text>
+  <text x="600" y="480" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">−F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> (Einzug)</text>
+  <text x="940" y="480" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">+F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> (Heraus)</text>
 
   <!-- Bearing Mounting Panel -->
-  <rect x="60" y="390" width="1080" height="255" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="95" y="435" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" font-weight="700">O-Anordnung (Back-to-Back) vs X-Anordnung (Face-to-Face)</text>
-  <rect x="95" y="460" width="1010" height="48" rx="8" fill="#1e293b"/>
-  <text x="115" y="490" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">• O-Anordnung: Maximale Stützweite reduziert Biegemoment am Ritzelkopf</text>
-  <rect x="95" y="520" width="1010" height="48" rx="8" fill="#1e293b"/>
-  <text x="115" y="550" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">• Dynamisch äquivalente Last P = X·Fr + Y·Fa nach ISO 281</text>
-  <rect x="95" y="580" width="1010" height="48" rx="8" fill="#1e293b"/>
-  <text x="115" y="610" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">• Für Schub-/Bremsbetrieb ist beidseitige Lagervorspannung zwingend</text>
+  <rect x="60" y="522" width="1080" height="130" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="558" fill="#38bdf8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">O-Anordnung vs X-Anordnung bei Kegelrollenlagern</text>
+  <text x="90" y="594" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• O-Anordnung: Maximale Stützweite senkt Biegemoment am Ritzelkopf</text>
+  <text x="90" y="628" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">• Dynamisch äquivalente Last P = X·F<tspan dy="4" font-size="72%">r</tspan><tspan dy="-4"></tspan> + Y·F<tspan dy="4" font-size="72%">a</tspan><tspan dy="-4"></tspan> nach ISO 281</text>
 </svg>

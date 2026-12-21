@@ -1,19 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">트레드골드 근사법: 구면 치형과 배면원추 전개 기하학</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">중원추 반경 Rm에서 배면원추(Back Cone) 접선 전개를 통한 상당 평치차 유도</text>
+  <text x="60" y="56" fill="#f8fafc" font-family="sans-serif" font-size="25" font-weight="bold">트레드골드 근사법: 구면 치형과 배면원추 전개 기하학</text>
+  <text x="60" y="89" fill="#94a3b8" font-family="sans-serif" font-size="17">중원추 반경 R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan>에서 직교 배면원추 접선 전개를 통한 상당 평치차 유도</text>
 
-  <!-- Sphere Arc & Back Cone -->
-  <path d="M 180 510 A 320 320 0 0 1 520 210" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,5"/>
-  <line x1="160" y1="510" x2="520" y2="270" stroke="#10b981" stroke-width="3.5"/>
-  <line x1="520" y1="270" x2="360" y2="550" stroke="#f59e0b" stroke-width="3"/>
-  <circle cx="160" cy="510" r="6" fill="#f43f5e"/>
-  <circle cx="520" cy="270" r="6" fill="#10b981"/>
-  <circle cx="360" cy="550" r="6" fill="#f59e0b"/>
+  <!-- Left Geometry Panel -->
+  <rect x="60" y="135" width="520" height="500" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="86" y="176" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">구면 호(반경 Rₘ) &amp; 90° 접선 배면원추</text>
 
-  <rect x="610" y="170" width="530" height="360" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <text x="645" y="235" fill="#7dd3fc" font-family="sans-serif" font-size="19" font-weight="bold">피치원 반경 r_m = R_m sin δ</text>
-  <text x="645" y="295" fill="#fcd34d" font-family="sans-serif" font-size="19" font-weight="bold">배면원추 반경 r_vm = r_m / cos δ = R_m tan δ</text>
-  <text x="645" y="365" fill="#cbd5e1" font-family="monospace" font-size="17">z_v = z / cos δ  (Straight Bevel)</text>
-  <text x="645" y="420" fill="#34d399" font-family="monospace" font-size="17">z_vn = z / (cos δ · cos³ β_m)</text>
+  <!-- Shaft Axis -->
+  <line x1="105.0" y1="425.0" x2="559.6" y2="425.0" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="559.6" y="415.0" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="12.5">회전축</text>
+
+  <!-- Sphere Arc centered at O with radius Rm -->
+  <path d="M 405.0,425.0 A 260.0 260.0 0 0 0 319.0,231.8" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+  <!-- Pitch Cone Generator (Rm) -->
+  <line x1="145.0" y1="425.0" x2="365.5" y2="287.2" stroke="#10b981" stroke-width="3.5"/>
+  <!-- Mean pitch radius rm -->
+  <line x1="365.5" y1="287.2" x2="365.5" y2="425.0" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="355.5" y="370.0" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="16" font-weight="bold">r<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Back Cone Tangent (EXACT 90° to OP at P) -->
+  <line x1="365.5" y1="287.2" x2="451.6" y2="425.0" stroke="#f59e0b" stroke-width="3.2"/>
+  <polyline points="353.6,294.6 361.0,306.5 372.9,299.1" fill="none" stroke="#f8fafc" stroke-width="2"/>
+  <text x="357.5" y="321.2" text-anchor="end" fill="#f8fafc" font-family="sans-serif" font-size="13" font-weight="bold">90°</text>
+
+  <!-- Angle delta -->
+  <path d="M 215.0,425.0 A 70 70 0 0 0 204.4,387.9" fill="none" stroke="#34d399" stroke-width="2"/>
+  <text x="227.0" y="407.0" fill="#34d399" font-family="sans-serif" font-size="17" font-weight="bold">δ</text>
+
+  <!-- Dimension Labels -->
+  <text x="243.2" y="344.1" text-anchor="end" fill="#34d399" font-family="sans-serif" font-size="17" font-weight="bold">R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
+  <text x="420.5" y="350.1" fill="#fcd34d" font-family="sans-serif" font-size="17" font-weight="bold">r<tspan dy="4" font-size="72%">vm</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Key Points -->
+  <circle cx="145.0" cy="425.0" r="5.5" fill="#f43f5e"/>
+  <text x="145.0" y="451.0" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="14" font-weight="bold">정점 O</text>
+  <circle cx="365.5" cy="287.2" r="5.5" fill="#10b981"/>
+  <text x="365.5" y="275.2" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="15" font-weight="bold">P</text>
+  <circle cx="451.6" cy="425.0" r="5.5" fill="#f59e0b"/>
+  <text x="451.6" y="451.0" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="14" font-weight="bold">가상 중심 O<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Right Formula Card (widened so zero overflow!) -->
+  <rect x="610" y="135" width="530" height="500" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="642" y="182" fill="#f8fafc" font-family="sans-serif" font-size="19" font-weight="bold">배면원추 전개 공식 (ISO 10300)</text>
+  <line x1="642" y1="198" x2="1108" y2="198" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="642" y="256" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">피치원 반경: r<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> = R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> sin δ</text>
+  <text x="642" y="316" fill="#fcd34d" font-family="sans-serif" font-size="17" font-weight="bold">배면원추 반경: r<tspan dy="4" font-size="72%">vm</tspan><tspan dy="-4"></tspan> = r<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> / cos δ = R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> tan δ</text>
+
+  <line x1="642" y1="354" x2="1108" y2="354" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="642" y="410" fill="#cbd5e1" font-family="sans-serif" font-size="18">직선 베벨 기어: z<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan> = z / cos δ</text>
+  <text x="642" y="472" fill="#34d399" font-family="sans-serif" font-size="18" font-weight="bold">스파이럴 베벨: z<tspan dy="4" font-size="72%">vn</tspan><tspan dy="-4"></tspan> = z / (cos δ · cos<tspan dy="-5" font-size="72%">3</tspan><tspan dy="5"></tspan> β<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan>)</text>
+
+  <rect x="642" y="518" width="466" height="72" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="875" y="560" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="16">r<tspan dy="4" font-size="72%">vm</tspan><tspan dy="-4"></tspan> = R<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan> · tan δ  ,   z<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan> = 2 r<tspan dy="4" font-size="72%">vm</tspan><tspan dy="-4"></tspan> / m<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan></text>
 </svg>

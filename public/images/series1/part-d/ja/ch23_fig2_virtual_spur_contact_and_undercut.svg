@@ -1,13 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
-  <text x="60" y="60" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">仮想平歯車のかみ合い率 (ε_vα) と切り下げ限界</text>
-  <text x="60" y="96" fill="#94a3b8" font-family="sans-serif" font-size="18">仮想歯数 z_v = z / (cos δ · cos³ β_m) によるISO 10300評価</text>
+  <text x="60" y="56" fill="#f8fafc" font-family="sans-serif" font-size="25" font-weight="bold">仮想平歯車のかみ合い率 (ε<tspan dy="4" font-size="72%">vα</tspan><tspan dy="-4"></tspan>) と切り下げ限界</text>
+  <text x="60" y="89" fill="#94a3b8" font-family="sans-serif" font-size="17">仮想歯数 z<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan> = z / (cos δ · cos<tspan dy="-5" font-size="72%">3</tspan><tspan dy="5"></tspan> β<tspan dy="4" font-size="72%">m</tspan><tspan dy="-4"></tspan>) による ISO 10300 評価</text>
 
-  <rect x="90" y="170" width="1020" height="170" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-  <text x="130" y="230" fill="#7dd3fc" font-family="sans-serif" font-size="21" font-weight="bold">仮想かみ合い率 ε_vα -&gt; 係数 Z_ε・Y_ε 算出基盤</text>
-  <text x="130" y="290" fill="#cbd5e1" font-family="monospace" font-size="18">ε_vα = (sqrt(r_va1² - r_vb1²) + sqrt(r_va2² - r_vb2²) - a_v sin α_n) / (π m_mn cos α_n)</text>
+  <!-- Left Panel: Virtual Spur Gear LOA Schematic -->
+  <rect x="60" y="135" width="540" height="390" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="86" y="174" fill="#7dd3fc" font-family="sans-serif" font-size="18" font-weight="bold">仮想平歯車のかみ合い作用線</text>
 
-  <rect x="90" y="385" width="1020" height="170" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
-  <text x="130" y="445" fill="#34d399" font-family="sans-serif" font-size="21" font-weight="bold">直交ピニオン (z1=13, z2=39): δ1=18.4° -&gt; zv1=13.7</text>
-  <text x="130" y="505" fill="#fcd34d" font-family="monospace" font-size="18">x_hm1 = 0.46 * (1 - (z1 / z2)²)  (Profile Shift Balancing)</text>
+  <!-- Virtual Pinion & Gear Pitch Circles (clipped cleanly inside panel) -->
+  <circle cx="215" cy="340" r="92" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="445" cy="340" r="138" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Centerline -->
+  <line x1="215" y1="340" x2="445" y2="340" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Line of Action through Pitch Point P(307, 340) at 20° -->
+  <line x1="265" y1="224" x2="349" y2="456" stroke="#10b981" stroke-width="3"/>
+  <circle cx="307" cy="340" r="6" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="320" y="330" fill="#fda4af" font-family="sans-serif" font-size="15" font-weight="bold">P</text>
+  <text x="275" y="218" fill="#34d399" font-family="sans-serif" font-size="15" font-weight="bold">作用線 g<tspan dy="4" font-size="72%">vα</tspan><tspan dy="-4"></tspan></text>
+  <circle cx="215" cy="340" r="4" fill="#fcd34d"/>
+  <circle cx="445" cy="340" r="4" fill="#7dd3fc"/>
+  <text x="215" y="366" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="15" font-weight="bold">O<tspan dy="4" font-size="72%">v1</tspan><tspan dy="-4"></tspan></text>
+  <text x="215" y="458" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="14">仮想ピニオン (r<tspan dy="4" font-size="72%">v1</tspan><tspan dy="-4"></tspan>)</text>
+  <text x="445" y="366" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="15" font-weight="bold">O<tspan dy="4" font-size="72%">v2</tspan><tspan dy="-4"></tspan></text>
+  <text x="445" y="502" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="14">仮想ギヤ (r<tspan dy="4" font-size="72%">v2</tspan><tspan dy="-4"></tspan>)</text>
+  <text x="330" y="362" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="14">a<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan></text>
+
+  <!-- Right Panel: Undercut Comparison Bars -->
+  <rect x="630" y="135" width="510" height="390" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="660" y="174" fill="#34d399" font-family="sans-serif" font-size="18" font-weight="bold">切り下げ限界比較 (z₁=13, z₂=39, Σ=90°)</text>
+
+  <!-- Limit dashed line zmin=17 -->
+  <line x1="1021.5" y1="220" x2="1021.5" y2="410" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="1021.5" y="212" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="14" font-weight="bold">標準限界 z<tspan dy="4" font-size="72%">min</tspan><tspan dy="-4"></tspan> = 17</text>
+
+  <!-- Bar 1: Actual z1 = 13 -->
+  <text x="690.0" y="264" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="bold">実歯数 z<tspan dy="4" font-size="72%">1</tspan><tspan dy="-4"></tspan> = 13</text>
+  <rect x="690.0" y="276" width="253.5" height="34" rx="5" fill="#64748b"/>
+
+  <!-- Bar 2: Virtual zv1 = 13.7 -->
+  <text x="690.0" y="346" fill="#fcd34d" font-family="sans-serif" font-size="15" font-weight="bold">仮想歯数 z<tspan dy="4" font-size="72%">v1</tspan><tspan dy="-4"></tspan> = 13.7</text>
+  <rect x="690.0" y="358" width="267.1" height="34" rx="5" fill="#f59e0b"/>
+
+  <!-- Axis ticks -->
+  <line x1="690.0" y1="410" x2="1080.0" y2="410" stroke="#64748b" stroke-width="1.5"/>
+  <text x="690.0" y="432" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">0</text>
+  <text x="885.0" y="432" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">10</text>
+  <text x="1021.5" y="432" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="13">17</text>
+  <text x="1080.0" y="432" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">20</text>
+
+  <text x="660" y="486" fill="#34d399" font-family="sans-serif" font-size="16" font-weight="bold">δ₁ = 18.4° → 転位配分で切り下げ回避</text>
+
+  <!-- Bottom Full-Width Formula Strip -->
+  <rect x="60" y="550" width="1080" height="96" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="90" y="586" fill="#7dd3fc" font-family="sans-serif" font-size="17" font-weight="bold">仮想かみ合い率 ε<tspan dy="4" font-size="72%">vα</tspan><tspan dy="-4"></tspan> → 係数 Z<tspan dy="4" font-size="72%">ε</tspan><tspan dy="-4"></tspan> · Y<tspan dy="4" font-size="72%">ε</tspan><tspan dy="-4"></tspan></text>
+  <text x="90" y="622" fill="#cbd5e1" font-family="sans-serif" font-size="16">ε<tspan dy="4" font-size="72%">vα</tspan><tspan dy="-4"></tspan> = ( √(r<tspan dy="4" font-size="72%">va1</tspan><tspan dy="-4"></tspan><tspan dy="-5" font-size="72%">2</tspan><tspan dy="5"></tspan> − r<tspan dy="4" font-size="72%">vb1</tspan><tspan dy="-4"></tspan><tspan dy="-5" font-size="72%">2</tspan><tspan dy="5"></tspan>) + √(r<tspan dy="4" font-size="72%">va2</tspan><tspan dy="-4"></tspan><tspan dy="-5" font-size="72%">2</tspan><tspan dy="5"></tspan> − r<tspan dy="4" font-size="72%">vb2</tspan><tspan dy="-4"></tspan><tspan dy="-5" font-size="72%">2</tspan><tspan dy="5"></tspan>) − a<tspan dy="4" font-size="72%">v</tspan><tspan dy="-4"></tspan> sin α<tspan dy="4" font-size="72%">n</tspan><tspan dy="-4"></tspan> ) / ( π m<tspan dy="4" font-size="72%">mn</tspan><tspan dy="-4"></tspan> cos α<tspan dy="4" font-size="72%">n</tspan><tspan dy="-4"></tspan> )</text>
+  <text x="1110" y="586" text-anchor="end" fill="#fcd34d" font-family="sans-serif" font-size="16" font-weight="bold">x<tspan dy="4" font-size="72%">hm1</tspan><tspan dy="-4"></tspan> = 0.46 · (1 − (z<tspan dy="4" font-size="72%">1</tspan><tspan dy="-4"></tspan>/z<tspan dy="4" font-size="72%">2</tspan><tspan dy="-4"></tspan>)²)  (転位配分)</text>
 </svg>

@@ -10,33 +10,38 @@
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
   <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 26. Kegelrad-Zeichnungsangaben nach ISO 2203 / DIN 3966</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Einbaumaß (Mounting Distance), Kegelwinkeltoleranzen &amp; Verzahnungsdaten-Tabelle</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15">Einbaumaß (A), Kegelwinkeltoleranzen &amp; Verzahnungsdaten-Tabelle</text>
 
   <!-- Left Schematic Box -->
   <rect x="55" y="120" width="465" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
   <text x="287" y="160" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">Kritische Schnittmaße in der Zeichnung</text>
 
   <!-- Centerline -->
-  <line x1="95" y1="430" x2="480" y2="430" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8,5"/>
-  <!-- Bevel Cross Section -->
-  <polygon points="210,330 330,245 330,365 210,395" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-  <polygon points="210,465 330,495 330,615 210,530" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <line x1="88" y1="392" x2="472" y2="392" stroke="#64748b" stroke-width="1.5" stroke-dasharray="8,5"/>
+  <!-- Bevel Cross Section (compact vertically so bottom sits well above MD arrow) -->
+  <polygon points="208,312 328,242 328,334 208,360" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="208,424 328,450 328,542 208,472" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
   <!-- Hub / Mounting Face -->
-  <rect x="330" y="365" width="75" height="130" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="328" y="334" width="70" height="116" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
 
-  <!-- Mounting Distance Dimension Line (completely below body) -->
-  <line x1="125" y1="430" x2="125" y2="575" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
-  <line x1="405" y1="495" x2="405" y2="575" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
-  <line x1="132" y1="560" x2="398" y2="560" stroke="#38bdf8" stroke-width="2" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
-  <text x="265" y="592" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Einbaumaß / Distanz (MD)</text>
+  <!-- Mounting Distance Dimension Line (completely below lowest polygon vertex y=542) -->
+  <line x1="122" y1="392" x2="122" y2="594" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="398" y1="450" x2="398" y2="594" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="129" y1="582" x2="391" y2="582" stroke="#38bdf8" stroke-width="2.2" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
+  <text x="260" y="614" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">Einbaumaß (A)</text>
 
-  <!-- Apex & Re label (placed cleanly above) -->
-  <circle cx="125" cy="430" r="5" fill="#f8fafc"/>
-  <line x1="125" y1="430" x2="330" y2="275" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <text x="195" y="260" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Äußere Kegeldistanz Re</text>
+  <!-- Apex & Re dimension line with arrowhead -->
+  <circle cx="122" cy="392" r="5" fill="#f8fafc"/>
+  <line x1="126" y1="389" x2="322" y2="255" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+  <line x1="210" y1="331" x2="188" y2="274" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="182" y="264" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Äußere Kegeldistanz Re</text>
 
-  <!-- dae label (placed cleanly at top right of section) -->
-  <text x="360" y="215" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Kopfkreisdurchmesser dae</text>
+  <!-- dae vertical dimension line with extension lines & arrows -->
+  <line x1="328" y1="242" x2="466" y2="242" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="328" y1="542" x2="466" y2="542" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="454" y1="249" x2="454" y2="535" stroke="#f59e0b" stroke-width="2" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
+  <line x1="454" y1="242" x2="420" y2="215" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="395" y="206" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700">Kopfkreisdurchmesser dae</text>
 
   <!-- Right Data Table Box -->
   <rect x="550" y="120" width="595" height="525" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
