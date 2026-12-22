@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg1)"/>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">Kap. 3-06. Unrundräder: Wälzkurven &amp; reines Abrollen</text>
+  <text x="600" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">Brennpunkt-Ellipsen für variables Übersetzungsverhältnis i<tspan baseline-shift="sub" font-size="72%">12</tspan>(θ<tspan baseline-shift="sub" font-size="72%">1</tspan>) bei festem Achsabstand a</text>
+
+  <!-- Left Schematic Panel -->
+  <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="310" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16.5" font-weight="700">Ellipsen-Wälzkurvenpaar (e = 0,30, a = 2A)</text>
+
+  <!-- Center-line axis -->
+  <line x1="90" y1="350.0" x2="530" y2="350.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7,5"/>
+
+  <!-- Twin Elliptical Pitch Curves (exact external tangency at P) -->
+  <polygon points="310.00,350.00 309.89,345.46 309.55,340.94 308.99,336.44 308.20,331.98 307.20,327.57 305.98,323.22 304.55,318.95 302.92,314.75 301.10,310.65 299.08,306.66 296.89,302.77 294.52,299.01 291.99,295.38 289.30,291.88 286.47,288.53 283.51,285.32 280.42,282.27 277.22,279.37 273.91,276.63 270.51,274.05 267.03,271.64 263.47,269.39 259.86,267.31 256.18,265.39 252.47,263.64 248.72,262.05 244.94,260.62 241.14,259.35 237.34,258.24 233.53,257.28 229.73,256.48 225.93,255.82 222.16,255.31 218.41,254.94 214.68,254.71 210.99,254.61 207.34,254.64 203.74,254.79 200.18,255.07 196.67,255.46 193.22,255.96 189.82,256.57 186.48,257.28 183.21,258.09 180.00,259.00 176.86,260.00 173.78,261.08 170.78,262.25 167.84,263.50 164.98,264.82 162.19,266.21 159.47,267.68 156.83,269.21 154.27,270.80 151.77,272.45 149.35,274.15 147.01,275.91 144.74,277.72 142.55,279.57 140.43,281.47 138.39,283.41 136.42,285.40 134.53,287.42 132.71,289.47 130.96,291.56 129.29,293.68 127.69,295.83 126.16,298.01 124.70,300.21 123.32,302.44 122.00,304.69 120.76,306.96 119.58,309.25 118.48,311.56 117.44,313.88 116.48,316.22 115.58,318.58 114.75,320.95 113.99,323.33 113.29,325.72 112.67,328.12 112.10,330.53 111.61,332.95 111.18,335.37 110.82,337.80 110.53,340.24 110.30,342.67 110.13,345.11 110.03,347.56 110.00,350.00 110.03,352.44 110.13,354.89 110.30,357.33 110.53,359.76 110.82,362.20 111.18,364.63 111.61,367.05 112.10,369.47 112.67,371.88 113.29,374.28 113.99,376.67 114.75,379.05 115.58,381.42 116.48,383.78 117.44,386.12 118.48,388.44 119.58,390.75 120.76,393.04 122.00,395.31 123.32,397.56 124.70,399.79 126.16,401.99 127.69,404.17 129.29,406.32 130.96,408.44 132.71,410.53 134.53,412.58 136.42,414.60 138.39,416.59 140.43,418.53 142.55,420.43 144.74,422.28 147.01,424.09 149.35,425.85 151.77,427.55 154.27,429.20 156.83,430.79 159.47,432.32 162.19,433.79 164.98,435.18 167.84,436.50 170.78,437.75 173.78,438.92 176.86,440.00 180.00,441.00 183.21,441.91 186.48,442.72 189.82,443.43 193.22,444.04 196.67,444.54 200.18,444.93 203.74,445.21 207.34,445.36 210.99,445.39 214.68,445.29 218.41,445.06 222.16,444.69 225.93,444.18 229.73,443.52 233.53,442.72 237.34,441.76 241.14,440.65 244.94,439.38 248.72,437.95 252.47,436.36 256.18,434.61 259.86,432.69 263.47,430.61 267.03,428.36 270.51,425.95 273.91,423.37 277.22,420.63 280.42,417.73 283.51,414.68 286.47,411.47 289.30,408.12 291.99,404.62 294.52,400.99 296.89,397.23 299.08,393.34 301.10,389.35 302.92,385.25 304.55,381.05 305.98,376.78 307.20,372.43 308.20,368.02 308.99,363.56 309.55,359.06 309.89,354.54 310.00,350.00" fill="#0c4a6e" fill-opacity="0.48" stroke="#38bdf8" stroke-width="2.6"/>
+  <polygon points="510.00,350.00 509.89,345.46 509.55,340.94 508.99,336.44 508.20,331.98 507.20,327.57 505.98,323.22 504.55,318.95 502.92,314.75 501.10,310.65 499.08,306.66 496.89,302.77 494.52,299.01 491.99,295.38 489.30,291.88 486.47,288.53 483.51,285.32 480.42,282.27 477.22,279.37 473.91,276.63 470.51,274.05 467.03,271.64 463.47,269.39 459.86,267.31 456.18,265.39 452.47,263.64 448.72,262.05 444.94,260.62 441.14,259.35 437.34,258.24 433.53,257.28 429.73,256.48 425.93,255.82 422.16,255.31 418.41,254.94 414.68,254.71 410.99,254.61 407.34,254.64 403.74,254.79 400.18,255.07 396.67,255.46 393.22,255.96 389.82,256.57 386.48,257.28 383.21,258.09 380.00,259.00 376.86,260.00 373.78,261.08 370.78,262.25 367.84,263.50 364.98,264.82 362.19,266.21 359.47,267.68 356.83,269.21 354.27,270.80 351.77,272.45 349.35,274.15 347.01,275.91 344.74,277.72 342.55,279.57 340.43,281.47 338.39,283.41 336.42,285.40 334.53,287.42 332.71,289.47 330.96,291.56 329.29,293.68 327.69,295.83 326.16,298.01 324.70,300.21 323.32,302.44 322.00,304.69 320.76,306.96 319.58,309.25 318.48,311.56 317.44,313.88 316.48,316.22 315.58,318.58 314.75,320.95 313.99,323.33 313.29,325.72 312.67,328.12 312.10,330.53 311.61,332.95 311.18,335.37 310.82,337.80 310.53,340.24 310.30,342.67 310.13,345.11 310.03,347.56 310.00,350.00 310.03,352.44 310.13,354.89 310.30,357.33 310.53,359.76 310.82,362.20 311.18,364.63 311.61,367.05 312.10,369.47 312.67,371.88 313.29,374.28 313.99,376.67 314.75,379.05 315.58,381.42 316.48,383.78 317.44,386.12 318.48,388.44 319.58,390.75 320.76,393.04 322.00,395.31 323.32,397.56 324.70,399.79 326.16,401.99 327.69,404.17 329.29,406.32 330.96,408.44 332.71,410.53 334.53,412.58 336.42,414.60 338.39,416.59 340.43,418.53 342.55,420.43 344.74,422.28 347.01,424.09 349.35,425.85 351.77,427.55 354.27,429.20 356.83,430.79 359.47,432.32 362.19,433.79 364.98,435.18 367.84,436.50 370.78,437.75 373.78,438.92 376.86,440.00 380.00,441.00 383.21,441.91 386.48,442.72 389.82,443.43 393.22,444.04 396.67,444.54 400.18,444.93 403.74,445.21 407.34,445.36 410.99,445.39 414.68,445.29 418.41,445.06 422.16,444.69 425.93,444.18 429.73,443.52 433.53,442.72 437.34,441.76 441.14,440.65 444.94,439.38 448.72,437.95 452.47,436.36 456.18,434.61 459.86,432.69 463.47,430.61 467.03,428.36 470.51,425.95 473.91,423.37 477.22,420.63 480.42,417.73 483.51,414.68 486.47,411.47 489.30,408.12 491.99,404.62 494.52,400.99 496.89,397.23 499.08,393.34 501.10,389.35 502.92,385.25 504.55,381.05 505.98,376.78 507.20,372.43 508.20,368.02 508.99,363.56 509.55,359.06 509.89,354.54 510.00,350.00" fill="#064e3b" fill-opacity="0.48" stroke="#10b981" stroke-width="2.6"/>
+
+  <!-- Secondary foci (hollow dots for ellipse clarity) -->
+  <circle cx="240.0" cy="350.0" r="3.5" fill="none" stroke="#7dd3fc" stroke-width="1.2" stroke-opacity="0.65"/>
+  <circle cx="440.0" cy="350.0" r="3.5" fill="none" stroke="#6ee7b7" stroke-width="1.2" stroke-opacity="0.65"/>
+
+  <!-- Fixed Rotation Axes (Primary Foci O1, O2) -->
+  <circle cx="180.0" cy="350.0" r="5.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+  <text x="180.0" y="334.0" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, sans-serif" font-size="14" font-weight="700">O<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+  <circle cx="380.0" cy="350.0" r="5.5" fill="#10b981" stroke="#f8fafc" stroke-width="1.5"/>
+  <text x="380.0" y="334.0" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, sans-serif" font-size="14" font-weight="700">O<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+
+  <!-- Common Tangent Line at Pitch Point P -->
+  <line x1="310.0" y1="242" x2="310.0" y2="458" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="310.0" cy="350.0" r="6" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="266.0" y="206" width="88" height="28" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="310.0" y="225" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">Wälzpunkt P</text>
+
+  <!-- r1 and r2 Dimension Lines above center axis? No, right BELOW ellipse! -->
+  <line x1="180.0" y1="360.0" x2="180.0" y2="492" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="310.0" y1="458" x2="310.0" y2="492" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="380.0" y1="360.0" x2="380.0" y2="492" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <line x1="182.0" y1="478" x2="308.0" y2="478" stroke="#38bdf8" stroke-width="2.0" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
+  <text x="245.0" y="471" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, sans-serif" font-size="13" font-weight="700">r<tspan baseline-shift="sub" font-size="72%">1</tspan> = A(1+e)</text>
+
+  <line x1="312.0" y1="478" x2="378.0" y2="478" stroke="#10b981" stroke-width="2.0" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+  <text x="390.0" y="483" text-anchor="start" fill="#6ee7b7" font-family="Consolas, sans-serif" font-size="13" font-weight="700">r<tspan baseline-shift="sub" font-size="72%">2</tspan> = A(1−e)</text>
+
+  <!-- Overall Center Distance a = 2A -->
+  <line x1="180.0" y1="492" x2="180.0" y2="532" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="380.0" y1="492" x2="380.0" y2="532" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="182.0" y1="518" x2="378.0" y2="518" stroke="#f59e0b" stroke-width="2.2" marker-start="url(#arrA)" marker-end="url(#arrA)"/>
+  <text x="280.0" y="544" text-anchor="middle" fill="#fde68a" font-family="Consolas, sans-serif" font-size="13.5" font-weight="700">a = r<tspan baseline-shift="sub" font-size="72%">1</tspan> + r<tspan baseline-shift="sub" font-size="72%">2</tspan> = 2A</text>
+
+  <!-- Bottom reference tag -->
+  <rect x="95" y="568" width="430" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="310" y="595" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, sans-serif" font-size="12.8">A = 50 mm  |  B = 47,70 mm  |  e = 0,30  |  L = 306,97 mm</text>
+
+  <!-- Right 3 Theory Cards -->
+  <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. Rollbedingung &amp; Achsabstand</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">r<tspan baseline-shift="sub" font-size="72%">1</tspan>(θ<tspan baseline-shift="sub" font-size="72%">1</tspan>) + r<tspan baseline-shift="sub" font-size="72%">2</tspan>(θ<tspan baseline-shift="sub" font-size="72%">2</tspan>) = a,   i<tspan baseline-shift="sub" font-size="72%">12</tspan> = ω<tspan baseline-shift="sub" font-size="72%">1</tspan>/ω<tspan baseline-shift="sub" font-size="72%">2</tspan> = r<tspan baseline-shift="sub" font-size="72%">2</tspan>/r<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+  <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Gleiche Umfangsgeschwindigkeiten im Wälzpunkt P (schlupffrei)</text>
+
+  <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="625" y="343" fill="#fcd34d" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">2. Schließbedingung (Periodizität)</text>
+  <text x="625" y="385" fill="#fde68a" font-family="Consolas, Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">∫ dφ / i<tspan baseline-shift="sub" font-size="72%">12</tspan>(φ) = 2π / n<tspan baseline-shift="sub" font-size="72%">2</tspan>   (0 → 2π / n<tspan baseline-shift="sub" font-size="72%">1</tspan>)</text>
+  <text x="625" y="425" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Integralbedingung für ununterbrochenen Umlauf ohne Zahnsprung</text>
+
+  <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="625" y="526" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">3. Gleicher Umfang &amp; Konvexität</text>
+  <text x="625" y="568" fill="#a7f3d0" font-family="Consolas, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700">L<tspan baseline-shift="sub" font-size="72%">1</tspan> = L<tspan baseline-shift="sub" font-size="72%">2</tspan> = z·π·m,   κ(θ) &gt; 0</text>
+  <text x="625" y="608" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">Identische Bogenlängen sichern einheitlichen Modul und Fertigung</text>
+</svg>
