@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629.1pt" height="653.04pt" viewBox="0 0 629.1 653.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629.1pt" height="719.568pt" viewBox="0 0 629.1 719.568" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-21T22:05:32.181670</dc:date>
+    <dc:date>2026-12-22T12:26:54.431711</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 653.04 
-L 629.1 653.04 
+   <path d="M 0 719.568 
+L 629.1 719.568 
 L 629.1 0 
 L 0 0 
 z
@@ -31,7 +31,7 @@ z
   <g id="axes_1">
    <g id="text_1">
     <!-- Multidimensional Brent-Dekker Hybrid Solver State Transitions &amp; Convergence -->
-    <g style="fill: #0f172a" transform="translate(82.250859 41.523281) scale(0.135 -0.135)">
+    <g style="fill: #0f172a" transform="translate(82.250859 45.568485) scale(0.135 -0.135)">
      <defs>
       <path id="SegoeUI-4d" d="M 5156 0 
 L 4634 0 
@@ -749,20 +749,20 @@ z
    </g>
    <g id="text_2">
     <g id="patch_2">
-     <path d="M 77.75 80.54 
-L 551.35 80.54 
-Q 554.85 80.54 554.85 77.04 
-L 554.85 67.14 
-Q 554.85 63.64 551.35 63.64 
-L 77.75 63.64 
-Q 74.25 63.64 74.25 67.14 
-L 74.25 77.04 
-Q 74.25 80.54 77.75 80.54 
+     <path d="M 82.486 86.106709 
+L 546.614 86.106709 
+Q 550.044 86.106709 550.044 82.676709 
+L 550.044 72.974709 
+Q 550.044 69.544709 546.614 69.544709 
+L 82.486 69.544709 
+Q 79.056 69.544709 79.056 72.974709 
+L 79.056 82.676709 
+Q 79.056 86.106709 82.486 86.106709 
 z
 " style="fill: #eff6ff; stroke: #93c5fd; stroke-linejoin: miter"/>
     </g>
     <!-- [Guaranteed Bisection Stability + Superlinear IQI ($p \approx 1.839$) / Secant Acceleration &amp; 2D Newton Polishing] -->
-    <g style="fill: #1d4ed8" transform="translate(77.75 74.64) scale(0.1 -0.1)">
+    <g style="fill: #1d4ed8" transform="translate(82.486 80.324709) scale(0.098 -0.098)">
      <defs>
       <path id="SegoeUI-5b" d="M 1775 -1019 
 L 625 -1019 
@@ -1347,175 +1347,112 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 314.55 157.578691 
-Q 314.55 164.819442 314.55 170.047732 
-" style="fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 166.047732 
-L 314.55 170.047732 
-L 312.55 166.047732 
-" style="fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 176.661466 163.207481 
+L 452.438534 163.207481 
+Q 460.014828 163.207481 460.014828 156.42118 
+L 460.014828 112.988854 
+Q 460.014828 106.202553 452.438534 106.202553 
+L 176.661466 106.202553 
+Q 169.085172 106.202553 169.085172 112.988854 
+L 169.085172 156.42118 
+Q 169.085172 163.207481 176.661466 163.207481 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 314.55 231.499255 
-Q 314.55 241.048939 314.55 248.586162 
-" style="fill: none; stroke: #64748b; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 244.586162 
-L 314.55 248.586162 
-L 312.55 244.586162 
-" style="fill: none; stroke: #64748b; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 146.356293 241.928573 
+L 482.743707 241.928573 
+Q 490.32 241.928573 490.32 235.142272 
+L 490.32 183.566384 
+Q 490.32 176.780083 482.743707 176.780083 
+L 146.356293 176.780083 
+Q 138.78 176.780083 138.78 183.566384 
+L 138.78 235.142272 
+Q 138.78 241.928573 146.356293 241.928573 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 242.11372 309.053868 
-Q 208.480876 328.8306 176.582806 347.587253 
-" style="fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 181.044632 347.28376 
-L 176.582806 347.587253 
-L 179.017107 343.835697 
-" style="fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 146.356293 323.364185 
+L 482.743707 323.364185 
+Q 490.32 323.364185 490.32 316.577884 
+L 490.32 265.001996 
+Q 490.32 258.215695 482.743707 258.215695 
+L 146.356293 258.215695 
+Q 138.78 258.215695 138.78 265.001996 
+L 138.78 316.577884 
+Q 138.78 323.364185 146.356293 323.364185 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 386.98628 309.053868 
-Q 420.619124 328.8306 452.517194 347.587253 
-" style="fill: none; stroke: #16a34a; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 450.082893 343.835697 
-L 452.517194 347.587253 
-L 448.055368 347.28376 
-" style="fill: none; stroke: #16a34a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 45.339052 429.23048 
+L 295.86181 429.23048 
+Q 303.438103 429.23048 303.438103 422.444179 
+L 303.438103 367.248931 
+Q 303.438103 360.46263 295.86181 360.46263 
+L 45.339052 360.46263 
+Q 37.762759 360.46263 37.762759 367.248931 
+L 37.762759 422.444179 
+Q 37.762759 429.23048 45.339052 429.23048 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 175.10687 414.55886 
-Q 243.834784 423.539589 310.899783 432.303023 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 307.19264 429.801606 
-L 310.899783 432.303023 
-L 306.674363 433.767887 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 333.23819 429.23048 
+L 583.760948 429.23048 
+Q 591.337241 429.23048 591.337241 422.444179 
+L 591.337241 367.248931 
+Q 591.337241 360.46263 583.760948 360.46263 
+L 333.23819 360.46263 
+Q 325.661897 360.46263 325.661897 367.248931 
+L 325.661897 422.444179 
+Q 325.661897 429.23048 333.23819 429.23048 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 453.99313 414.55886 
-Q 385.265216 423.539589 318.200217 432.303023 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 322.425637 433.767887 
-L 318.200217 432.303023 
-L 321.90736 429.801606 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 171.610603 495.73623 
+L 457.489397 495.73623 
+Q 465.06569 495.73623 465.06569 488.949929 
+L 465.06569 450.041803 
+Q 465.06569 443.255502 457.489397 443.255502 
+L 171.610603 443.255502 
+Q 164.03431 443.255502 164.03431 450.041803 
+L 164.03431 488.949929 
+Q 164.03431 495.73623 171.610603 495.73623 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 314.55 478.669255 
-Q 314.55 482.444318 314.55 484.206919 
-" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 480.206919 
-L 314.55 484.206919 
-L 312.55 480.206919 
-" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 136.254569 575.814582 
+L 492.845431 575.814582 
+Q 500.421724 575.814582 500.421724 569.028281 
+L 500.421724 519.262074 
+Q 500.421724 512.475773 492.845431 512.475773 
+L 136.254569 512.475773 
+Q 128.678276 512.475773 128.678276 519.262074 
+L 128.678276 569.028281 
+Q 128.678276 575.814582 136.254569 575.814582 
+z
+" clip-path="url(#p741bde33f2)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 180.702155 164.82 
-L 448.397845 164.82 
-Q 455.974138 164.82 455.974138 157.89 
-L 455.974138 107.07 
-Q 455.974138 100.14 448.397845 100.14 
-L 180.702155 100.14 
-Q 173.125862 100.14 173.125862 107.07 
-L 173.125862 157.89 
-Q 173.125862 164.82 180.702155 164.82 
+    <path d="M 48.369569 689.824439 
+L 580.730431 689.824439 
+Q 588.306724 689.824439 588.306724 683.038138 
+L 588.306724 597.530745 
+Q 588.306724 590.744444 580.730431 590.744444 
+L 48.369569 590.744444 
+Q 40.793276 590.744444 40.793276 597.530745 
+L 40.793276 683.038138 
+Q 40.793276 689.824439 48.369569 689.824439 
 z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 150.396983 238.74 
-L 478.703017 238.74 
-Q 486.27931 238.74 486.27931 231.81 
-L 486.27931 171.75 
-Q 486.27931 164.82 478.703017 164.82 
-L 150.396983 164.82 
-Q 142.82069 164.82 142.82069 171.75 
-L 142.82069 231.81 
-Q 142.82069 238.74 150.396983 238.74 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 150.396983 317.28 
-L 478.703017 317.28 
-Q 486.27931 317.28 486.27931 310.35 
-L 486.27931 250.29 
-Q 486.27931 243.36 478.703017 243.36 
-L 150.396983 243.36 
-Q 142.82069 243.36 142.82069 250.29 
-L 142.82069 310.35 
-Q 142.82069 317.28 150.396983 317.28 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 49.379741 421.23 
-L 296.871983 421.23 
-Q 304.448276 421.23 304.448276 414.3 
-L 304.448276 349.62 
-Q 304.448276 342.69 296.871983 342.69 
-L 49.379741 342.69 
-Q 41.803448 342.69 41.803448 349.62 
-L 41.803448 414.3 
-Q 41.803448 421.23 49.379741 421.23 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_14">
-    <path d="M 332.228017 421.23 
-L 579.720259 421.23 
-Q 587.296552 421.23 587.296552 414.3 
-L 587.296552 349.62 
-Q 587.296552 342.69 579.720259 342.69 
-L 332.228017 342.69 
-Q 324.651724 342.69 324.651724 349.62 
-L 324.651724 414.3 
-Q 324.651724 421.23 332.228017 421.23 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_15">
-    <path d="M 170.600431 485.91 
-L 458.499569 485.91 
-Q 466.075862 485.91 466.075862 478.98 
-L 466.075862 432.78 
-Q 466.075862 425.85 458.499569 425.85 
-L 170.600431 425.85 
-Q 163.024138 425.85 163.024138 432.78 
-L 163.024138 478.98 
-Q 163.024138 485.91 170.600431 485.91 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_16">
-    <path d="M 140.295259 550.59 
-L 488.804741 550.59 
-Q 496.381034 550.59 496.381034 543.66 
-L 496.381034 488.22 
-Q 496.381034 481.29 488.804741 481.29 
-L 140.295259 481.29 
-Q 132.718966 481.29 132.718966 488.22 
-L 132.718966 543.66 
-Q 132.718966 550.59 140.295259 550.59 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_17">
-    <path d="M 46.85431 629.13 
-L 582.24569 629.13 
-Q 589.821983 629.13 589.821983 622.2 
-L 589.821983 534.42 
-Q 589.821983 527.49 582.24569 527.49 
-L 46.85431 527.49 
-Q 39.278017 527.49 39.278017 534.42 
-L 39.278017 622.2 
-Q 39.278017 629.13 46.85431 629.13 
-z
-" clip-path="url(#pc9de1ac1e5)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p741bde33f2)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <!-- 1. Initial Bracket Search -->
-    <g style="fill: #0f172a" transform="translate(265.8825 129.5613) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(266.896406 131.847123) scale(0.094 -0.094)">
      <defs>
       <path id="SegoeUI-31" d="M 2263 0 
 L 1750 0 
@@ -1572,7 +1509,7 @@ z
      <use xlink:href="#SegoeUI-68" transform="translate(957.318359 0)"/>
     </g>
     <!-- Isolate root bracket $f(a) \cdot f(b) &lt; 0$ -->
-    <g style="fill: #0f172a" transform="translate(242.934 140.2977) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(244.426 142.359848) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-Oblique-66" d="M 3059 4863 
 L 2969 4384 
@@ -1765,7 +1702,7 @@ z
    </g>
    <g id="text_4">
     <!-- 2. Compute Candidate Step -->
-    <g style="fill: #0f172a" transform="translate(257.818062 193.665744) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(259.025125 201.412715) scale(0.092 -0.092)">
      <use xlink:href="#SegoeUI-32"/>
      <use xlink:href="#SegoeUI-2e" transform="translate(53.90625 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(75.585938 0)"/>
@@ -1793,7 +1730,7 @@ z
      <use xlink:href="#SegoeUI-70" transform="translate(1148.210938 0)"/>
     </g>
     <!-- • 3 distinct points: IQI step -->
-    <g style="fill: #0f172a" transform="translate(259.874313 204.178469) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(261.037625 211.701765) scale(0.092 -0.092)">
      <defs>
       <path id="SegoeUI-2022" d="M 1306 1275 
 Q 981 1275 747 1503 
@@ -1892,7 +1829,7 @@ z
      <use xlink:href="#SegoeUI-70" transform="translate(1104.474609 0)"/>
     </g>
     <!-- • 2 distinct points: Secant step -->
-    <g style="fill: #0f172a" transform="translate(252.149422 214.691194) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(253.477094 221.990815) scale(0.092 -0.092)">
      <use xlink:href="#SegoeUI-2022"/>
      <use xlink:href="#SegoeUI-20" transform="translate(40.625 0)"/>
      <use xlink:href="#SegoeUI-32" transform="translate(68.017578 0)"/>
@@ -1929,7 +1866,7 @@ z
    </g>
    <g id="text_5">
     <!-- 3. Brent's 5 Strict Dynamic Guards -->
-    <g style="fill: #0f172a" transform="translate(245.070047 272.070912) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(246.548344 282.716365) scale(0.092 -0.092)">
      <defs>
       <path id="SegoeUI-27" d="M 963 4481 
 L 963 3084 
@@ -2006,7 +1943,7 @@ z
      <use xlink:href="#SegoeUI-73" transform="translate(1435.818359 0)"/>
     </g>
     <!-- • Is candidate within bracket boundary? -->
-    <g style="fill: #0f172a" transform="translate(232.794969 282.633575) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(234.534438 293.05429) scale(0.092 -0.092)">
      <defs>
       <path id="SegoeUI-3f" d="M 1047 1244 
 Q 1019 1325 997 1454 
@@ -2091,7 +2028,7 @@ z
      <use xlink:href="#SegoeUI-3f" transform="translate(1694.619141 0)"/>
     </g>
     <!-- • Is step decay faster than half previous? -->
-    <g style="fill: #0f172a" transform="translate(231.382031 293.316087) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(233.151563 303.509515) scale(0.092 -0.092)">
      <defs>
       <path id="SegoeUI-66" d="M 2100 4288 
 Q 1950 4372 1759 4372 
@@ -2160,7 +2097,7 @@ z
    </g>
    <g id="text_6">
     <!-- 4-A. Guard Violated -->
-    <g style="fill: #991b1b" transform="translate(133.217987 374.018387) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(131.560119 387.077586) scale(0.09 -0.09)">
      <defs>
       <path id="SegoeUI-34" d="M 2656 4481 
 L 2656 1522 
@@ -2222,7 +2159,7 @@ z
      <use xlink:href="#SegoeUI-64" transform="translate(808.666016 0)"/>
     </g>
     <!-- Forced Bisection Step -->
-    <g style="fill: #991b1b" transform="translate(129.75505 384.307437) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(128.172462 397.142961) scale(0.09 -0.09)">
      <defs>
       <path id="SegoeUI-46" d="M 2863 4006 
 L 1113 4006 
@@ -2261,7 +2198,7 @@ z
      <use xlink:href="#SegoeUI-70" transform="translate(884.029297 0)"/>
     </g>
     <!-- [Guaranteed 50% interval reduction] -->
-    <g style="fill: #991b1b" transform="translate(99.800425 394.596487) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(98.869025 407.208336) scale(0.09 -0.09)">
      <defs>
       <path id="SegoeUI-30" d="M 3188 2259 
 Q 3188 1697 3086 1262 
@@ -2372,7 +2309,7 @@ z
    </g>
    <g id="text_7">
     <!-- 4-B. All Guards Satisfied -->
-    <g style="fill: #166534" transform="translate(407.671263 373.918912) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(411.246756 386.980274) scale(0.09 -0.09)">
      <use xlink:href="#SegoeUI-34"/>
      <use xlink:href="#SegoeUI-2d" transform="translate(53.90625 0)"/>
      <use xlink:href="#SegoeUI-42" transform="translate(93.896484 0)"/>
@@ -2400,7 +2337,7 @@ z
      <use xlink:href="#SegoeUI-64" transform="translate(991.154297 0)"/>
     </g>
     <!-- Accept IQI / Secant Step -->
-    <g style="fill: #166534" transform="translate(406.934544 384.207962) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(410.526053 397.045649) scale(0.09 -0.09)">
      <use xlink:href="#SegoeUI-41"/>
      <use xlink:href="#SegoeUI-63" transform="translate(64.501953 0)"/>
      <use xlink:href="#SegoeUI-63" transform="translate(110.693359 0)"/>
@@ -2427,7 +2364,7 @@ z
      <use xlink:href="#SegoeUI-70" transform="translate(1007.279297 0)"/>
     </g>
     <!-- [Superlinear convergence $p \approx 1.839$] -->
-    <g style="fill: #166534" transform="translate(380.212138 394.603962) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(384.384569 407.215649) scale(0.09 -0.09)">
      <use xlink:href="#SegoeUI-5b" transform="translate(0 0.78125)"/>
      <use xlink:href="#SegoeUI-53" transform="translate(30.175781 0.78125)"/>
      <use xlink:href="#SegoeUI-75" transform="translate(83.300781 0.78125)"/>
@@ -2463,9 +2400,29 @@ z
      <use xlink:href="#SegoeUI-5d" transform="translate(1615.978516 0.78125)"/>
     </g>
    </g>
+   <g id="patch_11">
+    <path d="M 247.075412 324.213011 
+Q 209.744615 341.687196 174.33774 358.260812 
+" style="fill: none; stroke: #dc2626; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 181.043702 358.434213 
+L 174.33774 358.260812 
+L 178.500038 353.000083 
+z
+" style="fill: #dc2626; stroke: #dc2626; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 382.024588 324.213011 
+Q 419.355385 341.687196 454.76226 358.260812 
+" style="fill: none; stroke: #16a34a; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 450.599962 353.000083 
+L 454.76226 358.260812 
+L 448.056298 358.434213 
+z
+" style="fill: #16a34a; stroke: #16a34a; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
    <g id="text_8">
     <!-- 5. 1D Convergence Check -->
-    <g style="fill: #0f172a" transform="translate(260.5575 451.968) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(261.682344 465.665366) scale(0.094 -0.094)">
      <use xlink:href="#SegoeUI-35"/>
      <use xlink:href="#SegoeUI-2e" transform="translate(53.90625 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(75.585938 0)"/>
@@ -2491,7 +2448,7 @@ z
      <use xlink:href="#SegoeUI-6b" transform="translate(1075.099609 0)"/>
     </g>
     <!-- $|f(b)| &lt; 10^{-14}$ reached -->
-    <g style="fill: #0f172a" transform="translate(265.35 464.595) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(266.375 478.029304) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-7c" d="M 1344 4891 
 L 1344 -1509 
@@ -2549,9 +2506,29 @@ z
      <use xlink:href="#SegoeUI-64" transform="translate(965.917969 0.684375)"/>
     </g>
    </g>
+   <g id="patch_13">
+    <path d="M 172.581208 429.512539 
+Q 219.845637 436.242892 265.339077 442.72106 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 259.821926 438.905166 
+L 265.339077 442.72106 
+L 258.976071 444.845245 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 456.518792 429.512539 
+Q 409.254363 436.242892 363.760923 442.72106 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 370.123929 444.845245 
+L 363.760923 442.72106 
+L 369.278074 438.905166 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
    <g id="text_9">
     <!-- 6. 2D Full Newton Polishing -->
-    <g style="fill: #5b21b6" transform="translate(256.52925 505.74) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(257.738016 534.157677) scale(0.094 -0.094)">
      <defs>
       <path id="SegoeUI-36" d="M 3194 1422 
 Q 3194 1094 3087 819 
@@ -2629,7 +2606,7 @@ z
      <use xlink:href="#SegoeUI-67" transform="translate(1149.845703 0)"/>
     </g>
     <!-- $\mathbf{x}^{(k+1)} = \mathbf{x}^{(k)} - \mathbf{J}^{-1}\mathbf{R}$ -->
-    <g style="fill: #5b21b6" transform="translate(270.198 518.367) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(271.122 546.521615) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-Bold-78" d="M 1422 1791 
 L 159 3500 
@@ -2748,7 +2725,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-52" transform="translate(846.757812 0.529687)"/>
     </g>
     <!-- [Machine epsilon $\|\mathbf{R}\| &lt; 10^{-15}\,\mathrm{mm}$ reached] -->
-    <g style="fill: #5b21b6" transform="translate(219.606 530.943) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(221.584 558.835615) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-2016" d="M 1344 4891 
 L 1344 -1509 
@@ -2860,7 +2837,7 @@ z
    </g>
    <g id="text_10">
     <!-- Brent-Dekker Control Architecture &amp; No-Fallback Deterministic Guarantee -->
-    <g style="fill: #0f172a" transform="translate(62.006897 554.578594) scale(0.102 -0.102)">
+    <g style="fill: #0f172a" transform="translate(62.006897 616.420461) scale(0.102 -0.102)">
      <defs>
       <path id="SegoeUI-Bold-42" d="M 513 0 
 L 513 4481 
@@ -3476,13 +3453,13 @@ z
     </g>
    </g>
    <g id="line2d_1">
-    <path d="M 62.006897 562.14 
-L 567.093103 562.14 
-" clip-path="url(#pc9de1ac1e5)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 62.006897 623.771109 
+L 567.093103 623.771109 
+" clip-path="url(#p741bde33f2)" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="text_11">
     <!-- • IQI Step: $x = \frac{f_b f_c a}{(f_a-f_b)(f_a-f_c)} + \frac{f_a f_c b}{(f_b-f_a)(f_b-f_c)} + \frac{f_a f_b c}{(f_c-f_a)(f_c-f_b)}$ provides superlinear speed -->
-    <g style="fill: #334155" transform="translate(62.006897 576.198) scale(0.088 -0.088)">
+    <g style="fill: #334155" transform="translate(62.006897 638.946871) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSansDisplay-2022" d="M 959 2381 
 Q 959 2769 1229 3036 
@@ -3661,7 +3638,7 @@ z
    </g>
    <g id="text_12">
     <!-- • Dynamic Guards: Reverts immediately to bisection whenever interpolation oscillates or stalls, preventing divergence -->
-    <g style="fill: #334155" transform="translate(62.006897 592.082) scale(0.088 -0.088)">
+    <g style="fill: #334155" transform="translate(62.006897 654.947993) scale(0.088 -0.088)">
      <defs>
       <path id="SegoeUI-52" d="M 3800 0 
 L 3175 0 
@@ -3831,7 +3808,7 @@ z
    </g>
    <g id="text_13">
     <!-- • Full Jacobian Polishing: 1~2 Newton iterations from the seed yield 64-bit double precision error $0.000000\,\mu\mathrm{m}$ -->
-    <g style="fill: #64748b" transform="translate(62.006897 608.318) scale(0.088 -0.088)">
+    <g style="fill: #64748b" transform="translate(62.006897 671.301116) scale(0.088 -0.088)">
      <defs>
       <path id="SegoeUI-4a" d="M 1734 1606 
 Q 1734 809 1396 367 
@@ -4005,22 +3982,42 @@ z
      <use xlink:href="#DejaVuSans-6d" transform="translate(4875.520833 0.90625)"/>
     </g>
    </g>
+   <g id="patch_15">
+    <path d="M 314.55 165.205596 
+Q 314.55 169.993918 314.55 172.657976 
+" style="fill: none; stroke: #2563eb; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 166.257976 
+L 314.55 172.657976 
+L 311.35 166.257976 
+z
+" style="fill: #2563eb; stroke: #2563eb; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 314.55 243.928676 
+Q 314.55 250.072861 314.55 254.092782 
+" style="fill: none; stroke: #64748b; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 247.692782 
+L 314.55 254.092782 
+L 311.35 247.692782 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
    <g id="text_14">
-    <g id="patch_18">
-     <path d="M 144.31713 335.593437 
-L 212.036318 335.593437 
-Q 214.336318 335.593437 214.336318 333.293437 
-L 214.336318 324.366562 
-Q 214.336318 322.066562 212.036318 322.066562 
-L 144.31713 322.066562 
-Q 142.01713 322.066562 142.01713 324.366562 
-L 142.01713 333.293437 
-Q 142.01713 335.593437 144.31713 335.593437 
+    <g id="patch_17">
+     <path d="M 92.755235 345.404262 
+L 157.53011 345.404262 
+Q 159.46611 345.404262 159.46611 343.468262 
+L 159.46611 334.929512 
+Q 159.46611 332.993512 157.53011 332.993512 
+L 92.755235 332.993512 
+Q 90.819235 332.993512 90.819235 334.929512 
+L 90.819235 343.468262 
+Q 90.819235 345.404262 92.755235 345.404262 
 z
 " style="fill: #ffffff; stroke: #f87171; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
     <!-- FAIL (Slow / Out) -->
-    <g style="fill: #dc2626" transform="translate(144.31713 331.177437) scale(0.092 -0.092)">
+    <g style="fill: #dc2626" transform="translate(92.755235 341.444262) scale(0.088 -0.088)">
      <defs>
       <path id="SegoeUI-4c" d="M 2913 0 
 L 588 0 
@@ -4073,21 +4070,21 @@ z
     </g>
    </g>
    <g id="text_15">
-    <g id="patch_19">
-     <path d="M 414.05787 335.593437 
-L 487.788682 335.593437 
-Q 490.088682 335.593437 490.088682 333.293437 
-L 490.088682 324.366562 
-Q 490.088682 322.066562 487.788682 322.066562 
-L 414.05787 322.066562 
-Q 411.75787 322.066562 411.75787 324.366562 
-L 411.75787 333.293437 
-Q 411.75787 335.593437 414.05787 335.593437 
+    <g id="patch_18">
+     <path d="M 468.694765 345.404262 
+L 539.21989 345.404262 
+Q 541.15589 345.404262 541.15589 343.468262 
+L 541.15589 334.929512 
+Q 541.15589 332.993512 539.21989 332.993512 
+L 468.694765 332.993512 
+Q 466.758765 332.993512 466.758765 334.929512 
+L 466.758765 343.468262 
+Q 466.758765 345.404262 468.694765 345.404262 
 z
 " style="fill: #ffffff; stroke: #86efac; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
     <!-- PASS (Fast &amp; Safe) -->
-    <g style="fill: #16a34a" transform="translate(414.05787 331.177437) scale(0.092 -0.092)">
+    <g style="fill: #16a34a" transform="translate(468.694765 341.444262) scale(0.088 -0.088)">
      <use xlink:href="#SegoeUI-50"/>
      <use xlink:href="#SegoeUI-41" transform="translate(48.255859 0)"/>
      <use xlink:href="#SegoeUI-53" transform="translate(112.757812 0)"/>
@@ -4108,11 +4105,21 @@ z
      <use xlink:href="#SegoeUI-29" transform="translate(771.263672 0)"/>
     </g>
    </g>
+   <g id="patch_19">
+    <path d="M 314.55 497.734676 
+Q 314.55 504.10653 314.55 508.354118 
+" style="fill: none; stroke: #7c3aed; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 501.954118 
+L 314.55 508.354118 
+L 311.35 501.954118 
+z
+" style="fill: #7c3aed; stroke: #7c3aed; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pc9de1ac1e5">
-   <rect x="21.6" y="21.6" width="585.9" height="609.84"/>
+  <clipPath id="p741bde33f2">
+   <rect x="21.6" y="21.6" width="585.9" height="676.368"/>
   </clipPath>
  </defs>
 </svg>

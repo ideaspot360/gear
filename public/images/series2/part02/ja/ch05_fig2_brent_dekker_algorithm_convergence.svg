@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629.1pt" height="653.04pt" viewBox="0 0 629.1 653.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="629.1pt" height="719.568pt" viewBox="0 0 629.1 719.568" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-21T22:05:36.886002</dc:date>
+    <dc:date>2026-12-22T12:26:59.506178</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 653.04 
-L 629.1 653.04 
+   <path d="M 0 719.568 
+L 629.1 719.568 
 L 629.1 0 
 L 0 0 
 z
@@ -31,7 +31,7 @@ z
   <g id="axes_1">
    <g id="text_1">
     <!-- 多次元Brent-Dekkerハイブリッド数値ソルバー状態遷移図および収束メカニズム -->
-    <g style="fill: #0f172a" transform="translate(69.841406 42.550547) scale(0.135 -0.135)">
+    <g style="fill: #0f172a" transform="translate(69.841406 46.595751) scale(0.135 -0.135)">
      <defs>
       <path id="YuGothic-Regular-591a" d="M 1494 1291 
 Q 3034 1913 3913 2878 
@@ -2194,20 +2194,20 @@ z
    </g>
    <g id="text_2">
     <g id="patch_2">
-     <path d="M 88.85 80.54 
-L 540.25 80.54 
-Q 543.75 80.54 543.75 77.04 
-L 543.75 66.24 
-Q 543.75 62.74 540.25 62.74 
-L 88.85 62.74 
-Q 85.35 62.74 85.35 66.24 
-L 85.35 77.04 
-Q 85.35 80.54 88.85 80.54 
+     <path d="M 93.364 86.106709 
+L 535.736 86.106709 
+Q 539.166 86.106709 539.166 82.676709 
+L 539.166 72.092709 
+Q 539.166 68.662709 535.736 68.662709 
+L 93.364 68.662709 
+Q 89.934 68.662709 89.934 72.092709 
+L 89.934 82.676709 
+Q 89.934 86.106709 93.364 86.106709 
 z
 " style="fill: #eff6ff; stroke: #93c5fd; stroke-linejoin: miter"/>
     </g>
     <!-- [二分法の絶対収束性 + 逆2次補間(IQI, $p \approx 1.839$) / 割線法超線形結合および2次元Newton精密研磨] -->
-    <g style="fill: #1d4ed8" transform="translate(88.85 74.94) scale(0.1 -0.1)">
+    <g style="fill: #1d4ed8" transform="translate(93.364 80.618709) scale(0.098 -0.098)">
      <defs>
       <path id="YuGothic-Regular-5b" d="M 2200 5459 
 L 2200 5222 
@@ -4913,175 +4913,112 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 314.55 157.578691 
-Q 314.55 164.819442 314.55 170.047732 
-" style="fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 166.047732 
-L 314.55 170.047732 
-L 312.55 166.047732 
-" style="fill: none; stroke: #2563eb; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 176.661466 163.207481 
+L 452.438534 163.207481 
+Q 460.014828 163.207481 460.014828 156.42118 
+L 460.014828 112.988854 
+Q 460.014828 106.202553 452.438534 106.202553 
+L 176.661466 106.202553 
+Q 169.085172 106.202553 169.085172 112.988854 
+L 169.085172 156.42118 
+Q 169.085172 163.207481 176.661466 163.207481 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 314.55 231.499255 
-Q 314.55 241.048939 314.55 248.586162 
-" style="fill: none; stroke: #64748b; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 244.586162 
-L 314.55 248.586162 
-L 312.55 244.586162 
-" style="fill: none; stroke: #64748b; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 146.356293 241.928573 
+L 482.743707 241.928573 
+Q 490.32 241.928573 490.32 235.142272 
+L 490.32 183.566384 
+Q 490.32 176.780083 482.743707 176.780083 
+L 146.356293 176.780083 
+Q 138.78 176.780083 138.78 183.566384 
+L 138.78 235.142272 
+Q 138.78 241.928573 146.356293 241.928573 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 242.11372 309.053868 
-Q 208.480876 328.8306 176.582806 347.587253 
-" style="fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 181.044632 347.28376 
-L 176.582806 347.587253 
-L 179.017107 343.835697 
-" style="fill: none; stroke: #dc2626; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 146.356293 323.364185 
+L 482.743707 323.364185 
+Q 490.32 323.364185 490.32 316.577884 
+L 490.32 265.001996 
+Q 490.32 258.215695 482.743707 258.215695 
+L 146.356293 258.215695 
+Q 138.78 258.215695 138.78 265.001996 
+L 138.78 316.577884 
+Q 138.78 323.364185 146.356293 323.364185 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 386.98628 309.053868 
-Q 420.619124 328.8306 452.517194 347.587253 
-" style="fill: none; stroke: #16a34a; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 450.082893 343.835697 
-L 452.517194 347.587253 
-L 448.055368 347.28376 
-" style="fill: none; stroke: #16a34a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 45.339052 429.23048 
+L 295.86181 429.23048 
+Q 303.438103 429.23048 303.438103 422.444179 
+L 303.438103 367.248931 
+Q 303.438103 360.46263 295.86181 360.46263 
+L 45.339052 360.46263 
+Q 37.762759 360.46263 37.762759 367.248931 
+L 37.762759 422.444179 
+Q 37.762759 429.23048 45.339052 429.23048 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 175.10687 414.55886 
-Q 243.834784 423.539589 310.899783 432.303023 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 307.19264 429.801606 
-L 310.899783 432.303023 
-L 306.674363 433.767887 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 333.23819 429.23048 
+L 583.760948 429.23048 
+Q 591.337241 429.23048 591.337241 422.444179 
+L 591.337241 367.248931 
+Q 591.337241 360.46263 583.760948 360.46263 
+L 333.23819 360.46263 
+Q 325.661897 360.46263 325.661897 367.248931 
+L 325.661897 422.444179 
+Q 325.661897 429.23048 333.23819 429.23048 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 453.99313 414.55886 
-Q 385.265216 423.539589 318.200217 432.303023 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 322.425637 433.767887 
-L 318.200217 432.303023 
-L 321.90736 429.801606 
-" style="fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 171.610603 495.73623 
+L 457.489397 495.73623 
+Q 465.06569 495.73623 465.06569 488.949929 
+L 465.06569 450.041803 
+Q 465.06569 443.255502 457.489397 443.255502 
+L 171.610603 443.255502 
+Q 164.03431 443.255502 164.03431 450.041803 
+L 164.03431 488.949929 
+Q 164.03431 495.73623 171.610603 495.73623 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 314.55 478.669255 
-Q 314.55 482.444318 314.55 484.206919 
-" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
-    <path d="M 316.55 480.206919 
-L 314.55 484.206919 
-L 312.55 480.206919 
-" style="fill: none; stroke: #7c3aed; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 136.254569 575.814582 
+L 492.845431 575.814582 
+Q 500.421724 575.814582 500.421724 569.028281 
+L 500.421724 519.262074 
+Q 500.421724 512.475773 492.845431 512.475773 
+L 136.254569 512.475773 
+Q 128.678276 512.475773 128.678276 519.262074 
+L 128.678276 569.028281 
+Q 128.678276 575.814582 136.254569 575.814582 
+z
+" clip-path="url(#p02e8dfef12)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 180.702155 164.82 
-L 448.397845 164.82 
-Q 455.974138 164.82 455.974138 157.89 
-L 455.974138 107.07 
-Q 455.974138 100.14 448.397845 100.14 
-L 180.702155 100.14 
-Q 173.125862 100.14 173.125862 107.07 
-L 173.125862 157.89 
-Q 173.125862 164.82 180.702155 164.82 
+    <path d="M 48.369569 689.824439 
+L 580.730431 689.824439 
+Q 588.306724 689.824439 588.306724 683.038138 
+L 588.306724 597.530745 
+Q 588.306724 590.744444 580.730431 590.744444 
+L 48.369569 590.744444 
+Q 40.793276 590.744444 40.793276 597.530745 
+L 40.793276 683.038138 
+Q 40.793276 689.824439 48.369569 689.824439 
 z
-" clip-path="url(#p79480bad58)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 150.396983 238.74 
-L 478.703017 238.74 
-Q 486.27931 238.74 486.27931 231.81 
-L 486.27931 171.75 
-Q 486.27931 164.82 478.703017 164.82 
-L 150.396983 164.82 
-Q 142.82069 164.82 142.82069 171.75 
-L 142.82069 231.81 
-Q 142.82069 238.74 150.396983 238.74 
-z
-" clip-path="url(#p79480bad58)" style="fill: #f8fafc; stroke: #64748b; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 150.396983 317.28 
-L 478.703017 317.28 
-Q 486.27931 317.28 486.27931 310.35 
-L 486.27931 250.29 
-Q 486.27931 243.36 478.703017 243.36 
-L 150.396983 243.36 
-Q 142.82069 243.36 142.82069 250.29 
-L 142.82069 310.35 
-Q 142.82069 317.28 150.396983 317.28 
-z
-" clip-path="url(#p79480bad58)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 49.379741 421.23 
-L 296.871983 421.23 
-Q 304.448276 421.23 304.448276 414.3 
-L 304.448276 349.62 
-Q 304.448276 342.69 296.871983 342.69 
-L 49.379741 342.69 
-Q 41.803448 342.69 41.803448 349.62 
-L 41.803448 414.3 
-Q 41.803448 421.23 49.379741 421.23 
-z
-" clip-path="url(#p79480bad58)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_14">
-    <path d="M 332.228017 421.23 
-L 579.720259 421.23 
-Q 587.296552 421.23 587.296552 414.3 
-L 587.296552 349.62 
-Q 587.296552 342.69 579.720259 342.69 
-L 332.228017 342.69 
-Q 324.651724 342.69 324.651724 349.62 
-L 324.651724 414.3 
-Q 324.651724 421.23 332.228017 421.23 
-z
-" clip-path="url(#p79480bad58)" style="fill: #f0fdf4; stroke: #22c55e; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_15">
-    <path d="M 170.600431 485.91 
-L 458.499569 485.91 
-Q 466.075862 485.91 466.075862 478.98 
-L 466.075862 432.78 
-Q 466.075862 425.85 458.499569 425.85 
-L 170.600431 425.85 
-Q 163.024138 425.85 163.024138 432.78 
-L 163.024138 478.98 
-Q 163.024138 485.91 170.600431 485.91 
-z
-" clip-path="url(#p79480bad58)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_16">
-    <path d="M 140.295259 550.59 
-L 488.804741 550.59 
-Q 496.381034 550.59 496.381034 543.66 
-L 496.381034 488.22 
-Q 496.381034 481.29 488.804741 481.29 
-L 140.295259 481.29 
-Q 132.718966 481.29 132.718966 488.22 
-L 132.718966 543.66 
-Q 132.718966 550.59 140.295259 550.59 
-z
-" clip-path="url(#p79480bad58)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_17">
-    <path d="M 46.85431 629.13 
-L 582.24569 629.13 
-Q 589.821983 629.13 589.821983 622.2 
-L 589.821983 534.42 
-Q 589.821983 527.49 582.24569 527.49 
-L 46.85431 527.49 
-Q 39.278017 527.49 39.278017 534.42 
-L 39.278017 622.2 
-Q 39.278017 629.13 46.85431 629.13 
-z
-" clip-path="url(#p79480bad58)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p02e8dfef12)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <!-- 1. 初期ブラケット探索 -->
-    <g style="fill: #0f172a" transform="translate(266.0745 129.94965) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(267.084406 132.227382) scale(0.094 -0.094)">
      <defs>
       <path id="YuGothic-Regular-31" d="M 2063 4794 
 L 2063 481 
@@ -5698,7 +5635,7 @@ z
      <use xlink:href="#YuGothic-Regular-7d22" transform="translate(909.912109 0)"/>
     </g>
     <!-- $f(a) \cdot f(b) &lt; 0$ 区間確定 -->
-    <g style="fill: #0f172a" transform="translate(264.774 140.81835) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(265.811 142.869651) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-Oblique-66" d="M 3059 4863 
 L 2969 4384 
@@ -6156,7 +6093,7 @@ z
    </g>
    <g id="text_4">
     <!-- 2. 収束ステップ候補算出 -->
-    <g style="fill: #0f172a" transform="translate(262.384406 193.786475) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(263.494313 201.530878) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-30b9" d="M 3628 2300 
 Q 4713 1503 5475 678 
@@ -6597,7 +6534,7 @@ z
      <use xlink:href="#YuGothic-Regular-51fa" transform="translate(1009.912109 0)"/>
     </g>
     <!-- • 3点利用可能時: 逆2次補間(IQI) -->
-    <g style="fill: #0f172a" transform="translate(246.624719 204.832356) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(248.069938 212.34174) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-2022" d="M 1275 3197 
 Q 1591 3197 1800 2963 
@@ -7228,7 +7165,7 @@ z
      <use xlink:href="#YuGothic-Regular-29" transform="translate(1406.591797 0)"/>
     </g>
     <!-- • 2点利用可能時: 割線法(Secant) -->
-    <g style="fill: #0f172a" transform="translate(245.118516 215.460525) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(246.595781 222.743778) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-53" d="M 3488 3809 
 L 3066 3675 
@@ -7330,7 +7267,7 @@ z
    </g>
    <g id="text_5">
     <!-- 3. Brent 5大安全ガード検査 -->
-    <g style="fill: #0f172a" transform="translate(255.924109 273.044694) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(257.171469 283.669427) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-35" d="M 2906 4728 
 L 2906 4375 
@@ -7843,7 +7780,7 @@ z
      <use xlink:href="#YuGothic-Regular-67fb" transform="translate(1147.363281 0)"/>
     </g>
     <!-- • ステップがブラケット範囲内か？ -->
-    <g style="fill: #0f172a" transform="translate(240.843719 283.165262) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(242.411938 293.574665) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-304c" d="M 4634 4659 
 L 4825 4794 
@@ -8350,7 +8287,7 @@ z
      <use xlink:href="#YuGothic-Regular-ff1f" transform="translate(1468.212891 0)"/>
     </g>
     <!-- • 収束速度が二分法の1/2以上速いか？ -->
-    <g style="fill: #0f172a" transform="translate(233.342078 293.282306) scale(0.094 -0.094)">
+    <g style="fill: #0f172a" transform="translate(235.069906 303.476452) scale(0.092 -0.092)">
      <defs>
       <path id="YuGothic-Regular-901f" d="M 4153 2247 
 Q 4550 1766 5047 1447 
@@ -8719,7 +8656,7 @@ z
    </g>
    <g id="text_6">
     <!-- 4-A. 安全ガード不満足時 -->
-    <g style="fill: #991b1b" transform="translate(121.684206 374.472925) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(120.277072 387.522243) scale(0.09 -0.09)">
      <defs>
       <path id="YuGothic-Regular-34" d="M 2553 4788 
 L 2553 1572 
@@ -9035,7 +8972,7 @@ z
      <use xlink:href="#YuGothic-Regular-6642" transform="translate(1018.310547 0)"/>
     </g>
     <!-- 二分法(Bisection)強制移行 -->
-    <g style="fill: #991b1b" transform="translate(117.685081 384.874962) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(116.364884 397.698149) scale(0.09 -0.09)">
      <defs>
       <path id="YuGothic-Regular-69" d="M 1038 3341 
 L 1038 141 
@@ -9422,7 +9359,7 @@ z
      <use xlink:href="#YuGothic-Regular-884c" transform="translate(1105.224609 0)"/>
     </g>
     <!-- [区間50%縮小・絶対収束] -->
-    <g style="fill: #991b1b" transform="translate(119.368393 395.013075) scale(0.092 -0.092)">
+    <g style="fill: #991b1b" transform="translate(118.011603 407.615868) scale(0.09 -0.09)">
      <defs>
       <path id="YuGothic-Regular-30" d="M 1788 4806 
 Q 3150 4806 3150 2456 
@@ -9741,7 +9678,7 @@ z
    </g>
    <g id="text_7">
     <!-- 4-B. 安全ガード満足時 -->
-    <g style="fill: #166534" transform="translate(408.993044 373.715794) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(412.539803 386.781571) scale(0.09 -0.09)">
      <use xlink:href="#YuGothic-Regular-34"/>
      <use xlink:href="#YuGothic-Regular-2d" transform="translate(55.615234 0)"/>
      <use xlink:href="#YuGothic-Regular-42" transform="translate(99.121094 0)"/>
@@ -9757,7 +9694,7 @@ z
      <use xlink:href="#YuGothic-Regular-6642" transform="translate(921.337891 0)"/>
     </g>
     <!-- IQI / 割線ステップ採択 -->
-    <g style="fill: #166534" transform="translate(408.271419 384.343806) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(411.833866 397.17854) scale(0.09 -0.09)">
      <defs>
       <path id="YuGothic-Regular-63a1" d="M 4134 2131 
 L 4972 2131 
@@ -10009,7 +9946,7 @@ z
      <use xlink:href="#YuGothic-Regular-629e" transform="translate(937.011719 0)"/>
     </g>
     <!-- [超線形超高速収束 $p \approx 1.839$] -->
-    <g style="fill: #166534" transform="translate(392.678138 395.303019) scale(0.092 -0.092)">
+    <g style="fill: #166534" transform="translate(396.579569 407.899508) scale(0.09 -0.09)">
      <defs>
       <path id="YuGothic-Regular-9ad8" d="M 3841 2738 
 L 2594 2738 
@@ -10135,9 +10072,29 @@ z
      <use xlink:href="#YuGothic-Regular-5d" transform="translate(1337.023438 0.703125)"/>
     </g>
    </g>
+   <g id="patch_11">
+    <path d="M 247.075412 324.213011 
+Q 209.744615 341.687196 174.33774 358.260812 
+" style="fill: none; stroke: #dc2626; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 181.043702 358.434213 
+L 174.33774 358.260812 
+L 178.500038 353.000083 
+z
+" style="fill: #dc2626; stroke: #dc2626; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 382.024588 324.213011 
+Q 419.355385 341.687196 454.76226 358.260812 
+" style="fill: none; stroke: #16a34a; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 450.599962 353.000083 
+L 454.76226 358.260812 
+L 448.056298 358.434213 
+z
+" style="fill: #16a34a; stroke: #16a34a; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
    <g id="text_8">
     <!-- 5. 1次元収束判定 -->
-    <g style="fill: #0f172a" transform="translate(277.80525 452.448) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(278.570766 466.135366) scale(0.094 -0.094)">
      <defs>
       <path id="YuGothic-Regular-5224" d="M 1916 2997 
 L 1916 4316 
@@ -10258,7 +10215,7 @@ z
      <use xlink:href="#YuGothic-Regular-5b9a" transform="translate(665.527344 0)"/>
     </g>
     <!-- $|f(b)| &lt; 10^{-14}$ 到達 -->
-    <g style="fill: #0f172a" transform="translate(272.55 464.3445) scale(0.096 -0.096)">
+    <g style="fill: #0f172a" transform="translate(273.425 477.784022) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-7c" d="M 1344 4891 
 L 1344 -1509 
@@ -10575,9 +10532,29 @@ z
      <use xlink:href="#YuGothic-Regular-9054" transform="translate(774.023438 0.684375)"/>
     </g>
    </g>
+   <g id="patch_13">
+    <path d="M 172.581208 429.512539 
+Q 219.845637 436.242892 265.339077 442.72106 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 259.821926 438.905166 
+L 265.339077 442.72106 
+L 258.976071 444.845245 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 456.518792 429.512539 
+Q 409.254363 436.242892 363.760923 442.72106 
+" style="fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 370.123929 444.845245 
+L 363.760923 442.72106 
+L 369.278074 438.905166 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
    <g id="text_9">
     <!-- 6. 2次元Newton-Raphson研磨 -->
-    <g style="fill: #5b21b6" transform="translate(248.77575 506.5683) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(250.146047 534.968721) scale(0.094 -0.094)">
      <defs>
       <path id="YuGothic-Regular-36" d="M 3041 4206 
 L 2656 4019 
@@ -10691,7 +10668,7 @@ z
      <use xlink:href="#YuGothic-Regular-78e8" transform="translate(1270.263672 0)"/>
     </g>
     <!-- $\mathbf{x}^{(k+1)} = \mathbf{x}^{(k)} - \mathbf{J}^{-1}\mathbf{R}$ -->
-    <g style="fill: #5b21b6" transform="translate(270.198 518.6952) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(271.122 546.842977) scale(0.094 -0.094)">
      <defs>
       <path id="DejaVuSans-Bold-78" d="M 1422 1791 
 L 159 3500 
@@ -10810,7 +10787,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-52" transform="translate(846.757812 0.529687)"/>
     </g>
     <!-- [マシン精度 $\|\mathbf{R}\| &lt; 10^{-15}\,\mathrm{mm}$ 達成] -->
-    <g style="fill: #5b21b6" transform="translate(236.598 531.0792) scale(0.096 -0.096)">
+    <g style="fill: #5b21b6" transform="translate(238.222 558.968977) scale(0.094 -0.094)">
      <defs>
       <path id="YuGothic-Regular-30de" d="M 3406 1384 
 Q 3772 1028 4103 603 
@@ -11085,7 +11062,7 @@ z
    </g>
    <g id="text_10">
     <!-- Brent-Dekkerハイブリッド制御アルゴリズムおよびNo-Fallback収束保証 -->
-    <g style="fill: #0f172a" transform="translate(62.006897 555.001734) scale(0.102 -0.102)">
+    <g style="fill: #0f172a" transform="translate(62.006897 616.843602) scale(0.102 -0.102)">
      <defs>
       <path id="YuGothic-Bold-42" d="M 594 4953 
 L 2366 4953 
@@ -12683,13 +12660,13 @@ z
     </g>
    </g>
    <g id="line2d_1">
-    <path d="M 62.006897 562.14 
-L 567.093103 562.14 
-" clip-path="url(#p79480bad58)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 62.006897 623.771109 
+L 567.093103 623.771109 
+" clip-path="url(#p02e8dfef12)" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="text_11">
     <!-- • 逆2次補間(IQI): $x = \frac{f_b f_c a}{(f_a-f_b)(f_a-f_c)} + \frac{f_a f_c b}{(f_b-f_a)(f_b-f_c)} + \frac{f_a f_b c}{(f_c-f_a)(f_c-f_b)}$ による超線形加速 -->
-    <g style="fill: #334155" transform="translate(62.006897 576.198) scale(0.088 -0.088)">
+    <g style="fill: #334155" transform="translate(62.006897 638.946871) scale(0.088 -0.088)">
      <defs>
       <path id="DejaVuSansDisplay-2022" d="M 959 2381 
 Q 959 2769 1229 3036 
@@ -13025,7 +13002,7 @@ z
    </g>
    <g id="text_12">
     <!-- • 動的安全ガード: 割線/補間ステップが振動または停滞した場合、直ちに二分法へ後退し発散を根絶 -->
-    <g style="fill: #334155" transform="translate(62.006897 592.5605) scale(0.088 -0.088)">
+    <g style="fill: #334155" transform="translate(62.006897 655.426493) scale(0.088 -0.088)">
      <defs>
       <path id="YuGothic-Regular-52d5" d="M 2106 1650 
 L 2106 1191 
@@ -14829,7 +14806,7 @@ z
    </g>
    <g id="text_13">
     <!-- • 最終ヤコビアン研磨: 算出シードに基づき多次元Newton 1〜2回反復で倍精度誤差 $0.000000\,\mu\mathrm{m}$ を確定 -->
-    <g style="fill: #64748b" transform="translate(62.006897 608.846) scale(0.088 -0.088)">
+    <g style="fill: #64748b" transform="translate(62.006897 671.829116) scale(0.088 -0.088)">
      <defs>
       <path id="YuGothic-Regular-6700" d="M 4531 459 
 Q 4084 47 3400 -269 
@@ -16242,43 +16219,199 @@ z
      <use xlink:href="#YuGothic-Regular-5b9a" transform="translate(4653.149739 0.921875)"/>
     </g>
    </g>
+   <g id="patch_15">
+    <path d="M 314.55 165.205596 
+Q 314.55 169.993918 314.55 172.657976 
+" style="fill: none; stroke: #2563eb; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 166.257976 
+L 314.55 172.657976 
+L 311.35 166.257976 
+z
+" style="fill: #2563eb; stroke: #2563eb; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 314.55 243.928676 
+Q 314.55 250.072861 314.55 254.092782 
+" style="fill: none; stroke: #64748b; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 247.692782 
+L 314.55 254.092782 
+L 311.35 247.692782 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.9; stroke-linecap: round"/>
+   </g>
    <g id="text_14">
-    <g id="patch_18">
-     <path d="M 135.590068 335.58625 
-L 220.76338 335.58625 
-Q 223.06338 335.58625 223.06338 333.28625 
-L 223.06338 324.37375 
-Q 223.06338 322.07375 220.76338 322.07375 
-L 135.590068 322.07375 
-Q 133.290068 322.07375 133.290068 324.37375 
-L 133.290068 333.28625 
-Q 133.290068 335.58625 135.590068 335.58625 
+    <g id="patch_17">
+     <path d="M 85.050422 345.397387 
+L 165.234922 345.397387 
+Q 167.170922 345.397387 167.170922 343.461387 
+L 167.170922 334.936387 
+Q 167.170922 333.000387 165.234922 333.000387 
+L 85.050422 333.000387 
+Q 83.114422 333.000387 83.114422 334.936387 
+L 83.114422 343.461387 
+Q 83.114422 345.397387 85.050422 345.397387 
 z
 " style="fill: #ffffff; stroke: #f87171; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
-    <!-- FAIL (低速 / 範囲外) -->
-    <g style="fill: #dc2626" transform="translate(135.590068 331.821437) scale(0.092 -0.092)">
+    <!-- 失敗 (低速 / 範囲外) -->
+    <g style="fill: #dc2626" transform="translate(85.050422 342.060262) scale(0.088 -0.088)">
      <defs>
-      <path id="YuGothic-Regular-46" d="M 3588 4806 
-L 3588 4441 
-L 1144 4441 
-L 1144 2797 
-L 2988 2797 
-L 2988 2431 
-L 1144 2431 
-L 1144 141 
-L 722 141 
-L 722 4806 
-L 3588 4806 
+      <path id="YuGothic-Regular-5931" d="M 2906 2150 
+L 1472 2150 
+L 600 2138 
+Q 556 2138 556 2181 
+L 556 2394 
+Q 556 2438 600 2438 
+L 1472 2425 
+L 2963 2425 
+Q 3047 2938 3059 3731 
+L 1747 3731 
+Q 1559 3334 1172 2875 
+Q 1122 2816 1100 2816 
+Q 1078 2816 1019 2869 
+Q 931 2934 825 2963 
+Q 1447 3544 1784 4641 
+Q 1825 4759 1838 4972 
+Q 2006 4938 2125 4891 
+Q 2209 4853 2209 4813 
+Q 2209 4775 2153 4716 
+Q 2119 4684 2044 4469 
+Q 1906 4094 1869 4006 
+L 3066 4006 
+L 3066 4488 
+Q 3066 4941 3022 5228 
+Q 3191 5219 3366 5191 
+Q 3444 5178 3444 5131 
+Q 3444 5094 3406 5006 
+Q 3359 4906 3359 4494 
+L 3359 4006 
+L 4341 4006 
+L 5216 4019 
+Q 5259 4019 5259 3975 
+L 5259 3763 
+Q 5259 3719 5216 3719 
+L 4341 3731 
+L 3353 3731 
+Q 3341 2938 3256 2425 
+L 4941 2425 
+L 5813 2438 
+Q 5856 2438 5856 2394 
+L 5856 2181 
+Q 5856 2138 5813 2138 
+L 4941 2150 
+L 3425 2150 
+Q 3841 1269 4569 716 
+Q 5150 275 6041 -38 
+Q 5938 -141 5894 -231 
+Q 5856 -319 5825 -319 
+Q 5809 -319 5753 -294 
+Q 4725 122 4100 709 
+Q 3509 1269 3188 2059 
+Q 3156 1944 3116 1831 
+Q 2600 366 716 -366 
+Q 663 -384 647 -384 
+Q 619 -384 563 -300 
+Q 500 -203 403 -134 
+Q 2372 513 2847 1944 
+Q 2866 2009 2906 2150 
 z
 " transform="scale(0.015625)"/>
-      <path id="YuGothic-Regular-4c" d="M 1144 4806 
-L 1144 506 
-L 3519 506 
-L 3519 141 
-L 722 141 
-L 722 4806 
-L 1144 4806 
+      <path id="YuGothic-Regular-6557" d="M 3725 3963 
+L 5266 3963 
+L 6022 3975 
+Q 6059 3975 6059 3931 
+L 6059 3731 
+Q 6059 3688 6022 3688 
+L 5363 3700 
+Q 5244 2241 4575 1191 
+Q 5166 447 6072 -122 
+Q 5959 -203 5900 -294 
+Q 5853 -359 5831 -359 
+Q 5809 -359 5753 -319 
+Q 4938 275 4403 947 
+Q 3772 119 2719 -381 
+Q 2659 -413 2638 -413 
+Q 2606 -413 2553 -344 
+Q 2488 -256 2381 -203 
+Q 3563 294 4222 1191 
+Q 3663 2006 3409 3150 
+Q 3228 2763 3000 2400 
+Q 2956 2328 2931 2328 
+Q 2909 2328 2872 2375 
+Q 2809 2447 2713 2484 
+Q 3338 3356 3653 4706 
+Q 3725 5022 3738 5306 
+Q 3897 5281 4044 5222 
+Q 4106 5197 4106 5159 
+Q 4106 5128 4069 5081 
+Q 4016 5025 3953 4769 
+Q 3806 4216 3725 3963 
+z
+M 3634 3700 
+L 3584 3559 
+Q 3813 2288 4391 1441 
+Q 4944 2300 5063 3700 
+L 3634 3700 
+z
+M 1369 5031 
+L 1956 5031 
+L 2559 5044 
+Q 2603 5044 2603 5000 
+L 2591 4153 
+L 2591 2134 
+L 2603 1291 
+Q 2603 1247 2559 1247 
+L 1956 1259 
+L 1369 1259 
+L 766 1247 
+Q 722 1247 722 1291 
+L 734 2134 
+L 734 4153 
+L 722 5000 
+Q 722 5044 766 5044 
+L 1369 5031 
+z
+M 1009 3872 
+L 2316 3872 
+L 2316 4775 
+L 1009 4775 
+L 1009 3872 
+z
+M 1009 3628 
+L 1009 2731 
+L 2316 2731 
+L 2316 3628 
+L 1009 3628 
+z
+M 1009 2488 
+L 1009 1516 
+L 2316 1516 
+L 2316 2488 
+L 1009 2488 
+z
+M 313 -225 
+Q 769 200 1016 775 
+Q 1075 922 1094 1031 
+Q 1253 981 1369 928 
+Q 1425 900 1425 863 
+Q 1425 834 1388 806 
+Q 1325 753 1284 672 
+Q 1038 138 650 -300 
+Q 597 -359 572 -359 
+Q 550 -359 491 -313 
+Q 419 -256 313 -225 
+z
+M 2669 250 
+Q 2572 216 2488 141 
+Q 2441 100 2425 100 
+Q 2406 100 2359 153 
+Q 2119 456 1913 850 
+Q 1903 869 1903 881 
+Q 1903 903 1975 941 
+L 2053 972 
+Q 2103 997 2119 997 
+Q 2134 997 2150 972 
+Q 2363 575 2669 250 
 z
 " transform="scale(0.015625)"/>
       <path id="YuGothic-Regular-4f4e" d="M 2791 2725 
@@ -16427,102 +16560,319 @@ Q 491 -134 384 -78
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#YuGothic-Regular-46"/>
-     <use xlink:href="#YuGothic-Regular-41" transform="translate(60.791016 0)"/>
-     <use xlink:href="#YuGothic-Regular-49" transform="translate(125.683594 0)"/>
-     <use xlink:href="#YuGothic-Regular-4c" transform="translate(154.882812 0)"/>
-     <use xlink:href="#YuGothic-Regular-20" transform="translate(214.599609 0)"/>
-     <use xlink:href="#YuGothic-Regular-28" transform="translate(243.115234 0)"/>
-     <use xlink:href="#YuGothic-Regular-4f4e" transform="translate(281.738281 0)"/>
-     <use xlink:href="#YuGothic-Regular-901f" transform="translate(381.738281 0)"/>
-     <use xlink:href="#YuGothic-Regular-20" transform="translate(481.738281 0)"/>
-     <use xlink:href="#YuGothic-Regular-2f" transform="translate(510.253906 0)"/>
-     <use xlink:href="#YuGothic-Regular-20" transform="translate(558.642578 0)"/>
-     <use xlink:href="#YuGothic-Regular-7bc4" transform="translate(587.158203 0)"/>
-     <use xlink:href="#YuGothic-Regular-56f2" transform="translate(687.158203 0)"/>
-     <use xlink:href="#YuGothic-Regular-5916" transform="translate(787.158203 0)"/>
-     <use xlink:href="#YuGothic-Regular-29" transform="translate(887.158203 0)"/>
+     <use xlink:href="#YuGothic-Regular-5931"/>
+     <use xlink:href="#YuGothic-Regular-6557" transform="translate(100 0)"/>
+     <use xlink:href="#YuGothic-Regular-20" transform="translate(200 0)"/>
+     <use xlink:href="#YuGothic-Regular-28" transform="translate(228.515625 0)"/>
+     <use xlink:href="#YuGothic-Regular-4f4e" transform="translate(267.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-901f" transform="translate(367.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-20" transform="translate(467.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-2f" transform="translate(495.654297 0)"/>
+     <use xlink:href="#YuGothic-Regular-20" transform="translate(544.042969 0)"/>
+     <use xlink:href="#YuGothic-Regular-7bc4" transform="translate(572.558594 0)"/>
+     <use xlink:href="#YuGothic-Regular-56f2" transform="translate(672.558594 0)"/>
+     <use xlink:href="#YuGothic-Regular-5916" transform="translate(772.558594 0)"/>
+     <use xlink:href="#YuGothic-Regular-29" transform="translate(872.558594 0)"/>
     </g>
    </g>
    <g id="text_15">
-    <g id="patch_19">
-     <path d="M 406.654745 335.58625 
-L 495.191807 335.58625 
-Q 497.491807 335.58625 497.491807 333.28625 
-L 497.491807 324.37375 
-Q 497.491807 322.07375 495.191807 322.07375 
-L 406.654745 322.07375 
-Q 404.354745 322.07375 404.354745 324.37375 
-L 404.354745 333.28625 
-Q 404.354745 335.58625 406.654745 335.58625 
+    <g id="patch_18">
+     <path d="M 468.50364 345.397387 
+L 539.411015 345.397387 
+Q 541.347015 345.397387 541.347015 343.461387 
+L 541.347015 334.936387 
+Q 541.347015 333.000387 539.411015 333.000387 
+L 468.50364 333.000387 
+Q 466.56764 333.000387 466.56764 334.936387 
+L 466.56764 343.461387 
+Q 466.56764 345.397387 468.50364 345.397387 
 z
 " style="fill: #ffffff; stroke: #86efac; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
-    <!-- PASS (高速かつ安全) -->
-    <g style="fill: #16a34a" transform="translate(406.654745 331.821437) scale(0.092 -0.092)">
+    <!-- 通過 (高速・安全) -->
+    <g style="fill: #16a34a" transform="translate(468.50364 342.060262) scale(0.088 -0.088)">
      <defs>
-      <path id="YuGothic-Regular-50" d="M 722 4806 
-L 2225 4806 
-Q 3066 4806 3469 4428 
-Q 3813 4106 3813 3531 
-Q 3813 2881 3341 2534 
-Q 2916 2225 2188 2225 
-L 1144 2225 
-L 1144 141 
-L 722 141 
-L 722 4806 
+      <path id="YuGothic-Regular-901a" d="M 4259 3828 
+L 4725 3828 
+L 5591 3841 
+Q 5634 3841 5634 3797 
+L 5622 2984 
+L 5622 1947 
+L 5628 994 
+Q 5628 719 5494 616 
+Q 5341 506 4878 506 
+Q 4797 506 4781 522 
+Q 4763 534 4744 603 
+Q 4716 722 4650 800 
+Q 4847 781 5109 781 
+Q 5353 781 5353 1031 
+L 5353 1703 
+L 4034 1703 
+L 4034 1356 
+L 4047 584 
+Q 4047 538 4003 538 
+L 3797 538 
+Q 3753 538 3753 584 
+L 3766 1356 
+L 3766 1703 
+L 2563 1703 
+L 2563 1300 
+L 2575 519 
+Q 2575 475 2531 475 
+L 2325 475 
+Q 2288 475 2288 519 
+L 2300 1288 
+L 2300 3016 
+L 2288 3797 
+Q 2288 3841 2325 3841 
+L 3197 3828 
+L 3894 3828 
+Q 3575 4100 3100 4372 
+Q 3075 4388 3075 4403 
+Q 3075 4422 3125 4469 
+L 3197 4531 
+Q 3234 4569 3253 4569 
+Q 3266 4569 3284 4556 
+Q 3656 4328 4003 4047 
+Q 4531 4384 4988 4800 
+L 3081 4800 
+L 2244 4788 
+Q 2197 4788 2197 4831 
+L 2197 5019 
+Q 2197 5069 2244 5069 
+L 3081 5056 
+L 4969 5056 
+Q 5069 5056 5116 5075 
+Q 5169 5100 5194 5100 
+Q 5238 5100 5347 4991 
+Q 5450 4881 5450 4825 
+Q 5450 4775 5372 4747 
+Q 5303 4722 5175 4613 
+Q 4656 4188 4188 3891 
+Q 4206 3866 4259 3828 
 z
-M 1144 4453 
-L 1144 2572 
-L 2163 2572 
-Q 3372 2572 3372 3525 
-Q 3372 4453 2200 4453 
-L 1144 4453 
+M 5353 2888 
+L 5353 3591 
+L 4034 3591 
+L 4034 2888 
+L 5353 2888 
+z
+M 5353 2650 
+L 4034 2650 
+L 4034 1941 
+L 5353 1941 
+L 5353 2650 
+z
+M 2563 1941 
+L 3766 1941 
+L 3766 2650 
+L 2563 2650 
+L 2563 1941 
+z
+M 2563 2888 
+L 3766 2888 
+L 3766 3591 
+L 2563 3591 
+L 2563 2888 
+z
+M 6197 153 
+Q 6128 78 6094 -84 
+Q 6078 -163 6059 -175 
+Q 6044 -188 5972 -191 
+Q 4788 -281 3628 -281 
+Q 2484 -281 2034 -56 
+Q 1628 138 1441 588 
+Q 1128 250 788 -59 
+Q 691 -141 659 -200 
+Q 634 -250 597 -250 
+Q 563 -250 525 -206 
+Q 447 -119 353 56 
+Q 578 169 750 306 
+Q 1031 541 1306 850 
+L 1306 2497 
+L 819 2497 
+L 403 2484 
+Q 359 2484 359 2528 
+L 359 2747 
+Q 359 2784 403 2784 
+L 819 2772 
+L 1128 2772 
+L 1556 2784 
+Q 1600 2784 1600 2747 
+L 1588 2138 
+L 1588 844 
+Q 1691 575 1825 428 
+Q 1950 294 2156 191 
+Q 2538 13 3463 13 
+Q 4803 13 6197 153 
+z
+M 609 4850 
+Q 594 4869 594 4878 
+Q 594 4897 653 4934 
+L 738 4991 
+Q 781 5019 794 5019 
+Q 813 5019 841 4994 
+Q 1188 4663 1544 4122 
+Q 1553 4103 1553 4094 
+Q 1553 4072 1494 4025 
+L 1409 3963 
+Q 1350 3922 1325 3922 
+Q 1306 3922 1294 3950 
+Q 972 4478 609 4850 
 z
 " transform="scale(0.015625)"/>
-      <path id="YuGothic-Regular-3064" d="M 569 3219 
-Q 834 3234 1809 3578 
-Q 3138 4050 3928 4050 
-Q 4753 4050 5206 3575 
-Q 5594 3169 5594 2522 
-Q 5594 1472 4563 897 
-Q 3856 506 2866 359 
-Q 2850 356 2831 356 
-Q 2775 356 2738 416 
-Q 2659 534 2516 641 
-Q 3600 781 4300 1147 
-Q 5216 1619 5216 2528 
-Q 5216 3153 4803 3472 
-Q 4459 3744 3884 3744 
-Q 3391 3744 2766 3556 
-Q 2272 3409 1431 3066 
-Q 1116 2938 1003 2841 
-Q 947 2791 894 2791 
-Q 847 2791 800 2847 
-Q 675 2984 569 3219 
+      <path id="YuGothic-Regular-904e" d="M 2759 3097 
+L 2759 4313 
+L 2747 4928 
+Q 2747 4972 2797 4972 
+L 3534 4959 
+L 4463 4959 
+L 5197 4972 
+Q 5241 4972 5241 4928 
+L 5228 4313 
+L 5228 3097 
+Q 5419 3100 5572 3106 
+Q 5675 3109 5678 3109 
+Q 5722 3109 5722 3066 
+L 5709 2359 
+L 5709 1803 
+L 5722 953 
+Q 5722 684 5581 588 
+Q 5494 519 5369 500 
+Q 5253 484 4972 484 
+Q 4894 484 4878 497 
+Q 4866 509 4850 575 
+Q 4825 688 4750 800 
+Q 5075 766 5216 766 
+Q 5434 766 5434 1009 
+L 5434 2847 
+L 2534 2847 
+L 2534 1338 
+L 2547 550 
+Q 2547 503 2503 503 
+L 2291 503 
+Q 2247 503 2247 550 
+L 2259 1325 
+L 2259 2384 
+L 2247 3066 
+Q 2247 3109 2291 3109 
+Q 2300 3109 2353 3106 
+Q 2538 3100 2759 3097 
+z
+M 4072 3097 
+L 4953 3097 
+L 4953 3903 
+L 4072 3903 
+L 4072 3097 
+z
+M 3809 3097 
+L 3809 3684 
+L 3797 4116 
+Q 3797 4159 3841 4159 
+L 4303 4147 
+L 4953 4147 
+L 4953 4703 
+L 3034 4703 
+L 3034 3097 
+L 3809 3097 
+z
+M 3756 2369 
+L 4194 2369 
+L 4706 2381 
+Q 4750 2381 4750 2331 
+L 4738 1906 
+L 4738 1569 
+L 4750 1144 
+Q 4750 1100 4706 1100 
+L 4194 1113 
+L 3756 1113 
+L 3238 1100 
+Q 3194 1100 3194 1144 
+L 3206 1569 
+L 3206 1906 
+L 3194 2331 
+Q 3194 2381 3238 2381 
+L 3756 2369 
+z
+M 3469 2138 
+L 3469 1344 
+L 4481 1344 
+L 4481 2138 
+L 3469 2138 
+z
+M 6200 141 
+Q 6119 50 6097 -84 
+Q 6084 -163 6066 -178 
+Q 6050 -188 5975 -197 
+Q 4613 -281 3697 -281 
+Q 2553 -281 2097 -63 
+Q 1706 122 1503 588 
+Q 1231 291 806 -53 
+Q 716 -119 666 -188 
+Q 625 -244 594 -244 
+Q 563 -244 525 -200 
+Q 425 -69 372 50 
+Q 575 156 766 294 
+Q 1056 506 1363 844 
+L 1363 2497 
+L 844 2497 
+L 416 2484 
+Q 366 2484 366 2528 
+L 366 2741 
+Q 366 2784 416 2784 
+L 844 2772 
+L 1163 2772 
+L 1619 2784 
+Q 1663 2784 1663 2741 
+L 1650 2138 
+L 1650 838 
+Q 1809 381 2219 178 
+Q 2584 6 3531 6 
+Q 4778 6 6200 141 
+z
+M 903 5006 
+Q 1291 4606 1606 4128 
+Q 1622 4106 1622 4097 
+Q 1622 4078 1563 4031 
+L 1472 3969 
+Q 1409 3925 1391 3925 
+Q 1375 3925 1356 3956 
+Q 1022 4506 678 4838 
+Q 656 4863 656 4875 
+Q 656 4891 719 4934 
+L 800 4991 
+Q 850 5025 869 5025 
+Q 884 5025 903 5006 
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#YuGothic-Regular-50"/>
-     <use xlink:href="#YuGothic-Regular-41" transform="translate(66.113281 0)"/>
-     <use xlink:href="#YuGothic-Regular-53" transform="translate(131.005859 0)"/>
-     <use xlink:href="#YuGothic-Regular-53" transform="translate(193.798828 0)"/>
-     <use xlink:href="#YuGothic-Regular-20" transform="translate(256.591797 0)"/>
-     <use xlink:href="#YuGothic-Regular-28" transform="translate(285.107422 0)"/>
-     <use xlink:href="#YuGothic-Regular-9ad8" transform="translate(323.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-901f" transform="translate(423.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-304b" transform="translate(523.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-3064" transform="translate(623.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-5b89" transform="translate(723.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-5168" transform="translate(823.730469 0)"/>
-     <use xlink:href="#YuGothic-Regular-29" transform="translate(923.730469 0)"/>
+     <use xlink:href="#YuGothic-Regular-901a"/>
+     <use xlink:href="#YuGothic-Regular-904e" transform="translate(100 0)"/>
+     <use xlink:href="#YuGothic-Regular-20" transform="translate(200 0)"/>
+     <use xlink:href="#YuGothic-Regular-28" transform="translate(228.515625 0)"/>
+     <use xlink:href="#YuGothic-Regular-9ad8" transform="translate(267.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-901f" transform="translate(367.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-30fb" transform="translate(467.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-5b89" transform="translate(567.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-5168" transform="translate(667.138672 0)"/>
+     <use xlink:href="#YuGothic-Regular-29" transform="translate(767.138672 0)"/>
     </g>
+   </g>
+   <g id="patch_19">
+    <path d="M 314.55 497.734676 
+Q 314.55 504.10653 314.55 508.354118 
+" style="fill: none; stroke: #7c3aed; stroke-width: 1.9; stroke-linecap: round"/>
+    <path d="M 317.75 501.954118 
+L 314.55 508.354118 
+L 311.35 501.954118 
+z
+" style="fill: #7c3aed; stroke: #7c3aed; stroke-width: 1.9; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p79480bad58">
-   <rect x="21.6" y="21.6" width="585.9" height="609.84"/>
+  <clipPath id="p02e8dfef12">
+   <rect x="21.6" y="21.6" width="585.9" height="676.368"/>
   </clipPath>
  </defs>
 </svg>
