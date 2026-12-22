@@ -48,9 +48,9 @@
   <!-- βm2 arc: from (210,395) on vn to (243.4,403.0) on v2 (radius 70) -->
   <path d="M 210 395 A 70 70 0 0 1 243.4 403.0" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
   <text x="220" y="382" font-family="Consolas, sans-serif" fill="#7dd3fc" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m2</tspan></text>
-  <!-- βm1 arc: from (210,350) on vn to (299.6,393.3) on v1 (radius 115) -->
+  <!-- βm1 arc: from (210,350) on vn to (299.6,393.3) on v1 (radius 115), label clear of v2 shaft -->
   <path d="M 210 350 A 115 115 0 0 1 299.6 393.3" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
-  <text x="276" y="352" font-family="Consolas, sans-serif" fill="#6ee7b7" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan></text>
+  <text x="292" y="348" font-family="Consolas, sans-serif" fill="#6ee7b7" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan></text>
 
   <!-- Mean point Pm -->
   <circle cx="210" cy="465" r="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>

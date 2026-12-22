@@ -15,7 +15,7 @@
     </marker>
   </defs>
   <rect width="1200" height="700" fill="url(#bg1)"/>
-  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="700">第3-01章 ハイポイドギヤのオフセット幾何学 (β<tspan baseline-shift="sub" font-size="72%">m1</tspan> ≠ β<tspan baseline-shift="sub" font-size="72%">m2</tspan>)</text>
+  <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="700">第3-01章 ハイポイドギヤのオフセット幾何学 (<tspan font-family="Segoe UI, sans-serif">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> ≠ β<tspan baseline-shift="sub" font-size="72%">m2</tspan></tspan>)</text>
   <text x="600" y="78" text-anchor="middle" fill="#cbd5e1" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14.5">まがりばかさ歯車 (a<tspan baseline-shift="sub" font-size="72%">v</tspan> = 0) に対する軸オフセット (a<tspan baseline-shift="sub" font-size="72%">v</tspan>) とピニオン大径化</text>
 
   <!-- Left Schematic Panel -->
@@ -27,9 +27,9 @@
   <circle cx="335" cy="355" r="85" fill="#0f172a" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
   <!-- Ring Axis horizontal -->
   <line x1="130" y1="355" x2="520" y2="355" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8,5"/>
-  <!-- Leader from Ring Gear Axis label directly to dashed axis -->
-  <line x1="382" y1="196" x2="496" y2="348" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arrL)"/>
-  <text x="372" y="198" text-anchor="end" fill="#7dd3fc" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700">リングギヤ軸</text>
+  <!-- Leader from Ring Gear Axis label routed cleanly outside ring gear circle to right end of dashed axis -->
+  <polyline points="432,196 508,196 508,348" fill="none" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arrL)"/>
+  <text x="424" y="200" text-anchor="end" fill="#7dd3fc" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700">リングギヤ軸</text>
 
   <!-- Pinion Shaft offset below (y = 455) -->
   <rect x="270" y="425" width="130" height="60" rx="8" fill="#334155" stroke="#10b981" stroke-width="2.5"/>
@@ -42,7 +42,7 @@
   <line x1="158" y1="362" x2="158" y2="448" stroke="#f59e0b" stroke-width="2.5" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
   <rect x="74" y="390" width="76" height="30" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="112" y="410" text-anchor="middle" fill="#fde68a" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700">a<tspan baseline-shift="sub" font-size="72%">v</tspan></text>
-  <text x="112" y="440" text-anchor="middle" fill="#fde68a" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700">オフセット a<tspan baseline-shift="sub" font-size="72%">v</tspan></text>
+  <text x="112" y="440" text-anchor="middle" fill="#fde68a" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700">オフセット</text>
 
   <!-- Right 3 Theory Cards -->
   <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
@@ -51,7 +51,7 @@
 
   <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
   <text x="625" y="345" fill="#fcd34d" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="700">2. ねじれ角の非対称関係 (ISO 23509)</text>
-  <text x="625" y="388" fill="#fde68a" font-family="Consolas, Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> − β<tspan baseline-shift="sub" font-size="72%">m2</tspan> = ε′   (ε′ ≈ 15°–25° オフセット角)</text>
+  <text x="625" y="388" fill="#fde68a" font-family="Consolas, Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> − β<tspan baseline-shift="sub" font-size="72%">m2</tspan> = ε′   (ε′ ≈ 15°<tspan font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif">–</tspan>25° オフセット角)</text>
   <text x="625" y="428" fill="#e2e8f0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14">一般に <tspan font-family="Consolas, sans-serif">β<tspan baseline-shift="sub" font-size="72%">m1</tspan> ≈ 50°</tspan>、<tspan font-family="Consolas, sans-serif">β<tspan baseline-shift="sub" font-size="72%">m2</tspan> ≈ 25°–35°</tspan> で設計</text>
 
   <rect x="595" y="486" width="550" height="159" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
