@@ -608,6 +608,17 @@ mobile-starlight-toc a {
   overflow-wrap: break-word !important;
 }
 
+/* JA(일본어): 공백 없는 문장 전체가 한 단어로 취급되어 번호('1.', '4.')만 고아 줄바꿈되는 현상 방지 */
+:root[lang='ja'] starlight-toc a,
+:root[lang='ja'] mobile-starlight-toc a,
+:root[lang='ja'] .sl-markdown-content h1,
+:root[lang='ja'] .sl-markdown-content h2,
+:root[lang='ja'] .sl-markdown-content h3,
+:root[lang='ja'] .sl-markdown-content h4 {
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
 starlight-toc a:hover,
 mobile-starlight-toc a:hover {
   color: var(--sl-color-white) !important;
