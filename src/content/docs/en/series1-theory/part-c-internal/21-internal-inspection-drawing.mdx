@@ -29,30 +29,32 @@ This chapter derives the closed-form between-pins equation for internal gears, c
 
 ## 1. Closed-Form Between-Pins Equation ($M_r$)
 
-When two precision pins of diameter $d_M$ sit inside opposite tooth spaces of an internal gear ($m, z_2, \alpha, x_2$), the pressure angle $\alpha_M$ at the pin-center radius $r_M$ satisfies:
+When two precision pins of diameter $d_M$ sit inside opposite tooth spaces of an internal gear ($m, |z_2|, \alpha, x_2$, using the JGMA/KHK shift sign convention where $x_2 > 0$ widens tooth space $e_2 = m(\pi/2 + 2 x_2 \tan\alpha)$ and $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$), the pressure angle $\alpha_M$ at the pin-center radius $r_M$ satisfies:
 
 $$
-\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha + \frac{\pi / 2 + 2 x_2 \tan\alpha}{|z_2|} - \frac{d_M}{m |z_2| \cos\alpha}
 $$
 
-Notice the negative sign on the pin-diameter term because the pins contact the concave internal flanks from inside. Once $\alpha_M$ is solved via Newton-Raphson, $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ yields the internal between-pins dimension $M_r$:
+Notice the negative sign on the pin-diameter term because the pins contact the concave internal flanks from inside. Once $\alpha_M$ is solved via Newton-Raphson, $r_M = \frac{m |z_2| \cos\alpha}{2 \cos\alpha_M}$ yields the internal between-pins dimension $M_r$:
 
 $$
-M_r = \begin{cases} 2 r_M - d_M & (\text{even } z_2) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (\text{odd } z_2) \end{cases}
+M_r = \begin{cases} 2 r_M - d_M & (\text{even } |z_2|) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 |z_2|}\right) - d_M & (\text{odd } |z_2|) \end{cases}
 $$
 
 ## 2. Pin Selection & Internal Gear Drawing Data Table
 
-Measuring pins are typically chosen near $d_M \approx 1.44 m$ to $1.60 m$ so contact occurs near the pitch circle without fouling the root or tip.
+Measuring pins are typically chosen near $d_M \approx 1.44 m$ to $1.60 m$ so contact occurs near the pitch circle without fouling the root or tip. The table below uses $m = 2.0\text{ mm}, \alpha = 20^\circ, |z_2| = 60, x_2 = +0.15$ (JGMA/KHK sign convention). (DIN 3960 distinguishes ball measurement $M_d$ from pin/roller $M_r$, though both yield the same nominal value on straight spur gears.)
 
 ![Internal Gear Drawing Data Table Essentials](/images/series1/part-c/en/ch21_fig2_internal_gear_drawing_table.png)
 
 | Data Table Field | Recommended Specification | Shop-Floor Note | Standard |
 | :--- | :--- | :--- | :--- |
-| Tooth Count &amp; Shift | $z_2 = -60$, $x_2 = +0.15$ | State negative sign convention clearly | ISO 21771 |
-| Between-Pins $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | Specify exact $d_M$ and tolerance | DIN 3960 |
-| Tip Bore $d_{a2}$ | $116.600\text{ H8}$ | Controls radial clearance &amp; datum | ISO 1328-1 |
+| Module, Angle, Teeth, Shift | $m = 2.0, \alpha = 20^\circ, \|z_2\| = 60, x_2 = +0.15$ | State shift convention (JGMA/KHK vs ISO $z_2<0$) | ISO 21771 |
+| Between-Pins $M_r$ | $d_M = 3.000$ ($1.50m$), $M_r = 117.454 \pm 0.015$ | Specify exact $d_M$ & tolerance ($d_c = 121.541$) | DIN 3960 |
+| Tip Bore $d_{a2}$ | $116.600\text{ H8}$ | Controls radial clearance & datum | ISO 1328-1 |
 | Accuracy Grade | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | List shaper cutter $z_0$ reference | ISO 1328-1 |
+
+> Note: In this example, $M_r = 117.454 > d_{a2} = 116.600$, meaning each pin sits $0.427\text{ mm}$ recessed inside the tooth space relative to the tip bore. In practice, extend cylindrical pins beyond the facewidth or measure with balls/CMM.
 
 ```python
 import math
@@ -63,21 +65,37 @@ def inv(alpha_rad: float) -> float:
 def internal_between_pins_mr(
     m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
 ) -> float:
-    """Compute internal gear between-pins dimension Mr for even or odd tooth counts."""
+    """Compute internal gear between-pins dimension Mr (JGMA/KHK shift sign, abs(z2) safe)."""
+    z_abs = abs(z2)
+    if m <= 0 or z_abs <= 0 or d_pin <= 0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m, |z2|, d_pin must be positive and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
-    alpha_m = alpha
-    for _ in range(30):
+    target_inv = (
+        inv(alpha)
+        + (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z_abs
+        - d_pin / (m * z_abs * math.cos(alpha))
+    )
+    if target_inv <= 0.0:
+        raise ValueError(f"target_inv={target_inv:.6f} <= 0: pin does not seat on involute flank.")
+    alpha_m = max(alpha, target_inv ** (1.0 / 3.0))
+    for _ in range(50):
         f = math.tan(alpha_m) - alpha_m - target_inv
-        alpha_m -= f / (math.tan(alpha_m) ** 2)
-        if abs(f) < 1e-12:
+        df = math.tan(alpha_m) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        alpha_m -= f / df
+        if alpha_m <= 0.0:
+            alpha_m = 0.01
+        if abs(f) < 1e-13:
             break
-    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
-    if z2 % 2 == 0:
+    else:
+        raise RuntimeError("internal_between_pins_mr did not converge.")
+    r_m = 0.5 * m * z_abs * math.cos(alpha) / math.cos(alpha_m)
+    if z_abs % 2 == 0:
         return 2.0 * r_m - d_pin
-    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z_abs)) - d_pin
 ```
 
-In the next chapter, we enter Part D: **planetary gear assembly, equal-spacing conditions, and mesh load factor ($K_\gamma$)**.
+In the next chapter, we enter Part D: **bevel gear kinematics and pitch cone geometry**.
 
 [Source: DIN 3960 / ISO 1328-1:2013]

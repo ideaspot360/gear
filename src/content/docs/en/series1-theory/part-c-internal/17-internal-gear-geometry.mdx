@@ -35,7 +35,9 @@ $$
 a_{\text{int}} = \frac{m (|z_2| - z_1)}{2}
 $$
 
-If we assign a negative sign $z_2' = -|z_2|$ per ISO 21771, the reference diameter becomes $d_2' = m z_2' < 0$, and the center distance formula preserves the unified form $a = \frac{m (z_1 + z_2)}{2}$ in signed coordinates.
+If we assign a negative sign $z_2' = -|z_2|$ per ISO 21771, the reference diameter becomes $d_2' = m z_2' < 0$, and the center distance preserves the unified signed form $a_{\text{signed}} = \frac{m (z_1 + z_2')}{2}$ (magnitude $a = \left|\frac{m (z_1 + z_2')}{2}\right|$).
+
+Throughout Chapters 17–21, formulas and Python code use positive tooth-count magnitudes ($z_2 = |z_2'| > z_1 > 0$, $d_2 = m z_2 > 0$) paired with the **JGMA / KHK profile-shift sign convention** (positive $x_2$ shifts the profile radially outward toward the rim, increasing both $d_{a2}$ and tooth-space width $e_2$). Under strict ISO 21771:2007 / DIN 3960 signed coordinates ($z_2' < 0, d_2' < 0$), the shift relates by $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$.
 
 The tip diameter $d_{a2}$ and root diameter $d_{f2}$ of an internal gear reverse their radial direction relative to an external gear. With standard proportions ($h_a^* = 1.0$, $c^* = 0.25$) and profile shift $x_2$:
 
@@ -62,37 +64,54 @@ $$
 \frac{1}{\rho_{\text{eq}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_1 \rho_2}
 $$
 
-Because the numerator shrinks to $\rho_2 - \rho_1$, $\rho_{\text{eq}}$ is several times larger than in an equivalent external pair ($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$). From Hertzian contact theory $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$, the contact band widens and peak contact stress $\sigma_H$ drops substantially under identical normal load $F_n$ and facewidth $b$.
+Because the numerator of the equivalent curvature $1/\rho_{\text{eq}}$ shrinks to $\rho_2 - \rho_1$ (equivalently, the denominator of $\rho_{\text{eq}} = \frac{\rho_1 \rho_2}{\rho_2 - \rho_1}$ becomes smaller), $\rho_{\text{eq}}$ is several times larger than in an equivalent external pair ($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$). From Hertzian contact theory $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$, the contact band widens and peak contact stress $\sigma_H$ drops substantially under identical normal load $F_n$ and facewidth $b$.
 
 ## 3. Geometric Constraints: Interference and Trimming
 
 While internal meshing improves pitting resistance, it introduces specific interference modes absent in external gears:
 
 1. **Trochoid Interference**: The pinion tip fouls the ring-gear tooth tip corner when the tooth-count difference $z_2 - z_1$ is too small. At $\alpha = 20^\circ$, $z_2 - z_1 \ge 8$ is typically required.
-2. **Involute Interference**: Occurs when the pinion tip circle $d_{a1}$ penetrates inside the ring-gear base circle $d_{b2}$, requiring $d_{a2} > d_{b2}$.
+2. **Involute Interference**: Occurs when the ring-gear tip circle $d_{a2}$ falls inside its own base circle ($d_{a2} \le d_{b2}$), or when the ring-gear tip contact point moves past the **pinion's base-circle tangency point** $T_1$ into the pinion's non-involute root region. Both $d_{a2} > d_{b2}$ and $\sqrt{r_{a2}^2 - r_{b2}^2} \ge a_w \sin\alpha_w$ must hold.
 3. **Tip Pointing & Trimming**: Excessive positive profile shift $x_2$ or generating an internal gear with a pinion cutter of insufficient tooth-count difference can trim away the involute profile.
 
 ```python
 import math
 
-def internal_gear_geometry(m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0):
+def internal_gear_geometry(
+    m: float,
+    z1: int,
+    z2: int,
+    alpha_deg: float = 20.0,
+    x1: float = 0.0,
+    x2: float = 0.0,
+    ha_star: float = 1.0,
+    c_star: float = 0.25,
+):
+    """Standard internal-gear geometry using positive z2 > z1 > 0 and JGMA/KHK x2 sign convention."""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Require m > 0, z2 > z1 > 0, and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
     d1 = m * z1
     d2 = m * z2
-    a = m * (z2 - z1) / 2.0
-    da1 = d1 + 2.0 * m * (1.0 + x1)
-    da2 = d2 - 2.0 * m * (1.0 - x2)
+    a_std = m * (z2 - z1) / 2.0  # Unshifted / equal-shift (x1 == x2) standard center distance
+    da1 = d1 + 2.0 * m * (ha_star + x1)
+    df1 = d1 - 2.0 * m * (ha_star + c_star - x1)
+    da2 = d2 - 2.0 * m * (ha_star - x2)
+    df2 = d2 + 2.0 * m * (ha_star + c_star + x2)
     db1 = d1 * math.cos(alpha)
     db2 = d2 * math.cos(alpha)
-    # Radii of curvature at pitch point
+    # Radii of curvature at standard pitch point
     rho1 = 0.5 * d1 * math.sin(alpha)
     rho2 = 0.5 * d2 * math.sin(alpha)
     rho_eq_internal = (rho1 * rho2) / (rho2 - rho1)
     rho_eq_external = (rho1 * rho2) / (rho1 + rho2)
     return {
-        "a": a,
+        "a_std": a_std,
         "da1": da1,
+        "df1": df1,
         "da2": da2,
+        "df2": df2,
+        "db1": db1,
         "db2": db2,
         "rho_eq_internal": rho_eq_internal,
         "rho_eq_external": rho_eq_external,

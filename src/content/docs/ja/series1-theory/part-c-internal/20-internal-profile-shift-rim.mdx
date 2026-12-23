@@ -1,6 +1,6 @@
 ---
 title: "第20章. 内歯車の転位設計、かみ合い率およびリム強度評価"
-description: "遊星歯車の中心距離整合のための内歯車転位係数 x2 とかみ合い圧力角 αw、内接かみ合い率 εα の閉じた解、およびISO 6336-3 バックアップ比 mB に基づくリム厚係数 YB 評価"
+description: "遊星歯車の中心距離整合のための内歯車転位係数 x2 とかみ合い圧力角 αw、内接かみ合い率 εα の閉じた解、およびISO 6336-3 内歯車専用リム厚比 sR/mn に基づくリム厚係数 YB 評価"
 sidebar:
   order: 20
   label: "20. 内歯車転位・かみ合い率・リム"
@@ -29,47 +29,51 @@ series: theory
 
 ## 1. 内歯車転位 ($x_2$) の整合と正面かみ合い率 ($\varepsilon_\alpha$)
 
-外歯ピニオン（$z_1, x_1$）と内歯車（$z_2, x_2$）がバックラッシゼロでかみ合うとき、かみ合い圧力角 $\alpha_w$ と中心距離 $a_w$ は次式で決まる。
+外歯ピニオン（$z_1, x_1$）と内歯車（$z_2, x_2$）がバックラッシゼロでかみ合うとき、正の歯数（$z_2 > z_1 > 0$）および JGMA/KHK 転位符号規約（$x_{2,\text{ISO}} = -x_{2,\text{KHK}}$）の下で、かみ合い圧力角 $\alpha_w$ と中心距離 $a_w$ は次式で決まる。
 
 $$
-\operatorname{inv}\alpha_{w,\text{int}} = \operatorname{inv}\alpha - \frac{2 (x_2 - x_1) \tan\alpha}{z_2 - z_1}, \qquad a_{\text{int}} = \frac{m (z_2 - z_1)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_{w,\text{int}}}
+\operatorname{inv}\alpha_{w} = \operatorname{inv}\alpha + \frac{2 (x_2 - x_1) \tan\alpha}{z_2 - z_1}, \qquad a_{w} = \frac{m (z_2 - z_1)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_{w}}
 $$
 
-内接かみ合い長さ $g_\alpha$ と正面かみ合い率 $\varepsilon_\alpha$ は次式で与えられる。
+JGMA/KHK 規約では $x_2 > x_1$ とすると $\alpha_w$ と $a_w$ は**増加**する。一方、厳密な ISO 21771:2007 規約（$z_2' < 0$）では $\operatorname{inv}\alpha_w = \operatorname{inv}\alpha - \frac{2(x_1 + x_{2,\text{ISO}})\tan\alpha}{z_2 - z_1}$ となり、両規約は $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$ で完全に等価である。
+
+$r_{a2} > r_{b2}$ かつインボリュート干渉がない条件下で、内接かみ合い長さ $g_\alpha$ と正面かみ合い率 $\varepsilon_\alpha$ は次式で与えられる。
 
 $$
 g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} - \sqrt{r_{a2}^2 - r_{b2}^2} + (r_{b2} - r_{b1})\tan\alpha_w, \qquad \varepsilon_\alpha = \frac{g_\alpha}{\pi m \cos\alpha}
 $$
 
-## 2. リム厚係数 ($Y_B$) とバックアップ比 ($m_B$) による強度評価
+## 2. 内歯車リム厚係数 ($Y_B$) — ISO 6336-3 専用式
 
-ISO 6336-3は全歯たけ $h_t$ に対する歯底下の肉厚 $s_R$ の比である**バックアップ比** $m_B = s_R / h_t$ を用いてリム曲げの影響を評価する。
+ISO 6336-3:2019 は**外歯車**には $m_B = s_R / h$（$1.6 \ln(2.242/m_B)$）を用いるが、**内歯車（リングギヤ）**には法線モジュール比 $s_R / m_n$ に基づく専用式を規定している。
 
 ![ISO 6336-3 リム厚係数 (YB) とリングギヤ曲げ強度](/images/series1/part-c/ja/ch20_fig2_rim_thickness_factor_yb.png)
 
 $$
-Y_B = \begin{cases} 1.0 & (m_B \ge 1.2) \\ 1.6 \ln\!\left(\dfrac{2.242}{m_B}\right) & (0.5 < m_B < 1.2) \end{cases}
+Y_B = \begin{cases} 1.0 & (s_R / m_n \ge 3.5) \\ 1.15 \ln\!\left(\dfrac{8.324\,m_n}{s_R}\right) & (1.75 < s_R / m_n < 3.5) \end{cases}
 $$
 
-| バックアップ比 $m_B = s_R / h_t$ | リム厚係数 $Y_B$ | 破壊モード | 設計対策 |
+| リム厚比 $s_R / m_n$ | リム厚係数 $Y_B$ | 破壊モード | 設計対策 |
 | :--- | :--- | :--- | :--- |
-| $m_B \ge 1.2$ | $1.00$ | 通常の歯元引張破壊 | 標準曲げ強度式を適用 |
-| $0.8 \le m_B < 1.2$ | $1.00 \text{–} 1.65$ | リムたわみによる応力増幅 | $Y_B$ 適用またはリム増厚 |
-| $m_B < 0.5$ | 使用不可 (危険) | リム貫通疲労破壊 | ハウジング圧入・外径拡大 |
+| $s_R / m_n \ge 3.5$ | $1.00$ | 通常の歯元引張破壊 | 標準曲げ強度式を適用 |
+| $1.75 < s_R / m_n < 3.5$ | $1.00\text{–}1.79$ | リムたわみによる応力増幅 | $Y_B$ 適用またはリム増厚 |
+| $s_R / m_n \le 1.75$ | 範囲外 (危険) | リム貫通疲労破壊 | ハウジング補強・外径拡大・FEA 必須 |
 
 ```python
 import math
 
-def internal_rim_factor_yb(s_r: float, h_t: float) -> float:
-    """ISO 6336-3 内歯車リム厚係数 YB の計算."""
-    m_b = s_r / h_t
-    if m_b >= 1.2:
+def internal_rim_factor_yb(s_r: float, m_n: float) -> float:
+    """ISO 6336-3:2019 内歯車(リングギヤ)専用リム厚係数 YB の計算。"""
+    if s_r <= 0.0 or m_n <= 0.0:
+        raise ValueError("s_r and m_n must be strictly positive.")
+    ratio = s_r / m_n
+    if ratio >= 3.5:
         return 1.0
-    if m_b <= 0.5:
-        raise ValueError(f"Backup ratio m_B={m_b:.3f} <= 0.5 violates ISO 6336-3 safe rim limit.")
-    return 1.6 * math.log(2.242 / m_b)
+    if ratio <= 1.75:
+        raise ValueError(f"Internal rim ratio s_R/m_n={ratio:.3f} <= 1.75 is outside ISO 6336-3 range; use FEA.")
+    return 1.15 * math.log(8.324 / ratio)
 ```
 
-次章では、これらを統合した<strong>遊星歯車装置の組付条件・等配条件・隣接条件および荷重分担係数（</strong>$K_\gamma$<strong>）</strong>を扱う。
+次章では、内歯車の精密寸法検査と図面要目表実務（**ピン間距離 $M_r$**）を扱う。
 
 [出典: ISO 6336-3:2019 / ISO 21771:2007]

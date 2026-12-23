@@ -23,16 +23,16 @@ series: theory
 ---
 While external gears can be continuously hobbed, an internal ring gear leaves no geometric clearance for a hob to enter. For stepped planetary housings and medium-volume production, **pinion cutter shaping** remains the primary precision generating method.
 
-Unlike a single-life broach, a pinion shaper cutter is repeatedly resharpened on its rake face. Because of the tool's relief angle, each resharpening reduces the cutter's tooth thickness and tip diameter $d_{a0}$—effectively shifting its profile shift coefficient $x_0$ from positive toward negative. Ignoring cutter wear shifts the generated ring-gear root diameter $d_{f2}$ inward and can cause pinion tip bottoming.
+Unlike a single-life broach, a pinion shaper cutter is repeatedly resharpened on its rake face. Because of the tool's relief angle, each resharpening reduces the cutter's tooth thickness and tip diameter $d_{a0}$—effectively shifting its profile shift coefficient $x_0$ from positive toward negative. Ignoring cutter wear shifts the cutting center distance $a_0$ and the generated ring-gear root diameter $d_{f2}$ (which peaks at $x_0 = x_2$ and drops as $x_0$ falls below $x_2$), risking pinion tip bottoming.
 
 ![Pinion Cutter Shaping Generation Kinematics](/images/series1/part-c/en/ch19_fig1_pinion_shaper_kinematics.png)
 
 ## 1. Generating Pressure Angle ($\alpha_0$) & Cutting Center Distance ($a_0$)
 
-When generating an internal gear ($z_2, x_2$) with a pinion cutter ($z_0, x_0$), cutting occurs at the zero-backlash **generating pressure angle** $\alpha_0$:
+When generating an internal gear ($z_2, x_2$) with a pinion cutter ($z_0, x_0$) using positive magnitudes ($z_2 > z_0 > 0$) and the JGMA/KHK shift sign convention ($x_{2,\text{ISO}} = -x_{2,\text{KHK}}$), cutting occurs at the zero-backlash **generating pressure angle** $\alpha_0$:
 
 $$
-\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha - \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
+\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha + \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
 $$
 
 The cutting center distance $a_0$ and resulting internal gear root diameter $d_{f2}$ follow directly:
@@ -47,20 +47,21 @@ $$
 
 ## 2. Resharpening Effects & Cutter Selection Rules
 
-A new shaper cutter typically starts with positive shift ($x_0 \approx +0.25$ to $+0.35$) and is retired once resharpening drives $x_0$ below its negative limit.
+A new shaper cutter typically starts with positive shift ($x_0 > 0$, e.g., $+0.25$ to $+0.35$), passes through neutral ($x_0 = 0$), and is retired once resharpening drives $x_0$ below its negative limit.
 
 ![Cutter Resharpening Effect on Profile & Root Circle](/images/series1/part-c/en/ch19_fig2_shaper_tool_life_and_trimming.png)
 
 | Cutter State | Fresh Cutter ($x_0 > 0$) | Resharpened Limit ($x_0 < 0$) | Impact on Internal Gear |
 | :--- | :--- | :--- | :--- |
-| Cutter Tip $d_{a0}$ | Maximum | Reduced | Shrinks generated root $d_{f2}$ |
-| Cutting Center $a_0$ | Smaller | Larger | Alters root fillet curvature |
-| Trimming Risk | Lower | Higher if $z_2 - z_0$ small | Requires $z_2 - z_0 \ge 8$ |
+| Cutter Tip $d_{a0}$ | Maximum | Reduced | Linearly drops as $d_{a0} = m(z_0 + 2 h_{a0}^* + 2 x_0)$ |
+| Cutting Center $a_0$ | Smaller | Larger | Monotonically rises as $x_0$ drops |
+| Root Diameter $d_{f2}$ | Rises slightly while $x_0 > x_2$ | Decreases once $x_0 < x_2$ | Non-monotonic; maximum at $x_0 = x_2$ |
+| Trimming Risk | Lower | Higher if $z_2 - z_0$ small | Requires trochoid/trimming check ($z_2 - z_0 \ge 8$ ref. only) |
 
 To prevent production failures, verify three checks:
-1. **Tooth-Count Margin**: Ensure $z_2 - z_0 \ge 8$ (at $\alpha = 20^\circ$) to prevent involute trimming.
-2. **Minimum Root Clearance**: Verify $d_{f2} > d_{a1} + 2 c_{\min}$ at the cutter's worst-case resharpened limit $x_{0,\min}$.
-3. **Active Form Diameter**: Confirm the generated root fillet does not encroach on the active involute start diameter $d_{\text{Fa2}}$.
+1. **Tooth-Count Margin**: Check trimming and radial infeed using $h_{a0}^*$ ($\approx 1.25$) and $(x_0, x_2)$ ($z_2 - z_0 \ge 8$ is only a standard unshifted $\alpha = 20^\circ$ rule of thumb).
+2. **Minimum Root Clearance**: Verify $d_{f2} > d_{a1} + 2 c_{\min}$ across the full resharpening range, especially at $x_{0,\min}$.
+3. **Root Form Diameter ($d_{\text{Ff2}}$)**: Confirm the generated root fillet does not encroach on the root-side active involute start diameter $d_{\text{Ff2}}$.
 
 ```python
 import math
@@ -69,21 +70,34 @@ def inv(alpha_rad: float) -> float:
     return math.tan(alpha_rad) - alpha_rad
 
 def solve_alpha_from_inv(target_inv: float, alpha_init_rad: float) -> float:
-    alpha = alpha_init_rad
-    for _ in range(30):
+    if target_inv < 0.0:
+        raise ValueError("target_inv must be >= 0 (no physical positive pressure angle).")
+    if target_inv == 0.0:
+        return 0.0
+    alpha = max(alpha_init_rad, target_inv ** (1.0 / 3.0), 0.1)
+    for _ in range(50):
         f = math.tan(alpha) - alpha - target_inv
         df = math.tan(alpha) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
         alpha -= f / df
-        if abs(f) < 1e-12:
-            break
-    return alpha
+        if alpha <= 0.0:
+            alpha = 0.01
+        if abs(f) < 1e-13:
+            return alpha
+    raise RuntimeError("solve_alpha_from_inv did not converge.")
 
-def shaping_kinematics(m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0):
+def shaping_kinematics(
+    m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0, ha0_star: float = 1.25
+):
+    """Shaping kinematics using positive z2 > z0 > 0 and JGMA/KHK shift sign convention."""
+    if m <= 0 or z0 <= 0 or z2 <= z0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Require m > 0, z2 > z0 > 0, and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    inv_alpha0 = inv(alpha) - 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
+    inv_alpha0 = inv(alpha) + 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
     alpha0 = solve_alpha_from_inv(inv_alpha0, alpha)
     a0 = 0.5 * m * (z2 - z0) * (math.cos(alpha) / math.cos(alpha0))
-    da0 = m * (z0 + 2.5 + 2.0 * x0)
+    da0 = m * (z0 + 2.0 * ha0_star + 2.0 * x0)
     df2 = 2.0 * a0 + da0
     return {"alpha0_deg": math.degrees(alpha0), "a0": a0, "da0": da0, "df2": df2}
 ```

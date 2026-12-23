@@ -8,7 +8,8 @@ post_uid: "gear_20261223_en_18-threejs-gpu-shader-lod"
 pair_id: "gear_series2-architecture_part05-webgl-cloud_18-threejs-gpu-shader-lod"
 category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 tags: ["gear", "CAE", "WebGL", "Three.js", "GLSL", "shader", "LOD", "InstancedMesh", "18-threejs-gpu-shader-lod"]
-status: RESERVED
+status: PUBLISHED
+published_at: "2026-12-23 19:29:39"
 kernel_verified: true
 fact_check_sources:
   - "https://registry.khronos.org/webgl/specs/latest/2.0/"
@@ -19,7 +20,6 @@ required_diagrams:
   - "/images/series2/part05/en/ch18_fig1_glsl_stress_heatmap_shader.png"
   - "/images/series2/part05/en/ch18_fig2_dynamic_lod_instancing.png"
 series: architecture
-reserved_at: "2026-12-23 19:29:39"
 ---
 Even with zero-parse `Float32Array` VBO streaming, computing vertex RGB colors on the CPU whenever the user drags a stress-scale slider causes immediate frame drops. In a **GPU shader pipeline**, only the scalar attribute `aStress` is stored in the vertex buffer; normalization, colormap lookup, and Blinn-Phong shading execute in parallel inside the fragment shader.
 

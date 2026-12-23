@@ -13,7 +13,7 @@ published_at: "2026-12-22 12:33:15"
 kernel_verified: true
 fact_check_sources:
   - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
-  - "ISO 10300-1:2014"
+  - "ISO 10300-1:2023 (3rd ed.)"
   - "DIN 3971"
 verification_date: "2026-12-16"
 required_diagrams:
@@ -61,27 +61,47 @@ $$
 r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
 $$
 
-이 가상 잇수 $z_{v1}, z_{v2}$를 이용하면, 평치차에서 유도한 언더컷 한계 잇수($z_{\min} = 17$)가 베벨 기어에서는 $z_{v1} = z_1 / \cos\delta_1 \ge 17$로 완화되므로 직교 베벨 피니언은 13~14매의 적은 잇수로도 언더컷 없이 설계할 수 있다.
+이 가상 잇수 $z_{v1}, z_{v2}$를 이용하면, 표준 압력각 $\alpha = 20^\circ$, 전위계수 $x_{hm1} = 0$, 이끝높이계수 $h_a^* = 1.0$인 직교 베벨 기어의 언더컷 한계는 $z_{v1} = z_1 \sqrt{1 + 1/u^2} \ge 17$ ($z_{\min} = 17$, 단 $u = z_2 / z_1$)로 표현된다. 따라서 **무전위** 상태에서 피니언 13~14매로 언더컷을 피할 수 있는 경우는 잇수비가 작은 구간($z_1 = 13$일 때 $u \le 1.19$, $z_1 = 14$일 때 $u \le 1.45$)에 국한되며, 더 큰 감속비(예: $u = 3$이면 $z_{v1} = 13.70, 14.76$)에서는 양의 전위($x_{hm1} > 0$)가 필요하다.
 
 ```python
 import math
 
-def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+def bevel_pitch_cone_kinematics(
+    m_e: float,
+    z1: int,
+    z2: int,
+    sigma_deg: float = 90.0,
+    b: float | None = None,
+):
     """ISO 23509 직선 베벨 기어 피치각, 외원추거리 Re, 중원추모듈 mm, 가상잇수 zv 계산."""
+    if m_e <= 0:
+        raise ValueError("m_e must be positive.")
+    if z1 <= 0 or z2 <= 0:
+        raise ValueError("z1 and z2 must be positive integers.")
+    if not (0.0 < sigma_deg < 180.0):
+        raise ValueError("sigma_deg must be strictly between 0 and 180 degrees.")
     sigma = math.radians(sigma_deg)
     delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
     delta2 = sigma - delta1
     de1 = m_e * z1
     re = de1 / (2.0 * math.sin(delta1))
-    rm = re - 0.5 * b
+    facewidth = 0.25 * re if b is None else b
+    if facewidth <= 0:
+        raise ValueError("facewidth b must be positive.")
+    rm = re - 0.5 * facewidth
+    if rm <= 0:
+        raise ValueError("mean cone distance Rm must be positive (reduce b).")
     m_m = m_e * (rm / re)
-    zv1 = z1 / math.cos(delta1)
-    zv2 = z2 / math.cos(delta2)
+    c1 = math.cos(delta1)
+    c2 = math.cos(delta2)
+    zv1 = math.inf if abs(c1) < 1e-12 else z1 / c1
+    zv2 = math.inf if abs(c2) < 1e-12 else z2 / c2
     return {
         "delta1_deg": math.degrees(delta1),
         "delta2_deg": math.degrees(delta2),
         "Re": re,
         "Rm": rm,
+        "b": facewidth,
         "m_m": m_m,
         "zv1": zv1,
         "zv2": zv2,
@@ -90,4 +110,4 @@ def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float =
 
 다음 장에서는 직선 베벨의 소음·충격 한계를 극복하는 **스파이럴 베벨(Spiral Bevel)과 하이포이드(Hypoid) 기어의 기하학**을 다룬다.
 
-[출처: ISO 23509:2016 / ISO 10300-1:2014 (2026년 12월 기준)]
+[출처: ISO 23509:2016 / ISO 10300-1:2023 (3rd ed.)]

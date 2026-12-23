@@ -29,30 +29,32 @@ series: theory
 
 ## 1. 내치차 오버핀 내경 측정($M_r$) 닫힌 방정식
 
-모듈 $m$, 잇수 $z_2$, 압력각 $\alpha$, 전위계수 $x_2$인 내치차의 치홈에 직경 $d_M$인 원통 핀(또는 구형 볼)을 삽입하면, 핀 중심이 놓이는 반경 $r_M$에서의 압력각 $\alpha_M$은 오목 치면과의 기하학적 접선 조건으로부터 다음과 같이 결정된다.
+모듈 $m$, 잇수 크기 $|z_2|$, 압력각 $\alpha$, 전위계수 $x_2$ (제17장과 동일한 JGMA/KHK 부호 규약: $x_2 > 0$일 때 치홈 폭 $e_2 = m(\pi/2 + 2 x_2 \tan\alpha)$ 증가, $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$)인 내치차의 치홈에 직경 $d_M$인 원통 핀(또는 구형 볼)을 삽입하면, 핀 중심이 놓이는 반경 $r_M$에서의 압력각 $\alpha_M$은 오목 치면과의 기하학적 접선 조건으로부터 다음과 같이 결정된다.
 
 $$
-\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha + \frac{\pi / 2 + 2 x_2 \tan\alpha}{|z_2|} - \frac{d_M}{m |z_2| \cos\alpha}
 $$
 
-외치차 오버핀 방정식과 달리, 내치차는 치홈 안쪽에서 핀이 바깥쪽 오목 치면에 닿으므로 $d_M / (m z_2 \cos\alpha)$ 항의 부호가 음수($-$)가 된다. $\alpha_M$을 뉴턴-랩슨 법으로 구하면 핀 중심원 반경 $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$이 확정되며, 잇수 $z_2$의 홀짝 여부에 따라 내측 거리 $M_r$은 다음과 같이 계산된다.
+외치차 오버핀 방정식과 달리, 내치차는 치홈 안쪽에서 핀이 바깥쪽 오목 치면에 닿으므로 $d_M / (m |z_2| \cos\alpha)$ 항의 부호가 음수($-$)가 된다. $\alpha_M$을 뉴턴-랩슨 법으로 구하면 핀 중심원 반경 $r_M = \frac{m |z_2| \cos\alpha}{2 \cos\alpha_M}$이 확정되며, 잇수 $z_2$의 홀짝 여부에 따라 내측 거리 $M_r$은 다음과 같이 계산된다.
 
 $$
-M_r = \begin{cases} 2 r_M - d_M & (z_2\text{ 짝수}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (z_2\text{ 홀수}) \end{cases}
+M_r = \begin{cases} 2 r_M - d_M & (|z_2|\text{ 짝수}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 |z_2|}\right) - d_M & (|z_2|\text{ 홀수}) \end{cases}
 $$
 
 ## 2. 측정 핀 직경($d_M$) 선정과 도면 요목표 실무
 
-내치차 측정용 핀 직경은 대략 $d_M \approx 1.44 m \sim 1.60 m$ 범위에서 선정하며, 핀이 내치차 치끝원($d_{a2}$) 바깥으로 빠져나오거나 이뿌리원($d_{f2}$) 바닥에 닿지 않아야 한다.
+내치차 측정용 핀 직경은 대략 $d_M \approx 1.44 m \sim 1.60 m$ 범위에서 선정하며, 핀이 내치차 치끝원($d_{a2}$) 바깥으로 빠져나오거나 이뿌리원($d_{f2}$) 바닥에 닿지 않아야 한다. 아래 표는 $m = 2.0\text{ mm}, \alpha = 20^\circ, |z_2| = 60, x_2 = +0.15$ (JGMA/KHK 부호 규약) 기준 기입 예시다. (DIN 3960은 구형 볼 측정 $M_d$와 원통 핀/롤러 측정 $M_r$을 구분하나 평치차에서는 공칭값이 같다.)
 
 ![내치차 도면 요목표(Gear Data Table) 필수 기입 항목](/images/series1/part-c/ko/ch21_fig2_internal_gear_drawing_table.png)
 
 | 요목표 항목 | 권장 기입 규격 | 현장 실무 주의사항 | 관련 규격 |
 | :--- | :--- | :--- | :--- |
-| 잇수 및 전위 | $z_2 = -60$, $x_2 = +0.15$ | 음(-)의 잇수 부호 규약 명시 필수 | ISO 21771 |
-| 오버핀 내경 $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | 핀 경(dM)과 상·하한 공차 병기 | DIN 3960 |
+| 모듈·압력각·잇수·전위 | $m = 2.0, \alpha = 20^\circ, \|z_2\| = 60, x_2 = +0.15$ | 전위 부호 규약(JGMA/KHK vs ISO $z_2<0$) 명시 필수 | ISO 21771 |
+| 오버핀 내경 $M_r$ | $d_M = 3.000$ ($1.50m$), $M_r = 117.454 \pm 0.015$ | 핀 경($d_M$)과 상·하한 공차 병기 ($d_c = 121.541$) | DIN 3960 |
 | 치끝원 내경 $d_{a2}$ | $116.600\text{ H8}$ | 리밍/선삭 가공 기준 내경 공차 지정 | ISO 1328-1 |
 | 정밀도 등급 | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | 셰이핑 커터 잇수($z_0$) 참고 기입 | ISO 1328-1 |
+
+> 참고: 위 예시에서 핀 최내경 $M_r = 117.454 > d_{a2} = 116.600$이므로 핀이 치홈 내부로 편측 $0.427\text{ mm}$ 함몰된다. 실무에서는 원통 핀을 치폭 밖으로 돌출시켜 측정하거나 볼·CMM으로 접근한다.
 
 ```python
 import math
@@ -63,21 +65,37 @@ def inv(alpha_rad: float) -> float:
 def internal_between_pins_mr(
     m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
 ) -> float:
-    """내치차 오버핀 내경 측정치 Mr 계산 (짝수/홀수 잇수 자동 분기)."""
+    """내치차 오버핀 내경 측정치 Mr 계산 (JGMA/KHK 부호 규약, z2 부호 입력 무관 abs 처리)."""
+    z_abs = abs(z2)
+    if m <= 0 or z_abs <= 0 or d_pin <= 0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m, |z2|, d_pin must be positive and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
-    alpha_m = alpha
-    for _ in range(30):
+    target_inv = (
+        inv(alpha)
+        + (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z_abs
+        - d_pin / (m * z_abs * math.cos(alpha))
+    )
+    if target_inv <= 0.0:
+        raise ValueError(f"target_inv={target_inv:.6f} <= 0: pin does not seat on involute flank.")
+    alpha_m = max(alpha, target_inv ** (1.0 / 3.0))
+    for _ in range(50):
         f = math.tan(alpha_m) - alpha_m - target_inv
-        alpha_m -= f / (math.tan(alpha_m) ** 2)
-        if abs(f) < 1e-12:
+        df = math.tan(alpha_m) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        alpha_m -= f / df
+        if alpha_m <= 0.0:
+            alpha_m = 0.01
+        if abs(f) < 1e-13:
             break
-    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
-    if z2 % 2 == 0:
+    else:
+        raise RuntimeError("internal_between_pins_mr did not converge.")
+    r_m = 0.5 * m * z_abs * math.cos(alpha) / math.cos(alpha_m)
+    if z_abs % 2 == 0:
         return 2.0 * r_m - d_pin
-    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z_abs)) - d_pin
 ```
 
-다음 장부터는 Part D로 넘어가, 내치차와 외치차가 결합된 <strong>유성기어(Planetary Gear) 조립 조건, 동배 조건 및 토크 분배율(</strong>$K_\gamma$<strong>)</strong>을 다룬다.
+다음 장부터는 Part D로 넘어가, 직교·비직교 축에서 동력을 전달하는 <strong>베벨 기어(Bevel Gear) 기구학 및 피치원추 기하학</strong>을 다룬다.
 
-[출처: DIN 3960 / ISO 1328-1:2013 (2026년 12월 기준)]
+[출처: DIN 3960 / ISO 1328-1:2013]

@@ -35,7 +35,9 @@ $$
 a_{\text{int}} = \frac{m (|z_2| - z_1)}{2}
 $$
 
-이때 ISO 21771 부호 규약을 따라 내치차의 잇수를 음수 $z_2' = -|z_2|$로 정의하면, 기준원 직경은 $d_2' = m z_2' < 0$가 되며 외접과 내접의 중심거리는 동일한 형태 $a = \frac{m (z_1 + z_2)}{2}$ (절댓값 기준)로 표현된다.
+이때 ISO 21771 부호 규약을 따라 내치차의 잇수를 음수 $z_2' = -|z_2|$로 정의하면, 기준원 직경은 $d_2' = m z_2' < 0$가 되며 외접과 내접의 중심거리는 부호 좌표계에서 $a_{\text{signed}} = \frac{m (z_1 + z_2')}{2}$ (크기 기준 $a = \left|\frac{m (z_1 + z_2')}{2}\right|$)로 통합된다.
+
+이후 본 파트(제17–21장)의 수식과 코드는 직관적인 크기 표기($z_2 = |z_2'| > z_1 > 0$, $d_2 = m z_2 > 0$)와 **JGMA / KHK 관행 전위 부호 규약**($x_2 > 0$일 때 치형이 반경 외측 림 방향으로 이동하여 치끝원 $d_{a2}$와 치홈 폭 $e_2$가 증가)을 일관되게 사용한다. 엄밀한 ISO 21771:2007 / DIN 3960 부호 규약($z_2' < 0, d_2' < 0$)과는 $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$ 관계가 성립한다.
 
 내치차의 치끝원 직경 $d_{a2}$와 이뿌리원 직경 $d_{f2}$는 외치차와 부호가 반대로 작동한다. 표준 치형($h_a^* = 1.0$, $c^* = 0.25$)과 전위계수 $x_2$를 적용하면 다음과 같다.
 
@@ -62,37 +64,54 @@ $$
 \frac{1}{\rho_{\text{eq}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_1 \rho_2}
 $$
 
-분모가 아닌 분자가 $\rho_2 - \rho_1$로 줄어들기 때문에 등가 곡률반경 $\rho_{\text{eq}}$는 외접 기어쌍($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$)에 비해 수 배 이상 커진다. 헤르츠 접촉 응력 $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ 식에 따라, 동일한 법선 하중 $F_n$과 치폭 $b$ 조건에서도 접촉 폭이 넓어지고 최대 면압 응력 $\sigma_H$가 크게 낮아진다.
+등가 곡률 $1/\rho_{\text{eq}}$의 분자가 $\rho_2 - \rho_1$로 줄어들기 때문에(즉 $\rho_{\text{eq}} = \frac{\rho_1 \rho_2}{\rho_2 - \rho_1}$의 분모가 작아지므로), 등가 곡률반경 $\rho_{\text{eq}}$는 외접 기어쌍($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$)에 비해 수 배 이상 커진다. 헤르츠 접촉 응력 $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ 식에 따라, 동일한 법선 하중 $F_n$과 치폭 $b$ 조건에서도 접촉 폭이 넓어지고 최대 면압 응력 $\sigma_H$가 크게 낮아진다.
 
 ## 3. 내치차 물림의 기하학적 제약: 간섭과 언더컷
 
 내치차는 면압 강도 측면에서는 유리하지만, 외치차에는 없는 고유한 기하학적 간섭(Interference) 조건을 반드시 검토해야 한다.
 
 1. **트로코이드 간섭 (Trochoid Interference)**: 피니언의 이끝이 내치차의 이끝 모서리를 깎아먹는 현상으로, 피니언 잇수 $z_1$과 내치차 잇수 $z_2$의 차이($z_2 - z_1$)가 너무 작을 때 발생한다. 일반적으로 표준 압력각 $\alpha = 20^\circ$에서 $z_2 - z_1 \ge 8$ 이상을 확보해야 안전하다.
-2. **인볼류트 간섭 (Involute Interference)**: 피니언의 이끝원 $d_{a1}$이 내치차의 기초원 $d_{b2}$ 안쪽으로 파고들 때 발생한다. 이는 내치차의 치끝원 직경이 기초원 직경보다 커야 한다는 조건($d_{a2} > d_{b2}$)과 직결된다.
+2. **인볼류트 간섭 (Involute Interference)**: 내치차의 이끝원 직경 $d_{a2}$가 기초원 직경 $d_{b2}$ 안쪽으로 내려오거나($d_{a2} \le d_{b2}$), 작용선 상에서 내치차 이끝 접촉점이 **피니언의 기초원 접점** $T_1$을 넘어 피니언의 비인벌류트 치근 구간을 침범할 때 발생한다. 따라서 $d_{a2} > d_{b2}$와 함께 $\sqrt{r_{a2}^2 - r_{b2}^2} \ge a_w \sin\alpha_w$ 조건을 동시에 만족해야 한다.
 3. **치끝 뾰족해짐 (Tip Pointing) 및 트림밍 (Trimming)**: 링기어에 과도한 양전위($x_2$)를 주거나, 피니언 커터(Pinion Cutter)로 내치차를 창성 가공할 때 피니언과 링기어의 잇수 차가 작으면 인벌류트 치형이 깎여 나가는 트림밍이 발생한다.
 
 ```python
 import math
 
-def internal_gear_geometry(m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0):
+def internal_gear_geometry(
+    m: float,
+    z1: int,
+    z2: int,
+    alpha_deg: float = 20.0,
+    x1: float = 0.0,
+    x2: float = 0.0,
+    ha_star: float = 1.0,
+    c_star: float = 0.25,
+):
+    """크기 양수 규약(z2 > z1 > 0) 및 JGMA/KHK 전위 부호 규약 기준 표준 내접 기하학."""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m > 0, z2 > z1 > 0, 0 < alpha_deg < 90 조건이 필요합니다.")
     alpha = math.radians(alpha_deg)
     d1 = m * z1
     d2 = m * z2
-    a = m * (z2 - z1) / 2.0
-    da1 = d1 + 2.0 * m * (1.0 + x1)
-    da2 = d2 - 2.0 * m * (1.0 - x2)
+    a_std = m * (z2 - z1) / 2.0  # 무전위/동전위(x1 == x2) 기준 표준 중심거리
+    da1 = d1 + 2.0 * m * (ha_star + x1)
+    df1 = d1 - 2.0 * m * (ha_star + c_star - x1)
+    da2 = d2 - 2.0 * m * (ha_star - x2)
+    df2 = d2 + 2.0 * m * (ha_star + c_star + x2)
     db1 = d1 * math.cos(alpha)
     db2 = d2 * math.cos(alpha)
-    # 피치점에서의 곡률반경 및 등가 곡률반경
+    # 표준 피치점에서의 곡률반경 및 등가 곡률반경
     rho1 = 0.5 * d1 * math.sin(alpha)
     rho2 = 0.5 * d2 * math.sin(alpha)
     rho_eq_internal = (rho1 * rho2) / (rho2 - rho1)
     rho_eq_external = (rho1 * rho2) / (rho1 + rho2)
     return {
-        "a": a,
+        "a_std": a_std,
         "da1": da1,
+        "df1": df1,
         "da2": da2,
+        "df2": df2,
+        "db1": db1,
         "db2": db2,
         "rho_eq_internal": rho_eq_internal,
         "rho_eq_external": rho_eq_external,

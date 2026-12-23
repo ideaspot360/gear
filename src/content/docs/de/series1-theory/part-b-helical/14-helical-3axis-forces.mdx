@@ -69,12 +69,14 @@ $$
 Abbildung 2(A) fasst alle acht Kombinationen aus Antrieb/Abtrieb, Drehsinn (CW/CCW) und Steigungsrichtung (Rechts/Links) zusammen. Bei Großgetrieben kompensiert eine Doppelschrägverzahnung ($+\beta, -\beta$) die resultierende Axialkraft vollständig auf null:
 
 $$
-F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+F_{a,\text{net}} = F_{a1} + F_{a2} = \frac{F_t}{2} \tan(+\beta) + \frac{F_t}{2} \tan(-\beta) = 0 \quad [\text{N}]
 $$
+
+*(Voraussetzung: gleichmäßige Lastteilung $F_t/2$ je Schräghälfte bei $|\beta_1|=|\beta_2|$ und eine axial frei einstellbare Loslagerseite zum Ausgleich von Steigungsabweichungen.)*
 
 ## 14.3 Formelübersicht und schrittweises Rechenbeispiel
 
-Wir berechnen den Antriebsfall ($P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85{,}0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, Lagerabstand $L = 120\,\text{mm}$ mittig).
+Wir berechnen den Antriebsfall ($P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85{,}0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, Lagerabstand $L = 120\,\text{mm}$ mittig) unter der konservativen Annahme, dass **$F_a$ in Richtung Festlager A wirkt**.
 
 | Formelzeichen | Physikalische Bedeutung | Gleichung & Einsetzung | Ergebnis |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +87,8 @@ Wir berechnen den Antriebsfall ($P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $
 | $M_a$ | Axialkippmoment | $1331{,}54 \cdot (0{,}085 / 2)$ | $56{,}59\,\text{N}\cdot\text{m}$ |
 | $F_{r,A}, L_{10h}$ | Festlager-Radialkraft, Lebensdauer | $\sqrt{1118{,}46^2 + 1647{,}84^2}$, ISO 281 ($C=28{,}5\,\text{kN}$) | $1991{,}57\,\text{N},\; 25577{,}0\,\text{h}$ |
 
+*Hinweis: Die Tabellenwerte basieren auf ungerundeter interner Genauigkeit; siehe Abschnitt 14.6 für $R_{r,A}=1118{,}46\,\text{N}$, $F_t/2=1647{,}84\,\text{N}$ und $L_{10h}$.*
+
 Der nachfolgende ausführbare Python-Verifikationskern prüft Vektornorm-Identität und ISO 281 Lebensdauer:
 
 ```python
@@ -94,9 +98,15 @@ import math
 P_kw = 22.0
 n1 = 1500.0
 d1_mm = 85.0
-beta = math.radians(22.0)
-alpha_n = math.radians(20.0)
+beta_deg = 22.0
+alpha_n_deg = 20.0
 L_span_m = 0.120
+if n1 <= 0 or d1_mm <= 0 or L_span_m <= 0:
+    raise ValueError("n1, d1_mm, and L_span_m must be positive.")
+if abs(beta_deg) >= 90.0 or not (0.0 < alpha_n_deg < 90.0):
+    raise ValueError("Angles must satisfy |beta| < 90 and 0 < alpha_n < 90.")
+beta = math.radians(beta_deg)
+alpha_n = math.radians(alpha_n_deg)
 
 T1 = 9550.0 * P_kw / n1
 Ft = 2000.0 * T1 / d1_mm
@@ -106,19 +116,22 @@ Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
 Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
 assert abs(Fn_vec - Fn_trig) < 1e-9
 
-Ma = Fa * (d1_mm / 2000.0)
+Ma = Fa * (d1_mm / 2000.0)  # Assumes Fa directed toward locating bearing A
 Rr_A = 0.5 * Fr + Ma / L_span_m
 Rr_B = 0.5 * Fr - Ma / L_span_m
 Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
 Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
 
-# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
-P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+# ISO 281 Combined/Double-Row Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+e_lim, X_iso, Y_iso = 0.40, 0.4, 1.5
+P_eq = X_iso * Fr_brg_A + Y_iso * Fa if (Fa / Fr_brg_A) > e_lim else Fr_brg_A
 C_dyn = 28500.0
+if C_dyn <= 0 or P_eq <= 0:
+    raise ValueError("C_dyn and P_eq must be positive.")
 L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
 
 print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
-print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | Fr_B={Fr_brg_B:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} h")
 ```
 
 ## 14.4 Toleranztechnik: Wärmedehnung und Axialspiel (End Play)
@@ -127,7 +140,7 @@ Bei Betriebstemperaturen von $70\text{-}95^\circ\text{C}$ dehnt sich die Stahlwe
 
 ## 14.5 Zeichnungsangaben nach KS B 0002 / KS B 1405
 
-Im Verzahnungsdatenblock sind `Steigungsrichtung (Rechts RH / Links LH)` und `Schrägungswinkel (β = 22°)` zwingend anzugeben. Eine Verwechslung von Rechts- und Linkssteigung kehrt die Richtung von $F_a$ um und gefährdet Sicherungsringe sowie Gehäusedeckel.
+Im Verzahnungsdatenblock sind `Steigungsrichtung (Rechts RH / Links LH)` und `Schrägungswinkel (β = 22°)` zwingend anzugeben. Eine Verwechslung von Rechts- und Linkssteigung kehrt die Richtung von $F_a$ um und gefährdet Sicherungsringe sowie Gehäusedeckel; daher sollte die Schubrichtung relativ zur Drehrichtung als Pfeil in der Zeichnungsnote angegeben werden.
 
 ## 14.6 Lagerreaktionen und ISO 281 Lebensdauerberechnung
 
@@ -139,13 +152,13 @@ $$
 M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
 $$
 
-Für Kegelrollenlager A ($e = 0{,}40, X = 0{,}4, Y = 1{,}5, C = 28.500\,\text{N}, p = 10/3$) folgen äquivalente Belastung $P$ und Lebensdauer $L_{10h}$ nach ISO 281:
+Für das zweireihige bzw. gepaarte Kegelrollen-Festlager A ($e = 0{,}40, X = 0{,}4, Y = 1{,}5, C = 28.500\,\text{N}, p = 10/3$) gilt bei Axialkraft gegen A $F_a / F_{r,A} = 1331{,}54 / 1991{,}57 = 0{,}669 > e = 0{,}40$; damit folgen äquivalente Belastung $P$ und Lebensdauer $L_{10h}$ nach ISO 281:
 
 $$
-P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]
+P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{h}]
 $$
 
-Mit $F_{r,A} = 1991{,}57\,\text{N}$, $P = 2793{,}94\,\text{N}$ und $L_{10h} = 25.577{,}0\,\text{h}$ wird die Zielvorgabe ($20.000\,\text{h}$) sicher übertroffen.
+Mit $F_{r,A} = 1991{,}57\,\text{N}$, $P = 0{,}4(1991{,}57) + 1{,}5(1331{,}54) = 2793{,}94\,\text{N}$ und $L_{10h} = 25.577{,}0\,\text{h}$ wird die Zielvorgabe ($20.000\,\text{h}$) sicher übertroffen.
 
 ## 14.7 Internationale Normen und Literatur
 

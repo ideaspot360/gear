@@ -29,13 +29,15 @@ series: theory
 
 ## 1. インボリュート干渉
 
-インボリュート干渉は、ピニオンの歯先（$r_{a1}$）が内歯車の基礎円（$r_{b2}$）よりも内側（非インボリュート領域）に侵入することで発生する。基礎円より内側にはインボリュート曲線が存在しないため、内歯車の歯先円半径 $r_{a2}$ は次の限界式を満たす必要がある。
+内歯車の歯底円は最外周にあるため（$r_{f2} > r_2 > r_{a2} > r_{b2}$）、ピニオン歯先（$r_{a1}$）は常に $r_{b2}$ の外側でかみ合う。本来の**インボリュート干渉**は、内歯車の歯先（$r_{a2}$）が作用線上で**ピニオン基礎円の接点 $N_1$** を越えて非インボリュート歯元領域に侵入するときに発生する（$d_{a2} > d_{b2}$ は内歯車歯先自体にインボリュートが存在するための別条件）。
+
+両基礎円接点間距離 $N_2 N_1 = (r_{b2} - r_{b1})\tan\alpha_w = a_w \sin\alpha_w$ より、$N_2 A_2 \ge N_2 N_1$ の必須条件は次式となる。
 
 $$
-r_{a2} \ge \sqrt{r_{b2}^2 + \left( (r_{b2} - r_{b1}) \tan\alpha_w - \sqrt{r_{a1}^2 - r_{b1}^2} \right)^2}
+r_{a2} \ge \sqrt{r_{b2}^2 + (r_{b2} - r_{b1})^2 \tan^2\alpha_w} = \sqrt{r_{b2}^2 + a_w^2 \sin^2\alpha_w}
 $$
 
-一次条件として、常に内歯車の歯先円直径が基礎円直径より大きいこと（$d_{a2} > d_{b2}$）が求められる。
+加えて、常に内歯車の歯先円直径が基礎円直径より大きいこと（$d_{a2} > d_{b2}$）を満たす必要がある。
 
 ## 2. トロコイド（歯先）干渉
 
@@ -43,25 +45,31 @@ $$
 
 ![トロコイド干渉限界線と安全設計領域](/images/series1/part-c/ja/ch18_fig2_trochoid_clearance_envelope.png)
 
-ピニオンおよび内歯車の歯先圧力角 $\alpha_{a1}, \alpha_{a2}$ と角度パラメータ $\theta_1, \theta_2$ を用いると、無干渉境界条件は次式で与えられる。
+かみ合い中心距離 $a_w = r_{w2} - r_{w1}$ と両歯先円の交点 $C$ が成す三角形 $O_1 O_2 C$ の余弦定理から $\theta_1, \theta_2$ を定義する。
 
 $$
-\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \ge \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+\cos\theta_1 = \frac{r_{a2}^2 - r_{a1}^2 - a_w^2}{2 a_w r_{a1}}, \qquad \cos\theta_2 = \frac{r_{a2}^2 + a_w^2 - r_{a1}^2}{2 a_w r_{a2}}
 $$
 
-標準圧力角 $\alpha = 20^\circ$、無転位（$x_1 = x_2 = 0$）では、$z_2 - z_1 \ge 8$ を確保することでトロコイド干渉を回避できる。
+歯先圧力角 $\alpha_{a1}, \alpha_{a2}$ を用いると、トロコイド無干渉境界条件は次式で与えられる。
+
+$$
+\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \le \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+$$
+
+標準圧力角 $\alpha = 20^\circ$、無転位（$x_1 = x_2 = 0$）、$h_a^* = 1.0$ では、$d_{a2} > d_{b2}$ のためまず $z_2 \ge 34$ が必要である（例: $z_2 = 40$ では無転位トロコイド回避に $z_2 - z_1 \ge 9$ が必要）。設計時は必ず上記不等式で直接判定する。
 
 ## 3. カッタのトリミングと半径方向組付干渉
 
-1. **トリミング**: ピニオンカッタ（歯数 $z_c$）で内歯車を創成歯切りする際、$z_2 - z_c$ が小さすぎると有効インボリュート歯面が削り取られる。
+1. **トリミング**: ピニオンカッタ（$z_0$, 通常 $h_{a0}^* \approx 1.25$）で内歯車を創成歯切りする際、$z_2 - z_0$ が小さすぎると有効インボリュート歯面が削り取られるため、同一のトロコイド不等式および半径方向切込み経路を検証する。
 2. **半径方向組付干渉**: 軸方向ではなく半径方向からピニオンを挿入して組み立てる場合、歯先同士が干渉しない十分な歯数差が必要となる。
 
 | 干渉の種類 | 発生原因 | 主要パラメータ | 標準 ($\alpha=20^\circ$) 安全基準 |
 | :--- | :--- | :--- | :--- |
-| インボリュート干渉 | ピニオン歯先が $d_{b2}$ 内側へ侵入 | $d_{a1}, d_{a2}, d_{b2}$ | $d_{a2} > d_{b2}$ および作用線限界 |
-| トロコイド干渉 | 歯先の相対軌跡が交差 | $z_2 - z_1$, $\alpha_w$ | $z_2 - z_1 \ge 8$ (無転位基準) |
-| トリミング | カッタ加工時の歯面削り取り | $z_2 - z_c$, 転位係数 | $z_2 - z_c \ge 8$ |
-| 半径方向干渉 | 半径方向組付時の歯先衝突 | $z_2 - z_1$, 歯末たけ | 軸方向組付または $z_2 - z_1 \ge 12$ |
+| インボリュート干渉 | 内歯車歯先($r_{a2}$)のピニオン$N_1$侵入 | $r_{a2}, r_{b1}, r_{b2}, \alpha_w$ | $d_{a2} > d_{b2}$ および $r_{a2} \ge \sqrt{r_{b2}^2 + a_w^2 \sin^2\alpha_w}$ |
+| トロコイド干渉 | 歯先の相対軌跡が交差 | $z_2 - z_1$, $\alpha_w, \theta_1, \theta_2$ | 解析不等式で検証（例: $z_2=40$ 無転位 $\Delta z \ge 9$） |
+| トリミング | カッタ加工時の歯面削り取り | $z_2 - z_0$, $h_{a0}^*$, 転位係数 | トロコイド・切込み経路検証 |
+| 半径方向干渉 | 半径方向組付時の歯先衝突 | $z_2 - z_1$, 歯末たけ, 転位 | 軸方向組付推奨（参考: $z_2 - z_1 \ge 15\text{–}18$） |
 
 ```python
 import math
@@ -69,24 +77,60 @@ import math
 def inv(alpha_rad: float) -> float:
     return math.tan(alpha_rad) - alpha_rad
 
+def solve_alpha_from_inv(target_inv: float) -> float:
+    if target_inv < 0.0:
+        raise ValueError("target_inv must be >= 0")
+    if target_inv == 0.0:
+        return 0.0
+    a = max(target_inv ** (1.0 / 3.0), 0.1)
+    for _ in range(50):
+        f = inv(a) - target_inv
+        df = math.tan(a) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        a -= f / df
+        if a <= 0.0:
+            a = 0.01
+        if abs(f) < 1e-13:
+            return a
+    raise RuntimeError("solve_alpha_from_inv did not converge.")
+
 def check_internal_involute_and_tip_limits(
-    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0
+    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0, ha_star: float = 1.0
 ) -> dict[str, bool | float]:
+    """正の歯数(z2 > z1 > 0)および JGMA/KHK 転位符号規約でインボリュート・トロコイド干渉を判定。"""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m > 0, z2 > z1 > 0, 0 < alpha_deg < 90 を満たす必要があります。")
     alpha = math.radians(alpha_deg)
-    da1 = m * z1 + 2.0 * m * (1.0 + x1)
-    da2 = m * z2 - 2.0 * m * (1.0 - x2)
-    db2 = m * z2 * math.cos(alpha)
-    dz = z2 - z1
+    inv_aw = inv(alpha) + 2.0 * (x2 - x1) * math.tan(alpha) / (z2 - z1)
+    aw = solve_alpha_from_inv(inv_aw)
+    a_w = 0.5 * m * (z2 - z1) * math.cos(alpha) / math.cos(aw)
+    rb1 = 0.5 * m * z1 * math.cos(alpha)
+    rb2 = 0.5 * m * z2 * math.cos(alpha)
+    ra1 = 0.5 * m * z1 + m * (ha_star + x1)
+    ra2 = 0.5 * m * z2 - m * (ha_star - x2)
+    inv_limit_ra2 = math.sqrt(rb2 ** 2 + (a_w * math.sin(aw)) ** 2)
+    aa1 = math.acos(min(1.0, max(-1.0, rb1 / ra1)))
+    aa2 = math.acos(min(1.0, max(-1.0, rb2 / ra2))) if ra2 >= rb2 else 0.0
+    c1 = (ra2 ** 2 - ra1 ** 2 - a_w ** 2) / (2.0 * a_w * ra1)
+    c2 = (ra2 ** 2 + a_w ** 2 - ra1 ** 2) / (2.0 * a_w * ra2)
+    if -1.0 <= c1 <= 1.0 and -1.0 <= c2 <= 1.0 and ra2 > rb2:
+        th1, th2 = math.acos(c1), math.acos(c2)
+        lhs = inv(aa2) - inv(aw) + th2
+        rhs = (z1 / z2) * (inv(aa1) - inv(aw) + th1)
+        trochoid_ok = lhs <= rhs
+    else:
+        trochoid_ok = ra2 > rb2
     return {
-        "tooth_diff": dz,
-        "da2_gt_db2": da2 > db2,
-        "trochoid_safe_standard": dz >= 8,
-        "da1": da1,
-        "da2": da2,
-        "db2": db2,
+        "tooth_diff": z2 - z1,
+        "alpha_w_deg": round(math.degrees(aw), 4),
+        "da2_gt_db2": ra2 > rb2,
+        "involute_safe": (ra2 > rb2) and (ra2 >= inv_limit_ra2),
+        "trochoid_safe": trochoid_ok,
+        "ra2_min_involute": round(inv_limit_ra2, 4),
     }
 ```
 
 次章では、これらの干渉を回避しつつ強度とかみ合い率を最適化する**内歯車の転位設計と遊星歯車の組付条件**を解説する。
 
-[出典: ISO 21771:2007 / DIN 3960]
+[出典: ISO 21771:2007 / DIN 3960 / AGMA 913-A98]

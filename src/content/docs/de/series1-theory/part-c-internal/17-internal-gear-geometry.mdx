@@ -35,9 +35,11 @@ $$
 a_{\text{int}} = \frac{m (|z_2| - z_1)}{2}
 $$
 
-Mit dem negativen Vorzeichen $z_2' = -|z_2|$ nach ISO 21771 wird $d_2' = m z_2' < 0$, und die Achsabstandsformel behält die einheitliche Form $a = \frac{m (z_1 + z_2)}{2}$.
+Mit dem negativen Vorzeichen $z_2' = -|z_2|$ nach ISO 21771 wird $d_2' = m z_2' < 0$, und der vorzeichenbehaftete Achsabstand behält die einheitliche Form $a_{\text{signed}} = \frac{m (z_1 + z_2')}{2}$ (Betrag $a = \left|\frac{m (z_1 + z_2')}{2}\right|$).
 
-Kopfkreisdurchmesser $d_{a2}$ und Fußkreisdurchmesser $d_{f2}$ kehren ihre Richtung um. Bei Standardbezugsprofil ($h_a^* = 1.0$, $c^* = 0.25$) und Profilverschiebungsfaktor $x_2$ gilt:
+In den Kapiteln 17–21 verwenden Formeln und Python-Code positive Zähnezahlbeträge ($z_2 = |z_2'| > z_1 > 0$, $d_2 = m z_2 > 0$) zusammen mit der **JGMA-/KHK-Vorzeichenkonvention** für $x_2$ (positives $x_2$ verschiebt das Profil radial nach außen zum Kranz hin und vergrößert $d_{a2}$ sowie die Lückenweite $e_2$). Gegenüber der strengen ISO 21771:2007 / DIN 3960 Konvention ($z_2' < 0, d_2' < 0$) gilt $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$.
+
+Kopfkreisdurchmesser $d_{a2}$ und Fußkreisdurchmesser $d_{f2}$ kehren ihre Richtung um. Bei Standardbezugsprofil ($h_a^* = 1{,}0$, $c^* = 0{,}25$) und Profilverschiebungsfaktor $x_2$ gilt:
 
 $$
 d_{a2} = d_2 - 2 m (h_a^* - x_2), \qquad d_{f2} = d_2 + 2 m (h_a^* + c^* + x_2)
@@ -62,37 +64,54 @@ $$
 \frac{1}{\rho_{\text{eq}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_1 \rho_2}
 $$
 
-Da der Zähler auf $\rho_2 - \rho_1$ sinkt, ist $\rho_{\text{eq}}$ deutlich größer als bei Außenverzahnungen ($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$). Nach $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ verbreitert sich die Kontaktzone und die Hertzsche Pressung $\sigma_H$ sinkt erheblich.
+Da der Zähler der Ersatzkrümmung $1/\rho_{\text{eq}}$ auf $\rho_2 - \rho_1$ sinkt (bzw. der Nenner von $\rho_{\text{eq}} = \frac{\rho_1 \rho_2}{\rho_2 - \rho_1}$ kleiner wird), ist $\rho_{\text{eq}}$ deutlich größer als bei Außenverzahnungen ($1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$). Nach $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ verbreitert sich die Kontaktzone und die Hertzsche Pressung $\sigma_H$ sinkt erheblich.
 
 ## 3. Geometrische Grenzen: Interferenz und Trimming
 
 Trotz höherer Grübchentragfähigkeit müssen bei Innenverzahnungen spezifische Interferenzbedingungen geprüft werden:
 
 1. **Trochoideninterferenz**: Der Ritzelzahnkopf kollidiert mit der Hohlrad-Zahnkopfkante bei zu kleiner Zähnezahldifferenz $z_2 - z_1$ (bei $\alpha = 20^\circ$ meist $z_2 - z_1 \ge 8$ erforderlich).
-2. **Evolventeninterferenz**: Tritt auf, wenn $d_{a1}$ innerhalb des Grundkreises $d_{b2}$ eingreift; erforderlich ist $d_{a2} > d_{b2}$.
+2. **Evolventeninterferenz**: Tritt auf, wenn der Hohlrad-Kopfkreis $d_{a2}$ innerhalb des Grundkreises $d_{b2}$ liegt ($d_{a2} \le d_{b2}$) oder wenn der Kopf-Eingriffspunkt des Hohlrads den **Grundkreis-Berührpunkt $T_1$ des Ritzels** überschreitet. Erforderlich sind sowohl $d_{a2} > d_{b2}$ als auch $\sqrt{r_{a2}^2 - r_{b2}^2} \ge a_w \sin\alpha_w$.
 3. **Zahnkopfspitzung und Trimming**: Zu große positive Profilverschiebung $x_2$ oder zu geringe Zähnezahldifferenz beim Stoßen mit einem Schneidrad führt zum Abtragen der Evolvente.
 
 ```python
 import math
 
-def internal_gear_geometry(m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0):
+def internal_gear_geometry(
+    m: float,
+    z1: int,
+    z2: int,
+    alpha_deg: float = 20.0,
+    x1: float = 0.0,
+    x2: float = 0.0,
+    ha_star: float = 1.0,
+    c_star: float = 0.25,
+):
+    """Standard-Innenverzahnungsgeometrie mit z2 > z1 > 0 und JGMA/KHK-Vorzeichen für x2."""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Erforderlich: m > 0, z2 > z1 > 0 und 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
     d1 = m * z1
     d2 = m * z2
-    a = m * (z2 - z1) / 2.0
-    da1 = d1 + 2.0 * m * (1.0 + x1)
-    da2 = d2 - 2.0 * m * (1.0 - x2)
+    a_std = m * (z2 - z1) / 2.0  # Null-Achsabstand (x1 == x2)
+    da1 = d1 + 2.0 * m * (ha_star + x1)
+    df1 = d1 - 2.0 * m * (ha_star + c_star - x1)
+    da2 = d2 - 2.0 * m * (ha_star - x2)
+    df2 = d2 + 2.0 * m * (ha_star + c_star + x2)
     db1 = d1 * math.cos(alpha)
     db2 = d2 * math.cos(alpha)
-    # Krümmungsradien im Wälzpunkt
+    # Krümmungsradien im Teilkreis-Wälzpunkt
     rho1 = 0.5 * d1 * math.sin(alpha)
     rho2 = 0.5 * d2 * math.sin(alpha)
     rho_eq_internal = (rho1 * rho2) / (rho2 - rho1)
     rho_eq_external = (rho1 * rho2) / (rho1 + rho2)
     return {
-        "a": a,
+        "a_std": a_std,
         "da1": da1,
+        "df1": df1,
         "da2": da2,
+        "df2": df2,
+        "db1": db1,
         "db2": db2,
         "rho_eq_internal": rho_eq_internal,
         "rho_eq_external": rho_eq_external,

@@ -69,12 +69,14 @@ $$
 구동(Drive)과 피동(Driven), 회전 방향(CW/CCW), 나선 방향(우우선 RH / 좌우선 LH)의 8가지 조합은 그림 2(A)의 판정표로 정리됩니다. 만약 단일 헬리컬의 거대한 스러스트를 베어링이 감당하기 어려운 초고출력 설비라면, 좌·우 대칭 나선($+\beta, -\beta$)을 한 축에 배치한 더블 헬리컬(헤링본) 기어를 사용하여 순 축력을 0으로 상쇄합니다:
 
 $$
-F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+F_{a,\text{net}} = F_{a1} + F_{a2} = \frac{F_t}{2} \tan(+\beta) + \frac{F_t}{2} \tan(-\beta) = 0 \quad [\text{N}]
 $$
+
+*(단, 각 헬릭스가 $F_t/2$를 균등 분담하고 $|\beta_1|=|\beta_2|$이며, 리드 오차에 따른 자가 평형을 위해 한쪽 축이 축방향 부유(Axial Float) 상태를 유지하는 전제입니다.)*
 
 ## 14.3 핵심 공식 요약표 및 단계별 수치 계산 예제
 
-모터 $P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85.0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, 양단 베어링 스팬 $L = 120\,\text{mm}$ 중앙 지지 조건에 대한 수치 계산 결과입니다.
+모터 $P = 22\,\text{kW}$, $n_1 = 1500\,\text{rpm}$, $d_1 = 85.0\,\text{mm}$, $\beta = 22^\circ$, $\alpha_n = 20^\circ$, 양단 베어링 스팬 $L = 120\,\text{mm}$ 중앙 지지 조건이며, **$F_a$가 고정측 베어링 A 방향을 향하는 보수적 최악 반력 케이스**에 대한 수치 계산 결과입니다.
 
 | 파라미터 기호 | 물리적 의미 | 계산식 및 대입 수치 | 산출 결과 |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +87,8 @@ $$
 | $M_a$ | 스러스트 전도 모멘트 | $1331.54 \cdot (0.085 / 2)$ | $56.59\,\text{N}\cdot\text{m}$ |
 | $F_{r,A}, L_{10h}$ | 고정측 반력, 베어링 수명 | $\sqrt{1118.46^2 + 1647.84^2}$, ISO 281 ($C=28.5\,\text{kN}$) | $1991.57\,\text{N},\; 25577.0\,\text{hr}$ |
 
+*주: 표의 산출 결과는 비반올림 내부 정밀도 기준이며, $R_{r,A}=1118.46\,\text{N}$·$F_t/2=1647.84\,\text{N}$ 및 $L_{10h}$의 상세 유도식은 14.6절을 참조하십시오.*
+
 아래 파이썬 검증 코드는 3축 분력 벡터 크기 일치성($|\mathbf{F}_n|_{\text{vec}} = F_t/(\cos\alpha_n\cos\beta)$)과 ISO 281 베어링 수명을 직접 검산합니다:
 
 ```python
@@ -94,9 +98,15 @@ import math
 P_kw = 22.0
 n1 = 1500.0
 d1_mm = 85.0
-beta = math.radians(22.0)
-alpha_n = math.radians(20.0)
+beta_deg = 22.0
+alpha_n_deg = 20.0
 L_span_m = 0.120
+if n1 <= 0 or d1_mm <= 0 or L_span_m <= 0:
+    raise ValueError("n1, d1_mm, and L_span_m must be positive.")
+if abs(beta_deg) >= 90.0 or not (0.0 < alpha_n_deg < 90.0):
+    raise ValueError("Angles must satisfy |beta| < 90 and 0 < alpha_n < 90.")
+beta = math.radians(beta_deg)
+alpha_n = math.radians(alpha_n_deg)
 
 T1 = 9550.0 * P_kw / n1
 Ft = 2000.0 * T1 / d1_mm
@@ -106,19 +116,22 @@ Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
 Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
 assert abs(Fn_vec - Fn_trig) < 1e-9
 
-Ma = Fa * (d1_mm / 2000.0)
+Ma = Fa * (d1_mm / 2000.0)  # Assumes Fa directed toward locating bearing A
 Rr_A = 0.5 * Fr + Ma / L_span_m
 Rr_B = 0.5 * Fr - Ma / L_span_m
 Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
 Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
 
-# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
-P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+# ISO 281 Combined/Double-Row Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+e_lim, X_iso, Y_iso = 0.40, 0.4, 1.5
+P_eq = X_iso * Fr_brg_A + Y_iso * Fa if (Fa / Fr_brg_A) > e_lim else Fr_brg_A
 C_dyn = 28500.0
+if C_dyn <= 0 or P_eq <= 0:
+    raise ValueError("C_dyn and P_eq must be positive.")
 L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
 
 print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
-print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | Fr_B={Fr_brg_B:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
 ```
 
 ## 14.4 정밀 치수 검사 공학: 열팽창 여유와 베어링 축방향 유격(End Play)
@@ -139,7 +152,7 @@ $$
 M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
 $$
 
-고정측 테이퍼 롤러 베어링 A($e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$)에 대해 ISO 281 등가 동하중 $P$ 와 시간 수명 $L_{10h}$ 를 산출하면 다음과 같습니다:
+고정측 복열/조합 테이퍼 롤러 베어링 A($e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$)는 $F_a$가 A 방향을 향할 때 $F_a / F_{r,A} = 1331.54 / 1991.57 = 0.669 > e = 0.40$이므로, ISO 281 등가 동하중 $P$ 와 시간 수명 $L_{10h}$ 를 다음과 같이 산출합니다:
 
 $$
 P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]

@@ -29,47 +29,51 @@ Zudem führt ein zu dünner Hohlradkranz zu Durchbrüchen durch den Zahnkranz, s
 
 ## 1. Profilverschiebung ($x_2$) & Profilüberdeckung ($\varepsilon_\alpha$)
 
-Für den spielfreien Inneneingriff zwischen Ritzel ($z_1, x_1$) und Hohlrad ($z_2, x_2$) gilt:
+Für den spielfreien Inneneingriff zwischen Ritzel ($z_1, x_1$) und Hohlrad ($z_2, x_2$) gilt mit positiven Beträgen ($z_2 > z_1 > 0$) und JGMA/KHK-Vorzeichenkonvention ($x_{2,\text{ISO}} = -x_{2,\text{KHK}}$):
 
 $$
-\operatorname{inv}\alpha_{w,\text{int}} = \operatorname{inv}\alpha - \frac{2 (x_2 - x_1) \tan\alpha}{z_2 - z_1}, \qquad a_{\text{int}} = \frac{m (z_2 - z_1)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_{w,\text{int}}}
+\operatorname{inv}\alpha_{w} = \operatorname{inv}\alpha + \frac{2 (x_2 - x_1) \tan\alpha}{z_2 - z_1}, \qquad a_{w} = \frac{m (z_2 - z_1)}{2} \cdot \frac{\cos\alpha}{\cos\alpha_{w}}
 $$
 
-Die Eingriffsstrecke $g_\alpha$ und der Überdeckungsgrad $\varepsilon_\alpha$ ergeben sich geschlossen zu:
+In der JGMA/KHK-Konvention **erhöht** $x_2 > x_1$ sowohl $\alpha_w$ als auch $a_w$. In der strengen ISO-21771:2007-Konvention ($z_2' < 0$) lautet die äquivalente Gleichung $\operatorname{inv}\alpha_w = \operatorname{inv}\alpha - \frac{2(x_1 + x_{2,\text{ISO}})\tan\alpha}{z_2 - z_1}$; beide Systeme sind über $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$ exakt identisch.
+
+Unter der Voraussetzung $r_{a2} > r_{b2}$ (ohne Evolventeninterferenz) ergeben sich Eingriffsstrecke $g_\alpha$ und Überdeckungsgrad $\varepsilon_\alpha$ geschlossen zu:
 
 $$
 g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} - \sqrt{r_{a2}^2 - r_{b2}^2} + (r_{b2} - r_{b1})\tan\alpha_w, \qquad \varepsilon_\alpha = \frac{g_\alpha}{\pi m \cos\alpha}
 $$
 
-## 2. Zahnkranzfaktor ($Y_B$) & Kranzdickenverhältnis ($m_B$)
+## 2. Zahnkranzfaktor ($Y_B$) für Hohlräder — ISO 6336-3
 
-ISO 6336-3 bewertet dünnwandige Hohlräder über das **Kranzdickenverhältnis** $m_B = s_R / h_t$:
+Während ISO 6336-3:2019 für **Außenräder** das Verhältnis $m_B = s_R / h$ ($1{,}6 \ln(2{,}242/m_B)$) verwendet, gilt für **Hohlräder (Innenverzahnungen)** das bezogene Modulverhältnis $s_R / m_n$:
 
 ![ISO 6336-3 Zahnkranzfaktor (YB) am Hohlrad](/images/series1/part-c/de/ch20_fig2_rim_thickness_factor_yb.png)
 
 $$
-Y_B = \begin{cases} 1.0 & (m_B \ge 1.2) \\ 1.6 \ln\!\left(\dfrac{2.242}{m_B}\right) & (0.5 < m_B < 1.2) \end{cases}
+Y_B = \begin{cases} 1{,}0 & (s_R / m_n \ge 3{,}5) \\ 1{,}15 \ln\!\left(\dfrac{8{,}324\,m_n}{s_R}\right) & (1{,}75 < s_R / m_n < 3{,}5) \end{cases}
 $$
 
-| Verhältnis $m_B = s_R / h_t$ | Zahnkranzfaktor $Y_B$ | Versagensmechanismus | Maßnahme |
+| Verhältnis $s_R / m_n$ | Zahnkranzfaktor $Y_B$ | Versagensmechanismus | Maßnahme |
 | :--- | :--- | :--- | :--- |
-| $m_B \ge 1.2$ | $1.00$ | Klassischer Zahnfußbruch | Standardberechnung |
-| $0.8 \le m_B < 1.2$ | $1.00 \text{–} 1.65$ | Kranzverformung erhöht Fußspannung | $Y_B$ ansetzen oder Kranz verstärken |
-| $m_B < 0.5$ | Unzulässig | Kranzdurchbruch | Gehäuseabstützung / Außendurchmesser erhöhen |
+| $s_R / m_n \ge 3{,}5$ | $1{,}00$ | Klassischer Zahnfußbruch | Standardberechnung |
+| $1{,}75 < s_R / m_n < 3{,}5$ | $1{,}00\text{–}1{,}79$ | Kranzverformung erhöht Fußspannung | $Y_B$ ansetzen oder Kranz verstärken |
+| $s_R / m_n \le 1{,}75$ | Außerhalb Bereich | Kranzdurchbruch | Gehäuseabstützung / Außendurchmesser / FEM |
 
 ```python
 import math
 
-def internal_rim_factor_yb(s_r: float, h_t: float) -> float:
-    """Berechnung des Zahnkranzfaktors YB nach ISO 6336-3."""
-    m_b = s_r / h_t
-    if m_b >= 1.2:
+def internal_rim_factor_yb(s_r: float, m_n: float) -> float:
+    """Berechnung des Zahnkranzfaktors YB für Hohlräder nach ISO 6336-3:2019."""
+    if s_r <= 0.0 or m_n <= 0.0:
+        raise ValueError("s_r and m_n must be strictly positive.")
+    ratio = s_r / m_n
+    if ratio >= 3.5:
         return 1.0
-    if m_b <= 0.5:
-        raise ValueError(f"Backup ratio m_B={m_b:.3f} <= 0.5 violates ISO 6336-3 safe rim limit.")
-    return 1.6 * math.log(2.242 / m_b)
+    if ratio <= 1.75:
+        raise ValueError(f"Internal rim ratio s_R/m_n={ratio:.3f} <= 1.75 is outside ISO 6336-3 range; use FEA.")
+    return 1.15 * math.log(8.324 / ratio)
 ```
 
-Im nächsten Kapitel folgen die **Montage- und Nachbarschaftsbedingungen von Planetengetrieben sowie der Lastverteilungsfaktor ($K_\gamma$)**.
+Im nächsten Kapitel folgen die **Feinprüfung von Innenverzahnungen und Zeichnungsangaben ($M_r$-Rollenmaß)**.
 
 [Quelle: ISO 6336-3:2019 / ISO 21771:2007]

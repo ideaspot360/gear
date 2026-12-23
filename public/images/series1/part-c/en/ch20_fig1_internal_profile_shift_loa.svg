@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
   <rect width="1200" height="700" fill="#0f172a"/>
   <text x="60" y="58" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="bold">Internal Gear Profile Shift (x₂) &amp; Contact Ratio (εα)</text>
-  <text x="60" y="94" fill="#94a3b8" font-family="sans-serif" font-size="18">Center Match: inv(αw) = inv(α) - 2(x₂ - x₁)tan α / (z₂ - z₁)</text>
+  <text x="60" y="94" fill="#94a3b8" font-family="sans-serif" font-size="18">Center Match (JGMA/KHK): inv(αw) = inv(α) + 2(x₂ - x₁)tan α / (z₂ - z₁)</text>
 
   <rect x="60" y="150" width="520" height="470" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
   <!-- Internal base circle rb2 and external pinion base circle rb1 -->

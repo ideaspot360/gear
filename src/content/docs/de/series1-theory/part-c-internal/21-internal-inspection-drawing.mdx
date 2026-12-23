@@ -29,30 +29,32 @@ Dieses Kapitel leitet die geschlossene Berechnung des Innenmaßes $M_r$ für ger
 
 ## 1. Geschlossene Berechnung des Zweistiftmaßes ($M_r$)
 
-Liegen zwei Messstifte vom Durchmesser $d_M$ in gegenüberliegenden Zahnlücken eines Hohlrads ($m, z_2, \alpha, x_2$), erfüllt der Eingriffswinkel $\alpha_M$ am Stiftmittelpunktradius $r_M$:
+Liegen zwei Messstifte vom Durchmesser $d_M$ in gegenüberliegenden Zahnlücken eines Hohlrads ($m, |z_2|, \alpha, x_2$, JGMA/KHK-Vorzeichenkonvention mit $x_2 > 0$ für größere Lückenweite $e_2 = m(\pi/2 + 2 x_2 \tan\alpha)$, $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$), erfüllt der Eingriffswinkel $\alpha_M$ am Stiftmittelpunktradius $r_M$:
 
 $$
-\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha + \frac{\pi / 2 + 2 x_2 \tan\alpha}{|z_2|} - \frac{d_M}{m |z_2| \cos\alpha}
 $$
 
-Mit $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ folgt das Innenmaß $M_r$ je nach Zähnezahl:
+Das negative Vorzeichen beim Stiftdurchmesserterm folgt daraus, dass der Stift die konkave Hohlradflanke von innen berührt. Nach Lösung von $\alpha_M$ per Newton-Raphson ergibt sich mit $r_M = \frac{m |z_2| \cos\alpha}{2 \cos\alpha_M}$ das Innenmaß $M_r$:
 
 $$
-M_r = \begin{cases} 2 r_M - d_M & (\text{gerades } z_2) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (\text{ungerades } z_2) \end{cases}
+M_r = \begin{cases} 2 r_M - d_M & (\text{gerades } |z_2|) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 |z_2|}\right) - d_M & (\text{ungerades } |z_2|) \end{cases}
 $$
 
 ## 2. Stiftwahl & Verzahnungstabelle
 
-Der Messstiftdurchmesser wird typischerweise im Bereich $d_M \approx 1.44 m$ bis $1.60 m$ gewählt.
+Der Messstiftdurchmesser wird typischerweise im Bereich $d_M \approx 1{,}44 m$ bis $1{,}60 m$ gewählt. Die Tabelle zeigt ein Beispiel für $m = 2{,}0\text{ mm}, \alpha = 20^\circ, |z_2| = 60, x_2 = +0{,}15$ (JGMA/KHK-Vorzeichenkonvention). (DIN 3960 unterscheidet Kugelmaß $M_d$ und Rollen-/Stiftmaß $M_r$, bei Geradverzahnung ist der Nennwert gleich.)
 
 ![Verzahnungstabelle für Hohlrad-Zeichnungen](/images/series1/part-c/de/ch21_fig2_internal_gear_drawing_table.png)
 
 | Tabellenfeld | Empfohlene Angabe | Fertigungshinweis | Norm |
 | :--- | :--- | :--- | :--- |
-| Zähnezahl &amp; Verschiebung | $z_2 = -60$, $x_2 = +0.15$ | Vorzeichenkonvention angeben | ISO 21771 |
-| Zweistiftmaß $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | Stiftdurchmesser $d_M$ stets nennen | DIN 3960 |
-| Kopfkreisdurchmesser $d_{a2}$ | $116.600\text{ H8}$ | Bezugsbohrung für Rundlauf | ISO 1328-1 |
+| Modul, Winkel, Zähne, $x_2$ | $m = 2{,}0, \alpha = 20^\circ, \|z_2\| = 60, x_2 = +0{,}15$ | Vorzeichenkonvention (JGMA/KHK vs ISO $z_2<0$) nennen | ISO 21771 |
+| Zweistiftmaß $M_r$ | $d_M = 3{,}000$ ($1{,}50m$), $M_r = 117{,}454 \pm 0{,}015$ | Stiftdurchmesser $d_M$ nennen ($d_c = 121{,}541$) | DIN 3960 |
+| Kopfkreisdurchmesser $d_{a2}$ | $116{,}600\text{ H8}$ | Bezugsbohrung für Rundlauf | ISO 1328-1 |
 | Verzahnungsqualität | ISO 1328-1 Klasse 6 ($F_p, F_\alpha, F_\beta$) | Schneidrad $z_0$ dokumentieren | ISO 1328-1 |
+
+> Hinweis: In diesem Beispiel liegt $M_r = 117{,}454 > d_{a2} = 116{,}600$, sodass der Stift je Seite $0{,}427\text{ mm}$ innerhalb der Zahnlücke versenkt liegt. In der Praxis werden zylindrische Messstifte über die Zahnbreite hinausgeführt oder Kugeln bzw. ein KMG eingesetzt.
 
 ```python
 import math
@@ -63,21 +65,37 @@ def inv(alpha_rad: float) -> float:
 def internal_between_pins_mr(
     m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
 ) -> float:
-    """Berechnung des Zweistiftmaßes Mr für gerade und ungerade Hohlräder."""
+    """Berechnung des Zweistiftmaßes Mr (JGMA/KHK-Vorzeichen, sicher für abs(z2))."""
+    z_abs = abs(z2)
+    if m <= 0 or z_abs <= 0 or d_pin <= 0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m, |z2|, d_pin must be positive and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
-    alpha_m = alpha
-    for _ in range(30):
+    target_inv = (
+        inv(alpha)
+        + (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z_abs
+        - d_pin / (m * z_abs * math.cos(alpha))
+    )
+    if target_inv <= 0.0:
+        raise ValueError(f"target_inv={target_inv:.6f} <= 0: pin does not seat on involute flank.")
+    alpha_m = max(alpha, target_inv ** (1.0 / 3.0))
+    for _ in range(50):
         f = math.tan(alpha_m) - alpha_m - target_inv
-        alpha_m -= f / (math.tan(alpha_m) ** 2)
-        if abs(f) < 1e-12:
+        df = math.tan(alpha_m) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        alpha_m -= f / df
+        if alpha_m <= 0.0:
+            alpha_m = 0.01
+        if abs(f) < 1e-13:
             break
-    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
-    if z2 % 2 == 0:
+    else:
+        raise RuntimeError("internal_between_pins_mr did not converge.")
+    r_m = 0.5 * m * z_abs * math.cos(alpha) / math.cos(alpha_m)
+    if z_abs % 2 == 0:
         return 2.0 * r_m - d_pin
-    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z_abs)) - d_pin
 ```
 
-Im nächsten Kapitel beginnt Teil D: **Montage- und Nachbarschaftsbedingungen von Planetengetrieben sowie der Lastverteilungsfaktor ($K_\gamma$)**.
+Im nächsten Kapitel beginnt Teil D: **Kegelrad-Kinematik und Teilkegelgeometrie**.
 
 [Quelle: DIN 3960 / ISO 1328-1:2013]

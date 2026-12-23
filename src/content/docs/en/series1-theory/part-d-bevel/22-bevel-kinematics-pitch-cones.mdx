@@ -13,7 +13,7 @@ published_at: "2026-12-22 12:33:15"
 kernel_verified: true
 fact_check_sources:
   - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
-  - "ISO 10300-1:2014"
+  - "ISO 10300-1:2023 (3rd ed.)"
   - "DIN 3971"
 verification_date: "2026-12-16"
 required_diagrams:
@@ -35,13 +35,13 @@ $$
 \tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
 $$
 
-At $\Sigma = 90^\circ$, this simplifies to $\tan\delta_1 = z_1 / z_2$. Given outer reference diameter $d_{e1} = m_e z_1$, the **outer cone distance** $R_e$ is:
+At $\Sigma = 90^\circ$, this simplifies to $\tan\delta_1 = z_1 / z_2$ and $\tan\delta_2 = z_2 / z_1$. Given outer reference diameters $d_{e1} = m_e z_1$ and $d_{e2} = m_e z_2$, the **outer cone distance** $R_e$ is:
 
 $$
 R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
 $$
 
-| Parameter | Definition | $90^\circ$ Shafts | Design Guideline |
+| Parameter | Definition | Right-Angle ($\Sigma = 90^\circ$) | Design Guideline |
 | :--- | :--- | :--- | :--- |
 | Pitch Angles $\delta_1, \delta_2$ | Half-cone angles | $\arctan(z_1/z_2)$, $90^\circ - \delta_1$ | $\delta_1 + \delta_2 = \Sigma$ |
 | Outer Cone Distance $R_e$ | Apex $O$ to heel pitch | $\frac{m_e}{2}\sqrt{z_1^2 + z_2^2}$ | Limit facewidth $b \le 0.3\,R_e$ |
@@ -57,27 +57,47 @@ $$
 r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
 $$
 
-Because $\cos\delta_1 < 1$ increases $z_{v1}$, a right-angle bevel pinion can avoid undercut with only 13–14 teeth while still satisfying $z_{v1} \ge 17$.
+For standard straight bevel gears ($\alpha = 20^\circ$, $h_a^* = 1.0$, $x_{hm1} = 0$) at $\Sigma = 90^\circ$, the undercut limit requires $z_{v1} = z_1 \sqrt{1 + 1/u^2} \ge 17$ ($z_{\min} = 17$, where $u = z_2 / z_1$). Thus, an **unshifted** 13–14-tooth pinion avoids undercut only at low gear ratios ($u \le 1.19$ for $z_1 = 13$, $u \le 1.45$ for $z_1 = 14$); higher ratios (e.g., $u = 3$, giving $z_{v1} = 13.70$ or $14.76$) require positive profile shift ($x_{hm1} > 0$).
 
 ```python
 import math
 
-def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+def bevel_pitch_cone_kinematics(
+    m_e: float,
+    z1: int,
+    z2: int,
+    sigma_deg: float = 90.0,
+    b: float | None = None,
+):
     """Compute ISO 23509 straight bevel pitch angles, Re, mean module mm, and virtual teeth zv."""
+    if m_e <= 0:
+        raise ValueError("m_e must be positive.")
+    if z1 <= 0 or z2 <= 0:
+        raise ValueError("z1 and z2 must be positive integers.")
+    if not (0.0 < sigma_deg < 180.0):
+        raise ValueError("sigma_deg must be strictly between 0 and 180 degrees.")
     sigma = math.radians(sigma_deg)
     delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
     delta2 = sigma - delta1
     de1 = m_e * z1
     re = de1 / (2.0 * math.sin(delta1))
-    rm = re - 0.5 * b
+    facewidth = 0.25 * re if b is None else b
+    if facewidth <= 0:
+        raise ValueError("facewidth b must be positive.")
+    rm = re - 0.5 * facewidth
+    if rm <= 0:
+        raise ValueError("mean cone distance Rm must be positive (reduce b).")
     m_m = m_e * (rm / re)
-    zv1 = z1 / math.cos(delta1)
-    zv2 = z2 / math.cos(delta2)
+    c1 = math.cos(delta1)
+    c2 = math.cos(delta2)
+    zv1 = math.inf if abs(c1) < 1e-12 else z1 / c1
+    zv2 = math.inf if abs(c2) < 1e-12 else z2 / c2
     return {
         "delta1_deg": math.degrees(delta1),
         "delta2_deg": math.degrees(delta2),
         "Re": re,
         "Rm": rm,
+        "b": facewidth,
         "m_m": m_m,
         "zv1": zv1,
         "zv2": zv2,
@@ -86,4 +106,4 @@ def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float =
 
 In the next chapter, we extend this framework to **spiral bevel and hypoid gear geometry**.
 
-[Source: ISO 23509:2016 / ISO 10300-1:2014]
+[Source: ISO 23509:2016 / ISO 10300-1:2023 (3rd ed.)]

@@ -35,7 +35,9 @@ $$
 a_{\text{int}} = \frac{m (|z_2| - z_1)}{2}
 $$
 
-ISO 21771の符号規約に従い $z_2' = -|z_2|$ とおくと、基準円直径は $d_2' = m z_2' < 0$ となり、中心距離は $a = \frac{m (z_1 + z_2)}{2}$ として統一的に記述できる。
+ISO 21771の符号規約に従い $z_2' = -|z_2|$ とおくと、基準円直径は $d_2' = m z_2' < 0$ となり、符号付き中心距離は $a_{\text{signed}} = \frac{m (z_1 + z_2')}{2}$（大きさ $a = \left|\frac{m (z_1 + z_2')}{2}\right|$）として統一的に記述できる。
+
+以降、第17〜21章の数式とPythonコードでは、大きさとしての正の歯数（$z_2 = |z_2'| > z_1 > 0$, $d_2 = m z_2 > 0$）と **JGMA / KHK 転位符号規約**（$x_2 > 0$ で歯形が半径外側リム方向へ移動し、$d_{a2}$ および歯溝幅 $e_2$ が増加）を統一使用する。厳密な ISO 21771:2007 / DIN 3960 の符号付き座標系（$z_2' < 0, d_2' < 0$）とは $x_{2,\text{ISO}} = -x_{2,\text{KHK}}$ の関係にある。
 
 内歯車の歯先円直径 $d_{a2}$ と歯底円直径 $d_{f2}$ は外歯車と符号が反転する。標準歯形（$h_a^* = 1.0$, $c^* = 0.25$）および転位係数 $x_2$ を用いると次式となる。
 
@@ -62,37 +64,54 @@ $$
 \frac{1}{\rho_{\text{eq}}} = \frac{1}{\rho_1} - \frac{1}{\rho_2} = \frac{\rho_2 - \rho_1}{\rho_1 \rho_2}
 $$
 
-分子が $\rho_2 - \rho_1$ となるため、$\rho_{\text{eq}}$ は外接歯車対（$1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$）より数倍大きくなる。ヘルツ接触応力 $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ に従い、同一の法線荷重 $F_n$ と歯幅 $b$ であっても接触幅が広がり、最大歯面応力 $\sigma_H$ が大幅に低下する。
+等価曲率 $1/\rho_{\text{eq}}$ の分子が $\rho_2 - \rho_1$ に縮小するため（すなわち $\rho_{\text{eq}} = \frac{\rho_1 \rho_2}{\rho_2 - \rho_1}$ の分母が小さくなるため）、$\rho_{\text{eq}}$ は外接歯車対（$1/\rho_{\text{eq}} = 1/\rho_1 + 1/\rho_2$）より数倍大きくなる。ヘルツ接触応力 $\sigma_H \propto \sqrt{F_n / (b \cdot \rho_{\text{eq}})}$ に従い、同一の法線荷重 $F_n$ と歯幅 $b$ であっても接触幅が広がり、最大歯面応力 $\sigma_H$ が大幅に低下する。
 
 ## 3. 内歯車かみ合いの幾何学的制約：干渉とトリミング
 
 内歯車は面圧強度に優れる一方、外歯車にはない特有の干渉条件を検証する必要がある。
 
 1. **トロコイド干渉**: ピニオン歯先が内歯車の歯先角部を削る現象であり、歯数差 $z_2 - z_1$ が小さい場合に発生する（$\alpha = 20^\circ$ では通常 $z_2 - z_1 \ge 8$ が必要）。
-2. **インボリュート干渉**: ピニオン歯先円 $d_{a1}$ が内歯車の基礎円 $d_{b2}$ の内側に入り込む現象であり、$d_{a2} > d_{b2}$ を満たす必要がある。
+2. **インボリュート干渉**: 内歯車の歯先円 $d_{a2}$ が自身の基礎円 $d_{b2}$ 以下となる場合（$d_{a2} \le d_{b2}$）、または作用線上で内歯車の歯先接触点が**ピニオン基礎円の接点 $T_1$** を越えて非インボリュート領域に侵入する場合に発生する。したがって $d_{a2} > d_{b2}$ と $\sqrt{r_{a2}^2 - r_{b2}^2} \ge a_w \sin\alpha_w$ の双方を満たす必要がある。
 3. **歯先尖りおよびトリミング**: 過大な正転位 $x_2$ やピニオンカッタとの歯数差不足により、インボリュート歯面が削り取られるトリミングが生じる。
 
 ```python
 import math
 
-def internal_gear_geometry(m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0):
+def internal_gear_geometry(
+    m: float,
+    z1: int,
+    z2: int,
+    alpha_deg: float = 20.0,
+    x1: float = 0.0,
+    x2: float = 0.0,
+    ha_star: float = 1.0,
+    c_star: float = 0.25,
+):
+    """正の歯数(z2 > z1 > 0)および JGMA/KHK 転位符号規約に基づく標準内歯車幾何学。"""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m > 0, z2 > z1 > 0, 0 < alpha_deg < 90 を満たす必要があります。")
     alpha = math.radians(alpha_deg)
     d1 = m * z1
     d2 = m * z2
-    a = m * (z2 - z1) / 2.0
-    da1 = d1 + 2.0 * m * (1.0 + x1)
-    da2 = d2 - 2.0 * m * (1.0 - x2)
+    a_std = m * (z2 - z1) / 2.0  # 無転位/等転位(x1 == x2)基準の標準中心距離
+    da1 = d1 + 2.0 * m * (ha_star + x1)
+    df1 = d1 - 2.0 * m * (ha_star + c_star - x1)
+    da2 = d2 - 2.0 * m * (ha_star - x2)
+    df2 = d2 + 2.0 * m * (ha_star + c_star + x2)
     db1 = d1 * math.cos(alpha)
     db2 = d2 * math.cos(alpha)
-    # ピッチ点における曲率半径と等価曲率半径
+    # 基準ピッチ点における曲率半径と等価曲率半径
     rho1 = 0.5 * d1 * math.sin(alpha)
     rho2 = 0.5 * d2 * math.sin(alpha)
     rho_eq_internal = (rho1 * rho2) / (rho2 - rho1)
     rho_eq_external = (rho1 * rho2) / (rho1 + rho2)
     return {
-        "a": a,
+        "a_std": a_std,
         "da1": da1,
+        "df1": df1,
         "da2": da2,
+        "df2": df2,
+        "db1": db1,
         "db2": db2,
         "rho_eq_internal": rho_eq_internal,
         "rho_eq_external": rho_eq_external,

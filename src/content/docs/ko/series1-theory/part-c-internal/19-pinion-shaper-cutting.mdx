@@ -23,16 +23,16 @@ series: theory
 ---
 외치차는 랙 커터(Rack Cutter)와 동일한 원리의 호브(Hob)로 연속 창성 가공할 수 있지만, 안쪽으로 오목하게 패인 내치차는 호브가 진입할 공간 자체가 없다. 양산 현장에서는 브로칭(Broaching)을 쓰기도 하지만, 다품종 소량 생산이나 단차가 있는 유성기어 링기어에서는 **피니언 커터 셰이핑** (Pinion Cutter Shaping)이 사실상 유일한 범용 정밀 창성 가공법이다.
 
-문제는 피니언 커터가 단순한 일회용 공구가 아니라는 데 있다. 커터 날이 무뎌지면 상면을 재연마(Resharpening)하여 다시 쓰는데, 이때 테이퍼진 여유각(Relief Angle) 때문에 커터의 이두께와 치끝원 직경 $d_{a0}$, 즉 <strong>유효 전위계수</strong> $x_0$가 연마 횟수에 따라 계속 변한다. 커터 재연마 상태를 고려하지 않고 도면만 보고 가공하면 내치차의 이뿌리원 $d_{f2}$가 작아져 피니언 이끝이 링기어 이뿌리에 바닥을 치는(Bottoming) 간섭 사고가 발생한다.
+문제는 피니언 커터가 단순한 일회용 공구가 아니라는 데 있다. 커터 날이 무뎌지면 상면을 재연마(Resharpening)하여 다시 쓰는데, 이때 테이퍼진 여유각(Relief Angle) 때문에 커터의 이두께와 치끝원 직경 $d_{a0}$, 즉 <strong>유효 전위계수</strong> $x_0$가 연마 횟수에 따라 계속 변한다. 커터 재연마 상태를 고려하지 않고 도면만 보고 가공하면 가공 중심거리 $a_0$와 내치차의 이뿌리원 $d_{f2}$($x_0 = x_2$에서 극대 후 감소)가 변해, 최악의 경우 피니언 이끝이 링기어 이뿌리에 바닥을 치는(Bottoming) 간섭 사고가 발생한다.
 
 ![피니언 커터 셰이핑 창성 가공 기구학](/images/series1/part-c/ko/ch19_fig1_pinion_shaper_kinematics.png)
 
 ## 1. 셰이핑 창성 맞물림 압력각($\alpha_0$)과 가공 중심거리($a_0$)
 
-잇수 $z_0$, 전위계수 $x_0$인 피니언 커터로 잇수 $z_2$, 전위계수 $x_2$인 내치차를 절삭할 때, 가공 중 커터와 공작물은 서로 이두께와 치홈 폭이 무백래시(Zero-Backlash)로 맞물리는 **가공 물림 압력각** $\alpha_0$에서 창성 운동을 수행한다. 내치차와 외치차 커터의 관계이므로 인벌류트 함수 방정식은 다음과 같이 성립한다.
+잇수 $z_0$, 전위계수 $x_0$인 피니언 커터로 잇수 $z_2$, 전위계수 $x_2$인 내치차를 절삭할 때, 가공 중 커터와 공작물은 서로 이두께와 치홈 폭이 무백래시(Zero-Backlash)로 맞물리는 **가공 물림 압력각** $\alpha_0$에서 창성 운동을 수행한다. 제17장과 동일하게 크기 양수($z_2 > z_0 > 0$) 및 JGMA/KHK 전위 부호 규약($x_{2,\text{ISO}} = -x_{2,\text{KHK}}$)을 적용하면 인벌류트 함수 방정식은 다음과 같이 성립한다.
 
 $$
-\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha - \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
+\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha + \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
 $$
 
 가공 물림 압력각 $\alpha_0$가 결정되면, 커터 축과 내치차 축 사이의 가공 중심거리 $a_0$는 다음과 같이 확정된다.
@@ -55,14 +55,15 @@ $$
 
 | 공구 파라미터 | 신품 커터 ($x_0 > 0$) | 재연마 한계 ($x_0 < 0$) | 내치차 품질 영향 |
 | :--- | :--- | :--- | :--- |
-| 커터 치끝원 $d_{a0}$ | 최대 | 축소 | 재연마 시 내치차 $d_{f2}$ 축소 |
-| 가공 중심거리 $a_0$ | 감소 ($x_2 - x_0$ 변화) | 증가 | 이뿌리 필렛 곡률 변화 |
-| 트림밍 위험 | 낮음 | $z_2 - z_0$ 작을수록 상승 | 커터 잇수 $z_0$ 선정 필수 |
+| 커터 치끝원 $d_{a0}$ | 최대 | 축소 | $d_{a0} = m(z_0 + 2 h_{a0}^* + 2 x_0)$ 선형 감소 |
+| 가공 중심거리 $a_0$ | 작음 | 큼 | $x_0$ 감소 시 $a_0$ 단조 증가 |
+| 내치차 이뿌리원 $d_{f2}$ | $x_0 > x_2$ 시 소폭 증가 | $x_0 < x_2$ 시 감소 | $x_0 = x_2$에서 극대 (비단조 변화) |
+| 트림밍 위험 | 낮음 | $z_2 - z_0$ 작을수록 상승 | 트로코이드·트림밍 검증 필수 ($z_2 - z_0 \ge 8$은 무전위 참고치) |
 
 따라서 공구 치수 결정 시 다음 3가지 원칙을 반드시 검증해야 한다.
-1. **잇수 차 한계**: 작동 피니언 잇수 $z_1$과 별개로, 가공용 커터 잇수 $z_0$ 역시 트림밍 방지를 위해 $z_2 - z_0 \ge 8$ ($\alpha = 20^\circ$ 기준) 이상을 확보해야 한다.
-2. **이뿌리 여유 검증**: 재연마 한계 상태($x_{0,\min}$)에서 생성된 내치차 이뿌리원 $d_{f2}$가 작동 피니언의 치끝원 $d_{a1}$보다 충분히 큰지($d_{f2} > d_{a1} + 2 c_{\min}$) 확인해야 한다.
-3. **인벌류트 유효 시작점 ($d_{\text{Ff2}}$) 확인**: 커터로 절삭된 이뿌리 필렛이 내치차의 유효 치면 끝단($d_{\text{Fa2}}$)을 침범하지 않는지 검증한다.
+1. **잇수 차 한계**: 작동 피니언 잇수 $z_1$과 별개로, 가공용 커터 잇수 $z_0$ 역시 트림밍 방지를 위해 $h_{a0}^*$($\approx 1.25$) 및 $(x_0, x_2)$를 반영한 트로코이드·반경 이송 간섭 검증을 통과해야 한다($z_2 - z_0 \ge 8$은 $\alpha = 20^\circ$ 표준 전치 무전위 참고치).
+2. **이뿌리 여유 검증**: 재연마 전 구간(특히 $x_{0,\min}$)에서 생성된 내치차 이뿌리원 $d_{f2}$가 작동 피니언의 치끝원 $d_{a1}$보다 충분히 큰지($d_{f2} > d_{a1} + 2 c_{\min}$) 확인해야 한다.
+3. **인벌류트 유효 시작점 ($d_{\text{Ff2}}$) 확인**: 커터로 절삭된 이뿌리 필렛이 내치차의 이뿌리 측 유효 인벌류트 시작점($d_{\text{Ff2}}$)을 침범하지 않는지 검증한다.
 
 ```python
 import math
@@ -71,21 +72,34 @@ def inv(alpha_rad: float) -> float:
     return math.tan(alpha_rad) - alpha_rad
 
 def solve_alpha_from_inv(target_inv: float, alpha_init_rad: float) -> float:
-    alpha = alpha_init_rad
-    for _ in range(30):
+    if target_inv < 0.0:
+        raise ValueError("target_inv must be >= 0 (no physical positive pressure angle).")
+    if target_inv == 0.0:
+        return 0.0
+    alpha = max(alpha_init_rad, target_inv ** (1.0 / 3.0), 0.1)
+    for _ in range(50):
         f = math.tan(alpha) - alpha - target_inv
         df = math.tan(alpha) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
         alpha -= f / df
-        if abs(f) < 1e-12:
-            break
-    return alpha
+        if alpha <= 0.0:
+            alpha = 0.01
+        if abs(f) < 1e-13:
+            return alpha
+    raise RuntimeError("solve_alpha_from_inv did not converge.")
 
-def shaping_kinematics(m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0):
+def shaping_kinematics(
+    m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0, ha0_star: float = 1.25
+):
+    """크기 양수(z2 > z0 > 0) 및 JGMA/KHK 전위 부호 규약 기준 셰이핑 기구학."""
+    if m <= 0 or z0 <= 0 or z2 <= z0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Require m > 0, z2 > z0 > 0, and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    inv_alpha0 = inv(alpha) - 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
+    inv_alpha0 = inv(alpha) + 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
     alpha0 = solve_alpha_from_inv(inv_alpha0, alpha)
     a0 = 0.5 * m * (z2 - z0) * (math.cos(alpha) / math.cos(alpha0))
-    da0 = m * (z0 + 2.5 + 2.0 * x0)
+    da0 = m * (z0 + 2.0 * ha0_star + 2.0 * x0)
     df2 = 2.0 * a0 + da0
     return {"alpha0_deg": math.degrees(alpha0), "a0": a0, "da0": da0, "df2": df2}
 ```

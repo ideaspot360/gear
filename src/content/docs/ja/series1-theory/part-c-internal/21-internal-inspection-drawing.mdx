@@ -29,30 +29,32 @@ series: theory
 
 ## 1. 内歯車オーバーピン内径 ($M_r$) の閉じた方程式
 
-モジュール $m$、歯数 $z_2$、圧力角 $\alpha$、転位係数 $x_2$ の内歯車において、測定ピン中心半径 $r_M$ での圧力角 $\alpha_M$ は次式を満たす。
+モジュール $m$、歯数 $|z_2|$、圧力角 $\alpha$、転位係数 $x_2$（JGMA/KHK 転位符号規約: $x_2 > 0$ で歯溝幅 $e_2 = m(\pi/2 + 2 x_2 \tan\alpha)$ が増加、$x_{2,\text{ISO}} = -x_{2,\text{KHK}}$）の内歯車において、測定ピン中心半径 $r_M$ での圧力角 $\alpha_M$ は次式を満たす。
 
 $$
-\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{\pi / 2 + 2 x_2 \tan\alpha}{z_2} - \frac{d_M}{m z_2 \cos\alpha}
+\operatorname{inv}\alpha_M = \operatorname{inv}\alpha + \frac{\pi / 2 + 2 x_2 \tan\alpha}{|z_2|} - \frac{d_M}{m |z_2| \cos\alpha}
 $$
 
-内歯車では凹歯面に内側からピンが接触するため $d_M / (m z_2 \cos\alpha)$ 項の符号が負となる。$\alpha_M$ を求めれば $r_M = \frac{m z_2 \cos\alpha}{2 \cos\alpha_M}$ が決まり、歯数の偶奇に応じて内径寸法 $M_r$ が求まる。
+内歯車では凹歯面に内側からピンが接触するため $d_M / (m |z_2| \cos\alpha)$ 項の符号が負となる。ニュートン・ラフソン法で $\alpha_M$ を求めれば $r_M = \frac{m |z_2| \cos\alpha}{2 \cos\alpha_M}$ が決まり、歯数の偶奇に応じて内径寸法 $M_r$ が求まる。
 
 $$
-M_r = \begin{cases} 2 r_M - d_M & (z_2\text{ 偶数}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 z_2}\right) - d_M & (z_2\text{ 奇数}) \end{cases}
+M_r = \begin{cases} 2 r_M - d_M & (|z_2|\text{ 偶数}) \\ 2 r_M \cos\!\left(\dfrac{\pi}{2 |z_2|}\right) - d_M & (|z_2|\text{ 奇数}) \end{cases}
 $$
 
 ## 2. 測定ピン径の選定と図面要目表の実務
 
-測定ピン径は $d_M \approx 1.44 m \sim 1.60 m$ 付近から選定し、歯先や歯底に干渉しないことを確認する。
+測定ピン径は $d_M \approx 1.44 m \sim 1.60 m$ 付近から選定し、歯先や歯底に干渉しないことを確認する。下表は $m = 2.0\text{ mm}, \alpha = 20^\circ, |z_2| = 60, x_2 = +0.15$（JGMA/KHK 規約）の記載例である（DIN 3960 では球面 $M_d$ と円筒ピン $M_r$ を区別するが平歯車では同値）。
 
 ![内歯車図面要目表 (Gear Data Table) 必須記載項目](/images/series1/part-c/ja/ch21_fig2_internal_gear_drawing_table.png)
 
 | 要目表項目 | 推奨記載仕様 | 現場実務の注意点 | 規格 |
 | :--- | :--- | :--- | :--- |
-| 歯数・転位係数 | $z_2 = -60$, $x_2 = +0.15$ | 負の歯数符号規約を明記 | ISO 21771 |
-| オーバーピン内径 $M_r$ | $d_M = 3.400$, $M_r = 115.420 \pm 0.015$ | 使用ピン径 $d_M$ を併記 | DIN 3960 |
+| モジュール・圧力角・歯数・転位 | $m = 2.0, \alpha = 20^\circ, \|z_2\| = 60, x_2 = +0.15$ | 転位符号規約（JGMA/KHK vs ISO $z_2<0$）を明記 | ISO 21771 |
+| オーバーピン内径 $M_r$ | $d_M = 3.000$ ($1.50m$), $M_r = 117.454 \pm 0.015$ | 使用ピン径 $d_M$ を併記 ($d_c = 121.541$) | DIN 3960 |
 | 歯先円内径 $d_{a2}$ | $116.600\text{ H8}$ | 基準内径および振れ基準 | ISO 1328-1 |
 | 精度等級 | ISO 1328-1 Class 6 ($F_p, F_\alpha, F_\beta$) | 加工用カッタ歯数 $z_0$ を参考記載 | ISO 1328-1 |
+
+> 注記：本例では $M_r = 117.454 > d_{a2} = 116.600$ のため、ピン最内径は歯先円から片側 $0.427\text{ mm}$ 歯溝内部へ入り込む。実務では円筒ピンを歯幅外へ突き出して測定するか、ボールまたは CMM を用いる。
 
 ```python
 import math
@@ -63,21 +65,37 @@ def inv(alpha_rad: float) -> float:
 def internal_between_pins_mr(
     m: float, z2: int, x2: float, d_pin: float, alpha_deg: float = 20.0
 ) -> float:
-    """内歯車のオーバーピン内径測定値 Mr を算出する（偶数・奇数歯対応）."""
+    """内歯車のオーバーピン内径測定値 Mr を算出する（JGMA/KHK 規約、abs(z2) 対応）。"""
+    z_abs = abs(z2)
+    if m <= 0 or z_abs <= 0 or d_pin <= 0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("m, |z2|, d_pin must be positive and 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    target_inv = inv(alpha) - (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z2 - d_pin / (m * z2 * math.cos(alpha))
-    alpha_m = alpha
-    for _ in range(30):
+    target_inv = (
+        inv(alpha)
+        + (0.5 * math.pi + 2.0 * x2 * math.tan(alpha)) / z_abs
+        - d_pin / (m * z_abs * math.cos(alpha))
+    )
+    if target_inv <= 0.0:
+        raise ValueError(f"target_inv={target_inv:.6f} <= 0: pin does not seat on involute flank.")
+    alpha_m = max(alpha, target_inv ** (1.0 / 3.0))
+    for _ in range(50):
         f = math.tan(alpha_m) - alpha_m - target_inv
-        alpha_m -= f / (math.tan(alpha_m) ** 2)
-        if abs(f) < 1e-12:
+        df = math.tan(alpha_m) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        alpha_m -= f / df
+        if alpha_m <= 0.0:
+            alpha_m = 0.01
+        if abs(f) < 1e-13:
             break
-    r_m = 0.5 * m * z2 * math.cos(alpha) / math.cos(alpha_m)
-    if z2 % 2 == 0:
+    else:
+        raise RuntimeError("internal_between_pins_mr did not converge.")
+    r_m = 0.5 * m * z_abs * math.cos(alpha) / math.cos(alpha_m)
+    if z_abs % 2 == 0:
         return 2.0 * r_m - d_pin
-    return 2.0 * r_m * math.cos(math.pi / (2.0 * z2)) - d_pin
+    return 2.0 * r_m * math.cos(math.pi / (2.0 * z_abs)) - d_pin
 ```
 
-次章からはPart Dに入り、<strong>遊星歯車装置の組付条件・等配条件・隣接条件および荷重分担係数（</strong>$K_\gamma$<strong>）</strong>を解説する。
+次章からはPart Dに入り、**かさ歯車（ベベルギヤ）の運動学とピッチ円錐幾何学**を解説する。
 
 [出典: DIN 3960 / ISO 1328-1:2013]

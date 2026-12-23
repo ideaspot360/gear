@@ -13,7 +13,7 @@ published_at: "2026-12-22 12:33:15"
 kernel_verified: true
 fact_check_sources:
   - "ISO 23509:2016 (Bevel and hypoid gear geometry)"
-  - "ISO 10300-1:2014"
+  - "ISO 10300-1:2023 (3rd ed.)"
   - "DIN 3971"
 verification_date: "2026-12-16"
 required_diagrams:
@@ -35,7 +35,7 @@ $$
 \tan\delta_1 = \frac{\sin\Sigma}{z_2 / z_1 + \cos\Sigma}, \qquad \delta_2 = \Sigma - \delta_1
 $$
 
-直交軸（$\Sigma = 90^\circ$）では $\tan\delta_1 = z_1 / z_2$ となる。大端基準円直径 $d_{e1} = m_e z_1$ を用いると、**外円すい距離** $R_e$ は次式で決まる。
+直交軸（$\Sigma = 90^\circ$）では $\tan\delta_1 = z_1 / z_2$、$\tan\delta_2 = z_2 / z_1$ となる。大端基準円直径 $d_{e1} = m_e z_1$、$d_{e2} = m_e z_2$ を用いると、**外円すい距離** $R_e$ は次式で決まる。
 
 $$
 R_e = \frac{d_{e1}}{2 \sin\delta_1} = \frac{d_{e2}}{2 \sin\delta_2} = \frac{m_e}{2} \sqrt{z_1^2 + z_2^2} \quad (\Sigma = 90^\circ)
@@ -57,27 +57,47 @@ $$
 r_v = \frac{r}{\cos\delta}, \qquad z_v = \frac{z}{\cos\delta}
 $$
 
-$\cos\delta_1 < 1$ により仮想歯数 $z_{v1}$ が増えるため、直交かさ歯車のピニオンは13〜14枚でも切り下げ限界（$z_{v1} \ge 17$）を回避できる。
+標準すぐばかさ歯車（$\alpha = 20^\circ$、$h_a^* = 1.0$、$x_{hm1} = 0$、$\Sigma = 90^\circ$）の切り下げ限界は $z_{v1} = z_1 \sqrt{1 + 1/u^2} \ge 17$（$z_{\min} = 17$、$u = z_2 / z_1$）である。したがって**無転位**で歯数13〜14枚のピニオンが切り下げを回避できるのは歯数比が小さい範囲（$z_1 = 13$ で $u \le 1.19$、$z_1 = 14$ で $u \le 1.45$）に限られ、より大きい減速比（例：$u = 3$ では $z_{v1} = 13.70, 14.76$）では正の転位（$x_{hm1} > 0$）が必要となる。
 
 ```python
 import math
 
-def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float = 90.0, b: float = 25.0):
+def bevel_pitch_cone_kinematics(
+    m_e: float,
+    z1: int,
+    z2: int,
+    sigma_deg: float = 90.0,
+    b: float | None = None,
+):
     """ISO 23509 すぐばかさ歯車のピッチ角・Re・中央モジュール mm・仮想歯数 zv を算出."""
+    if m_e <= 0:
+        raise ValueError("m_e must be positive.")
+    if z1 <= 0 or z2 <= 0:
+        raise ValueError("z1 and z2 must be positive integers.")
+    if not (0.0 < sigma_deg < 180.0):
+        raise ValueError("sigma_deg must be strictly between 0 and 180 degrees.")
     sigma = math.radians(sigma_deg)
     delta1 = math.atan2(math.sin(sigma), (z2 / z1) + math.cos(sigma))
     delta2 = sigma - delta1
     de1 = m_e * z1
     re = de1 / (2.0 * math.sin(delta1))
-    rm = re - 0.5 * b
+    facewidth = 0.25 * re if b is None else b
+    if facewidth <= 0:
+        raise ValueError("facewidth b must be positive.")
+    rm = re - 0.5 * facewidth
+    if rm <= 0:
+        raise ValueError("mean cone distance Rm must be positive (reduce b).")
     m_m = m_e * (rm / re)
-    zv1 = z1 / math.cos(delta1)
-    zv2 = z2 / math.cos(delta2)
+    c1 = math.cos(delta1)
+    c2 = math.cos(delta2)
+    zv1 = math.inf if abs(c1) < 1e-12 else z1 / c1
+    zv2 = math.inf if abs(c2) < 1e-12 else z2 / c2
     return {
         "delta1_deg": math.degrees(delta1),
         "delta2_deg": math.degrees(delta2),
         "Re": re,
         "Rm": rm,
+        "b": facewidth,
         "m_m": m_m,
         "zv1": zv1,
         "zv2": zv2,
@@ -86,4 +106,4 @@ def bevel_pitch_cone_kinematics(m_e: float, z1: int, z2: int, sigma_deg: float =
 
 次章では、すぐばかさ歯車の振動・騒音限界を克服する**まがりばかさ歯車（スパイラルベベル）とハイポイドギヤの幾何学**を扱う。
 
-[出典: ISO 23509:2016 / ISO 10300-1:2014]
+[出典: ISO 23509:2016 / ISO 10300-1:2023 (3rd ed.)]

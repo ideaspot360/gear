@@ -23,16 +23,16 @@ series: theory
 ---
 Während Außenverzahnungen kontinuierlich gewälzfräst werden können, bietet eine Innenverzahnung keinen Bauraum für einen Wälzfräser. Für abgesetzte Hohlräder ist das **Wälzstoßen mit Schneidrad** (Pinion Cutter Shaping) das zentrale Fertigungsverfahren.
 
-Durch das Nachschleifen der Spanfläche sinken aufgrund des Freiwinkels die Zahndicke, der Kopfkreisdurchmesser $d_{a0}$ und damit der effektive Profilverschiebungsfaktor $x_0$ des Schneidrades von positiv nach negativ. Wird dies ignoriert, schrumpft der erzeugte Hohlrad-Fußkreis $d_{f2}$ und das Gegenritzel kann im Betrieb aufsetzen.
+Durch das Nachschleifen der Spanfläche sinken aufgrund des Freiwinkels die Zahndicke, der Kopfkreisdurchmesser $d_{a0}$ und damit der effektive Profilverschiebungsfaktor $x_0$ des Schneidrades von positiv nach negativ. Wird dies ignoriert, verändern sich Herstell-Achsabstand $a_0$ und erzeugter Fußkreis $d_{f2}$ (Maximum bei $x_0 = x_2$, danach Abnahme), sodass das Gegenritzel aufsetzen kann.
 
 ![Wälzstoßen mit Schneidrad: Kinematik & Geometrie](/images/series1/part-c/de/ch19_fig1_pinion_shaper_kinematics.png)
 
 ## 1. Herstell-Eingriffswinkel ($\alpha_0$) & Herstell-Achsabstand ($a_0$)
 
-Beim Stoßen eines Hohlrads ($z_2, x_2$) mit einem Schneidrad ($z_0, x_0$) gilt für den spielfreien Wälzeingriff:
+Beim Stoßen eines Hohlrads ($z_2, x_2$) mit einem Schneidrad ($z_0, x_0$) gilt mit positiven Beträgen ($z_2 > z_0 > 0$) und JGMA/KHK-Vorzeichenkonvention ($x_{2,\text{ISO}} = -x_{2,\text{KHK}}$) für den spielfreien Wälzeingriff:
 
 $$
-\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha - \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
+\operatorname{inv}\alpha_0 = \operatorname{inv}\alpha + \frac{2 (x_2 - x_0) \tan\alpha}{z_2 - z_0}
 $$
 
 Daraus folgen der Herstell-Achsabstand $a_0$ und der erzeugte Fußkreisdurchmesser $d_{f2}$:
@@ -47,20 +47,21 @@ $$
 
 ## 2. Nachschliffeinfluss & Werkzeug-Auslegungsregeln
 
-Ein neues Schneidrad startet typischerweise mit $x_0 \approx +0.25$ bis $+0.35$ und erreicht am Lebensdauerende negative $x_0$-Werte.
+Ein neues Schneidrad startet typischerweise mit positivem Faktor ($x_0 > 0$, z. B. $+0{,}25$ bis $+0{,}35$), durchläuft neutral ($x_0 = 0$) und erreicht am Lebensdauerende negative $x_0$-Werte.
 
 ![Einfluss des Nachschleifens auf Profil & Fußkreis](/images/series1/part-c/de/ch19_fig2_shaper_tool_life_and_trimming.png)
 
 | Werkzeugzustand | Neues Schneidrad ($x_0 > 0$) | Nachschliffgrenze ($x_0 < 0$) | Auswirkung auf Hohlrad |
 | :--- | :--- | :--- | :--- |
-| Kopfkreis $d_{a0}$ | Maximal | Reduziert | Kleinerer Fußkreis $d_{f2}$ |
-| Herstell-Achsabstand $a_0$ | Kleiner | Größer | Veränderte Fußausrundung |
-| Trimming-Risiko | Gering | Höher bei kleinem $z_2 - z_0$ | $z_2 - z_0 \ge 8$ einhalten |
+| Kopfkreis $d_{a0}$ | Maximal | Reduziert | Nimmt linear ab: $d_{a0} = m(z_0 + 2 h_{a0}^* + 2 x_0)$ |
+| Herstell-Achsabstand $a_0$ | Kleiner | Größer | Steigt monoton bei sinkendem $x_0$ |
+| Fußkreis $d_{f2}$ | Steigt leicht für $x_0 > x_2$ | Sinkt für $x_0 < x_2$ | Nicht-monoton; Maximum bei $x_0 = x_2$ |
+| Trimming-Risiko | Gering | Höher bei kleinem $z_2 - z_0$ | Trochoiden-/Trimming-Prüfung ($z_2 - z_0 \ge 8$ Richtwert) |
 
 Prüfpunkte für die Fertigungsfreigabe:
-1. **Zähnezahldifferenz**: $z_2 - z_0 \ge 8$ (bei $\alpha = 20^\circ$) zur Vermeidung von Trimming.
-2. **Fußspiel-Nachweis**: $d_{f2} > d_{a1} + 2 c_{\min}$ auch im maximal nachgeschliffenen Zustand $x_{0,\min}$.
-3. **Nutzfußkreis**: Sicherstellen, dass die Fußausrundung die Nutzevolvente bei $d_{\text{Fa2}}$ nicht beschneidet.
+1. **Zähnezahldifferenz**: Trimming und radiale Zustellung mit $h_{a0}^*$ ($\approx 1{,}25$) und $(x_0, x_2)$ prüfen ($z_2 - z_0 \ge 8$ ist nur ein Richtwert für Nullverzahnung bei $\alpha = 20^\circ$).
+2. **Fußspiel-Nachweis**: $d_{f2} > d_{a1} + 2 c_{\min}$ über den gesamten Nachschliffbereich, insbesondere bei $x_{0,\min}$.
+3. **Fußformkreis ($d_{\text{Ff2}}$)**: Sicherstellen, dass die Fußausrundung den fußseitigen Nutzevolventen-Startkreis $d_{\text{Ff2}}$ nicht beschneidet.
 
 ```python
 import math
@@ -69,21 +70,34 @@ def inv(alpha_rad: float) -> float:
     return math.tan(alpha_rad) - alpha_rad
 
 def solve_alpha_from_inv(target_inv: float, alpha_init_rad: float) -> float:
-    alpha = alpha_init_rad
-    for _ in range(30):
+    if target_inv < 0.0:
+        raise ValueError("target_inv must be >= 0 (no physical positive pressure angle).")
+    if target_inv == 0.0:
+        return 0.0
+    alpha = max(alpha_init_rad, target_inv ** (1.0 / 3.0), 0.1)
+    for _ in range(50):
         f = math.tan(alpha) - alpha - target_inv
         df = math.tan(alpha) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
         alpha -= f / df
-        if abs(f) < 1e-12:
-            break
-    return alpha
+        if alpha <= 0.0:
+            alpha = 0.01
+        if abs(f) < 1e-13:
+            return alpha
+    raise RuntimeError("solve_alpha_from_inv did not converge.")
 
-def shaping_kinematics(m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0):
+def shaping_kinematics(
+    m: float, z0: int, z2: int, x0: float, x2: float, alpha_deg: float = 20.0, ha0_star: float = 1.25
+):
+    """Wälzstoß-Kinematik mit z2 > z0 > 0 und JGMA/KHK-Vorzeichenkonvention für x2."""
+    if m <= 0 or z0 <= 0 or z2 <= z0 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Erforderlich: m > 0, z2 > z0 > 0 und 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    inv_alpha0 = inv(alpha) - 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
+    inv_alpha0 = inv(alpha) + 2.0 * (x2 - x0) * math.tan(alpha) / (z2 - z0)
     alpha0 = solve_alpha_from_inv(inv_alpha0, alpha)
     a0 = 0.5 * m * (z2 - z0) * (math.cos(alpha) / math.cos(alpha0))
-    da0 = m * (z0 + 2.5 + 2.0 * x0)
+    da0 = m * (z0 + 2.0 * ha0_star + 2.0 * x0)
     df2 = 2.0 * a0 + da0
     return {"alpha0_deg": math.degrees(alpha0), "a0": a0, "da0": da0, "df2": df2}
 ```

@@ -69,12 +69,14 @@ $$
 駆動/被動、回転方向（CW/CCW）、ねじれ方向（右ねじれ RH / 左ねじれ LH）の8通りの組合せは図2(A)の通りです。超高出力機で単一はすばの軸力を軸受で受けきれない場合は、対称ねじれ（$+\beta, -\beta$）を組み合わせたやまば歯車で軸力を完全相殺します：
 
 $$
-F_{a,\text{net}} = F_{a1} + F_{a2} = F_t \tan(+\beta) + F_t \tan(-\beta) = 0 \quad [\text{N}]
+F_{a,\text{net}} = F_{a1} + F_{a2} = \frac{F_t}{2} \tan(+\beta) + \frac{F_t}{2} \tan(-\beta) = 0 \quad [\text{N}]
 $$
+
+*（各歯列が $F_t/2$ を均等分担し $|\beta_1|=|\beta_2|$ であること、およびリード誤差の自動調心のため一方を軸方向フロート支持する前提。）*
 
 ## 14.3 主要公式一覧および段階的数値計算例
 
-モータ $P = 22\,\text{kW}$、$n_1 = 1500\,\text{rpm}$、$d_1 = 85.0\,\text{mm}$、$\beta = 22^\circ$、$\alpha_n = 20^\circ$、両端軸受スパン $L = 120\,\text{mm}$ 中央支持条件の算出結果です。
+モータ $P = 22\,\text{kW}$、$n_1 = 1500\,\text{rpm}$、$d_1 = 85.0\,\text{mm}$、$\beta = 22^\circ$、$\alpha_n = 20^\circ$、両端軸受スパン $L = 120\,\text{mm}$ 中央支持条件において、**$F_a$ が固定側軸受 A 方向を向く保守的な最悪反力ケース**の算出結果です。
 
 | 記号 | 物理的意味 | 計算式・代入値 | 算出結果 |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +87,8 @@ $$
 | $M_a$ | スラスト転倒モーメント | $1331.54 \cdot (0.085 / 2)$ | $56.59\,\text{N}\cdot\text{m}$ |
 | $F_{r,A}, L_{10h}$ | 固定側反力・軸受寿命 | $\sqrt{1118.46^2 + 1647.84^2}$, ISO 281 ($C=28.5\,\text{kN}$) | $1991.57\,\text{N},\; 25577.0\,\text{hr}$ |
 
+*注記：表の数値は丸め前の内部精度基準であり、$R_{r,A}=1118.46\,\text{N}$・$F_t/2=1647.84\,\text{N}$ および $L_{10h}$ の導出は 14.6 節を参照してください。*
+
 以下の実行可能 Python 検証コードにより、ベクトルノルム一致性と ISO 281 軸受寿命を直接検算できます：
 
 ```python
@@ -94,9 +98,15 @@ import math
 P_kw = 22.0
 n1 = 1500.0
 d1_mm = 85.0
-beta = math.radians(22.0)
-alpha_n = math.radians(20.0)
+beta_deg = 22.0
+alpha_n_deg = 20.0
 L_span_m = 0.120
+if n1 <= 0 or d1_mm <= 0 or L_span_m <= 0:
+    raise ValueError("n1, d1_mm, and L_span_m must be positive.")
+if abs(beta_deg) >= 90.0 or not (0.0 < alpha_n_deg < 90.0):
+    raise ValueError("Angles must satisfy |beta| < 90 and 0 < alpha_n < 90.")
+beta = math.radians(beta_deg)
+alpha_n = math.radians(alpha_n_deg)
 
 T1 = 9550.0 * P_kw / n1
 Ft = 2000.0 * T1 / d1_mm
@@ -106,19 +116,22 @@ Fn_vec = math.sqrt(Ft ** 2 + Fr ** 2 + Fa ** 2)
 Fn_trig = Ft / (math.cos(alpha_n) * math.cos(beta))
 assert abs(Fn_vec - Fn_trig) < 1e-9
 
-Ma = Fa * (d1_mm / 2000.0)
+Ma = Fa * (d1_mm / 2000.0)  # Assumes Fa directed toward locating bearing A
 Rr_A = 0.5 * Fr + Ma / L_span_m
 Rr_B = 0.5 * Fr - Ma / L_span_m
 Fr_brg_A = math.sqrt(Rr_A ** 2 + (0.5 * Ft) ** 2)
 Fr_brg_B = math.sqrt(Rr_B ** 2 + (0.5 * Ft) ** 2)
 
-# ISO 281 Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
-P_eq = 0.4 * Fr_brg_A + 1.5 * Fa
+# ISO 281 Combined/Double-Row Tapered Roller Bearing (e=0.40, X=0.4, Y=1.5, C=28500 N, p=10/3)
+e_lim, X_iso, Y_iso = 0.40, 0.4, 1.5
+P_eq = X_iso * Fr_brg_A + Y_iso * Fa if (Fa / Fr_brg_A) > e_lim else Fr_brg_A
 C_dyn = 28500.0
+if C_dyn <= 0 or P_eq <= 0:
+    raise ValueError("C_dyn and P_eq must be positive.")
 L10h = (1e6 / (60.0 * n1)) * ((C_dyn / P_eq) ** (10.0 / 3.0))
 
 print(f"T1={T1:.4f} Nm | Ft={Ft:.2f} N | Fr={Fr:.2f} N | Fa={Fa:.2f} N | Fn={Fn_vec:.2f} N")
-print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
+print(f"Ma={Ma:.3f} Nm | Fr_A={Fr_brg_A:.2f} N | Fr_B={Fr_brg_B:.2f} N | P_eq={P_eq:.2f} N | L10h={L10h:.1f} hr")
 ```
 
 ## 14.4 精密寸法検査工学：熱膨張余裕と軸方向隙間（End Play）
@@ -139,13 +152,13 @@ $$
 M_a = F_a \cdot \frac{d_1}{2}, \qquad R_{r,A} = \frac{F_r}{2} + \frac{M_a}{L}, \qquad R_{r,B} = \frac{F_r}{2} - \frac{M_a}{L}
 $$
 
-固定側円すいころ軸受 A（$e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$）の ISO 281 動等価荷重 $P$ と時間寿命 $L_{10h}$ は次式で算出されます：
+固定側複列・組合せ円すいころ軸受 A（$e = 0.40, X = 0.4, Y = 1.5, C = 28,500\,\text{N}, p = 10/3$）では、$F_a$ が A 方向を向くとき $F_a / F_{r,A} = 1331.54 / 1991.57 = 0.669 > e = 0.40$ となり、ISO 281 動等価荷重 $P$ と時間寿命 $L_{10h}$ は次式で算出されます：
 
 $$
 P = X F_r + Y F_a \quad [\text{N}], \qquad L_{10h} = \frac{10^6}{60\,n_1}\left(\frac{C}{P}\right)^p \quad [\text{hr}]
 $$
 
-算出結果は $F_{r,A} = 1991.57\,\text{N}$、$P = 2793.94\,\text{N}$、$L_{10h} = 25,577.0\,\text{hr}$ となり、産業用推奨寿命（$20,000\,\text{hr}$）を満たします。
+算出結果は $F_{r,A} = 1991.57\,\text{N}$、$P = 0.4(1991.57) + 1.5(1331.54) = 2793.94\,\text{N}$、$L_{10h} = 25,577.0\,\text{hr}$ となり、産業用推奨寿命（$20,000\,\text{hr}$）を満たします。
 
 ## 14.7 国際標準規格および参考文献
 

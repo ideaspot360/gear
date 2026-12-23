@@ -29,13 +29,15 @@ Dieses Kapitel trennt die geometrischen Ursachen der vier Interferenzen und form
 
 ## 1. Evolventeninterferenz
 
-Evolventeninterferenz entsteht, wenn der Ritzelzahnkopf ($r_{a1}$) unter den Grundkreis des Hohlrads ($r_{b2}$) eindringt. Da innerhalb von $r_{b2}$ keine Evolvente existiert, muss der Hohlrad-Kopfkreisradius $r_{a2}$ folgende Bedingung erfüllen:
+Da der Hohlrad-Fußkreis am größten Radius liegt ($r_{f2} > r_2 > r_{a2} > r_{b2}$), greift der Ritzelzahnkopf ($r_{a1}$) stets außerhalb von $r_{b2}$ ein. Die eigentliche **Evolventeninterferenz** entsteht, wenn der Hohlrad-Zahnkopf ($r_{a2}$) den **Grundkreis-Berührpunkt $N_1$ des Ritzels** auf der Eingriffslinie überschreitet und in den nicht-evolventischen Fußbereich eindringt. (Davon getrennt ist $d_{a2} > d_{b2}$ nötig, damit am Hohlradkopf überhaupt eine Evolvente existiert.)
+
+Mit dem Abstand $N_2 N_1 = (r_{b2} - r_{b1})\tan\alpha_w = a_w \sin\alpha_w$ erfordert die Bedingung $N_2 A_2 \ge N_2 N_1$:
 
 $$
-r_{a2} \ge \sqrt{r_{b2}^2 + \left( (r_{b2} - r_{b1}) \tan\alpha_w - \sqrt{r_{a1}^2 - r_{b1}^2} \right)^2}
+r_{a2} \ge \sqrt{r_{b2}^2 + (r_{b2} - r_{b1})^2 \tan^2\alpha_w} = \sqrt{r_{b2}^2 + a_w^2 \sin^2\alpha_w}
 $$
 
-Als notwendige Grundbedingung gilt stets $d_{a2} > d_{b2}$.
+Zusätzlich muss stets $d_{a2} > d_{b2}$ gelten.
 
 ## 2. Trochoiden- (Kopf-) Interferenz
 
@@ -43,25 +45,31 @@ Auch ohne Evolventeninterferenz kann die Relativ-Epitrochoide des Ritzelkopfs be
 
 ![Trochoiden-Grenzkurve & Sicherer Auslegungsbereich](/images/series1/part-c/de/ch18_fig2_trochoid_clearance_envelope.png)
 
-Die interferenzfreie Grenzbedingung lautet über die Kopfeingriffswinkel $\alpha_{a1}, \alpha_{a2}$ und Winkelparameter $\theta_1, \theta_2$:
+Aus dem Kosinussatz im Dreieck $O_1 O_2 C$ ($a_w = r_{w2} - r_{w1}$, Kopfkreisschnittpunkt $C$) folgen die Winkel $\theta_1, \theta_2$:
 
 $$
-\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \ge \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+\cos\theta_1 = \frac{r_{a2}^2 - r_{a1}^2 - a_w^2}{2 a_w r_{a1}}, \qquad \cos\theta_2 = \frac{r_{a2}^2 + a_w^2 - r_{a1}^2}{2 a_w r_{a2}}
 $$
 
-Bei $\alpha = 20^\circ$ ohne Profilverschiebung ist mindestens $z_2 - z_1 \ge 8$ erforderlich.
+Mit den Kopfeingriffswinkeln $\alpha_{a1}, \alpha_{a2}$ lautet die interferenzfreie Grenzbedingung:
+
+$$
+\operatorname{inv}\alpha_{a2} - \operatorname{inv}\alpha_{w} + \theta_2 \le \frac{z_1}{z_2} \left( \operatorname{inv}\alpha_{a1} - \operatorname{inv}\alpha_{w} + \theta_1 \right)
+$$
+
+Bei $\alpha = 20^\circ$, $x_1 = x_2 = 0$ und $h_a^* = 1{,}0$ ist zunächst $z_2 \ge 34$ für $d_{a2} > d_{b2}$ erforderlich (z. B. verlangt $z_2 = 40$ ohne Profilverschiebung $z_2 - z_1 \ge 9$). Maßgeblich ist stets die direkte Prüfung der Ungleichung.
 
 ## 3. Schneidrad-Trimming und radiale Montageinterferenz
 
-1. **Trimming**: Beim Wälzstoßen mit einem Schneidrad ($z_c$) trägt ein zu kleines $z_2 - z_c$ die Evolventenflanke ab.
+1. **Trimming**: Beim Wälzstoßen mit einem Schneidrad ($z_0$, meist $h_{a0}^* \approx 1{,}25$) trägt ein zu kleines $z_2 - z_0$ die Evolventenflanke ab; die Prüfung erfolgt über dieselbe Trochoiden-Ungleichung sowie die radiale Zustellbahn.
 2. **Radiale Montageinterferenz**: Eine radiale Montage des Ritzels ist nur bei ausreichend großem $z_2 - z_1$ ohne Zahnkopf-Kollision möglich.
 
 | Interferenzart | Ursache | Einflussgrößen | Standardkriterium ($\alpha=20^\circ$) |
 | :--- | :--- | :--- | :--- |
-| Evolventeninterferenz | Ritzelkopf dringt in $d_{b2}$ ein | $d_{a1}, d_{a2}, d_{b2}$ | $d_{a2} > d_{b2}$ und Eingriffsgrenze |
-| Trochoideninterferenz | Kopf-Relativbahnen kreuzen sich | $z_2 - z_1$, $\alpha_w$ | $z_2 - z_1 \ge 8$ (Nullverzahnung) |
-| Trimming | Schneidrad schneidet Flanke ab | $z_2 - z_c$, Verschiebung | $z_2 - z_c \ge 8$ |
-| Radiale Interferenz | Kollision bei Radialmontage | $z_2 - z_1$, Zahnhöhe | Axialmontage oder $z_2 - z_1 \ge 12$ |
+| Evolventeninterferenz | Hohlradkopf ($r_{a2}$) kreuzt Ritzel-$N_1$ | $r_{a2}, r_{b1}, r_{b2}, \alpha_w$ | $d_{a2} > d_{b2}$ und $r_{a2} \ge \sqrt{r_{b2}^2 + a_w^2 \sin^2\alpha_w}$ |
+| Trochoideninterferenz | Kopf-Relativbahnen kreuzen sich | $z_2 - z_1$, $\alpha_w, \theta_1, \theta_2$ | Analytisch prüfen (z. B. $\Delta z \ge 9$ bei $z_2=40$) |
+| Trimming | Schneidrad schneidet Flanke ab | $z_2 - z_0$, $h_{a0}^*$, Verschiebung | Trochoiden- & Zustellprüfung |
+| Radiale Interferenz | Kollision bei Radialmontage | $z_2 - z_1$, Zahnhöhe, Verschiebung | Axialmontage (Ref.: $z_2 - z_1 \ge 15\text{–}18$) |
 
 ```python
 import math
@@ -69,24 +77,60 @@ import math
 def inv(alpha_rad: float) -> float:
     return math.tan(alpha_rad) - alpha_rad
 
+def solve_alpha_from_inv(target_inv: float) -> float:
+    if target_inv < 0.0:
+        raise ValueError("target_inv must be >= 0")
+    if target_inv == 0.0:
+        return 0.0
+    a = max(target_inv ** (1.0 / 3.0), 0.1)
+    for _ in range(50):
+        f = inv(a) - target_inv
+        df = math.tan(a) ** 2
+        if df < 1e-15:
+            raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+        a -= f / df
+        if a <= 0.0:
+            a = 0.01
+        if abs(f) < 1e-13:
+            return a
+    raise RuntimeError("solve_alpha_from_inv did not converge.")
+
 def check_internal_involute_and_tip_limits(
-    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0
+    m: float, z1: int, z2: int, alpha_deg: float = 20.0, x1: float = 0.0, x2: float = 0.0, ha_star: float = 1.0
 ) -> dict[str, bool | float]:
+    """Prüft Evolventen- und Trochoideninterferenz (z2 > z1 > 0, JGMA/KHK-Vorzeichen für x2)."""
+    if m <= 0 or z1 <= 0 or z2 <= z1 or not (0.0 < alpha_deg < 90.0):
+        raise ValueError("Erforderlich: m > 0, z2 > z1 > 0 und 0 < alpha_deg < 90.")
     alpha = math.radians(alpha_deg)
-    da1 = m * z1 + 2.0 * m * (1.0 + x1)
-    da2 = m * z2 - 2.0 * m * (1.0 - x2)
-    db2 = m * z2 * math.cos(alpha)
-    dz = z2 - z1
+    inv_aw = inv(alpha) + 2.0 * (x2 - x1) * math.tan(alpha) / (z2 - z1)
+    aw = solve_alpha_from_inv(inv_aw)
+    a_w = 0.5 * m * (z2 - z1) * math.cos(alpha) / math.cos(aw)
+    rb1 = 0.5 * m * z1 * math.cos(alpha)
+    rb2 = 0.5 * m * z2 * math.cos(alpha)
+    ra1 = 0.5 * m * z1 + m * (ha_star + x1)
+    ra2 = 0.5 * m * z2 - m * (ha_star - x2)
+    inv_limit_ra2 = math.sqrt(rb2 ** 2 + (a_w * math.sin(aw)) ** 2)
+    aa1 = math.acos(min(1.0, max(-1.0, rb1 / ra1)))
+    aa2 = math.acos(min(1.0, max(-1.0, rb2 / ra2))) if ra2 >= rb2 else 0.0
+    c1 = (ra2 ** 2 - ra1 ** 2 - a_w ** 2) / (2.0 * a_w * ra1)
+    c2 = (ra2 ** 2 + a_w ** 2 - ra1 ** 2) / (2.0 * a_w * ra2)
+    if -1.0 <= c1 <= 1.0 and -1.0 <= c2 <= 1.0 and ra2 > rb2:
+        th1, th2 = math.acos(c1), math.acos(c2)
+        lhs = inv(aa2) - inv(aw) + th2
+        rhs = (z1 / z2) * (inv(aa1) - inv(aw) + th1)
+        trochoid_ok = lhs <= rhs
+    else:
+        trochoid_ok = ra2 > rb2
     return {
-        "tooth_diff": dz,
-        "da2_gt_db2": da2 > db2,
-        "trochoid_safe_standard": dz >= 8,
-        "da1": da1,
-        "da2": da2,
-        "db2": db2,
+        "tooth_diff": z2 - z1,
+        "alpha_w_deg": round(math.degrees(aw), 4),
+        "da2_gt_db2": ra2 > rb2,
+        "involute_safe": (ra2 > rb2) and (ra2 >= inv_limit_ra2),
+        "trochoid_safe": trochoid_ok,
+        "ra2_min_involute": round(inv_limit_ra2, 4),
     }
 ```
 
 Im nächsten Kapitel behandeln wir die **Profilverschiebung bei Innenverzahnungen und die Montagebedingungen von Planetengetrieben**.
 
-[Quelle: ISO 21771:2007 / DIN 3960]
+[Quelle: ISO 21771:2007 / DIN 3960 / AGMA 913-A98]

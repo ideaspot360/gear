@@ -8,7 +8,8 @@ post_uid: "gear_20261223_ja_18-threejs-gpu-shader-lod"
 pair_id: "gear_series2-architecture_part05-webgl-cloud_18-threejs-gpu-shader-lod"
 category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 tags: ["gear", "CAE", "WebGL", "Three.js", "GLSL", "shader", "LOD", "InstancedMesh", "18-threejs-gpu-shader-lod"]
-status: RESERVED
+status: PUBLISHED
+published_at: "2026-12-23 19:29:39"
 kernel_verified: true
 fact_check_sources:
   - "https://registry.khronos.org/webgl/specs/latest/2.0/"
@@ -19,7 +20,6 @@ required_diagrams:
   - "/images/series2/part05/ja/ch18_fig1_glsl_stress_heatmap_shader.png"
   - "/images/series2/part05/ja/ch18_fig2_dynamic_lod_instancing.png"
 series: architecture
-reserved_at: "2026-12-23 19:29:39"
 ---
 バイナリVBO転送を行っても、応力レンジ変更のたびにCPU側で頂点RGB配列を再計算して再転送するとフレーム落ちが発生する。**GPUシェーダパイプライン**ではスカラー応力値 `aStress` のみを頂点属性に保持し、正規化・カラーマップ変換・陰影合成をフラグメントシェーダ内で並列実行する。
 

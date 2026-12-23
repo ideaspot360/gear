@@ -8,7 +8,8 @@ post_uid: "gear_20261223_ko_18-threejs-gpu-shader-lod"
 pair_id: "gear_series2-architecture_part05-webgl-cloud_18-threejs-gpu-shader-lod"
 category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 tags: ["gear", "CAE", "WebGL", "Three.js", "GLSL", "shader", "LOD", "InstancedMesh", "18-threejs-gpu-shader-lod"]
-status: RESERVED
+status: PUBLISHED
+published_at: "2026-12-23 19:29:39"
 kernel_verified: true
 fact_check_sources:
   - "https://registry.khronos.org/webgl/specs/latest/2.0/"
@@ -19,7 +20,6 @@ required_diagrams:
   - "/images/series2/part05/ko/ch18_fig1_glsl_stress_heatmap_shader.png"
   - "/images/series2/part05/ko/ch18_fig2_dynamic_lod_instancing.png"
 series: architecture
-reserved_at: "2026-12-23 19:29:39"
 ---
 백엔드에서 Zero-Parse 바이너리 버퍼(`Float32Array`)를 GPU VBO로 업로드했더라도, CPU에서 매 정점마다 응력 색상을 RGB 배열로 계산해 다시 업로드하면 슬라이더를 움직이거나 하중 스텝을 애니메이션할 때마다 프레임 드롭이 발생한다. **GPU 셰이더 파이프라인**에서는 스칼라 응력 값 `aStress` 1개만 정점 속성으로 넘기고, 정규화와 컬러맵 변환, 그리고 치면 음영 합성을 모두 프래그먼트 셰이더(Fragment Shader)에서 병렬 처리해야 한다.
 
