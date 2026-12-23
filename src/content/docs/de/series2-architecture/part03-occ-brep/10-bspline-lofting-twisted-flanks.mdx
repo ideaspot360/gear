@@ -36,7 +36,7 @@ tags:
 
 Stirnräder lassen sich direkt entlang der Z-Achse extrudieren (`BRepPrimAPI_MakePrism`), doch Schräg- und Spiralkegelradflanken verwinden sich über die Zahnbreite und tragen zudem Breitenballigkeiten ($\delta_n$) im Mikrometerbereich. Frühe Kernel-Tests mit `BRepOffsetAPI_ThruSections(isSolid=True, isRuled=True)` erzeugten $C^0$-Knicke zwischen den Schnitten mit unphysikalischen Spannungsspitzen in der FEM, während unbegrenztes Grad-8-Lofting Runge-Oszillationen und Selbstschnitte auslöste.
 
-Aufbauend auf der 31-Schichten-Diskretisierung in `occ_cad_worker.py` zeigt dieses Kapitel, wie kubische Tensorprodukt-B-Spline-Flächen $\mathbf{S}(u, v)$ globale $C^2$-Stetigkeit bei $< 0{,}038\,\mu\text{m}$ Sehnenfehler erreichen.
+Aufbauend auf der 31-Schichten-Diskretisierung in `occ_cad_worker.py` zeigt dieses Kapitel, wie kubische Tensorprodukt-B-Spline-Flächen $\mathbf{S}(u, v)$ globale $C^2$-Stetigkeit bei $< 0{,}037\,\mu\text{m}$ Sehnenfehler erreichen.
 
 ![Abb. 1: 31-Schichten-Z-Diskretisierung (θk) und BRepOffsetAPI_ThruSections-Pipeline](/images/series2/part03/de/ch10_fig1_zlayer_helical_twist_discretization.png)
 
@@ -53,7 +53,7 @@ $$
 In jeder Schicht $z_k$ wird das 2D-Profil zunächst normal um $\delta_n(r, z_k)$ korrigiert und anschließend um den Schrägungsdrehwinkel $\theta_k$ (im Bogenmaß/Radiant) um die Radachse gedreht:
 
 $$
-\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \delta_n(r, z_k)\,\mathbf{n}(r)\right) + z_k\,\mathbf{e}_z
+\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \frac{\delta_n(r, z_k)}{\cos\beta_b}\,\mathbf{n}_{2D}(r)\right) + z_k\,\mathbf{e}_z
 $$
 
 ### 10.2.2 Tensorprodukt-B-Spline-Fläche S(u, v) und C²-Stetigkeit
@@ -81,7 +81,7 @@ Produktiv-Kernel erfordern `isRuled=False`, `CheckCompatibility(True)`, `SetSmoo
 | `isRuled=True` | Linear ($q=1$) | $1{,}14\,\mu\text{m}$ ($9{,}1\,\mu\text{m}$ bei 11) | Nein ($C^0$) | Facettenknicke, ungeeignet für Kontakt-FEM |
 | `IsoParametric` (Grad 8) | Hochgradig ($q=8$) | $\approx 11{,}2\,\mu\text{m}$ (Welligkeit) | $42\%$ | Runge-Oszillation & Selbstschnitte |
 | `ChordLength` (Grad 5) | Quintisch, Sehnenlänge | $\le 0{,}08\,\mu\text{m}$ | $91\%$ | Standard-Schrägzahnräder |
-| `Centripetal` + `Smoothing` | Kubisch, zentripetal ($p=3$) | $0{,}038\,\mu\text{m}$ | $100\%$ | **Hochpräzisions-Schräg- & Kegelräder** |
+| `Centripetal` + `Smoothing` | Kubisch, zentripetal ($p=3$) | $0{,}037\,\mu\text{m}$ | $100\%$ | **Hochpräzisions-Schräg- & Kegelräder** |
 
 Der ausführbare Python-Verifikationskern bestätigt den maximalen Drehwinkel ($\theta_{\max} = 13{,}06^\circ$), die Zerlegung der Eins sowie die $O(N_z^{-3})$-Konvergenz:
 
@@ -129,7 +129,7 @@ print(f"rp={rp:.4f} mm | theta_max={theta_deg[-1]:.2f} deg | crown_mid={delta_um
 Bei Spiralkegelrädern (`bevel_profile_service.py`) skaliert der Schnittradius entlang der Kegeldistanz $R_k$ vom Innen- zum Außenkegel unter Beibehaltung identischer Kantentopologie für $O(N_z^{-3})$-Konvergenz und `IsCN(2) == True`:
 
 $$
-r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left(N_z^{-3}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
+r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left((N_z - 1)^{-4}\right) \le 0{,}05\,\mu\text{m} \quad (N_z = 31)
 $$
 
 ## 10.5 Checkliste für produktives B-Rep-Lofting

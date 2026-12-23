@@ -31,16 +31,16 @@ reserved_at: "2026-12-29 15:47:15"
 
 ## 1. ISO 10300 仮想円筒歯車置換と歯面・歯元曲げ強さ
 
-ISO 10300-1 では、すぐば・まがりばかさ歯車を統一的に扱うため、平均ピッチ円直径 $d_{m1}$・ピッチ円錐角 $\delta_1$・平均ねじれ角 $\beta_m$ から仮想平歯車歯数 $z_{v1}$ と仮想歯数比 $u_v$ を算出する。
+ISO 10300-1 では、すぐば・まがりばかさ歯車を統一的に扱うため、ピッチ円錐角 $\delta_1$・平均ねじれ角 $\beta_m$ から仮想円筒歯車歯数 $z_{v1}$、仮想ピッチ円直径 $d_{v1} = d_{m1}/\cos\delta_1$、相当歯直角平歯車歯数 $z_{vn1}$ および仮想歯数比 $u_v$ を算出する。
 
 $$
-z_{v1} = \frac{z_1}{\cos\delta_1 \cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
+z_{v1} = \frac{z_1}{\cos\delta_1}, \qquad z_{vn1} = \frac{z_{v1}}{\cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
 $$
 
-歯面接触応力 $\sigma_H$（ISO 10300-2）および歯元曲げ応力 $\sigma_F$（ISO 10300-3）は、平均接線力 $F_{mt}$ と有効歯幅 $b_m$ に基づき次式で評価される。
+歯面接触応力 $\sigma_H$（ISO 10300-2 Method B1）および歯元曲げ応力 $\sigma_F$（ISO 10300-3 Method B1）は、仮想ピッチ円直径 $d_{v1}$、平均接線力 $F_{mt}$、有効歯幅 $b_m$ に基づき次式で評価される（安全率 $S_H = \sigma_{HG}/\sigma_H$、$S_F = \sigma_{FG}/\sigma_F$、許容応力 $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$、$\sigma_{FP} = \sigma_{FG}/S_{F,\min}$）。
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_B \sqrt{\frac{F_{mt}}{d_{m1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
 ここで $K_{H\beta}$ と $K_{F\beta}$ は軸受支持剛性と取付誤差（$E, P, \Sigma$）に敏感であるため、前章の3軸分力解析およびハウジング変位と連成して決定する必要がある。
@@ -74,13 +74,17 @@ def compute_iso10300_virtual_geometry(
     re = de1 / (2.0 * math.sin(delta1))
     rm = re - 0.5 * facewidth_mm
     dm1 = de1 * (rm / re)
+    dv1 = dm1 / math.cos(delta1)
     mmn = m_et_mm * (rm / re) * math.cos(math.radians(beta_m_deg))
-    zv1 = z1 / (math.cos(delta1) * (math.cos(math.radians(beta_m_deg)) ** 3))
+    zv1 = z1 / math.cos(delta1)
+    zvn1 = zv1 / (math.cos(math.radians(beta_m_deg)) ** 3)
     return {
         "delta1_deg": round(math.degrees(delta1), 3),
         "dm1_mm": round(dm1, 3),
+        "dv1_mm": round(dv1, 3),
         "mmn_mm": round(mmn, 4),
         "zv1": round(zv1, 2),
+        "zvn1": round(zvn1, 2),
     }
 
 
@@ -90,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. 歯当り（Tooth Bearing）検証と要目表の完結性
 
-図面右上の要目表には、大端モジュール $m_e$、歯数、軸角 $\Sigma = 90^\circ$、ピッチ・歯先・歯底円錐角（$\delta, \delta_a, \delta_f$）、平均ねじれ角 $\beta_m$ とねじれ方向（右/左）、法線バックラッシ $j_n$、および無負荷歯当り検査基準（歯幅中央約40–50%の楕円接触）を漏れなく記載する。以上により Part D（かさ歯車工学体系）の全工程が完結する。
+図面右上の要目表には、大端モジュール $m_{et}$、歯数、軸角 $\Sigma = 90^\circ$、ピッチ・歯先・歯底円錐角（$\delta, \delta_a, \delta_f$）、平均ねじれ角 $\beta_m$ とねじれ方向（右/左）、法線バックラッシ $j_n$、および無負荷歯当り検査基準（歯幅中央約40–50%の楕円接触）を漏れなく記載する。以上により Part D（かさ歯車工学体系）の全工程が完結する。
 
-[出典: ISO 10300-1/2/3:2014 および ISO 2203 / KS B 0002（2026年12月時点）] [Source: ISO 10300 & ISO 2203]
+[出典: ISO 10300-1/2/3:2014 および ISO 2203 / KS B 0002（2026年12月時点）]

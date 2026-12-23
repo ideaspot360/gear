@@ -38,7 +38,7 @@ $$
 For an orthogonal $90^\circ$ shaft pair ($\Sigma = 90^\circ$), the worm lead angle $\gamma$ must equal the worm wheel pitch helix angle $\beta_2$ with the same hand of helix ($\gamma = \beta_2$). The center distance $a$ and reduction ratio $i$ follow directly:
 
 $$
-C_w = 0.5(d_1 + d_2) = 0.5\,m_x (q + z_2), \qquad i = \frac{z_2}{z_1}
+a = 0.5(d_1 + d_2) = 0.5\,m_x (q + z_2) \quad (x_2 = 0), \qquad i = \frac{z_2}{z_1}
 $$
 
 | Kinematic Parameter | Symbol | Axial-Module Formula | Engineering Significance |
@@ -93,6 +93,6 @@ if __name__ == "__main__":
 
 ## 3. Why $\cos\gamma$ Correction Is Critical in Multi-Start Worms
 
-In a single-start worm ($z_1 = 1, q = 10$), $\gamma \approx 5.71^\circ$ gives $\cos\gamma \approx 0.995$ (a 0.5% difference). However, in high-efficiency multi-start worms ($z_1 = 3$ or $4$), $\gamma$ reaches $15^\circ\text{–}25^\circ$ and $\cos\gamma$ drops to $0.90\text{–}0.96$. Confusing $m_x$ with $m_n$ there accumulates over a full pitch error across the wheel facewidth, making assembly impossible unless the module symbol ($m_x$ or $m_n$) and $\gamma$ are explicitly specified on the drawing.
+In a single-start worm ($z_1 = 1, q = 10$), $\gamma \approx 5.71^\circ$ gives $\cos\gamma \approx 0.995$ (a 0.5% difference). However, in high-efficiency multi-start worms ($z_1 = 3$ or $4$), $\gamma$ reaches $15^\circ\text{–}25^\circ$ and $\cos\gamma$ drops to $0.91\text{–}0.97$. Confusing $m_x$ with $m_n$ introduces a 4–9% pitch error that accumulates around the wheel circumference (multiple pitches at $z_2 = 40$), making assembly impossible unless the module symbol ($m_x$ or $m_n$) and $\gamma$ are explicitly specified on the drawing.
 
 [Source: ISO 14521:2020 and DIN 3975-1:2017 (December 2026)]

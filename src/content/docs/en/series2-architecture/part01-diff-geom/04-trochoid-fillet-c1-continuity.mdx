@@ -66,7 +66,7 @@ The origin $O_t$ of $S_t$ is located at the center of tooth thickness on the sta
 The primary cutting edge generating the involute profile is a straight line inclined at the nominal pressure angle $\alpha_0$ relative to the pitch line normal. Parameterizing the cutting edge with a linear coordinate $u$, the position vector $\mathbf{r}_t^{(s)}(u)$ is formulated as:
 
 $$
-\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 - h_a \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
+\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
 $$
 
 Here $u$ represents the parametric distance along the flank. Due to the constant pressure angle $\alpha_0$, the unit normal vector $\mathbf{n}_t^{(s)}$ maintains an invariant orientation throughout the straight flank:
@@ -86,7 +86,7 @@ $$
 Using the angular parameter $\theta \in [\alpha_0, \, \pi/2]$ as the independent coordinate, the position vector $\mathbf{r}_t^{(c)}(\theta)$ of the rounded tip arc is expressed as:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 The outward unit normal vector $\mathbf{n}_t^{(c)}(\theta)$ along the tip arc is derived directly from trigonometric functions of $\theta$:
@@ -118,7 +118,7 @@ Consider the relative kinematics between the tool frame $S_t$ and the rotating g
 The $3 \times 3$ homogeneous transformation matrix $\mathbf{M}_{1t}(\phi)$ mapping points from the tool frame $S_t$ into the gear blank frame $S_1$ combines the linear translation of the rack with the blank rotation:
 
 $$
-\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\sin\phi - \phi\cos\phi) \\ \sin\phi & \cos\phi & -r(\cos\phi + \phi\sin\phi) \\ 0 & 0 & 1 \end{bmatrix}
+\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\cos\phi + \phi\sin\phi) \\ \sin\phi & \cos\phi & r(\sin\phi - \phi\cos\phi) \\ 0 & 0 & 1 \end{bmatrix}
 $$
 
 ### 3.2 Relative Velocity Field $\mathbf{v}_t^{(t1)}$ and Litvin's Fundamental Equation of Meshing
@@ -126,13 +126,13 @@ $$
 At any point $(x_t, y_t)$ on the tool, the relative velocity vector $\mathbf{v}_t^{(t1)}$ of the rack with respect to the gear blank, expressed in tool coordinates, is given by (normalizing the blank angular velocity to $\omega_1 = 1$):
 
 $$
-\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1 y_t \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t \\ -x_t \end{bmatrix}
+\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1(y_t - r\phi) \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t - r\phi \\ -x_t \end{bmatrix}
 $$
 
 According to Faydor L. Litvin's theory of envelope generation, a necessary and sufficient condition for the tool profile to generate an envelope surface is that the normal vector of the tool and the relative velocity vector are mutually orthogonal at the contact point ($f = \mathbf{n} \cdot \mathbf{v}^{(t1)} = 0$):
 
 $$
-f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( y_t^{(c)}(\theta)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
+f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( (y_t^{(c)}(\theta) - r\phi)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
 $$
 
 ### 3.3 Closed-Form Analytical Solution for $\phi(\theta)$ and Extended Trochoid Envelope
@@ -140,7 +140,7 @@ $$
 Substituting the coordinates of the tip arc $\mathbf{r}_t^{(c)}(\theta)$ into the equation of meshing yields an exact algebraic relation between the blank rotation angle $\phi$ and the tip parameter $\theta$:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r} = \frac{y_{c0} + x_{c0}\cot\theta}{r}
 $$
 
 This closed-form formulation eliminates the need for iterative numerical solvers (such as Newton-Raphson), permitting instantaneous evaluation of the generating rotation angle $\phi$ to machine precision.
@@ -171,10 +171,10 @@ $$
 
 ### 3.4 Sharp Corner Limit ($\rho_{a0} \to 0$) Singularity Behavior and Undercutting Boundary
 
-When the tool tip radius vanishes ($\rho_{a0} \to 0$, sharp-cornered rack cutter), the fillet envelope collapses directly onto the center curve trochoid $\mathbf{r}_C(\phi)$. The condition for a radial stationary cusp singularity line (Cusp Singular Line) along the generating path occurs when the primary component of tangential velocity vanishes:
+When the tool tip radius vanishes ($\rho_{a0} \to 0$, sharp-cornered rack cutter), the fillet envelope collapses directly onto the center curve trochoid $\mathbf{r}_C(\phi)$. For a finite tip radius $\rho_{a0} > 0$, a cusp singularity occurs on the parallel offset fillet envelope $\mathbf{r}_F(\phi)$ when the radius of curvature $\rho_C(\phi)$ of the center curve equals $\rho_{a0}$ (whereas the center curve $\mathbf{r}_C(\phi)$ itself is smooth everywhere for $h_f > 0$ since $\|d\mathbf{r}_C/d\phi\|^2 = h_f^2 + (r\phi)^2 \ge h_f^2 > 0$):
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \mathbf{0} \implies -h_f\cos\phi + r\phi\sin\phi = 0 \iff \tan\phi = \frac{h_f}{r\phi}
+\rho_C(\phi) = \rho_{a0} \iff \kappa_C(\phi) = \frac{1}{\rho_{a0}}
 $$
 
 When this cusp trajectory penetrates beyond the involute line-of-action interference limit $T_1$ ($r\sin^2\alpha_0$), irreversible tooth undercutting occurs. The theoretical minimum tooth count $z_{\min}$ required to avoid undercutting for sharp versus rounded rack cutters is derived as:
@@ -204,15 +204,15 @@ $$
 The parameter relationship $\phi_{\text{inv}}(u)$ reduces to a linear algebraic equation:
 
 $$
-\phi_{\text{inv}}(u) = \frac{u - h_a \tan\alpha_0 + \frac{\pi m}{4}\cos\alpha_0}{r \cos\alpha_0}
+\phi_{\text{inv}}(u) = \frac{u/\sin\alpha_0 + \frac{\pi m}{4}}{r}
 $$
 
 ### 4.2 Positional Continuity ($C^0$ Continuity) at Transition Point $T$
 
-On the tool profile, the junction between the straight cutting flank and the tip arc occurs at $\theta = \alpha_0$, corresponding to the linear parameter $u_0 = (x_{c0} + \rho_{a0}\sin\alpha_0 + h_a)/\cos\alpha_0$. Evaluating both generating equations at this boundary:
+On the tool profile, the junction between the straight cutting flank and the tip arc occurs at $\theta = \alpha_0$, corresponding to the linear parameter $u_0 = (x_{c0} - \rho_{a0}\sin\alpha_0)/\cos\alpha_0$. Evaluating both generating equations at this boundary:
 
 $$
-\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} + \rho_{a0}\sin\alpha_0 + h_a}{\cos\alpha_0}
+\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} - \rho_{a0}\sin\alpha_0}{\cos\alpha_0}
 $$
 
 The lower boundary of the active involute and the upper boundary of the trochoid fillet converge to the identical spatial coordinate $\mathbf{r}_T = \mathbf{r}_{Ff}$ in the blank coordinate frame, satisfying strict **$C^0$ positional continuity** without gaps.
@@ -264,7 +264,7 @@ $$
 Conversely, the radius of curvature $\rho_{\text{fillet}}$ and curvature $\kappa_F$ of the trochoid fillet are governed by the Euler-Savary equation:
 
 $$
-\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
+\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{(e / \sin\alpha_0)^3}{(e / \sin\alpha_0)^2 + r e}, \quad e = h_f - \rho_{a0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
 $$
 
 For a standard spur gear ($m=3.0\text{ mm}, z=18, \alpha_0=20^\circ, c^*=0.38$), evaluating these expressions reveals a finite difference—a **finite curvature jump ($C^2$ Curvature Discontinuity)** across the boundary:
@@ -336,16 +336,15 @@ def compute_trochoid_fillet_profile(m: float, z: int, alpha_deg: float,
     theta = np.linspace(alpha, np.pi / 2.0, num_points)
     
     # Analytical closed-form solution of blank rotation phi(theta)
-    cot_theta = 1.0 / np.tan(theta)
-    phi = (y_c0 - rho_a0 * np.cos(theta)) / r + ((x_c0 + rho_a0 * np.sin(theta)) / r + 1.0) * cot_theta
+    phi = (y_c0 + x_c0 / np.tan(theta)) / r
     
     # Tool frame coordinates
-    x_t = x_c0 + rho_a0 * np.sin(theta)
-    y_t = y_c0 - rho_a0 * np.cos(theta)
+    x_t = x_c0 - rho_a0 * np.sin(theta)
+    y_t = y_c0 + rho_a0 * np.cos(theta)
     
     # Transform to blank coordinate frame S1 via M_1t(phi)
-    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
-    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t - r * (np.cos(phi) + phi * np.sin(phi))
+    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.cos(phi) + phi * np.sin(phi))
+    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
     
     # Tangent vector verification at boundary (theta = alpha)
     phi_0 = phi[0]

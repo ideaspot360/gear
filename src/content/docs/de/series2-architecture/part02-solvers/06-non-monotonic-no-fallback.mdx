@@ -37,7 +37,7 @@ Die bedenklichste Praxis kommerzieller Berechnungskerne bei numerischen Störung
 
 In automatisierten genetischen Algorithmen und Mehrkörper-Kontaktsimulationen führen diese verdeckten Näherungen zu verheerenden Fehlern. Verfälschte Geometrien maskieren Zahnkopf- und Zahnfußunterschnitt, was auf dem Prüfstand zu unerwarteter Geräuschentwicklung (NVH-Pfeifen) und Dauerbruch führt.
 
-Die H-GEAR STUDIO Berechnungsarchitektur untersagt gemäss Verfassungsartikel 1 jegliche heuristische Fallback-Praxis. Physikalisch unzulässige Geometrien müssen vorab mit präzisen Diagnosen abgewiesen werden (`FAIL`). Innerhalb des zulässigen Auslegungsraumes garantiert der Kern deterministische Maschinenpräzision ($\epsilon_{\text{mach}} \approx 10^{-16}$) ohne Ausnahmen.
+Die H-GEAR STUDIO Berechnungsarchitektur untersagt gemäß Verfassungsartikel 1 jegliche heuristische Fallback-Praxis. Physikalisch unzulässige Geometrien müssen vorab mit präzisen Diagnosen abgewiesen werden (`FAIL`). Innerhalb des zulässigen Auslegungsraumes garantiert der Kern deterministische Maschinenpräzision ($\epsilon_{\text{mach}} \approx 10^{-16}$) ohne Ausnahmen.
 
 ![Abb 1: Nichtlineares Evolventenspektrum und Niedrigwinkel-Singularität](/images/series2/part02/de/ch06_fig1_involute_nonmonotonic_singularity.png)
 
@@ -83,14 +83,14 @@ $$\mathbf{H}(\alpha_w, a_w) = \begin{bmatrix} \frac{\partial^2 \Phi}{\partial \a
 
 Beim Gradientenschwund ($\alpha_w \to 0$) bricht die positive Definitheit zusammen, was einfache Löser in nichtmonotone Grenzzyklen zwingt.
 
-## 3. Physikalischer Grenzzustands-Pre-Auditor: Bestimmung von Zahnkopf-Spitzwerdung ($s_a < 0.25m_n$) und Unterschnittgrenze
+## 3. Physikalischer Grenzzustands-Pre-Auditor: Bestimmung von Zahnkopf-Spitzwerdung ($s_a < 0{,}25m_n$) und Unterschnittgrenze
 
 Um zu verhindern, dass iterative Löser Ressourcen an geometrisch unzulässigen Auslegungen verschwenden, schaltet unsere Architektur einen **Vorabprüfer (Pre-Auditor)** vor.
 
 ### 3.1 Zahnkopfspitzungsgrenze
-Übermässig positive Profilverschiebung $x_1$ führt zur Verarmung der Kopfkreis-Zahndicke $s_a$. Gemäss ISO 21771 ist eine Mindestzahndicke von $0.25 m_n$ für die Randschichthärtung erforderlich:
+Übermäßig positive Profilverschiebung $x_1$ führt zur Verarmung der Kopfkreis-Zahndicke $s_a$. Gemäß ISO 21771 ist eine Mindestzahndicke von $0{,}25 m_n$ für die Randschichthärtung erforderlich:
 
-$$s_a = d_a \left( \frac{s}{d} + \text{inv}(\alpha_n) - \text{inv}(\alpha_a) \right) \ge 0.25 m_n, \quad \alpha_a = \arccos\left(\frac{d_b}{d_a}\right)$$
+$$s_a = d_a \left( \frac{s}{d} + \text{inv}(\alpha_n) - \text{inv}(\alpha_a) \right) \ge 0{,}25 m_n, \quad \alpha_a = \arccos\left(\frac{d_b}{d_a}\right)$$
 
 Unterschreitet $s_a$ diesen Grenzwert, bricht der Vorabprüfer sofort ab und liefert `FAIL(POINTED_TOOTH)`.
 
@@ -104,14 +104,14 @@ Für reelle positive Betriebseingriffswinkel ($\tan\alpha_w \ge 0$) gilt die str
 
 $$x_{\Sigma} = x_1 + x_2 > -\frac{z_1 + z_2}{2\tan\alpha_n} \text{inv}(\alpha_n)$$
 
-Geometrien unterhalb dieser Grenze kollabieren achsabstandsmässig und werden sofort abgewiesen.
+Geometrien unterhalb dieser Grenze kollabieren achsabstandsmäßig und werden sofort abgewiesen.
 
 ![Abb 2: No-Fallback Mehrstufen-Hybridkonvergenz-Architektur](/images/series2/part02/de/ch06_fig2_no_fallback_hybrid_pipeline.png)
 
 ## 4. Algebraische geschlossene Padé-Startwert-Initialisierung 4. Ordnung (High-Order Seeding) und vollständige Singularitätsumgehung
 
 ### 4.1 Problematik starrer Startwerte ($\alpha_0 = 20^\circ$)
-Herkömmliche Getriebeprogramme verwenden starre Startwerte wie $\alpha_0 = 20^\circ$. Liegt $\Theta$ jedoch unter $0.001\,\text{rad}$ oder über $0.5\,\text{rad}$, übersteigt der Initialfehler $15^\circ$, wodurch die Iteration in den Polbereich stürzt.
+Herkömmliche Getriebeprogramme verwenden starre Startwerte wie $\alpha_0 = 20^\circ$. Liegt $\Theta$ jedoch unter $0{,}001\,\text{rad}$ oder über $0{,}5\,\text{rad}$, übersteigt der Initialfehler $15^\circ$, wodurch die Iteration in den Polbereich stürzt.
 
 ### 4.2 Algebraische Padé-Näherung 4. Ordnung
 Zur vollständigen Umgehung des Polbereichs verwendet H-GEAR eine 4-gliedrige algebraische Reihenumkehrung (Series Reversion) der inversen Evolventenfunktion:
@@ -119,18 +119,18 @@ Zur vollständigen Umgehung des Polbereichs verwendet H-GEAR eine 4-gliedrige al
 $$\alpha_0 = (3\Theta)^{1/3} \left[ 1 - \frac{2}{15}(3\Theta)^{2/3} + \frac{3}{175}(3\Theta)^{4/3} - \frac{2}{1575}(3\Theta)^2 \right]$$
 
 ### 4.3 Universelle Fehlerschranke
-Diese geschlossene Näherung erfordert minimale Rechenzeit und garantiert stückweise strikte relative Fehlerschranken über den Bereich $\Theta \in (0, 1.5]$:
+Diese geschlossene Näherung erfordert minimale Rechenzeit und garantiert stückweise strikte relative Fehlerschranken über den Bereich $\Theta \in (0;\, 1{,}5]$:
 
-$$\epsilon_0 = \left| \frac{\alpha_0 - \alpha_w^*}{\alpha_w^*} \right| \le \begin{cases} 1.0 \times 10^{-6}, & \Theta \in (0, \, 0.05] \\ 5.0 \times 10^{-4}, & \Theta \in (0.05, \, 1.5] \end{cases}$$
+$$\epsilon_0 = \left| \frac{\alpha_0 - \alpha_w^*}{\alpha_w^*} \right| \le \begin{cases} 1{,}0 \times 10^{-6}, & \Theta \in (0;\, 0{,}05] \\ 5{,}0 \times 10^{-4}, & \Theta \in (0{,}05;\, 1{,}5] \end{cases}$$
 
 Dadurch startet der Löser bereits im Bereich kubischer Konvergenz und umgeht Singularitäten vollständig.
 
 ## 5. Brent-Dekker-Monotonieintervall-Schutz und hochpräzise Nachiteration mit kubisch konvergentem Halley-Verfahren
 
 ### 5.1 Brent-Dekker Monotoniewächter
-Um den Startwert $\alpha_0$ wird ein proportionales Intervall $I_0 = [a_0, b_0]$ mit $\delta = \max(10^{-4}, 0.05\alpha_0)$ gebildet (bei Bedarf exponentiell erweitert):
+Um den Startwert $\alpha_0$ wird ein proportionales Intervall $I_0 = [a_0, b_0]$ mit $\delta = \max(10^{-4}, 0{,}05\alpha_0)$ gebildet (bei Bedarf exponentiell erweitert):
 
-$$I_0 = [a_0, \, b_0] = \left[\max(10^{-9}, \, \alpha_0 - \delta), \, \min\left(\frac{\pi}{2}-10^{-6}, \, \alpha_0 + \delta\right)\right], \quad \delta = \max(10^{-4}, 0.05\alpha_0), \quad f(a_0) \cdot f(b_0) \le 0$$
+$$I_0 = [a_0, \, b_0] = \left[\max(10^{-9}, \, \alpha_0 - \delta), \, \min\left(\frac{\pi}{2}-10^{-6}, \, \alpha_0 + \delta\right)\right], \quad \delta = \max(10^{-4}, 0{,}05\alpha_0), \quad f(a_0) \cdot f(b_0) \le 0$$
 
 In monotonen Intervallen beschleunigt inverse quadratische Interpolation (IQI) die Konvergenz:
 
@@ -157,40 +157,40 @@ $$\Delta \alpha_k = -\frac{f}{f'} \cdot \frac{1 - \frac{f f''}{2 (f')^2}}{1 - \f
 ### 5.4 Abbruchkriterium und Profilüberdeckung
 Die Iteration stoppt strikt bei Erreichen der Gleitkommapräzision:
 
-$$\Phi_{\text{res}} = |\tan\alpha^* - \alpha^* - \Theta| \le 1.0 \times 10^{-15} \approx \epsilon_{\text{mach}}$$
+$$\Phi_{\text{res}} = |\tan\alpha^* - \alpha^* - \Theta| \le 1{,}0 \times 10^{-15} \approx \epsilon_{\text{mach}}$$
 
-Die Profilüberdeckung $\epsilon_\alpha$ wird gegen den Mindestwert ($1.20$) geprüft:
+Die Profilüberdeckung $\epsilon_\alpha$ wird gegen den Mindestwert ($1{,}20$) geprüft:
 
-$$\epsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_w}{\pi m_n \cos\alpha_n} \ge 1.20$$
+$$\epsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a_w \sin\alpha_w}{\pi m_n \cos\alpha_n} \ge 1{,}20$$
 
 ![Abb 3: Solver-Benchmark und Profilverschiebungs-Zulässigkeitskarte](/images/series2/part02/de/ch06_fig3_solver_benchmark_edge_cases.png)
 
 ## 6. 10.000-Fälle-Monte-Carlo-Extremgeometrie-Benchmark gegen kommerzielle CAD/CAE-Solver
 
 ### 6.1 10.000-Fälle Monte-Carlo-Stresstest
-Zur Verifikation wurden 10.000 Verzahnungskombinationen über $x_1, x_2 \in [-0.8, 1.2]$, $z_1, z_2 \in [6, 120]$ und $\alpha_n \in [14.5^\circ, 28^\circ]$ analysiert.
+Zur Verifikation wurden 10.000 Verzahnungskombinationen über $x_1, x_2 \in [-0{,}8;\, 1{,}2]$, $z_1, z_2 \in [6, 120]$ und $\alpha_n \in [14{,}5^\circ;\, 28^\circ]$ analysiert.
 
 ### 6.2 Quantitative Vergleichsergebnisse
 Der Vergleich zwischen reinem Newton, kommerziellem gedämpftem Newton (mit Fallback) und H-GEAR No-Fallback ergab:
 
 1. **Konvergenzrate (Zulässiger Bereich)**:
-   - Reiner Newton: **81.4%** (1.860 Fehlschläge wegen Division durch Null)
-   - Gedämpfter Newton: **94.2%** (580 Fälle mit heimlicher Klemmung maskiert)
-   - **H-GEAR No-Fallback**: **100.0%** (Null Divergenzen)
+   - Reiner Newton: **81,4 %** (1.860 Fehlschläge wegen Division durch Null)
+   - Gedämpfter Newton: **94,2 %** (580 Fälle mit heimlicher Klemmung maskiert)
+   - **H-GEAR No-Fallback**: **100,0 %** (Null Divergenzen)
 
 2. **Mittlere Iterationszahl**:
-   - Reiner Newton: 7.8 Iterationen
-   - Gedämpfter Newton: 14.8 Iterationen
-   - **H-GEAR No-Fallback**: **2.34 Iterationen** (6.4-fache Beschleunigung)
+   - Reiner Newton: 7,8 Iterationen
+   - Gedämpfter Newton: 14,8 Iterationen
+   - **H-GEAR No-Fallback**: **2,34 Iterationen** (6,3-fache Beschleunigung)
 
 3. **Endgenauigkeit**:
    - Gedämpfter Newton: $|f| \sim 10^{-9}$
-   - **H-GEAR No-Fallback**: **$|f| \le 1.0 \times 10^{-15}$** (Maschinengenauigkeit)
+   - **H-GEAR No-Fallback**: **$|f| \le 1{,}0 \times 10^{-15}$** (Maschinengenauigkeit)
 
 ### 6.3 Deterministische Zustandsabbildung
 Der gesamte Ablauf wird von einer deterministischen Zustandsfunktion $\mathcal{S}_{\text{solver}}(\mathbf{p})$ gesteuert:
 
-$$\mathcal{S}_{\text{solver}}(\mathbf{p}) = \begin{cases} \text{FAIL}(\text{CENTER\_DISTANCE\_COLLAPSE}), & \text{if } x_1 + x_2 \le x_{\Sigma,\min} + 10^{-6} \\ \text{FAIL}(\text{UNDERCUT\_PINION / GEAR}), & \text{if } x_1 < x_{\min,1} \text{ or } x_2 < x_{\min,2} \\ \text{FAIL}(\text{BASE\_EXCEEDS\_TIP}), & \text{if } d_{b1} \ge d_{a1} \text{ or } d_{b2} \ge d_{a2} \\ \text{FAIL}(\text{POINTED\_TOOTH}), & \text{if } \min(s_{a1}, s_{a2}) < 0.25 m_n \\ \text{FAIL}(\text{LOW\_CONTACT\_RATIO}), & \text{if } \epsilon_\alpha < 1.20 \\ \text{SUCCESS}(\alpha_w^*, a_w^*, \epsilon_\alpha), & \text{if } |\Phi_{\text{res}}| \le 10^{-15} \end{cases}$$
+$$\mathcal{S}_{\text{solver}}(\mathbf{p}) = \begin{cases} \text{FAIL}(\text{CENTER\_DISTANCE\_COLLAPSE}), & \text{if } x_1 + x_2 \le x_{\Sigma,\min} + 10^{-6} \\ \text{FAIL}(\text{UNDERCUT\_PINION / GEAR}), & \text{if } x_1 < x_{\min,1} \text{ or } x_2 < x_{\min,2} \\ \text{FAIL}(\text{BASE\_EXCEEDS\_TIP}), & \text{if } d_{b1} \ge d_{a1} \text{ or } d_{b2} \ge d_{a2} \\ \text{FAIL}(\text{POINTED\_TOOTH}), & \text{if } \min(s_{a1}, s_{a2}) < 0{,}25 m_n \\ \text{FAIL}(\text{LOW\_CONTACT\_RATIO}), & \text{if } \epsilon_\alpha < 1{,}20 \\ \text{SUCCESS}(\alpha_w^*, a_w^*, \epsilon_\alpha), & \text{if } |\Phi_{\text{res}}| \le 10^{-15} \end{cases}$$
 
 ## 7. Direkte Abbildung auf den numerischen Kernel des H-GEAR STUDIO Berechnungs-Backends
 
@@ -226,11 +226,13 @@ class NoFallbackProfileShiftSolver:
 
     def solve_working_pressure_angle(self, theta: float) -> Tuple[float, int, float]:
         """
-        Solves inv(alpha_w) = theta to machine precision using Brent-Dekker bracket guard
-        combined with 3rd-order Halley polishing (zero heuristic fallback).
+        Solves inv(alpha_w) = theta to machine precision using a monotonic bracket guard
+        with 3rd-order Halley polishing and bisection safeguard (zero heuristic fallback).
         Returns: (alpha_w [rad], iterations, final_residual)
         """
-        if theta <= 0.0:
+        if theta < 0.0:
+            raise ValueError(f"theta must be non-negative, got {theta}")
+        if theta == 0.0:
             return 0.0, 0, 0.0
         alpha = min(max(self.seed_pade_involute(theta), 1e-9), 0.5 * math.pi - 1e-6)
         delta = max(1e-4, 0.05 * alpha)

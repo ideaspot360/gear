@@ -292,13 +292,13 @@ At this singular boundary, the envelope curve develops a cusp and self-intersect
 
 Let conjugate surfaces $\Sigma_1$ and $\Sigma_2$ maintain contact at point $K$ at an instantaneous moment. In fixed frame $S_f$, let contact point $K$ have position vector $\mathbf{r}_f = [x_f, y_f, 0]^T$ relative to origin $O_1$.
 
-In general multi-body kinematics with shaft translation $\mathbf{v}_{\text{trans}}$, the Relative Velocity Vector ($\mathbf{v}^{(12)}$) is defined by:
+In general multi-body kinematics with axis translational velocity $\mathbf{v}_{O_2}$ and center-distance vector $\mathbf{R} = \vec{O_1 O_2}$, the Relative Velocity Vector ($\mathbf{v}^{(12)}$) is defined by:
 
 $$
-\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - (\boldsymbol{\omega}_2 \times \mathbf{r}_1 + \mathbf{v}_{\text{trans}})
+\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - \bigl(\boldsymbol{\omega}_2 \times (\mathbf{r}_1 - \mathbf{R}) + \mathbf{v}_{O_2}\bigr)
 $$
 
-For fixed-axis parallel transmissions where $\mathbf{v}_{\text{trans}} = \mathbf{0}$, the absolute velocities in frame $S_f$ are:
+For fixed-axis parallel transmissions where $\mathbf{v}_{O_2} = \mathbf{0}$, the absolute velocities in frame $S_f$ are:
 
 1. **Absolute Velocity $\mathbf{v}_f^{(1)}$ of point $K$ attached to Flank 1**:
 
@@ -368,11 +368,13 @@ $$
 n_{fy} x_f - n_{fx} y_f = \frac{\omega_2}{\omega_1 + \omega_2} a n_{fy} = r_{w1} n_{fy}
 $$
 
-Setting $y_f = 0$ to identify the intersection with the line of centers connecting $O_1$ and $O_2$:
+Setting $y_f = 0$ to identify the intersection with the line of centers connecting $O_1$ and $O_2$ ($n_{fy} \neq 0$, i.e., the common normal is not parallel to the line of centers):
 
 $$
-n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u} = P
+n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u}
 $$
+
+defining the fixed pitch point $P(r_{w1}, 0, 0)$.
 
 This closed-form derivation provides undeniable mathematical proof that the **Equation of Meshing** $\mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ is rigorously identical to the classical kinematic condition that the common normal along the **Line of Action / Contact Path** must pass through fixed pitch point $P(r_{w1}, 0, 0)$.
 
@@ -488,7 +490,7 @@ Figure 2 visualizes every mathematical component of Willis' theorem without geom
 
 * **Rotation Centers and Center Line**: Center line connects lower pinion center $O_1(0, -r_1)$ and upper gear center $O_2(0, r_2)$.
 * **Pitch Point $P$**: Located at $(0, 0)$, serving as the stationary instantaneous velocity pole.
-* **Common Normal $n-n$ (Line of Action)**: Passes through contact point $K$ perpendicular to tangent $t_K-t_K$, intersecting pitch point $P$ at constant working pressure angle $\alpha = 22.0^\circ$.
+* **Common Normal $n-n$ (Line of Action)**: Passes through contact point $K$ perpendicular to tangent $t_K-t_K$, intersecting pitch point $P$ at constant working pressure angle $\alpha = 22.0^\circ$ (illustrative diagram value).
 * **Similar Right Triangles $\Delta O_1 N_1 P \sim \Delta O_2 N_2 P$**:
   - Distance $\overline{O_1 N_1} = r_{b1} = r_1 \cos\alpha$.
   - Distance $\overline{O_2 N_2} = r_{b2} = r_2 \cos\alpha$.
@@ -913,8 +915,9 @@ def _compute_loa(geom1: GearToothGeometry, geom2: GearToothGeometry,
     T2x = cx2 - rb2 * math.cos(alpha_wt)
     T2y = cy2 + rb2 * math.sin(alpha_wt)
 
-    # Pitch point P
-    Px = cx1 + r1
+    # Pitch point P (operating pitch radius rw1)
+    rw1 = rb1 / math.cos(alpha_wt)
+    Px = cx1 + rw1
     Py = cy1
 
     # Active contact endpoints A and E

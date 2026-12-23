@@ -41,7 +41,7 @@ tags:
 
 ## 2. Layer 1 & Layer 2：理論閉形式の代数検証と基本歯形不変性ハーネス
 
-第1の防壁(Layer 1)は微分幾何学的な閉形式恒等式の検証です。工具座標系から生成された全歯面点群と単位法線ベクトルは、リトビン噛み合い基本方程式を残差 1e-12 未満で満たさなければなりません：
+第1の防壁(Layer 1)は微分幾何学的な閉形式恒等式の検証です。工具座標系から生成された全歯面点群と単位法線ベクトルは、リトビン噛み合い基本方程式を残差 $10^{-12}$ 未満で満たさなければなりません：
 
 $$
 f(\mathbf{u}, \phi_1) = \mathbf{n}_1(\mathbf{u}, \phi_1) \cdot \mathbf{v}_1^{(12)}(\mathbf{u}, \phi_1) = 0, \quad \left| f(\mathbf{u}^*, \phi_1) \right| < 10^{-12}
@@ -57,7 +57,7 @@ $$
 
 ## 3. Layer 3：多断面回転噛み合い干渉監査
 
-単一歯車の静的座標が正確でも、一対の歯車が回転噛み合いする際に歯面干渉や離脱が生じれば設計エンジンは不合格です。Layer 3では全噛み合い位相 $\phi_k \in [\phi_{\text{start}}, \phi_{\text{end}}]$ にわたり複数断面を回転させ、有効接触軌跡 $\mathcal{C}_1(\phi_k) \subset \Gamma_1(\phi_k)$ 上の各点 $\mathbf{p}_1$ と $\Gamma_2(\phi_k)$ 上の対応点 $\mathbf{p}_2^*(\mathbf{p}_1)$ 間の符号付き法線距離の最大値を監査します：
+単一歯車の静的座標が正確でも、一対の歯車が回転噛み合いする際に歯面干渉や離脱が生じれば設計エンジンは不合格です。Layer 3では全噛み合い位相 $\phi_k \in [\phi_{\text{start}}, \phi_{\text{end}}]$ にわたり複数断面を回転させ、有効接触軌跡 $\mathcal{C}_1(\phi_k) \subset \Gamma_1(\phi_k)$ 上の各点 $\mathbf{p}_1$ と $\Gamma_2(\phi_k)$ 上の対応点 $\mathbf{p}_2^*(\mathbf{p}_1)$ 間の最大絶対法線距離（符号 $s < 0$ を干渉、$s > 0$ を離脱として分類）を監査します：
 
 $$
 d_{\text{mesh}}(\phi_k) = \max_{\mathbf{p}_1 \in \mathcal{C}_1(\phi_k)} \left| \left( \mathbf{p}_1 - \mathbf{p}_2^*(\mathbf{p}_1) \right) \cdot \mathbf{n}_1(\mathbf{p}_1) \right| < 1.0\;\mu\text{m}
@@ -67,13 +67,13 @@ $$
 
 ## 4. Layer 4：ゴールデンケース111種 L2 / 有向ハウスドルフ(Hausdorff)ゼロ回帰検証
 
-Layer 4(`verify_regression_harness.py`)は実務検証済みの**111種ゴールデンケース**（平歯車、はすば歯車、極端転位、内歯車、111種マイクロ歯形修整）に対し、候補点群 $U$ と基準ゴールデン点群 $V$ 間の双方向<strong>有向ハウスドルフ距離(Directed Hausdorff Distance)</strong>を算出します：
+Layer 4(`verify_regression_harness.py`)は実務検証済みの**111種ゴールデンケース**（平歯車、はすば歯車、極端転位、内歯車、111種マイクロ歯形修整）に対し、候補点群 $U$ と基準ゴールデン点群 $V$ 間の<strong>対称ハウスドルフ距離(Symmetric Hausdorff Distance, </strong>$L_\infty$<strong> 最大点別ユークリッド誤差)</strong>を算出します：
 
 $$
-d_H(U, V) = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} = 0.000000\;\mu\text{m}
+d_H(U, V) = \max \left\{ h(U, V), \; h(V, U) \right\} = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
 $$
 
-実運用では **SciPy 1.17.1** の `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)`（SPEC-007により `seed` から `rng` へ移行）と **NumPy 2.4.4** の `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, strict=False)` を組み合わせ、1点の外れ値も見逃しません：
+実運用では **SciPy 1.17.1** の `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)`（SPEC-007により `seed` から `rng` へ移行）と **NumPy 2.4.4** の `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)` を組み合わせ、1点の外れ値や NaN も見逃しません：
 
 $$
 \left| \text{actual}_i - \text{desired}_i \right| \le \text{atol} + \text{rtol} \cdot \left| \text{desired}_i \right|, \quad \text{atol} = 10^{-12}\;\text{mm}, \; \text{rtol} = 10^{-12}
@@ -86,15 +86,17 @@ $$
 2次元断面と3次元点群が完全でも、CADロフトおよびブーリアン結合時に自己交差や開いたシェルが発生すればSTEP出力は破綻します。Layer 5では OpenCASCADE `BRepCheck_Analyzer` を駆動し、オイラー・ポアンカレ位相恒等式と水密性を実測します：
 
 $$
-\chi_{\text{B-Rep}} = V - E + F = 2(S - G), \quad N_{\text{Solids}} = 1, \quad N_{\text{Shells}} = 1, \quad \text{Valid} = \text{True}
+\chi_{\text{B-Rep}} = V - E + F - R = 2(S - G), \quad N_{\text{Solids}} = 1, \quad N_{\text{Shells}} = 1, \quad \text{Valid} = \text{True}
 $$
+
+ここで $R$ は各面内の内側ワイヤーループ（貫通穴等のリング境界）数です（穴のない単連結面では $R = 0$）。
 
 | 検証階層 | 中核検証モジュール / 規格 | 許容しきい値 | 累積実行時間 (s) | ゲート遮断条件 |
 | :--- | :--- | :--- | :---: | :--- |
 | **Layer 1** | リトビン閉形式 & SymPy | 残差 $< 10^{-12}$ | 0.42 | 代数恒等式または物理次元の不一致 |
 | **Layer 2** | `verify_base_profile_invariant.py` | $\Delta r_{\text{base}} = 0.000000\;\text{mm}$ | 1.15 | 無補正インボリュート偏差 $> 10^{-12}\text{mm}$ |
 | **Layer 3** | 多断面動的回転噛み合い監査 | 干渉 $< 1.0\;\mu\text{m}$ | 3.80 | 噛み合い区間内の歯面貫通または離脱 |
-| **Layer 4** | `verify_regression_harness.py` (111種) | $d_H = 0.000000\;\mu\text{m}$ | 6.95 | 111種中1件でも L2 > 0 を検出 |
+| **Layer 4** | `verify_regression_harness.py` (111種) | $d_H < 10^{-6}\;\mu\text{m}$ | 6.95 | 111種中1件でも $d_H \ge 10^{-6}\;\mu\text{m}$ を検出 |
 | **Layer 5** | OpenCASCADE `BRepCheck_Analyzer` | `Solids=1`, `Valid=True` | 11.40 | 非水密シェル、自己交差、体積誤差 $> 10^{-6}$ |
 
 ![図3: OpenCASCADE B-Rep 位相監査および CI/CD バッチ実行プロファイル](/images/series2/part02/ja/ch08_fig3_occ_brep_and_ci_blocking_matrix.png)
@@ -116,7 +118,9 @@ from scipy.spatial.distance import directed_hausdorff
 
 # 5重多重検証ハーネス: Layer 1〜4 中核数値ゼロ回帰検証モジュール
 def solve_involute_angle(target_inv: float, tol: float = 1e-13, max_iter: int = 30) -> float:
-    # Layer 1: 非線形インボリュート逆関数 Newton-Raphson 反復収束 (残差 < 1e-13)
+    # Layer 1: 非線形インボリュート逆関数 Newton-Raphson 反復収束 (残差 < 1e-13, Fail-Closed)
+    if target_inv < 0.0:
+        raise ValueError(f"target_inv must be non-negative, got {target_inv}")
     alpha = max(0.05, (3.0 * target_inv) ** (1.0 / 3.0))
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
@@ -125,7 +129,7 @@ def solve_involute_angle(target_inv: float, tol: float = 1e-13, max_iter: int = 
             return alpha
         deriv = tan_a * tan_a
         alpha -= residual / deriv
-    return alpha
+    raise RuntimeError(f"Involute Newton-Raphson did not converge within {max_iter} iterations")
 
 
 def generate_involute_flank(m_n: float = 3.0, z: int = 24, alpha_deg: float = 20.0, n_pts: int = 40) -> np.ndarray:
@@ -148,14 +152,15 @@ inv_val = math.tan(alpha_ref) - alpha_ref
 alpha_solved = solve_involute_angle(inv_val)
 assert abs(alpha_solved - alpha_ref) < 1e-12
 
+# 同一関数の呼び出しはスモークチェック例であり、実CIでは保存済みゴールデン配列と比較する。
 golden_flank = generate_involute_flank(m_n=3.0, z=24, alpha_deg=20.0, n_pts=40)
 candidate_flank = generate_involute_flank(m_n=3.0, z=24, alpha_deg=20.0, n_pts=40)
 
 d_forward, _, _ = directed_hausdorff(candidate_flank, golden_flank, rng=0)
 d_backward, _, _ = directed_hausdorff(golden_flank, candidate_flank, rng=0)
-l2_hausdorff_um = max(d_forward, d_backward) * 1000.0
+hausdorff_um = max(d_forward, d_backward) * 1000.0
 
-np.testing.assert_allclose(candidate_flank, golden_flank, rtol=1e-12, atol=1e-12, strict=False)
-assert l2_hausdorff_um == 0.0
-print(f"L2_HAUSDORFF_UM={l2_hausdorff_um:.6f} | ALPHA_RESIDUAL={abs(alpha_solved - alpha_ref):.2e}")
+np.testing.assert_allclose(candidate_flank, golden_flank, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)
+assert hausdorff_um < 1e-6
+print(f"SYMM_HAUSDORFF_UM={hausdorff_um:.6f} | ALPHA_RESIDUAL={abs(alpha_solved - alpha_ref):.2e}")
 ```

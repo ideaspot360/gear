@@ -1,6 +1,6 @@
 ---
 title: "Ch 2-13. Weber-Banaschek 치아 컴플라이언스(굽힘·전단·기초부) 유연도 행렬 유도"
-description: "LTCA 탄성 접촉 해석 엔진을 위한 Weber-Banaschek 변단면 외팔보 모델: 굽힘 처짐(δ_B), 전단 변형(δ_S), 반무한 탄성 기초부 회전(δ_F) 적분식 및 다점 유연도 행렬 [C] 조립 아키텍처"
+description: "LTCA 탄성 접촉 해석 엔진을 위한 Weber-Banaschek 변단면 외팔보 모델: 굽힘 처짐(δ_B), 전단 변형(δ_S), 반무한 탄성 기초부 변형(δ_F) 개요 및 다점 유연도 행렬 [C] 조립 아키텍처"
 sidebar:
   order: 13
   label: "2-13. Weber-Banaschek 유연도 행렬"
@@ -37,7 +37,7 @@ $$
 
 1. **굽힘 처짐 ($\delta_B$)**: 이뿌리원($y = 0$)부터 하중 작용점($y = y_c$)까지 두께 $2 s(y)$가 변하는 변단면 외팔보에 대해 평면 변형률 탄성계수 $E' = E / (1 - \nu^2)$를 적용하여 적분한다.
    $$
-   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{(y_c - y)^2}{(2 s(y))^3}\,dy
+   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{\bigl[(y_c - y) - s(y_c)\tan\alpha_y\bigr]^2}{(2 s(y))^3}\,dy
    $$
 2. **전단 변형 ($\delta_S$)**: 짧은 보의 전단 응력 분포를 팀오셴코 전단 계수($\kappa = 1.2$)로 보정하여 적분한다.
    $$
@@ -60,7 +60,7 @@ $$
 접촉점 $i$에서의 초기 기하학적 간극(치형 수정량 포함)을 $\delta_{0,i}$, 강체 접근량을 $\Delta$라 하면, 하중-변위 적합 조건(Compatibility)과 힘 평형 조건은 다음과 같다.
 
 $$
-[C] \{F\} + \{\delta_0\} = \{\Delta\} \quad (F_i \ge 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}})
+[C] \{F\} + \{\delta_0\} \ge \{\Delta\} \quad \bigl(F_i \ge 0,\; F_i ([C]\{F\} + \{\delta_0\} - \{\Delta\})_i = 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}}\bigr)
 $$
 
 이 식은 인장력($F_i < 0$)을 허용하지 않는 비음수 이차 계획법(Non-Negative QP) 또는 활성 집합법(Active-Set Method)으로 풀며, 해로 얻어진 강체 접근량 $\Delta(\theta)$를 기초원 반경 $r_{b1}$으로 나누면 각도별 전달 오차(Transmission Error, $\text{TE}$)가 즉시 산출된다.
@@ -77,13 +77,19 @@ def weber_banaschek_slice_compliance(
     nu: float = 0.3,
 ) -> float:
     """단위 치폭당 굽힘+전단 컴플라이언스 (mm^2/N) 수치 적분."""
+    # Include exact endpoint y_c if it falls between grid nodes
     mask = y_vals <= y_c
     y = y_vals[mask]
     s2 = 2.0 * half_thickness[mask]
+    if y[-1] < y_c:
+        y = np.append(y, y_c)
+        s2 = np.append(s2, 2.0 * np.interp(y_c, y_vals, half_thickness))
+    s_yc = float(np.interp(y_c, y_vals, half_thickness))
     E_prime = E / (1.0 - nu ** 2)
     cos2 = np.cos(alpha_y_rad) ** 2
 
-    integrand_b = ((y_c - y) ** 2) / (s2 ** 3)
+    lever = (y_c - y) - s_yc * np.tan(alpha_y_rad)
+    integrand_b = (lever ** 2) / (s2 ** 3)
     integrand_s = 1.0 / s2
 
     delta_b = (12.0 * cos2 / E_prime) * np.trapezoid(integrand_b, y)

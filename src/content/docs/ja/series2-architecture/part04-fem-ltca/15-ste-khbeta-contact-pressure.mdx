@@ -32,11 +32,11 @@ series: architecture
 静的伝達誤差（Static Transmission Error, $\text{STE}$）は、駆動側の等速回転に対する従動側の進み・遅れを基礎円接線方向の線形変位（$\mu\text{m}$）として表したものである。
 
 $$
-\text{STE}(\theta) = \Delta(\theta) = r_{b1}\theta_1 - r_{b2}\theta_2 \quad [\mu\text{m}]
+\text{STE}(\theta) = \Delta(\theta) = \bigl(r_{b1}\theta_1 - r_{b2}\theta_2\bigr) \times 10^3 \quad [\mu\text{m}] \quad (r_b\text{ in mm},\;\theta\text{ in rad})
 $$
 
 1ピッチ（$\Delta\theta_p = 2\pi / z_1$）を $N_\theta$ ステップで離散化した波形から次を算出する。
-1. **Peak-to-Peak STE ($\Delta\text{TE}_{\text{pp}}$)**: $\max(\text{STE}) - \min(\text{STE})$。ギヤホイン騒音の総加振エネルギーを表す。
+1. <strong>Peak-to-Peak STE (</strong>$\Delta\text{TE}_{\text{pp}}$<strong>)</strong>: $\max(\text{STE}) - \min(\text{STE})$。ギヤホイン騒音の総加振エネルギーを表す。
 2. **FFT次数スペクトル**: 離散フーリエ変換により1次・2次・3次GMF成分を分離し、ハウジング共振次数を選択的に低減する歯形修整に用いる。
 
 ## 2. 歯幅方向荷重分布係数($K_{H\beta}$)と局所Hertz接触圧力
@@ -52,8 +52,10 @@ $$
 各活性節点 $i$ における等価曲率半径 $\rho_{\text{eq},i}$ と換算弾性係数 $E^*$ から、最大Hertz接触圧力 $p_{0,i}$ が決まる。
 
 $$
-p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}
+p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \qquad \frac{1}{\rho_{\text{eq},i}} = \frac{1}{\rho_{1,i}} \pm \frac{1}{\rho_{2,i}}
 $$
+
+（ここで $w_{n,i} = F_i / \Delta b_m$ [N/mm] は節点 $i$ の局所線荷重、等価曲率半径は外歯 `+`・内歯 `-`。）
 
 | 後処理指標 | 定義式 | 設計目安 | 活用領域 |
 | :--- | :--- | :--- | :--- |
@@ -71,10 +73,12 @@ def postprocess_ste_and_khbeta(
     total_force_n: float,
     total_width_mm: float,
 ) -> dict[str, float | np.ndarray]:
-    """STEのPeak-to-Peak値、1x-3x GMF高調波およびKHbetaを算出する."""
+    """STEのPeak-to-Peak値、1x-3x GMF高調波（1ピッチ・endpoint=False・n >= 8）およびKHbetaを算出する."""
     te_pp = float(np.max(ste_um) - np.min(ste_um))
     n = len(ste_um)
     fft_amp = 2.0 * np.abs(np.fft.rfft(ste_um - np.mean(ste_um))) / n
+    if n % 2 == 0:
+        fft_amp[-1] *= 0.5  # Nyquist bin must not be doubled
     q_avg = total_force_n / total_width_mm
     q_max = float(np.max(slice_forces_n) / slice_width_mm)
     kh_beta = q_max / q_avg

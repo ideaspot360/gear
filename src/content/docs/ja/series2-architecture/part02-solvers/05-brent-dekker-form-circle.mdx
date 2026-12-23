@@ -72,13 +72,13 @@ $$
 ホブ切りラック工具（Generating Rack Cutter）の歯先チップコーナは、先端半径 $\rho_{a0}$ をもつ円弧として設計される。工具座標系 $S_t$ において、この円弧のパラメータ $\theta \in [\alpha_0, \pi/2]$ に従う位置ベクトルは以下の通りである:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 ここで $x_{c0} = -(h_f - \rho_{a0})$ であり、$y_{c0} = \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0}$ である。リトビン（Litvin）のかみ合い基本方程式 $f(\theta, \phi) = \mathbf{n}_t \cdot \mathbf{v}_t^{(t1)} = 0$ を適用すると、回転角 $\phi(\theta)$ の厳密な閉形式解（Closed-form Solution）が得られる:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r_p} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r_p} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r_p} = \frac{y_{c0} + x_{c0}\cot\theta}{r_p}
 $$
 
 歯車ブランク座標系 $S_1$ への同次変換行列 $\mathbf{M}_{1t}(\phi)$ を適用したトロコイド包絡線歯形 $\mathbf{r}_F(\theta)$ は次のように完結する:
@@ -117,11 +117,11 @@ $$
 
 導関数が0に収束するにつれてNewton法の補正分母が消滅し、反復ステップが極端に発散するか、無限ループに陥る致命的欠陥が生じる。
 
-### 3.2 Cheng(2007)高次Padé近似初期推定値およびHalley有理反復法
-この特異性を根本的に克服するため、カーネルではCheng(2007)の高次漸近展開式を初期推定値 $\alpha^{(0)}$ として投入する:
+### 3.2 高次漸近級数反転(Series Reversion)初期推定値およびHalley有理反復法
+この特異性を根本的に克服するため、カーネルでは逆インボリュート関数の4項漸近級数反転式を初期推定値 $\alpha^{(0)}$ として投入する:
 
 $$
-\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{35}(3\Theta)^{2/3} + \frac{104}{17325}(3\Theta)^{4/3} \right]
+\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{15}(3\Theta)^{2/3} + \frac{3}{175}(3\Theta)^{4/3} - \frac{2}{1575}(3\Theta)^2 \right]
 $$
 
 この初期値は、基礎円近傍においても相対誤差 $10^{-6}$ 以内の高精度を保証する。続いて2次導関数の曲率を考慮した3次Halley有理反復法をわずか $1 \sim 2$ 回適用し、倍精度（Float64）限界誤差以内へと瞬時に収束させる:
@@ -162,14 +162,14 @@ $$
 ### 4.2 Brentの5大動的安全保護ガード (Brent's 5-Condition Strict Guards)
 補間ステップ候補 $x_{\text{cand}}$ の振動や停滞を遮断するため、以下の5つの厳格な判定条件を検証する:
 
-1. **条件1**: 補間値 $x_{\text{cand}}$ が現在の収束区間 $[\frac{3a+b}{4}, b]$ 内に厳密に存在するか？
+1. **条件1**: 補間値 $x_{\text{cand}}$ が現在の収束区間 $[\min(\frac{3a+b}{4}, b), \max(\frac{3a+b}{4}, b)]$ 内に厳密に存在するか？
 2. **条件2**: 直前ステップが二分法であった場合、今回のステップ幅 $|\delta|$ が直前ステップの半分未満（$|\delta| < \frac{1}{2}|b - c|$）に縮小しているか？
 3. **条件3**: 直前ステップが補間法であった場合、前々回ステップの半分未満（$|\delta| < \frac{1}{2}|c - d|$）に減衰しているか？
-4. **条件4**: ステップ幅がマシントレランス $\text{tol} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}$ より大きいか？
-5. **条件5**: 収束進捗が停滞せず、有意な区間縮小を達成しているか？
+4. **条件4**: 直前ステップが二分法であった場合、$|b - c| < \delta_{\min}$（$\delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t$）か？
+5. **条件5**: 直前ステップが補間法であった場合、$|c - d| < \delta_{\min}$ か？
 
 $$
-|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}
+|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > \delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t
 $$
 
 上記5つのガードのうち1つでも違反した場合、アルゴリズムは補間ステップを即座に破棄し、確実に区間を2分割する二分法（Bisection）へと強制遷移する:
@@ -194,7 +194,7 @@ $$
 インボリュート座標成分の半径 $r$ に関する偏導関数は、以下のように閉形式で厳密に計算される:
 
 $$
-\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r} \cos\phi_{\text{inv}} \end{aligned}
+\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r_b} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r_b} \cos\phi_{\text{inv}} \end{aligned}
 $$
 
 ### 5.2 2次元多次元補正ステップとマシン精度の到達
@@ -264,7 +264,7 @@ from typing import Tuple, Optional
 
 def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) -> float:
     """
-    Padé初期推定値と3次Halley反復法を統合した超精密逆インボリュート解法器。
+    漸近級数反転の初期推定値と3次Halley反復法を統合した超精密逆インボリュート解法器。
     基礎円近傍(theta -> 0)の導関数消滅特異点を完全克服。
     すべての角度単位はラジアン(rad)基準で演算する。
     """
@@ -272,22 +272,24 @@ def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) ->
         return 0.0
     
     cur = (3.0 * theta) ** (1.0 / 3.0)
-    alpha = cur * (1.0 - (2.0 / 35.0) * (cur**2) + (104.0 / 17325.0) * (cur**4))
+    u2 = cur * cur
+    alpha = cur * (1.0 - (2.0 / 15.0) * u2 + (3.0 / 175.0) * (u2 * u2) - (2.0 / 1575.0) * (u2 * u2 * u2))
     
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
         f_val = tan_a - alpha - theta
-        if abs(f_val) < tol:
-            break
         f_prime = tan_a * tan_a
         sec_a = 1.0 / math.cos(alpha)
         f_double_prime = 2.0 * tan_a * (sec_a * sec_a)
         
         denom = 2.0 * (f_prime * f_prime) - f_val * f_double_prime
         if abs(denom) < 1e-20:
-            alpha -= f_val / max(f_prime, 1e-12)
+            delta = f_val / max(f_prime, 1e-12)
         else:
-            alpha -= (2.0 * f_val * f_prime) / denom
+            delta = (2.0 * f_val * f_prime) / denom
+        alpha -= delta
+        if abs(delta) < tol:
+            break
             
     return alpha
 
@@ -329,7 +331,7 @@ def solve_form_circle_brent_dekker(
         
     if not is_undercut:
         # Brent-Dekker ブラケティング区間設定 [a, b]
-        a = r_b + 1e-5
+        a = r_b
         b = r_b + 2.0 * m
         fa = residual_func(a)
         fb = residual_func(b)
@@ -350,7 +352,8 @@ def solve_form_circle_brent_dekker(
         d = 0.0
         
         for _ in range(max_iter):
-            if abs(fb) < tol:
+            tol_act = 2.0 * 2.220446049250313e-16 * abs(b) + 0.5 * tol
+            if abs(fb) <= tol or abs(b - a) <= tol_act:
                 break
                 
             if fa != fc and fb != fc:
@@ -424,7 +427,7 @@ print('Status: Deterministic Zero-Residual Convergence OK (100%)')
 | :--- | :--- | :--- | :--- |
 | **収束次数 ($p$)** | 線形収束 ($p = 1.0$) | 2次収束 ($p = 2.0$、理想条件) | **超線形 + 2次 ($p \approx 1.839 \to 2.0$)** |
 | **平均反復回数** | $45 \sim 52$ 回 | $8 \sim 15$ 回 (発散リスク常在) | **$5.2$ 回 (単一のNewton研磨結合)** |
-| **ヤコビアン消滅挙動**| 影響なし (導関数不使用) | **致命的発散 ($\tan^2\alpha \to 0$)** | **Padé初期値 + Halleyで完全克服** |
+| **ヤコビアン消滅挙動**| 影響なし (導関数不使用) | **致命的発散 ($\tan^2\alpha \to 0$)** | **漸近級数反転初期値 + Halleyで完全克服** |
 | **大域的安定性** | 100% 無条件収束 | 変曲点近傍で振動・発散 | **5大安全ガードにより100.000%絶対収束** |
 | **最終残差精度** | $10^{-7}\,\text{mm}$ (演算遅延限界) | $10^{-11}\,\text{mm}$ (局所停滞の恐れ) | **$< 10^{-15}\,\text{mm}$ (マシン精度達成)** |
 | **CAD/FEM適合性** | メッシュ節点歪み発生 | B-Repワイヤ隙間欠陥 | **OpenCASCADE閉ワイヤ完全整合** |

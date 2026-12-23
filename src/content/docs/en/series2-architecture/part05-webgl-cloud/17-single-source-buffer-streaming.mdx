@@ -33,13 +33,13 @@ A high-resolution helical gear pair with stress contours easily exceeds 100,000 
 
 Packing a 16-byte header followed by 4-byte aligned `Float32Array` vertex data and `Uint32Array` indices eliminates parsing overhead completely.
 
-![Float32BufferGeometry Interleaved Binary Layout](/images/series2/part05/en/ch17_fig2_float32_buffer_layout.png)
+![BufferGeometry Interleaved Binary Layout](/images/series2/part05/en/ch17_fig2_float32_buffer_layout.png)
 
 | Transport Strategy | 100k-Vertex Payload | Browser Parse Time | GC Heap Pressure | Geometry Parity |
 | :--- | :---: | :---: | :---: | :--- |
 | Frontend JS Recompute | N/A | 150–400 ms | High | Diverges from B-Rep |
 | JSON Vertex Arrays | ~42 MB | 320–650 ms | Very High | Exact |
-| **Binary TypedArray Direct** | **~5.2 MB (87% smaller)** | **< 2 ms (Zero-Parse)** | **0 B (View only)** | **100% Single-Source** |
+| **Binary TypedArray Direct** | **~5.2 MB (87.6% smaller)** | **< 2 ms (Zero-Parse)** | **~0 B (O(1) View)** | **100% Single-Source** |
 
 ## 2. Interleaved Vertex Layout & GPU Upload
 
@@ -49,7 +49,7 @@ $$
 N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
 $$
 
-where $V$ is vertex count and $I$ is index count. Because every segment is 4-byte aligned, the frontend wraps the `ArrayBuffer` directly in `THREE.InterleavedBuffer` and uploads it to a WebGL VBO.
+where $V$ is vertex count and $I$ is index count. Because every segment is 4-byte aligned, the frontend creates a `new Float32Array(buffer, 16, 7 * V)` view and passes it to `new THREE.InterleavedBuffer(view, 7)` for direct WebGL VBO upload.
 
 ```python
 import struct
@@ -60,11 +60,11 @@ def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: 
     v_count = vertices_xyz.shape[0]
     i_count = indices.size
     header = struct.pack("<IIII", v_count, i_count, 7, 0)
-    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
-    idx_u32 = indices.astype(np.uint32, copy=False)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.dtype("<f4"), copy=False)
+    idx_u32 = indices.astype(np.dtype("<u4"), copy=False)
     return header + interleaved.tobytes() + idx_u32.tobytes()
 ```
 
 In the next chapter, we layer **custom GLSL stress-contour shaders and 60fps instanced rendering** onto this binary pipeline.
 
-[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]
+[Source: ISO 10303-214 / Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

@@ -1,5 +1,5 @@
 ---
-title: "Ch 2-17. 백엔드-프론트엔드 단일 기하학 엔진 원천화 (Float32BufferGeometry 직결 스트리밍)"
+title: "Ch 2-17. 백엔드-프론트엔드 단일 기하학 엔진 원천화 (BufferGeometry / InterleavedBuffer 직결 스트리밍)"
 description: "웹 기반 3D CAE/CAD 플랫폼에서 백엔드 정밀 B-Rep 테셀레이션 결과를 프론트엔드 재계산 없이 Float32Array·Uint32Array 바이너리 패킷으로 직결 스트리밍하여 Three.js BufferGeometry에 Zero-Copy 업로드하는 아키텍처"
 sidebar:
   order: 17
@@ -33,19 +33,19 @@ H-GEAR STUDIO의 제1원칙은 <strong>단일 진실 공급원(Single Source of 
 
 해법은 고정 길이 16바이트 헤더 뒤에 `Float32Array` 정점 버퍼와 `Uint32Array` 인덱스 버퍼를 바이트 정렬(4-Byte Aligned)하여 연달아 붙이는 **바이너리 스트리밍 패킷**이다.
 
-![Float32BufferGeometry 인터리브 바이너리 패킷 구조](/images/series2/part05/ko/ch17_fig2_float32_buffer_layout.png)
+![BufferGeometry 인터리브 바이너리 패킷 구조](/images/series2/part05/ko/ch17_fig2_float32_buffer_layout.png)
 
 | 전송 방식 | 10만 정점 페이로드 크기 | 브라우저 파싱 시간 | GC 힙 할당 | 형상 정합성 |
 | :--- | :---: | :---: | :---: | :--- |
 | 프론트엔드 JS 재계산 | N/A | 150–400 ms | 높음 | 백엔드 B-Rep와 불일치 위험 |
 | JSON 정점 배열 전송 | ~42 MB | 320–650 ms | 매우 높음 | 일치 |
-| **바이너리 TypedArray 직결** | **~5.2 MB (87% 절감)** | **< 2 ms (Zero-Parse)** | **0 B (뷰 매핑)** | **100% 단일 원천 일치** |
+| **바이너리 TypedArray 직결** | **~5.2 MB (87.6% 절감)** | **< 2 ms (Zero-Parse)** | **~0 B (O(1) 뷰 매핑)** | **100% 단일 원천 일치** |
 
 ## 2. 인터리브(Interleaved) 버퍼 레이아웃과 GPU 업로드
 
 백엔드는 각 정점에 대해 위치 $(x, y, z)$, 법선 $(n_x, n_y, n_z)$, 그리고 LTCA/FEM 스칼라 응력값 $\sigma$까지 총 7개의 `float32` (28바이트/정점)를 연속 메모리에 패킹한다.
 
-프론트엔드는 HTTP `ArrayBuffer` 응답을 받자마자 복사 없이 뷰(View)만 씌워 `THREE.InterleavedBuffer`로 GPU VBO에 즉시 바인딩한다.
+프론트엔드는 HTTP `ArrayBuffer` 응답을 받자마자 복사 없이 `new Float32Array(buffer, 16, 7 * V)` 뷰(View)를 생성해 `new THREE.InterleavedBuffer(view, 7)`로 GPU VBO에 즉시 바인딩한다.
 
 $$
 N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
@@ -62,11 +62,11 @@ def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: 
     v_count = vertices_xyz.shape[0]
     i_count = indices.size
     header = struct.pack("<IIII", v_count, i_count, 7, 0)
-    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
-    idx_u32 = indices.astype(np.uint32, copy=False)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.dtype("<f4"), copy=False)
+    idx_u32 = indices.astype(np.dtype("<u4"), copy=False)
     return header + interleaved.tobytes() + idx_u32.tobytes()
 ```
 
-다음 장에서는 이 GPU 버퍼 위에 **치면 응력 컬러맵 셰이더(Custom GLSL)와 60fps 궤도/단면 렌더링 최적화**를 다룬다.
+다음 장에서는 이 GPU 버퍼 위에 **커스텀 GLSL 응력 컨투어 셰이더와 60fps 인스턴싱 렌더링**을 다룬다.
 
-[출처: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs (2026년 12월 기준)]
+[출처: ISO 10303-214 / Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

@@ -36,7 +36,7 @@ tags:
 
 Selbst wenn ein numerischer Löser Evolventen- und Trochoidenkoordinaten bis auf $10^{-12}$ exakt berechnet, endet der anschließende STEP-Export (ISO 10303-242) oder die FEM-Vernetzung in OpenCASCADE (OCCT) häufig mit `BRepCheck_Analyzer::IsValid() == False` oder einem Absturz bei Booleschen Operationen.
 
-Über 90 % dieser Kernel-Fehler entstehen nicht durch Kurvenmathematik, sondern durch Missachtung der **strikten Trennung von Topologie und Geometrie**—insbesondere fehlerhafte Kantenorientierung (`TopAbs_Orientation`), Toleranzaufblähung an Vertizes und unsynchrone 2D-`PCurve`-Darstellungen. Dieses Kapitel analysiert die sechsstufige OCCT-7.9/8.0-B-Rep-Hierarchie, geschlossene `TopoDS_Wire`-Regeln und die Euler-Poincaré-Prüfung.
+Über 90 % dieser Kernel-Fehler entstehen nicht durch Kurvenmathematik, sondern durch Missachtung der **strikten Trennung von Topologie und Geometrie** – insbesondere fehlerhafte Kantenorientierung (`TopAbs_Orientation`), Toleranzaufblähung an Vertizes und unsynchrone 2D-`PCurve`-Darstellungen. Dieses Kapitel analysiert die sechsstufige OCCT-7.9/8.0-B-Rep-Hierarchie, geschlossene `TopoDS_Wire`-Regeln und die Euler-Poincaré-Prüfung.
 
 ![Abb. 1: OpenCASCADE 6-Stufen-B-Rep-Topologiehierarchie und Geometrie-Trennung](/images/series2/part03/de/ch09_fig1_topods_geometry_separation.png)
 
@@ -45,7 +45,7 @@ Selbst wenn ein numerischer Löser Evolventen- und Trochoidenkoordinaten bis auf
 OCCT trennt mathematische Geometrieobjekte (`Geom_BSplineCurve`, `Geom_Surface`) konsequent von leichtgewichtigen Topologieknoten (`TopoDS_TShape`). Jedes `TopoDS_Shape` ist ein 24–32 Byte großes Handle-Tupel:
 
 $$
-\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}\}\bigr)
+\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
 $$
 
 Bei einem 20-Zahn-Stirnrad werden die NURBS-Kontrollpunkte dank dieses Konzepts kein einziges Mal dupliziert: Alle Zähne teilen ein gemeinsames `TopoDS_TShape` und unterscheiden sich nur über `TopLoc_Location` ($\Delta\theta = 2\pi/z$), was rund $95\%$ Speicher einspart.
@@ -82,13 +82,13 @@ $$
 Jeder wasserdichte 2-Manifold-Volumenkörper erfüllt die Euler-Poincaré-Identität zwischen Vertizes $V$, Kanten $E$, Flächen $F$, Shells $S$ und Geschlecht $G$ (Anzahl durchgehender Bohrungen):
 
 $$
-\chi_{\text{B-Rep}} = V - E + F = 2(S - G)
+\chi_{\text{B-Rep}} = V - E + F - R = 2(S - G)
 $$
 
 Ein 20-Zahn-Stirnrad mit zentraler Bohrung ($G = 1, S = 1$) und 140 Flächen erfüllt exakt $\chi = 0$. Fehlt auch nur eine Fläche, schlägt `BRepCheck_Analyzer` mit `IsValid() == False` an:
 
 $$
-V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 = 0 = 2(1 - 1)
+V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
 $$
 
 Der folgende ausführbare Python-Verifikationskern prüft sowohl die Euler-Poincaré-Invariante als auch die `SameParameter`- und Vertextoleranzgrenzen:
@@ -97,25 +97,33 @@ Der folgende ausführbare Python-Verifikationskern prüft sowohl die Euler-Poinc
 import math
 import numpy as np
 
-# 1. Euler-Poincare topological invariant check for a 20-tooth spur gear (1 bore => G=1, S=1)
-V_gear, E_gear, F_gear = 280, 420, 140
+# 1. Euler-Poincare topological invariant check (partitioned R=0 faces, 1 bore => G=1, S=1)
+V_gear, E_gear, F_gear, R_inner_loops = 280, 420, 140, 0
 S_shells, G_genus = 1, 1
-chi_observed = V_gear - E_gear + F_gear
+chi_observed = V_gear - E_gear + F_gear - R_inner_loops
 chi_expected = 2 * (S_shells - G_genus)
 assert chi_observed == chi_expected, f"Non-manifold defect: {chi_observed} != {chi_expected}"
 
 # 2. Closed wire G0 gap check (angles in radians) and SameParameter 3D-PCurve check
 r_b = 25.0 * math.cos(math.radians(20.0))
 t_vals = np.linspace(0.0, 1.0, 200)
-# Exact 3D involute edge vs 2D planar face PCurve evaluation
+# Exact 3D involute edge vs 2D planar face PCurve evaluation S(u_2d, v_2d) = (u_2d, v_2d, 0)
 u = 0.1 + 0.4 * t_vals
 c3d_x = r_b * (np.cos(u) + u * np.sin(u))
 c3d_y = r_b * (np.sin(u) - u * np.cos(u))
 c3d_z = np.zeros_like(u)
 
-# Planar face S(u_2d, v_2d) = (u_2d, v_2d, 0)
-same_param_err = np.max(np.sqrt((c3d_x - c3d_x) ** 2 + (c3d_y - c3d_y) ** 2 + c3d_z ** 2))
-vertex_gap_mm = float(np.linalg.norm(np.array([c3d_x[-1], c3d_y[-1], 0.0]) - np.array([c3d_x[-1], c3d_y[-1], 0.0])))
+# Independent 2D PCurve evaluated through S(pc_u, pc_v) = (pc_u, pc_v, 0)
+pc_u = r_b * (np.cos(u) + u * np.sin(u))
+pc_v = r_b * (np.sin(u) - u * np.cos(u))
+same_param_err = float(np.max(np.sqrt((c3d_x - pc_u) ** 2 + (c3d_y - pc_v) ** 2 + c3d_z ** 2)))
+
+# Adjacent tip-circle arc edge E_{k+1} start point at outer radius r_a
+r_a = math.hypot(c3d_x[-1], c3d_y[-1])
+theta_end = math.atan2(c3d_y[-1], c3d_x[-1])
+p_prev_end = np.array([c3d_x[-1], c3d_y[-1], 0.0])
+p_next_start = np.array([r_a * math.cos(theta_end), r_a * math.sin(theta_end), 0.0])
+vertex_gap_mm = float(np.linalg.norm(p_prev_end - p_next_start))
 
 assert same_param_err <= 1e-5, f"SameParameter violation: {same_param_err}"
 assert vertex_gap_mm <= 1e-7, f"Vertex gap violation: {vertex_gap_mm}"

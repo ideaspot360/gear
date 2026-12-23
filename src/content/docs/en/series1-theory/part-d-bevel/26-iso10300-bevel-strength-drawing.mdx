@@ -31,16 +31,16 @@ Even when a bevel pair passes ISO 10300 calculations, omitting the **Mounting Di
 
 ## 1. ISO 10300 Virtual Cylindrical Mapping, Pitting & Root Bending
 
-ISO 10300-1 unifies straight and spiral bevel gears by computing the virtual tooth count $z_{v1}$ and virtual gear ratio $u_v$ at the mean pitch diameter $d_{m1}$ using pitch angle $\delta_1$ and mean spiral angle $\beta_m$:
+ISO 10300-1 unifies straight and spiral bevel gears by computing the virtual cylindrical tooth count $z_{v1}$, virtual pitch diameter $d_{v1} = d_{m1}/\cos\delta_1$, equivalent normal spur tooth count $z_{vn1}$, and virtual gear ratio $u_v$ using pitch angle $\delta_1$ and mean spiral angle $\beta_m$:
 
 $$
-z_{v1} = \frac{z_1}{\cos\delta_1 \cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
+z_{v1} = \frac{z_1}{\cos\delta_1}, \qquad z_{vn1} = \frac{z_{v1}}{\cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
 $$
 
-Contact stress $\sigma_H$ (ISO 10300-2) and root bending stress $\sigma_F$ (ISO 10300-3) are evaluated from the mean tangential force $F_{mt}$ and effective facewidth $b_m$:
+Contact stress $\sigma_H$ (ISO 10300-2 Method B1) and root bending stress $\sigma_F$ (ISO 10300-3 Method B1) are evaluated using the virtual cylindrical pitch diameter $d_{v1}$, mean tangential force $F_{mt}$, and effective facewidth $b_m$ (with safety factors $S_H = \sigma_{HG}/\sigma_H$, $S_F = \sigma_{FG}/\sigma_F$, and allowable stresses $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$, $\sigma_{FP} = \sigma_{FG}/S_{F,\min}$):
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_B \sqrt{\frac{F_{mt}}{d_{m1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
 Because $K_{H\beta}$ and $K_{F\beta}$ are highly sensitive to bearing span stiffness and mounting deviations ($E, P, \Sigma$), they must be coupled with the 3-axis force analysis and housing deflection.
@@ -74,13 +74,17 @@ def compute_iso10300_virtual_geometry(
     re = de1 / (2.0 * math.sin(delta1))
     rm = re - 0.5 * facewidth_mm
     dm1 = de1 * (rm / re)
+    dv1 = dm1 / math.cos(delta1)
     mmn = m_et_mm * (rm / re) * math.cos(math.radians(beta_m_deg))
-    zv1 = z1 / (math.cos(delta1) * (math.cos(math.radians(beta_m_deg)) ** 3))
+    zv1 = z1 / math.cos(delta1)
+    zvn1 = zv1 / (math.cos(math.radians(beta_m_deg)) ** 3)
     return {
         "delta1_deg": round(math.degrees(delta1), 3),
         "dm1_mm": round(dm1, 3),
+        "dv1_mm": round(dv1, 3),
         "mmn_mm": round(mmn, 4),
         "zv1": round(zv1, 2),
+        "zvn1": round(zvn1, 2),
     }
 
 
@@ -90,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. Contact Pattern Verification and Complete Gear Data Block
 
-The gear data table on the drawing must list outer transverse module $m_e$, tooth counts, shaft angle $\Sigma = 90^\circ$, pitch/face/root cone angles ($\delta, \delta_a, \delta_f$), mean spiral angle $\beta_m$ and hand (RH/LH), normal backlash $j_n$, and unloaded tooth-bearing inspection criteria (centered 40–50% facewidth ellipse). This completes Part D (Bevel Gears) from kinematics through ISO 10300 rating and production drawing practice.
+The gear data table on the drawing must list outer transverse module $m_{et}$, tooth counts, shaft angle $\Sigma = 90^\circ$, pitch/face/root cone angles ($\delta, \delta_a, \delta_f$), mean spiral angle $\beta_m$ and hand (RH/LH), normal backlash $j_n$, and unloaded tooth-bearing inspection criteria (centered 40–50% facewidth ellipse). This completes Part D (Bevel Gears) from kinematics through ISO 10300 rating and production drawing practice.
 
 [Source: ISO 10300-1/2/3:2014 and ISO 2203 / KS B 0002 (December 2026)]

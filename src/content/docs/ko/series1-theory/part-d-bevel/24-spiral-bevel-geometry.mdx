@@ -44,8 +44,10 @@ $$
 ![중원추 나선각(βm)에 따른 연속 물림률 및 스러스트 분력](/images/series1/part-d/ko/ch24_fig2_spiral_angle_and_contact_ratio.png)
 
 $$
-\varepsilon_{v\beta} = \frac{b \tan\beta_m}{\pi\, m_{mn}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
+\varepsilon_{v\beta} = \frac{b \sin\beta_m}{\pi\, m_{mn}} = \frac{b \tan\beta_m}{\pi\, m_{mt}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
 $$
+
+위 $\varepsilon_{v\gamma}$ 식은 ISO 10300-1 Method B2 (AGMA 2003)의 수정 종합 물림률(Modified Contact Ratio)이며, 가상 원통 기어 근사(Method B1)에서는 선형 합 $\varepsilon_{v\gamma} = \varepsilon_{v\alpha} + \varepsilon_{v\beta}$를 사용한다.
 
 | 치형 유형 | 표준 $\beta_m$ | 면접촉 물림률 $\varepsilon_{v\beta}$ | 주요 특성 |
 | :--- | :---: | :---: | :--- |
@@ -56,7 +58,7 @@ $$
 다만 스파이럴 베벨은 회전 방향(Drive vs. Coast)과 비틀림 방향(RH/LH)에 따라 축방향 스러스트 하중 $F_a$의 부호가 뒤집힌다.
 
 $$
-F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \tan\beta_m \cos\delta \right)
+F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \sin\beta_m \cos\delta \right)
 $$
 
 따라서 피니언이 기어 중심 쪽으로 빨려 들어가는 인입(Pull-in) 현상을 막기 위해 전진 구동 시 축방향 하중이 원추 정점 바깥쪽을 향하도록 나선 방향을 선정하고, 테이퍼 롤러 베어링(Tapered Roller Bearing)으로 양방향 스러스트를 지지해야 한다.
@@ -71,10 +73,10 @@ def spiral_bevel_forces_and_cr(
     an = math.radians(alpha_n_deg)
     bm = math.radians(beta_m_deg)
     dl = math.radians(delta_deg)
-    eps_vb = (b * math.tan(bm)) / (math.pi * m_mn)
+    eps_vb = (b * math.sin(bm)) / (math.pi * m_mn)
     eps_vg = math.hypot(eps_va, eps_vb)
-    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.tan(bm) * math.cos(dl))
-    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.tan(bm) * math.cos(dl))
+    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.sin(bm) * math.cos(dl))
+    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.sin(bm) * math.cos(dl))
     return {
         "eps_v_beta": eps_vb,
         "eps_v_gamma": eps_vg,

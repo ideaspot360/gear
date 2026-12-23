@@ -57,7 +57,7 @@ $$
 Aus dieser physikalischen Beziehung resultieren gravierende maschinenbauliche Nachteile:
 
 1. **Massive Lager- und Wellenbelastungen**:
-   Da reale Haftbeiwerte unter Misch- oder Grenzschmierung im Bereich von $\mu_s \approx 0.05 \sim 0.08$ (bzw. trocken $\mu_s \approx 0.15 \sim 0.20$) liegen, muss die erforderliche Anpresskraft $F_N$ das $5$- bis $20$-fache der eigentlichen Nutzumfangskraft $F_t$ betragen:
+   Da reale Haftbeiwerte unter Misch- oder Grenzschmierung im Bereich von $\mu_s \approx 0{,}05 \sim 0{,}08$ (bzw. trocken $\mu_s \approx 0{,}15 \sim 0{,}20$) liegen, muss die erforderliche Anpresskraft $F_N$ das $5$- bis $20$-fache der eigentlichen Nutzumfangskraft $F_t$ betragen:
 
 $$
 R_{\text{bearing}} = F_N \ge \frac{1}{\mu_s} F_t \approx (5 \sim 20) F_t
@@ -72,7 +72,7 @@ $$
 p_{\max} = \sqrt{\frac{F_N \cdot E^*}{\pi b \left( \frac{r_1 r_2}{r_1 + r_2} \right)}} \propto \sqrt{F_N}
 $$
 
-   Wird die Anpresskraft gesteigert, überschreitet die maximale Schubspannung unterhalb der Oberfläche ($\tau_{\max} \approx 0.300 p_{\max}$) die Fließgrenze des Werkstoffs, was zu frühzeitiger Werkstoffermüdung und Grübchenbildung führt.
+   Wird die Anpresskraft gesteigert, überschreitet die maximale Schubspannung unterhalb der Oberfläche ($\tau_{\max} \approx 0{,}300 p_{\max}$) die Fließgrenze des Werkstoffs, was zu frühzeitiger Werkstoffermüdung und Grübchenbildung führt.
 
 ---
 
@@ -125,9 +125,9 @@ Um die Reibschlussgrenzen zu überwinden, vollzog die Ingenieurwissenschaft den 
 ![Abbildung 1B: Formschlüssiger Eingriff von Evolventenverzahnungen](/images/part1/de/fig1b_gear_drive.png)
 
 * **(B) Formschlüssiger Zahneingriff bei Evolventenverzahnungen**:
-  - Radsatz mit Modul $m = 2.0\text{ mm}$, Zähnezahlen $z_1 = 17, z_2 = 33$ und Eingriffswinkel $\alpha_n = 20.0^\circ$.
+  - Radsatz mit Modul $m = 2{,}0\text{ mm}$, Zähnezahlen $z_1 = 17, z_2 = 33$ und Eingriffswinkel $\alpha_n = 20{,}0^\circ$.
   - Selbst bei reibungsfreien Oberflächen ($\mu \equiv 0$) drückt die geometrische Flankennormale den Gegenflankenpartner mechanisch formschlüssig weiter.
-  - Unter Vorhaltung eines konstruktiven Flankenspiels $j_n > 0$ zur Vermeidung thermischer Klemmung bleibt das Übersetzungsverhältnis exakt konstant bei $u = 33 / 17 \approx 1.941176$.
+  - Unter Vorhaltung eines konstruktiven Flankenspiels $j_n > 0$ zur Vermeidung thermischer Klemmung bleibt das Übersetzungsverhältnis exakt konstant bei $u = 33 / 17 \approx 1{,}941176$.
 
 Bei beliebig gestalteten Zahnformen treten jedoch periodische Winkelbeschleunigungen, Stöße und Geräusche auf. Dies führt zur zentralen differentialgeometrischen Fragestellung: **"Welche mathematische Bedingung müssen zwei Flankenkurven erfüllen, damit das momentane Übersetzungsverhältnis $u(t) \equiv \text{const}$ während des gesamten Eingriffs streng konstant bleibt?"**
 
@@ -292,13 +292,13 @@ An dieser Singularitätsgrenze bildet die Einhüllende eine Spitze (Cusp) und sc
 
 Betrachten wir zwei Zahnflanken $\Sigma_1$ und $\Sigma_2$, die sich im Punkt $K$ berühren. Der Ortsvektor von $K$ im System $S_f$ bezüglich $O_1$ sei $\mathbf{r}_f = [x_f, y_f, 0]^T$.
 
-In der allgemeinen Starrkörperkinematik lautet der Relativgeschwindigkeitsvektor (**Relative Velocity Vector**, $\mathbf{v}^{(12)}$) mit Achsverschiebegeschwindigkeit $\mathbf{v}_{\text{trans}}$:
+In der allgemeinen Starrkörperkinematik lautet der Relativgeschwindigkeitsvektor (**Relative Velocity Vector**, $\mathbf{v}^{(12)}$) mit Achsengeschwindigkeit $\mathbf{v}_{O_2}$ und Achsabstandsvektor $\mathbf{R} = \vec{O_1 O_2}$:
 
 $$
-\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - (\boldsymbol{\omega}_2 \times \mathbf{r}_1 + \mathbf{v}_{\text{trans}})
+\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - \bigl(\boldsymbol{\omega}_2 \times (\mathbf{r}_1 - \mathbf{R}) + \mathbf{v}_{O_2}\bigr)
 $$
 
-Für getriebefeste Achsen ($\mathbf{v}_{\text{trans}} = \mathbf{0}$) lauten die Absolutgeschwindigkeiten im Bezugssystem $S_f$:
+Für getriebefeste Achsen ($\mathbf{v}_{O_2} = \mathbf{0}$) lauten die Absolutgeschwindigkeiten im Bezugssystem $S_f$:
 
 1. **Absolutgeschwindigkeit $\mathbf{v}_f^{(1)}$ des Berührpunkts auf Flanke 1**:
 
@@ -368,11 +368,13 @@ $$
 n_{fy} x_f - n_{fx} y_f = \frac{\omega_2}{\omega_1 + \omega_2} a n_{fy} = r_{w1} n_{fy}
 $$
 
-Schnitt mit der Zentrale ($y_f = 0$):
+Schnitt mit der Zentrale ($y_f = 0$, $n_{fy} \neq 0$):
 
 $$
-n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u} = P
+n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u}
 $$
+
+wodurch der Wälzpunkt $P(r_{w1}, 0, 0)$ festgelegt ist.
 
 Diese geschlossene Herleitung beweist zweifelsfrei, dass die Eingriffsgleichung (**Equation of Meshing**) $\mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ mathematisch exakt äquivalent dazu ist, dass die Flankennormale entlang der Eingriffslinie (**Line of Action / Contact Path**) stets durch den raumfesten Wälzpunkt $P(r_{w1}, 0, 0)$ geht.
 
@@ -466,10 +468,10 @@ $$
 \frac{\overline{O_2 N_2}}{\overline{O_1 N_1}} = \frac{\overline{O_2 P}}{\overline{O_1 P}}
 $$
 
-Damit ist das Übersetzungsverhältnis $i$ und die Zähnezahlübersetzung $u = z_2 / z_1 \ge 1.0$ nach ISO 6336 bewiesen:
+Damit ist das Übersetzungsverhältnis $i$ und die Zähnezahlübersetzung $u = z_2 / z_1 \ge 1{,}0$ nach ISO 6336 bewiesen:
 
 $$
-\frac{\omega_1}{\omega_2} = \frac{\overline{O_2 P}}{\overline{O_1 P}} = \text{constant} = \frac{z_2}{z_1} = u \ge 1.0
+\frac{\omega_1}{\omega_2} = \frac{\overline{O_2 P}}{\overline{O_1 P}} = \text{constant} = \frac{z_2}{z_1} = u \ge 1{,}0
 $$
 
 Dies beweist das Verzahnungsgesetz nach Robert Willis (1841) vollständig:
@@ -488,7 +490,7 @@ Abbildung 2 verdeutlicht alle geometrischen Elemente des Willis-Beweises:
 
 * **Drehachsen und Zentrale**: Die Zentrale verbindet Ritzelmitte $O_1(0, -r_1)$ und Radmitte $O_2(0, r_2)$.
 * **Wälzpunkt $P$**: Liegt bei $(0, 0)$ als ortsfester Momentanpol.
-* **Eingriffslinie $n-n$**: Steht im Berührpunkt $K$ senkrecht auf der Flankentangente und schneidet den Wälzpunkt $P$ unter Betriebseingriffswinkel $\alpha = 22.0^\circ$.
+* **Eingriffslinie $n-n$**: Steht im Berührpunkt $K$ senkrecht auf der Flankentangente und schneidet den Wälzpunkt $P$ unter Betriebseingriffswinkel $\alpha = 22{,}0^\circ$ (Beispielwert zur Diagrammdarstellung).
 * **Ähnliche Dreiecke $\Delta O_1 N_1 P \sim \Delta O_2 N_2 P$**:
   - Abstand $\overline{O_1 N_1} = r_{b1} = r_1 \cos\alpha$.
   - Abstand $\overline{O_2 N_2} = r_{b2} = r_2 \cos\alpha$.
@@ -680,7 +682,7 @@ $$
 
 ### 5.2 Absolute Invarianz des Übersetzungsverhältnisses bei Achsabstandsänderung
 
-Zykloiden- oder Kreisbogenverzahnungen erfordern exakte Achsabstände; bereits eine Abweichung von $0.05\text{ mm}$ führt zu starken periodischen Drehschwingungen.
+Zykloiden- oder Kreisbogenverzahnungen erfordern exakte Achsabstände; bereits eine Abweichung von $0{,}05\text{ mm}$ führt zu starken periodischen Drehschwingungen.
 
 **Evolventenverzahnungen halten dagegen das Übersetzungsverhältnis selbst bei veränderlichem Achsabstand $a$ absolut konstant**. Der mathematische Beweis:
 
@@ -711,7 +713,7 @@ u' = \frac{\omega_1}{\omega_2} = \frac{r_{w2}'}{r_{w1}'} = \frac{\frac{r_{b2}}{\
 $$
 
 $$
-\Delta u = |u' - u| \equiv 0.000000\%
+\Delta u = |u' - u| \equiv 0{,}000000\,\%
 $$
 
 Der Faktor $\cos\alpha_{wt}'$ kürzt sich in Zähler und Nenner exakt heraus. Diese Eigenschaft erklärt, warum die Evolvente weltweit über 95% aller mechanischen Getriebe dominiert.
@@ -913,8 +915,9 @@ def _compute_loa(geom1: GearToothGeometry, geom2: GearToothGeometry,
     T2x = cx2 - rb2 * math.cos(alpha_wt)
     T2y = cy2 + rb2 * math.sin(alpha_wt)
 
-    # Wälzpunkt P
-    Px = cx1 + r1
+    # Wälzpunkt P (Betriebswälzkreisradius rw1)
+    rw1 = rb1 / math.cos(alpha_wt)
+    Px = cx1 + rw1
     Py = cy1
 
     # Eingriffsanfang A und Eingriffsende E

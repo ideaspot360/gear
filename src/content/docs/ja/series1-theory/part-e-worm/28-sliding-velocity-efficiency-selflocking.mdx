@@ -11,7 +11,7 @@ tags: ["gear", "worm-gear", "sliding-velocity", "efficiency", "self-locking", "I
 status: RESERVED
 kernel_verified: true
 fact_check_sources:
-  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "ISO/TS 14521:2020 (Calculation of load capacity of worm gears)"
   - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
   - "https://www.iso.org/standard/70671.html"
 verification_date: "2026-12-17"
@@ -29,13 +29,13 @@ reserved_at: "2026-12-31 21:49:42"
 
 ## 1. 歯面相対すべり速度（$v_g$）と摩擦係数（$\mu_z$）
 
-直交軸角（$\Sigma = 90^\circ$）でかみあうウォームのピッチ円周速 $v_1$ とウォームホイールの周速 $v_2$ は互いに直交し、両者のベクトル合成が歯面つるまき線方向の相対すべり速度 $v_g$（$\text{m/s}$）となる。
+直交軸角（$\Sigma = 90^\circ$）でかみあうウォームのピッチ円周速 $v_1$（$d_1$: mm, $n_1$: rpm）とウォームホイールの周速 $v_2$ は互いに直交し、両者のベクトル合成が歯面つるまき線方向の相対すべり速度 $v_g$（$\text{m/s}$）となる。
 
 $$
 v_1 = \frac{\pi d_1 n_1}{60000}, \qquad v_g = \sqrt{v_1^2 + v_2^2} = \frac{v_1}{\cos\gamma}
 $$
 
-ISO 14521 において歯面摩擦係数 $\mu_z$ は定数ではなく、$v_g$・潤滑油動粘度・リン青銅材質・表面粗さ $R_a$ の関数として変化する。一般に $v_g$ が増加すると弾性流体潤滑（EHL）油膜が形成され、摩擦係数が低下する<strong>ストライベック（Stribeck）特性</strong>を示す。
+ISO/TS 14521 において歯面摩擦係数 $\mu_z$ は定数ではなく、$v_g$・潤滑油動粘度・リン青銅材質・表面粗さ $R_a$ の関数として変化する。一般に $v_g$ が増加すると弾性流体潤滑（EHL）油膜が形成され、摩擦係数が低下する<strong>ストライベック（Stribeck）特性</strong>を示す。
 
 | 運転領域 | すべり速度 $v_g$ | 摩擦係数 $\mu_z$ | 潤滑・摩擦状態 |
 | :--- | :--- | :--- | :--- |
@@ -86,4 +86,4 @@ if __name__ == "__main__":
 
 停止時は $\mu_s \approx 0.11$（$\rho_s \approx 6.7^\circ$）であるため $\gamma = 5.5^\circ$ の1条ウォームでも荷重を保持できるが、運転中の振動や油膜形成で動摩擦係数が $\mu_d \approx 0.04$（$\rho_d \approx 2.4^\circ$）へ低下すると $\gamma > \rho_d$ となって急激に逆転降下する。昇降装置などの安全機構ではセルフロックのみに頼らず、必ず機械式ブレーキを併用しなければならない。
 
-[出典: ISO 14521:2020 および DIN 3975-1:2017（2026年12月時点）] [Source: ISO 14521 & DIN 3975]
+[出典: ISO/TS 14521:2020 および DIN 3975-1:2017（2026年12月時点）]

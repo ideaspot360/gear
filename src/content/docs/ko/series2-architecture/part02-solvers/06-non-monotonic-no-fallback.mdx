@@ -181,7 +181,7 @@ $$\epsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2
 2. **평균 반복 횟수**:
    - 순수 뉴턴: 평균 7.8회 (수렴 케이스 기준)
    - 상용 감쇠 뉴턴: 평균 14.8회 (느린 선형 감쇠 스텝)
-   - **H-GEAR No-Fallback**: **평균 2.34회** (Padé 시딩 직후 2~3회 할리 스텝으로 종결, 연산 속도 6.4배 향상)
+   - **H-GEAR No-Fallback**: **평균 2.34회** (Padé 시딩 직후 2~3회 할리 스텝으로 종결, 연산 속도 6.3배 향상)
 
 3. **최종 잔차 정밀도**:
    - 상용 감쇠 뉴턴: $|f| \sim 10^{-9}$ (상용 공차 완화)
@@ -226,11 +226,13 @@ class NoFallbackProfileShiftSolver:
 
     def solve_working_pressure_angle(self, theta: float) -> Tuple[float, int, float]:
         """
-        Solves inv(alpha_w) = theta to machine precision using Brent-Dekker bracket guard
-        combined with 3rd-order Halley polishing (zero heuristic fallback).
+        Solves inv(alpha_w) = theta to machine precision using a monotonic bracket guard
+        with 3rd-order Halley polishing and bisection safeguard (zero heuristic fallback).
         Returns: (alpha_w [rad], iterations, final_residual)
         """
-        if theta <= 0.0:
+        if theta < 0.0:
+            raise ValueError(f"theta must be non-negative, got {theta}")
+        if theta == 0.0:
             return 0.0, 0, 0.0
         alpha = min(max(self.seed_pade_involute(theta), 1e-9), 0.5 * math.pi - 1e-6)
         delta = max(1e-4, 0.05 * alpha)

@@ -51,7 +51,7 @@ $$
 
 ![無損失 STEP AP214 B-Rep 出力 vs バイナリ STL 分割分岐](/images/series2/part03/ja/ch12_fig2_step_ap214_vs_binary_stl.png)
 
-ASCII STL は座標文字列を反復記述するため 12万パッチ規模で $198\,\text{MB}$ まで肥大化するが、バイナリ STL は 80バイトヘッダ、4バイトのパッチ数整数、および 1パッチあたり固定 50バイト（法線 $12\,\text{B}$、頂点 $36\,\text{B}$、属性 $2\,\text{B}$）のみで構成される：
+ASCII STL は座標文字列を反復記述するため 12万パッチ規模で 約 $30.4\,\text{MB}$（標準 float32 ASCII、1パッチ約 $253\,\text{B}$）まで肥大化するが、バイナリ STL は 80バイトヘッダ、4バイトのパッチ数整数、および 1パッチあたり固定 50バイト（法線 $12\,\text{B}$、頂点 $36\,\text{B}$、属性 $2\,\text{B}$）のみで構成される：
 
 $$
 \text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
@@ -74,7 +74,8 @@ max_faces_gate3 = expected_faces + 10
 n_facets = 120000
 binary_bytes = 80 + 4 + 50 * n_facets
 binary_mb_dec = binary_bytes / 1e6
-ascii_mb_dec = 198.0
+ascii_bytes_per_facet = 253  # typical float32 ASCII STL facet record length
+ascii_mb_dec = (ascii_bytes_per_facet * n_facets) / 1e6
 reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
 
 print(
@@ -91,4 +92,4 @@ print(
 | <strong>軸穴・キー溝ツール</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | 共面スリバー面の発生防止 |
 | <strong>ハードゲート 3 面数監査</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | 基準 $138$面（上限 $148$面） | ブーリアン後のファセット膨張検知 |
 | <strong>STEP AP214 出力</strong> | <code>STEPControl_AsIs</code> | B-Rep 原形保持（誤差 $0\,\mu\text{m}$） | 自由曲面の CAM 精度劣化防止 |
-| <strong>IEEE 754 バイナリ STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$（ASCII $198\,\text{MB}$ 比 $96.97\%$ 削減） | 大容量 ASCII I/O ボトルネック解消 |
+| <strong>IEEE 754 バイナリ STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$（ASCII $30.4\,\text{MB}$ 比 $80.2\%$ 削減） | 大容量 ASCII I/O ボトルネック解消 |

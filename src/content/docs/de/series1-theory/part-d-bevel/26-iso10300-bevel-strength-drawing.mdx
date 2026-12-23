@@ -31,16 +31,16 @@ Selbst bei bestandener Festigkeitsprüfung führt das Fehlen des **Einbaumaßes 
 
 ## 1. Ersatzzylinder-Abbildung, Grübchen- & Zahnfußtragfähigkeit
 
-ISO 10300-1 behandelt Gerad- und Spiralkegelräder einheitlich, indem zunächst am mittleren Teilkreisdurchmesser $d_{m1}$ mit Teilkegelwinkel $\delta_1$ und mittlerem Spiralwinkel $\beta_m$ die Ersatzzähnezahl $z_{v1}$ und das Ersatzübersetzungsverhältnis $u_v$ berechnet werden:
+ISO 10300-1 behandelt Gerad- und Spiralkegelräder einheitlich, indem zunächst mit Teilkegelwinkel $\delta_1$ und mittlerem Spiralwinkel $\beta_m$ die Ersatzzähnezahl $z_{v1}$, der Ersatzteilkreisdurchmesser $d_{v1} = d_{m1}/\cos\delta_1$, die äquivalente Normal-Ersatzzähnezahl $z_{vn1}$ und das Ersatzübersetzungsverhältnis $u_v$ berechnet werden:
 
 $$
-z_{v1} = \frac{z_1}{\cos\delta_1 \cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
+z_{v1} = \frac{z_1}{\cos\delta_1}, \qquad z_{vn1} = \frac{z_{v1}}{\cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
 $$
 
-Die Zahnflankenpressung $\sigma_H$ (ISO 10300-2) und Zahnfußspannung $\sigma_F$ (ISO 10300-3) ergeben sich aus der mittleren Umfangskraft $F_{mt}$ und der wirksamen Zahnbreite $b_m$:
+Die Zahnflankenpressung $\sigma_H$ (ISO 10300-2 Methode B1) und Zahnfußspannung $\sigma_F$ (ISO 10300-3 Methode B1) ergeben sich mit $d_{v1}$, der mittleren Umfangskraft $F_{mt}$ und der wirksamen Zahnbreite $b_m$ (Sicherheiten $S_H = \sigma_{HG}/\sigma_H$, $S_F = \sigma_{FG}/\sigma_F$, zulässige Spannungen $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$, $\sigma_{FP} = \sigma_{FG}/S_{F,\min}$):
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_B \sqrt{\frac{F_{mt}}{d_{m1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
 Da $K_{H\beta}$ und $K_{F\beta}$ stark auf Lagersteifigkeit und Einbauabweichungen ($E, P, \Sigma$) reagieren, müssen sie mit der 3-Achs-Kraftberechnung und Gehäuseverformung gekoppelt werden.
@@ -74,13 +74,17 @@ def compute_iso10300_virtual_geometry(
     re = de1 / (2.0 * math.sin(delta1))
     rm = re - 0.5 * facewidth_mm
     dm1 = de1 * (rm / re)
+    dv1 = dm1 / math.cos(delta1)
     mmn = m_et_mm * (rm / re) * math.cos(math.radians(beta_m_deg))
-    zv1 = z1 / (math.cos(delta1) * (math.cos(math.radians(beta_m_deg)) ** 3))
+    zv1 = z1 / math.cos(delta1)
+    zvn1 = zv1 / (math.cos(math.radians(beta_m_deg)) ** 3)
     return {
         "delta1_deg": round(math.degrees(delta1), 3),
         "dm1_mm": round(dm1, 3),
+        "dv1_mm": round(dv1, 3),
         "mmn_mm": round(mmn, 4),
         "zv1": round(zv1, 2),
+        "zvn1": round(zvn1, 2),
     }
 
 
@@ -90,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. Tragbildprüfung und Vollständigkeit der Verzahnungsdaten
 
-Die Datentabelle muss äußeren Stirnmodul $m_e$, Zähnezahlen, Achswinkel $\Sigma = 90^\circ$, Teil-, Kopf- und Fußkegelwinkel ($\delta, \delta_a, \delta_f$), Spiralwinkel $\beta_m$ samt Spiralrichtung sowie Flankenspiel $j_n$ und das lastfreie Tragbild (mittige Ellipse über 40–50 % der Zahnbreite) enthalten. Damit schließt Teil D (Kegelräder) von der Kinematik bis zur ISO 10300-Auslegung vollständig ab.
+Die Datentabelle muss äußeren Stirnmodul $m_{et}$, Zähnezahlen, Achswinkel $\Sigma = 90^\circ$, Teil-, Kopf- und Fußkegelwinkel ($\delta, \delta_a, \delta_f$), Spiralwinkel $\beta_m$ samt Spiralrichtung sowie Flankenspiel $j_n$ und das lastfreie Tragbild (mittige Ellipse über 40–50 % der Zahnbreite) enthalten. Damit schließt Teil D (Kegelräder) von der Kinematik bis zur ISO 10300-Auslegung vollständig ab.
 
-[Quelle: ISO 10300-1/2/3:2014 und ISO 2203 / KS B 0002 (Stand Dezember 2026)] [Source: ISO 10300 & ISO 2203]
+[Quelle: ISO 10300-1/2/3:2014 und ISO 2203 / KS B 0002 (Stand Dezember 2026)]

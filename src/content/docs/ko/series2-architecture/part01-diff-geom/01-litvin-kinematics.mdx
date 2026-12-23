@@ -1,6 +1,6 @@
 ---
 title: 왜 우리는 기어를 쓰는가? — 마찰차의 역학적 한계부터 윌리스(Willis) 공액 맞물림 법칙의 미분기하학적 완전 증명
-description: 평찰차의 마찰 구동 한계와 슬립 역학에서 출발하여, 두 곡면의 상대 기구학, Litvin 맞물림 제1방정식, 윌리스 공액 맞물림 법칙, 오일러-사바리(Euler-Savary) 미분기하학 곡률 방정식, 인볼류트의 자가 적응 불변성 및 접촉점 속도 분해까지 전개하는 정통 기어 기하학 완전 유도
+description: 평마찰차의 마찰 구동 한계와 슬립 역학에서 출발하여, 두 곡면의 상대 기구학, Litvin 맞물림 제1방정식, 윌리스 공액 맞물림 법칙, 오일러-사바리(Euler-Savary) 미분기하학 곡률 방정식, 인볼류트의 자가 적응 불변성 및 접촉점 속도 분해까지 전개하는 정통 기어 기하학 완전 유도
 series: architecture
 part: 1
 chapter: 1
@@ -25,7 +25,7 @@ category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 ---
 ## 1. 서론: 동력 전달 기구의 진화와 마찰차(Friction Wheels)의 역학적 한계
 
-회전 동력을 한 축에서 다른 축으로 전달하는 가장 원초적인 기계적 형태는 두 개의 매끄러운 원통을 상호 압착하여 접촉면의 마찰력으로 회전을 유도하는 <strong>평찰차(Plain Cylindrical Friction Wheels)</strong>이다. 그러나 기계 시스템이 고하중, 고속화, 그리고 엄밀한 각도 동기화(Angular Synchronization)를 요구함에 따라 마찰차 구동 방식은 극복할 수 없는 역학적·기구학적 한계를 노출하였다.
+회전 동력을 한 축에서 다른 축으로 전달하는 가장 원초적인 기계적 형태는 두 개의 매끄러운 원통을 상호 압착하여 접촉면의 마찰력으로 회전을 유도하는 <strong>평마찰차(Plain Cylindrical Friction Wheels)</strong>이다. 그러나 기계 시스템이 고하중, 고속화, 그리고 엄밀한 각도 동기화(Angular Synchronization)를 요구함에 따라 마찰차 구동 방식은 극복할 수 없는 역학적·기구학적 한계를 노출하였다.
 
 ```
 [구동 축 O₁] ──(수직항력 FN 압착)──▶ [접촉점 P (마찰력 Ft ≤ μ FN)] ──(구동)──▶ [종동 축 O₂]
@@ -34,9 +34,9 @@ category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 [거대 베어링 반력 영구 부하]          [미끄럼 슬립 s > 0 발생]            [각속도비 u 변동 및 위상 붕괴]
 ```
 
-### 1.1 평찰차의 접촉 역학 및 접선 전달력의 마찰 구속
+### 1.1 평마찰차의 접촉 역학 및 접선 전달력의 마찰 구속
 
-반경이 각각 $r_1, r_2$인 두 평찰차가 중심거리 $a = r_1 + r_2$를 유지하며 접촉점 $P$에서 외접하고 있다고 가정하자. 구동 휠(Wheel 1)에 회전 토크 $T_1$이 인가될 때, 접촉 계면에서 발생 가능한 최대 원주 접선력(Tangential Traction Force) $F_{t,\max}$는 쿨롱 마찰 법칙(Coulomb's Friction Law)에 의해 두 원통을 직경 방향으로 밀어붙이는 압축 수직항력(Normal Force) $F_N$과 계면 정지 마찰계수 $\mu_s$의 곱으로 구속된다:
+반경이 각각 $r_1, r_2$인 두 평마찰차가 중심거리 $a = r_1 + r_2$를 유지하며 접촉점 $P$에서 외접하고 있다고 가정하자. 구동 휠(Wheel 1)에 회전 토크 $T_1$이 인가될 때, 접촉 계면에서 발생 가능한 최대 원주 접선력(Tangential Traction Force) $F_{t,\max}$는 쿨롱 마찰 법칙(Coulomb's Friction Law)에 의해 두 원통을 직경 방향으로 밀어붙이는 압축 수직항력(Normal Force) $F_N$과 계면 정지 마찰계수 $\mu_s$의 곱으로 구속된다:
 
 $$
 F_t \le F_{t,\max} = \mu_s F_N
@@ -72,7 +72,7 @@ $$
 p_{\max} = \sqrt{\frac{F_N \cdot E^*}{\pi b \left( \frac{r_1 r_2}{r_1 + r_2} \right)}} \propto \sqrt{F_N}
 $$
 
-   토크 전달을 위해 $F_N$을 증대시킬수록 접촉면 하부의 최대 전단응력 $\tau_{\max} \approx 0.300 p_{\max}$가 소재의 항복 강도를 초과하게 되어 조기 피로 박탈(Subsurface Fatigue Spalling)이 유발된다.
+   토크 전달을 위해 $F_N$을 증대시킬수록 접촉면 하부의 최대 전단응력 $\tau_{\max} \approx 0.300 p_{\max}$가 소재의 항복 강도를 초과하게 되어 조기 피로 박리(Subsurface Fatigue Spalling)이 유발된다.
 
 ---
 
@@ -118,7 +118,7 @@ $$
 
 ![그림 1A: 마찰차의 동력 전달 메커니즘과 역학적 한계](/images/part1/ko/fig1a_friction_drive.png)
 
-* **(A) 평찰차 메커니즘**:
+* **(A) 평마찰차 메커니즘**:
   - 구동 휠 $O_1$과 종동 휠 $O_2$가 피치점 $P$에서 점 접촉하며, 수직항력 $F_N$이 축 중심으로 강하게 인가된다.
   - 접선 구동력은 $F_t \le \mu F_N$의 부등식 영역에 갇혀 있으며, 전달 한계 초과 시 $\Delta v = v_1 - v_2 \neq 0$인 슬립 영역이 형성되어 위상각 동기화가 상실된다.
 
@@ -294,13 +294,13 @@ $$
 
 임의의 맞물림 순간에 치면 1과 치면 2가 고정 프레임 $S_f$ 상의 한 점 $K$에서 접촉하고 있다고 가정하자. 고정 프레임 $S_f$의 원점 $O_1$을 기준으로 점 $K$의 위치벡터를 $\mathbf{r}_f = [x_f, y_f, 0]^T$라 하자.
 
-일반적인 다물체 강체 기구학에서 상대 운동 속도 벡터(**Relative Velocity Vector**, $\mathbf{v}^{(12)}$)는 회전 각속도 벡터 외적과 축 간격 병진 속도 $\mathbf{v}_{\text{trans}}$의 합성으로 다음과 같이 정의된다:
+일반적인 다물체 강체 기구학에서 상대 운동 속도 벡터(**Relative Velocity Vector**, $\mathbf{v}^{(12)}$)는 회전 각속도 벡터 외적과 회전 중심 $O_2$의 병진 속도 $\mathbf{v}_{O_2}$ 및 중심 간격 벡터 $\mathbf{R} = \vec{O_1 O_2}$를 이용해 다음과 같이 정의된다:
 
 $$
-\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - (\boldsymbol{\omega}_2 \times \mathbf{r}_1 + \mathbf{v}_{\text{trans}})
+\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - \bigl(\boldsymbol{\omega}_2 \times (\mathbf{r}_1 - \mathbf{R}) + \mathbf{v}_{O_2}\bigr)
 $$
 
-고정 축계 평행 기어 전동에서 $\mathbf{v}_{\text{trans}} = \mathbf{0}$이므로, 고정 프레임 $S_f$ 상의 개별 절대 속도는 다음과 같이 전개된다:
+고정 축계 평행 기어 전동에서 회전축 $O_2$의 병진 속도가 $\mathbf{v}_{O_2} = \mathbf{0}$이므로, 고정 프레임 $S_f$ 상의 개별 절대 속도는 다음과 같이 전개된다:
 
 1. **치면 1에 구속된 점 $K$의 절대 속도 $\mathbf{v}_f^{(1)}$**:
    점 $K$는 회전축 $O_1$을 중심으로 각속도 $\boldsymbol{\omega}_1$로 회전하므로 오일러의 속도 공식에 의해:
@@ -373,11 +373,13 @@ $$
 n_{fy} x_f - n_{fx} y_f = \frac{\omega_2}{\omega_1 + \omega_2} a n_{fy} = r_{w1} n_{fy}
 $$
 
-두 회전 중심을 잇는 중심선($y_f = 0$)과의 교점을 구하기 위해 $y_f = 0$을 대입하면:
+두 회전 중심을 잇는 중심선($y_f = 0$)과의 교점을 구하기 위해 $y_f = 0$을 대입하면 ($n_{fy} \neq 0$, 즉 공통 법선이 중심선과 평행하지 않은 경우):
 
 $$
-n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u} = P
+n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u}
 $$
+
+즉, 중심선과의 교점은 피치점 $P(r_{w1}, 0, 0)$이다.
 
 이 대수적 전개는 <strong>"리트빈 맞물림 제1방정식 </strong>$\mathbf{n} \cdot \mathbf{v}^{(12)} = 0$<strong>을 만족하는 모든 접촉점의 공통 법선은 중심선 상의 고정된 피치점 </strong>$P(r_{w1}, 0, 0)$<strong>를 반드시 통과한다"</strong>는 사실을 닫힌 해로 증명한다.
 
@@ -496,7 +498,7 @@ $$
 
 * **회전 중심과 중심선**: 하부 피니언 중심 $O_1(0, -r_1)$과 상부 대기어 중심 $O_2(0, r_2)$를 잇는 일점쇄선이 중심선이다.
 * **피치점 $P$**: 중심선 상에 위치한 원점 $(0, 0)$이며, 맞물림 전 과정에서 이동하지 않는 불변의 기구학적 순간 중심(Instantaneous Center of Velocity)이다.
-* **공통 법선 $n-n$ (작용선, Line of Action)**: 임의의 치면 접촉점 $K$에서 접선 $t_K-t_K$에 수직인 직선이며, 피치점 $P$를 일정한 작용 압력각 $\alpha = 22.0^\circ$로 관통한다.
+* **공통 법선 $n-n$ (작용선, Line of Action)**: 임의의 치면 접촉점 $K$에서 접선 $t_K-t_K$에 수직인 직선이며, 피치점 $P$를 일정한 작용 압력각 $\alpha = 22.0^\circ$ (도안 가시화용 예시값)로 관통한다.
 * **닮은꼴 직각삼각형 $\Delta O_1 N_1 P \sim \Delta O_2 N_2 P$**:
   - 중심 $O_1$에서 작용선에 내린 수선의 발 $N_1$까지의 거리 $\overline{O_1 N_1} = r_{b1} = r_1 \cos\alpha$
   - 중심 $O_2$에서 작용선에 내린 수선의 발 $N_2$까지의 거리 $\overline{O_2 N_2} = r_{b2} = r_2 \cos\alpha$
@@ -965,8 +967,9 @@ def _compute_loa(geom1: GearToothGeometry, geom2: GearToothGeometry,
     T2x = cx2 - rb2 * math.cos(alpha_wt)
     T2y = cy2 + rb2 * math.sin(alpha_wt)
 
-    # 피치점 P
-    Px = cx1 + r1
+    # 피치점 P (물림 피치원 반경 rw1 사용)
+    rw1 = rb1 / math.cos(alpha_wt)
+    Px = cx1 + rw1
     Py = cy1
 
     # 물림 시작점 A 및 물림 종료점 E 대수적 산출
@@ -986,7 +989,7 @@ def _compute_loa(geom1: GearToothGeometry, geom2: GearToothGeometry,
     }
 ```
 
-H-GEAR STUDIO는 이 연산 결과를 바탕으로 프론트엔드(`GearProfileViewer.tsx`)에서 60 FPS 실시간 2D 맞물림 애니메이션 및 3D LTCA(Loaded Tooth Contact Analysis)를 구동하며, 조립 간섭 오차 $0.000000\text{ mm}$의 완전무결함을 실시간으로 보증합니다.
+H-GEAR STUDIO는 이 연산 결과를 바탕으로 프론트엔드(`GearProfileViewer.tsx`)에서 60 FPS 실시간 2D 맞물림 애니메이션 및 3D LTCA(Loaded Tooth Contact Analysis)를 구동하며, 배정밀도 수치 오차 한계 이내에서 조립 간섭 없이 맞물림을 검증합니다.
 
 ---
 
@@ -994,7 +997,7 @@ H-GEAR STUDIO는 이 연산 결과를 바탕으로 프론트엔드(`GearProfileV
 
 ### 8.1 본 장의 핵심 공학 결론 요약
 
-| 검토 영역 | 평찰차 (Friction Wheel) | 인볼류트 기어 (Involute Gear) |
+| 검토 영역 | 평마찰차 (Friction Wheel) | 인볼류트 기어 (Involute Gear) |
 |---|---|---|
 | **동력 전달 메커니즘** | 계면 마찰 구속 ($F_t \le \mu_s F_N$) | 치형 기하학적 형상 구속 (Positive Mesh) |
 | **속도비 불변성** | 부하 변동 시 슬립 발생 ($s > 0, \Delta u \neq 0$) | 윌리스 법칙에 의해 영구 불변 ($u \equiv \text{const}$) |

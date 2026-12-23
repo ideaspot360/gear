@@ -21,7 +21,7 @@ required_diagrams:
   - "/images/series2/part04/en/ch16_fig2_j2_return_mapping_newton.png"
 series: architecture
 ---
-Because the gear tooth root fillet is a high-gradient geometric notch, meshing it with linear 4-node quadrilateral (Q4) elements triggers **shear locking** under bending and systematically underpredicts peak tensile stress. Adopting 8-node quadratic serendipity elements (**QUAD8**) enables parabolic edge curvature, tracks the trochoid fillet without geometric discretization error, and captures the true stress concentration factor $K_f$.
+Because the gear tooth root fillet is a high-gradient geometric notch, meshing it with linear 4-node quadrilateral (Q4) elements triggers **shear locking** under bending and systematically underpredicts peak tensile stress. Adopting 8-node quadratic serendipity elements (**QUAD8**) enables parabolic edge curvature, tracks the trochoid fillet with high geometric accuracy, and captures the true stress concentration factor $K_f$.
 
 To model local root yielding under peak shock torque, the element integration points must further run a **plane-stress ($\sigma_{33} = 0$) J2 mixed-hardening return mapping** solver.
 
@@ -40,7 +40,7 @@ Using $2 \times 2$ reduced Gauss integration (Barlow stress points) eliminates s
 | Element Type | Nodes | Strain Order | Fillet Tracking | Quadrature |
 | :--- | :---: | :--- | :--- | :--- |
 | Q4 (Linear) | 4 | Constant / Linear | Piecewise linear | $2 \times 2$ |
-| **QUAD8 (Serendipity)** | **8** | **Linear / Quadratic** | **Exact parabolic fit** | **$2 \times 2$ reduced / $3 \times 3$** |
+| **QUAD8 (Serendipity)** | **8** | **Complete linear / incomplete quadratic** | **Parabolic approximation** | **$2 \times 2$ reduced / $3 \times 3$** |
 
 ## 2. Plane-Stress J2 Mixed-Hardening Return Mapping
 

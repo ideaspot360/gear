@@ -66,22 +66,22 @@ $$
 
 임의의 순간 접촉점 $K$에서 두 치면 $\Sigma_1$과 $\Sigma_2$가 공통 법선 $\mathbf{n}$을 공유하며 접촉하고 있다. 피니언 치형의 접촉점 $K$에서의 프로파일 곡률 중심을 $C_1$, 휠 치형의 곡률 중심을 $C_2$라 정의하자.
 
-순간 상대 운동의 관점에서 상대 법선 가속도가 $0$이 되는 점들의 기하학적 궤적은 피치점 $P$를 지나는 원을 형성하며, 이를 기구학에서 <strong>변곡원(Inflection Circle 또는 Bresse Circle)</strong>이라 부른다. 변곡원의 지름 $D_i$는 중심거리와 작동 압력각 $\alpha_w$에 의해 다음과 같이 결정된다:
+순간 상대 운동의 관점에서 상대 법선 가속도가 $0$이 되는 점들의 기하학적 궤적은 피치점 $P$를 지나는 원을 형성하며, 이를 기구학에서 <strong>변곡원(Inflection Circle 또는 Bresse Circle)</strong>이라 부른다. 변곡원의 지름 $D_i$와 작용선(압력각 $\alpha_w$)이 변곡원을 절단하는 현의 길이 $\overline{PI}$는 다음과 같이 결정된다:
 
 $$
-D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+D_i = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} = \frac{r_{w1} r_{w2}}{r_{w1} + r_{w2}}, \qquad \overline{PI} = D_i \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
 $$
 
-공액 치형의 접촉점 $K$와 공통 법선 상에 위치한 피니언 곡률 중심 $C_1$, 그리고 변곡원과 법선이 만나는 변곡 극점 $I_1$ 사이에는 오일러-사바리의 사영 기하학적 관계가 성립한다:
+공통 법선 상에서 피치점 $P$를 원점으로 하는 두 공액 치형의 곡률 중심 부호 위치 $r_1 = \overline{PC}_1$, $r_2 = \overline{PC}_2$와 변곡원 현 $\overline{PI}$ 사이에는 오일러-사바리의 사영 기하학적 관계가 성립한다:
 
 $$
-\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+\frac{1}{r_2} - \frac{1}{r_1} = \frac{1}{\overline{PI}} = \frac{1}{D_i \sin\alpha_w} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
-피니언과 기어 양측의 변곡원 사영 구속식을 결합하여 변곡 극점 거리를 소거하면, 외접 기어 맞물림에 대한 미분기하학의 고전적 금자탑인 **오일러-사바리(Euler-Savary) 방정식**이 유도된다:
+접촉점 $K$의 작용선 부호 거리를 $l = \overline{PK}$라 두면 외접 볼록 치면 쌍에서 $r_1 = l - \rho_1$, $r_2 = l + \rho_2$이므로, 외접 기어 맞물림에 대한 미분기하학의 고전적 금자탑인 **오일러-사바리(Euler-Savary) 방정식**이 유도된다:
 
 $$
-\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
 접촉점이 피치점에 위치하는 순간($K \equiv P$), 접촉점에서의 피니언 곡률 반경은 $\rho_1 = r_{w1} \sin\alpha_w$, 휠 곡률 반경은 $\rho_2 = r_{w2} \sin\alpha_w$가 된다. 따라서 피치점 $P$에서의 두 볼록 치면 간 등가 상대 곡률 반경 $\rho_{\mathrm{red}}$는 다음과 같이 정확히 닫힌 형태로 결정된다:
@@ -296,7 +296,7 @@ $$
 b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
 $$
 
-이 수식은 ISO 6336-2 규격의 치면 면압 계수 계산에서 영역 계수 $Z_H$, 탄성 계수 $Z_E$, 접촉선 계수 $Z_\epsilon$로 표준화되어 반영되는 물리적 원형이다. 그러나 순수한 선접촉은 축 정렬 오차나 하중 하 굽힘 휨이 발생하는 순간 치폭 모서리에 극단적인 응력 집중(Edge Loading)을 유발하여 치단 파손을 초래한다. 따라서 고성능 기어 설계에서는 프로파일 크라우닝($C_\alpha$) 및 리드 크라우닝($C_\beta$)을 의도적으로 인가하여 선접촉을 제어된 국부 타원 점접촉(Point Contact)으로 전이시킴으로써 응력 분산을 달성한다.
+이 수식은 ISO 6336-2 규격의 치면 면압 계수 계산에서 영역 계수 $Z_H$, 탄성 계수 $Z_E$, 물림률 계수 $Z_\epsilon$로 표준화되어 반영되는 물리적 원형이다. 그러나 순수한 선접촉은 축 정렬 오차나 하중 하 굽힘 휨이 발생하는 순간 치폭 모서리에 극단적인 응력 집중(Edge Loading)을 유발하여 치단 파손을 초래한다. 따라서 고성능 기어 설계에서는 프로파일 크라우닝($C_\alpha$) 및 리드 크라우닝($C_\beta$)을 의도적으로 인가하여 선접촉을 제어된 국부 타원 점접촉(Point Contact)으로 전이시킴으로써 응력 분산을 달성한다.
 
 ---
 
@@ -348,7 +348,7 @@ H-GEAR STUDIO의 3차원 LTCA(Loaded Tooth Contact Analysis) 해석 엔진은 �
 import math
 
 def compute_involute_curvature_radius(r: float, r_base: float) -> float:
-    # 임의의 직경 r에서 인볼류트 치형의 국부 곡률 반경 rho 산출: rho = sqrt(r^2 - r_base^2)
+    # 임의의 반경 r에서 인볼류트 치형의 국부 곡률 반경 rho 산출: rho = sqrt(r^2 - r_base^2)
     if r < r_base:
         return 0.0
     return math.sqrt(r**2 - r_base**2)
@@ -419,7 +419,7 @@ def compute_local_compliance(
     return c_total, k_unit
 ```
 
-이 커널 함수는 Float64 배정밀도 CLI 명령어로 즉각 검증할 수 있다:
+이 커널 함수는 Float64 배정밀도 CLI 명령어로 즉각 검증할 수 있다 (아래 `L_T1T2=62.95`는 코드 경로 확인용 합성 스모크 테스트 입력이며, 물리적 작용선 길이는 `(r_w1+r_w2) sin α_w ≈ 22.92 mm`):
 
 ```bash
 python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
@@ -435,7 +435,7 @@ python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from
 | 비교 항목 | 1차 미분기하학 (맞물림 방정식) | 2차 미분기하학 (오일러-사바리 & 곡률 텐서) |
 | :--- | :--- | :--- |
 | **수학적 도구** | 접평면 $T_M \Sigma$, 단위 법선 $\mathbf{n}$ | 제1·제2 기본형, 바인가르텐 사상 $\mathbf{S}$, 뒤팽 표수 |
-| **지배 방정식** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **지배 방정식** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}$ |
 | **물리적 보장** | 간섭 없는 물성 접촉 및 기구학적 속도비 | 국부 접촉 면압 $p_{\max}$, 접촉 타원 크기 $(a_H, b_H)$ |
 | **파손 모드 연계** | 기하학적 치형 간섭, 맞물림 걸림 | 마이크로 피팅, 치면 박탈, 스폴링, 엣지 로딩 |
 | **이동 표구 체계** | 기준 관성 좌표계 $S_f$ | 접촉선을 따르는 다르부 이동 표구 $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ |

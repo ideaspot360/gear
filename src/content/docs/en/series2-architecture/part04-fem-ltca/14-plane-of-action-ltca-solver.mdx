@@ -53,7 +53,7 @@ While bending, shear, and foundation compliance $[C_{\text{tooth}}]$ is linear, 
 The outer Picard/Newton loop updates the diagonal Hertzian compliance $C_{H,ii}(F_i^{(k)})$, while the inner Active-Set QP enforces non-negative contact forces ($F_i \ge 0$) and equilibrium:
 
 $$
-\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} = \{\Delta\} \quad \text{s.t.}\; F_i^{(k+1)} \ge 0,\; \sum F_i^{(k+1)} = F_{\text{total}}
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} = \{g\}, \quad F_i^{(k+1)} \ge 0,\; g_i \ge 0,\; F_i^{(k+1)} g_i = 0,\; \sum_i F_i^{(k+1)} = F_{\text{total}}
 $$
 
 Because $\delta_{0,i}$ encodes tip relief, lead crowning, and shaft misalignment, unloaded nodes naturally drop from the active set ($F_i = 0$).
@@ -86,12 +86,20 @@ def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max
         f_new[idx] = f_sub
 
         if np.all(f_sub >= -1e-12):
-            f = np.maximum(f_new, 0.0)
-            break
+            f_cand = np.maximum(f_new, 0.0)
+            if not np.all(active):
+                gap = C @ f_cand + delta0 - delta_rigid
+                inactive_idx = np.where(~active)[0]
+                min_gap_pos = int(np.argmin(gap[inactive_idx]))
+                if gap[inactive_idx[min_gap_pos]] < -1e-12:
+                    active[inactive_idx[min_gap_pos]] = True
+                    continue
+            f = f_cand
+            return f, delta_rigid
         worst = idx[int(np.argmin(f_sub))]
         active[worst] = False
 
-    return f, delta_rigid
+    raise RuntimeError(f"Active-Set QP failed to converge within {max_iter} iterations")
 ```
 
 In the next chapter, we connect the resulting 3D load distribution $F_i$ to **hybrid FEM root bending stress evaluation**.

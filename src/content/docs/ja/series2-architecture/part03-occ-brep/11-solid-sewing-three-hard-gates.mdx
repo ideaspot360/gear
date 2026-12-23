@@ -1,6 +1,6 @@
 ---
 title: "第2-11章. 3大ハードゲートに基づくソリッド縫合(Sewing)および C++ カーネル幾何整合性監査"
-description: "OpenCASCADE (OCCT 7.9 / 8.0) における BRepBuilderAPI_Sewing 2段階高精度縫合(1e-6〜1e-5 mm)、BRepBuilderAPI_MakeSolid 変換、および単一ソリッド成立・BRepCheck_Analyzer::IsValid()・平面キャップ2枚と C² BSpline 歯面数(6·z)を強制する3大ハードゲート監査パイプライン技術白書"
+description: "OpenCASCADE (OCCT 7.9 / 8.0) における BRepBuilderAPI_Sewing 高精度縫合(1e-6〜1e-5 mm)、BRepBuilderAPI_MakeSolid 変換、および単一ソリッド成立・BRepCheck_Analyzer::IsValid()・平面キャップ2枚と C² BSpline 歯面数(6·z)を強制する3大ハードゲート監査パイプライン技術白書"
 series: architecture
 part: 3
 chapter: 11
@@ -52,7 +52,7 @@ $$
 
 ### 11.2.2 Gate 2: C++ `BRepCheck_Analyzer` カーネル有効性
 
-OCCT の `BRepCheck_Analyzer` を呼び出し、エッジの `SameParameter` 一致性・頂点公差・シェル向き・自由エッジ 0件を検証します：
+OCCT の `BRepCheck_Analyzer` で `SameParameter` 一致性・頂点公差・ワイヤ自己交差・シェル向きを検証し、自由エッジ 0件は `BRepBuilderAPI_Sewing::NbFreeEdges()` またはエッジ-面隣接マップで明示確認します（一般3D面間自己交差には `BRepExtrema_SelfIntersection` / `BOPAlgo_ArgumentAnalyzer` が必要）：
 
 $$
 \text{Hard Gate 2}:\quad \text{BRepCheck\_Analyzer}(S).\text{IsValid}() = \text{True} \;\land\; N_{\text{free\_edges}} = 0
@@ -81,7 +81,7 @@ $$
 | ハードゲート | OCCT C++ / Python 検証対象 | 合格基準 (Zero-Defect) | 遮断される欠陥 |
 | :--- | :--- | :--- | :--- |
 | **Hard Gate 1** | `ShapeType(S)`, `len(Solids)` | `Solid` かつ `1`個 | 開放 `Shell`、分裂 `Compound` |
-| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` かつ自由エッジ `0` | 自己交差、`SameParameter` 不一致 |
+| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` かつ自由エッジ `0` | ワイヤ自己交差、`SameParameter` 不一致 |
 | **Hard Gate 3** | `TopExp_Explorer` (`Geom_Plane`, `BSpline`) | キャップ `2`枚、歯面 $\ge 6z$、ファセット `0` | ファセット膨張 ($F \approx 45z$) |
 
 以下の実行可能 Python 検証カーネルは $z = 21$ 歯車ソリッドに対する3大ハードゲートと縫合公差範囲を検算します：

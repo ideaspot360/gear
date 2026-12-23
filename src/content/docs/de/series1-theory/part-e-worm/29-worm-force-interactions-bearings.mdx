@@ -22,7 +22,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-01 10:24:38"
 ---
-Im Schneckengetriebe wirkt die rotierende Schnecke wie eine Bewegungsschraube und stützt sich mit erheblicher Axialkraft ab. Während bei Schrägstirnrädern der Axialschub nur einen Bruchteil der Umfangskraft ausmacht, bildet beim Schneckentrieb **die Axialkraft der Schnecke ($F_{a1}$) unmittelbar die treibende Umfangskraft ($F_{t2}$) des Schneckenrades**. Bei kleinem Steigungswinkel ($\gamma = 6^\circ\text{–}15^\circ$) übersteigt $F_{a1}$ die Schnecken-Umfangskraft $F_{t1}$ um das Drei- bis Achtfache.
+Im Schneckengetriebe wirkt die rotierende Schnecke wie eine Bewegungsschraube und stützt sich mit erheblicher Axialkraft ab. Während bei Schrägstirnrädern der Axialschub nur einen Bruchteil der Umfangskraft ausmacht, bildet beim Schneckentrieb **die Axialkraft der Schnecke ($F_{a1}$) unmittelbar die treibende Umfangskraft ($F_{t2}$) des Schneckenrades**. Bei kleinem Steigungswinkel ($\gamma = 6^\circ\text{–}15^\circ$) übersteigt $F_{a1}$ die Schnecken-Umfangskraft $F_{t1}$ um das Drei- bis Achtfache; eine falsche Axiallager-Auswahl lässt das Lager daher oft vor dem Bronze-Rad versagen.
 
 Dieses Kapitel leitet die 3-Achs-Kraftkopplung unter Berücksichtigung des Reibungswinkels $\rho$ her und erläutert die thermisch sichere Fest-Los-Lagerung der Schneckenwelle.
 
@@ -30,13 +30,13 @@ Dieses Kapitel leitet die 3-Achs-Kraftkopplung unter Berücksichtigung des Reibu
 
 ## 1. 3-Achs-Kraftkomponenten & Actio-Reactio-Kopplung
 
-Mit Antriebsmoment $T_1$ ($\text{N}\cdot\text{m}$), Teilkreisdurchmesser $d_1$ ($\text{mm}$), Steigungswinkel $\gamma$ und wirksamem Reibungswinkel $\rho = \arctan(\mu_z / \cos\alpha_n)$ ergeben sich Umfangskraft $F_{t1}$, Axialkraft $F_{a1}$ und Radialkraft $F_{r1}$ der Schnecke:
+Mit Antriebsmoment $T_1$ ($\text{N}\cdot\text{m}$), Teilkreisdurchmesser $d_1$ ($\text{mm}$), Steigungswinkel $\gamma$ und wirksamem Reibungswinkel $\rho = \arctan(\mu_z / \cos\alpha_n)$ ergeben sich Umfangskraft $F_{t1}$, Axialkraft $F_{a1}$ und Radialkraft $F_{r1}$ der Schnecke (Schneckenantrieb; bei Rückwärtsantrieb wechselt $\gamma + \rho$ zu $\gamma - \rho$):
 
 $$
 F_{t1} = \frac{2000 \cdot T_1}{d_1}, \qquad F_{a1} = \frac{F_{t1}}{\tan(\gamma + \rho)} = F_{t2}, \qquad F_{r1} = \frac{F_{t1} \tan\alpha_n \cos\rho}{\sin(\gamma + \rho)} = F_{r2}
 $$
 
-Durch die rechtwinklige Achslage ($\Sigma = 90^\circ$) gilt $F_{t2} = F_{a1}$, $F_{a2} = F_{t1}$ sowie $F_{r2} = F_{r1}$. Das Abtriebsmoment $T_2$ enthält unmittelbar den Verzahnungswirkungsgrad $\eta = \tan\gamma / \tan(\gamma + \rho)$.
+Durch die rechtwinklige Achslage ($\Sigma = 90^\circ$) gilt betragsmäßig $F_{t2} = F_{a1}$, $F_{a2} = F_{t1}$ sowie $F_{r2} = F_{r1}$ (vektoriell jeweils entgegengesetzt). Das Abtriebsmoment $T_2$ enthält unmittelbar den Verzahnungswirkungsgrad $\eta = \tan\gamma / \tan(\gamma + \rho)$.
 
 | Kraftkomponente | Schnecke (Antrieb) | Schneckenrad (Abtrieb) | Größenverhältnis ($\gamma = 10^\circ$) |
 | :--- | :--- | :--- | :--- |
@@ -84,6 +84,6 @@ if __name__ == "__main__":
 
 ## 3. Durchbiegungsgrenze ($\delta_w \le 0{,}01 m_x$) & Lagerlebensdauer
 
-Übermäßige Durchbiegung der Schneckenwelle unter $F_{r1}$ und $F_{t1}$ verlagert das Tragbild an den Zahnrand. ISO 14521 empfiehlt eine Begrenzung auf $\delta_w \le 0{,}01 m_x$. Bei der Berechnung der äquivalenten Lagerlast $P = X F_r + Y F_{a1}$ nach ISO 281 muss bei Reversierbetrieb die $L_{10h}$-Lebensdauer für beide Schubrichtungen nachgewiesen werden.
+Übermäßige Durchbiegung der Schneckenwelle unter $F_{r1}$ und $F_{t1}$ verlagert das Tragbild an den Zahnrand. ISO 14521 empfiehlt eine Begrenzung auf $\delta_w \le 0{,}01 m_x$. Bei der Berechnung der äquivalenten Lagerlast $P = X F_r + Y F_{a1}$ nach ISO 281 ($F_r$ = resultierende Radialkraft am jeweiligen Lager; $(X, Y)$ gemäß $F_{a1}/F_r$ vs. $e$) muss bei Reversierbetrieb die $L_{10h}$-Lebensdauer für beide Schubrichtungen nachgewiesen werden.
 
-[Quelle: ISO 14521:2020, DIN 3975-1 und ISO 281:2007 (Stand Dezember 2026)] [Source: ISO 14521 & ISO 281]
+[Quelle: ISO 14521:2020, DIN 3975-1 und ISO 281:2007 (Stand Dezember 2026)]

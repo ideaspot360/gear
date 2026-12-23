@@ -11,7 +11,7 @@ tags: ["gear", "worm-gear", "sliding-velocity", "efficiency", "self-locking", "I
 status: RESERVED
 kernel_verified: true
 fact_check_sources:
-  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "ISO/TS 14521:2020 (Calculation of load capacity of worm gears)"
   - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
   - "https://www.iso.org/standard/70671.html"
 verification_date: "2026-12-17"
@@ -29,13 +29,13 @@ This chapter derives the relative tooth sliding velocity $v_g$ from the velocity
 
 ## 1. Tooth Sliding Velocity ($v_g$) and Friction Coefficient ($\mu_z$)
 
-For an orthogonal $90^\circ$ pair ($\Sigma = 90^\circ$), the worm pitch-line velocity $v_1$ and worm wheel pitch-line velocity $v_2$ are perpendicular. Their vector difference defines the relative sliding velocity $v_g$ ($\text{m/s}$) along the tooth helix:
+For an orthogonal $90^\circ$ pair ($\Sigma = 90^\circ$), the worm pitch-line velocity $v_1$ ($d_1$: mm, $n_1$: rpm) and worm wheel pitch-line velocity $v_2$ are perpendicular. Their vector difference defines the relative sliding velocity $v_g$ ($\text{m/s}$) along the tooth helix:
 
 $$
 v_1 = \frac{\pi d_1 n_1}{60000}, \qquad v_g = \sqrt{v_1^2 + v_2^2} = \frac{v_1}{\cos\gamma}
 $$
 
-Under ISO 14521, the tooth friction coefficient $\mu_z$ is not constant; it varies with $v_g$, oil kinematic viscosity, bronze alloy, and flank roughness $R_a$. As $v_g$ rises, an elastohydrodynamic lubrication (EHL) film develops and reduces friction along a **Stribeck curve**.
+Under ISO/TS 14521, the tooth friction coefficient $\mu_z$ is not constant; it varies with $v_g$, oil kinematic viscosity, bronze alloy, and flank roughness $R_a$. As $v_g$ rises, an elastohydrodynamic lubrication (EHL) film develops and reduces friction along a **Stribeck curve**.
 
 | Operating Regime | Sliding Speed $v_g$ | Friction Range $\mu_z$ | Lubrication State |
 | :--- | :--- | :--- | :--- |
@@ -86,4 +86,4 @@ if __name__ == "__main__":
 
 A classic field hazard arises from confusing static and dynamic self-locking. At rest ($\mu_s \approx 0.11$, $\rho_s \approx 6.7^\circ$), a single-start worm with $\gamma = 5.5^\circ$ holds load. However, under vibration or oil-film formation where running friction drops to $\mu_d \approx 0.04$ ($\rho_d \approx 2.4^\circ$), $\gamma > \rho_d$ and the load can back-drive abruptly. Safety-critical hoists must always pair worm drives with an independent holding brake.
 
-[Source: ISO 14521:2020 and DIN 3975-1:2017 (December 2026)]
+[Source: ISO/TS 14521:2020 and DIN 3975-1:2017 (December 2026)]

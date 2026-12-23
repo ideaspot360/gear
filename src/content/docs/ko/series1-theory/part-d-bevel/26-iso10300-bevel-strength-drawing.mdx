@@ -31,16 +31,16 @@ reserved_at: "2026-12-29 15:47:15"
 
 ## 1. ISO 10300 가상 원통 기어 치환과 접촉·굽힘 강도
 
-ISO 10300-1은 직선 베벨과 스파이럴 베벨을 공통 프레임워크로 다루기 위해, 중원추 피치 직경 $d_{m1}$ 과 피치 원추각 $\delta_1$, 중원추 나선각 $\beta_m$ 을 이용해 가상 원통 기어의 잇수 $z_{v1}$ 과 가상 기어비 $u_v$ 를 먼저 산출한다.
+ISO 10300-1은 직선 베벨과 스파이럴 베벨을 공통 프레임워크로 다루기 위해, 중원추 피치 직경 $d_{m1}$ 과 피치 원추각 $\delta_1$, 중원추 나선각 $\beta_m$ 을 이용해 가상 원통 기어의 잇수 $z_{v1}$, 피치원 직경 $d_{v1} = d_{m1}/\cos\delta_1$, 상당 법선 평치차 잇수 $z_{vn1}$ 및 가상 기어비 $u_v$ 를 먼저 산출한다.
 
 $$
-z_{v1} = \frac{z_1}{\cos\delta_1 \cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
+z_{v1} = \frac{z_1}{\cos\delta_1}, \qquad z_{vn1} = \frac{z_{v1}}{\cos^3\beta_m}, \qquad u_v = \frac{z_{v2}}{z_{v1}} = \left(\frac{z_2}{z_1}\right)^2 \quad (\Sigma = 90^\circ)
 $$
 
-치면 접촉 응력 $\sigma_H$ (ISO 10300-2)와 치근 굽힘 응력 $\sigma_F$ (ISO 10300-3)은 가상 원통 기어의 접선력 및 유효 치폭 $b_m$ 을 기준으로 다음과 같이 계산된다.
+치면 접촉 응력 $\sigma_H$ (ISO 10300-2 Method B1)와 치근 굽힘 응력 $\sigma_F$ (ISO 10300-3 Method B1)은 가상 원통 기어의 피치원 직경 $d_{v1}$, 접선력 $F_{mt}$ 및 유효 치폭 $b_m$ (가상 기어폭)을 기준으로 다음과 같이 계산된다(안전율은 $S_H = \sigma_{HG}/\sigma_H$, $S_F = \sigma_{FG}/\sigma_F$, 허용응력은 $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$, $\sigma_{FP} = \sigma_{FG}/S_{F,\min}$).
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_B \sqrt{\frac{F_{mt}}{d_{m1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
 여기서 $K_{H\beta}$ 와 $K_{F\beta}$ 는 베어링 지지 강성과 장착 오차(축간 오프셋 $E$, 조립 거리 오차 $P$, 축각 오차 $\Sigma$)에 민감하게 반응하므로, 이전 장에서 구한 3축 분력과 하우징 변형량을 반드시 반영해야 한다.
@@ -74,13 +74,17 @@ def compute_iso10300_virtual_geometry(
     re = de1 / (2.0 * math.sin(delta1))
     rm = re - 0.5 * facewidth_mm
     dm1 = de1 * (rm / re)
+    dv1 = dm1 / math.cos(delta1)
     mmn = m_et_mm * (rm / re) * math.cos(math.radians(beta_m_deg))
-    zv1 = z1 / (math.cos(delta1) * (math.cos(math.radians(beta_m_deg)) ** 3))
+    zv1 = z1 / math.cos(delta1)
+    zvn1 = zv1 / (math.cos(math.radians(beta_m_deg)) ** 3)
     return {
         "delta1_deg": round(math.degrees(delta1), 3),
         "dm1_mm": round(dm1, 3),
+        "dv1_mm": round(dv1, 3),
         "mmn_mm": round(mmn, 4),
         "zv1": round(zv1, 2),
+        "zvn1": round(zvn1, 2),
     }
 
 
@@ -90,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. 치접촉 패턴(Tooth Bearing) 검증과 도면 요목표 완결성
 
-도면 우측 상단의 KS B 0002 요목표에는 대단부 모듈 $m_e$, 잇수, 축각 $\Sigma = 90^\circ$, 피치/이끝/이뿌리 원추각($\delta, \delta_a, \delta_f$), 중원추 나선각 $\beta_m$ 및 비틀림 방향(RH/LH), 그리고 법선 백래시 $j_n$ 과 무부하 치접촉 패턴 검사 기준(치폭 중앙 약 40–50% 타원 접촉)이 빠짐없이 들어가야 한다. 이로서 Part D(베벨 기어 공학 체계)의 기구학·트레드골드 근사·스파이럴 기하학·3축 분력·ISO 10300 강도 및 도면 실무가 완결된다.
+도면 우측 상단의 KS B 0002 요목표에는 대단부 모듈 $m_{et}$, 잇수, 축각 $\Sigma = 90^\circ$, 피치/이끝/이뿌리 원추각($\delta, \delta_a, \delta_f$), 중원추 나선각 $\beta_m$ 및 비틀림 방향(RH/LH), 그리고 법선 백래시 $j_n$ 과 무부하 치접촉 패턴 검사 기준(치폭 중앙 약 40–50% 타원 접촉)이 빠짐없이 들어가야 한다. 이로써 Part D(베벨 기어 공학 체계)의 기구학·트레드골드 근사·스파이럴 기하학·3축 분력·ISO 10300 강도 및 도면 실무가 완결된다.
 
 [출처: ISO 10300-1/2/3:2014 및 ISO 2203 / KS B 0002 규격 (2026년 12월 기준)]

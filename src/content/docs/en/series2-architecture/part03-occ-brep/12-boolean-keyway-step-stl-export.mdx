@@ -51,7 +51,7 @@ Once verified, the solid branches into two serialization tracks. For CAM and com
 
 ![Lossless STEP AP214 B-Rep Export vs Binary STL Tessellation](/images/series2/part03/en/ch12_fig2_step_ap214_vs_binary_stl.png)
 
-ASCII STL repeats vertex text strings and bloats a 120,000-facet gear to roughly $198\,\text{MB}$, whereas IEEE 754 Binary STL stores an 80-byte header, a 4-byte facet count integer, and exactly 50 bytes per triangle ($12\,\text{B}$ normal, $36\,\text{B}$ vertices, $2\,\text{B}$ attribute):
+ASCII STL repeats vertex text strings and bloats a 120,000-facet gear to roughly $30.4\,\text{MB}$ (typical float32 ASCII, $\approx 253\,\text{B/facet}$), whereas IEEE 754 Binary STL stores an 80-byte header, a 4-byte facet count integer, and exactly 50 bytes per triangle ($12\,\text{B}$ normal, $36\,\text{B}$ vertices, $2\,\text{B}$ attribute):
 
 $$
 \text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
@@ -74,7 +74,8 @@ max_faces_gate3 = expected_faces + 10
 n_facets = 120000
 binary_bytes = 80 + 4 + 50 * n_facets
 binary_mb_dec = binary_bytes / 1e6
-ascii_mb_dec = 198.0
+ascii_bytes_per_facet = 253  # typical float32 ASCII STL facet record length
+ascii_mb_dec = (ascii_bytes_per_facet * n_facets) / 1e6
 reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
 
 print(
@@ -91,4 +92,4 @@ print(
 | <strong>Bore & Keyway Tool</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | Coplanar sliver face degeneracy |
 | <strong>Hard Gate 3 Face Audit</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | $138$ baseline ($148$ upper bound) | Post-boolean polyhedral facet bloat |
 | <strong>STEP AP214 Export</strong> | <code>STEPControl_AsIs</code> | Exact B-Rep ($0\,\mu\text{m}$ loss) | Freeform CAM surface approximation |
-| <strong>IEEE 754 Binary STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ ($96.97\%$ smaller vs $198\,\text{MB}$) | Massive ASCII STL I/O bottleneck |
+| <strong>IEEE 754 Binary STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ ($80.2\%$ smaller vs $30.4\,\text{MB}$) | Massive ASCII STL I/O bottleneck |

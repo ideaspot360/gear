@@ -23,7 +23,7 @@ reserved_at: "2027-01-02 09:27:44"
 ---
 Bei dauerlaufenden Schneckengetrieben wird die Katalog-Nennleistung meist nicht durch Zahnbruch, sondern durch die **thermische Grenzleistung** begrenzt. Eine einsatzgehärtete Stahlschnecke gegen ein Rad aus Zinnbronze (CuSn12) verkraftet hohe Gleitlasten; liegt der Wirkungsgrad $\eta$ jedoch bei 75 %, wandeln sich 25 % der Antriebsleistung unmittelbar in Wärme um. Überschreitet die Ölsumpftemperatur $85\text{–}100^\circ\text{C}$, bricht der EHD-Schmierfilm zusammen.
 
-Die Normen **DIN 3996** und **ISO 14521** prüfen daher vier Versagensarten gemeinsam: Verschleiß, Grübchen, Zahnbruch und Erwärmung. Dieses Kapitel fasst die Nachweise und die Wärmebilanz zusammen.
+Die Normen **DIN 3996** und **ISO/TS 14521** prüfen daher vier Versagensarten gemeinsam: Verschleiß, Grübchen, Zahnbruch und Erwärmung (sowie die Schneckendurchbiegung $\delta_m$). Dieses Kapitel fasst die Nachweise und die Wärmebilanz zusammen.
 
 ![Vier Tragfähigkeitsnachweise nach DIN 3996 / ISO 14521](/images/series1/part-e/de/ch30_fig1_din3996_4_failure_modes.png)
 
@@ -41,10 +41,10 @@ Neben Grübchen und Zahnfußspannung erfordert die Bronze-Radverzahnung den expl
 Für die mittlere Flankenpressung $\sigma_{Hm}$ und Zahnfuß-Schubspannung $\tau_F$ gilt:
 
 $$
-\sigma_{Hm} = \sqrt{\frac{F_{t2}}{d_2 \, b_{2H}} \, p_m^*} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
+\sigma_{Hm} = \frac{0{,}5}{\pi}\sqrt{\frac{p_m^* \, T_2 \cdot 10^3 \, E_{\text{red}}}{a^3}} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
 $$
 
-Hierbei bezeichnen $b_{2H}$ und $b_{2R}$ die wirksamen Radbreiten sowie $Y_\gamma = 1 / \cos\gamma$ den Steigungswinkelfaktor.
+Hierbei sind $p_m^*$ der dimensionslose mittlere Pressungsparameter, $E_{\text{red}}$ ($\text{N/mm}^2$) der reduzierte Elastizitätsmodul, $T_2$ ($\text{N}\cdot\text{m}$) das Abtriebsmoment und $a$ ($\text{mm}$) der Achsabstand. $b_{2R}$ bezeichnet die wirksame Radbreite für den Schubnachweis (Kranzstärkefaktor $Y_K = 1{,}0$) und $Y_\gamma = 1 / \cos\gamma$ den Steigungswinkelfaktor.
 
 ## 2. Wärmebilanz & Berechnung der Ölsumpftemperatur
 
@@ -53,8 +53,10 @@ Die Gesamtverlustleistung $P_V$ ($\text{W}$) setzt sich aus Zahngleitverlust $P_
 ![Wärmebilanz & Ölsumpftemperatur-Modell am Schneckengetriebe](/images/series1/part-e/de/ch30_fig2_worm_thermal_equilibrium.png)
 
 $$
-P_V = P_{\text{in}}(1 - \eta) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
+P_V = P_{\text{in}}(1 - \eta_z) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
 $$
+
+Dabei bezeichnet $\eta_z$ den Verzahnungswirkungsgrad (`eta_mesh` im Python-Code), getrennt vom Gesamtwirkungsgrad $\eta$, um Doppelzählungen von $P_{V0}, P_{VB}, P_{VD}$ zu vermeiden.
 
 ```python
 def evaluate_worm_thermal_equilibrium(
@@ -87,4 +89,4 @@ if __name__ == "__main__":
 
 Reicht freie Konvektion ($\alpha_L \approx 15\text{–}20\text{ W/m}^2\text{K}$) nicht aus, heben ein Wellenlüfter ($\alpha_L \approx 35\text{–}55\text{ W/m}^2\text{K}$), vergrößerte Kühlrippen $A_{\text{eff}}$ oder synthetische PAO/PAG-Öle die thermische Grenzleistung deutlich an. Damit schließt Teil E (Schneckengetriebe) vollständig ab.
 
-[Quelle: DIN 3996:2019 und ISO 14521:2020 (Stand Dezember 2026)] [Source: DIN 3996 & ISO 14521]
+[Quelle: DIN 3996:2019 und ISO/TS 14521:2020 (Stand Dezember 2026)]

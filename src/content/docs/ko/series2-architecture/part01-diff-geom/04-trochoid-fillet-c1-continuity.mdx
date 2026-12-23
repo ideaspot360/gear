@@ -66,7 +66,7 @@ tags:
 인볼류트 치형을 깎아내는 랙 공구의 주 절삭날은 피치선에 대해 경사각 $\alpha_0$를 이루는 직선이다. 절삭날 상의 위치를 나타내는 1차원 매개변수를 $u$라 할 때, 직선부의 위치 벡터 $\mathbf{r}_t^{(s)}(u)$는 다음과 같이 정식화된다:
 
 $$
-\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 - h_a \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
+\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
 $$
 
 여기서 $u$는 직선을 따른 파라미터 거리이며, 압력각 $\alpha_0$에 의해 직선의 단위 법선 벡터 $\mathbf{n}_t^{(s)}$는 전 영역에서 일정한 방향을 유지한다:
@@ -86,7 +86,7 @@ $$
 이 기하학적 중심 좌표를 바탕으로, 각도 파라미터 $\theta \in [\alpha_0, \, \pi/2]$를 매개변수로 취하는 팁 원호부의 위치 벡터 $\mathbf{r}_t^{(c)}(\theta)$는 다음과 같이 표현된다:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 팁 원호의 외향 단위 법선 벡터 $\mathbf{n}_t^{(c)}(\theta)$는 매개변수 $\theta$의 순수 삼각함수로 유도된다:
@@ -118,21 +118,21 @@ $$
 공구 좌표계 $S_t$의 임의의 점을 기어 블랭크 좌표계 $S_1$으로 사상하는 $3 \times 3$ 동차 변환 행렬 $\mathbf{M}_{1t}(\phi)$는 랙의 직선 이송과 블랭크의 회전을 합성하여 다음과 같이 구성된다:
 
 $$
-\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\sin\phi - \phi\cos\phi) \\ \sin\phi & \cos\phi & -r(\cos\phi + \phi\sin\phi) \\ 0 & 0 & 1 \end{bmatrix}
+\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\cos\phi + \phi\sin\phi) \\ \sin\phi & \cos\phi & r(\sin\phi - \phi\cos\phi) \\ 0 & 0 & 1 \end{bmatrix}
 $$
 
 ### 3.2 상대 속도장 $\mathbf{v}_t^{(t1)}$과 리트빈 맞물림 기본방정식
 
-랙 공구 상의 점 $(x_t, y_t)$에서 기어 블랭크에 대한 랙의 상대 속도 벡터 $\mathbf{v}_t^{(t1)}$을 공구 좌표계 성분으로 표현하면 다음과 같다 (기어 회전 각속도를 $\omega_1 = 1$로 정규화):
+랙 공구 상의 점 $(x_t, y_t)$에서 기어 블랭크에 대한 랙의 상대 속도 벡터 $\mathbf{v}_t^{(t1)}$을 공구 좌표계 성분으로 표현하면 다음과 같다 (랙이 $+y_t$ 방향으로 $s = r\phi$만큼 병진 이송하고 블랭크가 각속도 $\omega_1$로 회전):
 
 $$
-\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1 y_t \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t \\ -x_t \end{bmatrix}
+\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1(y_t - r\phi) \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t - r\phi \\ -x_t \end{bmatrix}
 $$
 
 리트빈의 포락면 창성 이론에 따라, 공구 프로파일이 창성하는 포락선이 형성되기 위한 필요충분조건은 접촉점에서 공구의 법선 벡터와 상대 속도 벡터가 직교해야 한다는 맞물림 기본방정식($f = \mathbf{n} \cdot \mathbf{v}^{(t1)} = 0$)이다:
 
 $$
-f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( y_t^{(c)}(\theta)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
+f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( (y_t^{(c)}(\theta) - r\phi)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
 $$
 
 ### 3.3 회전 파라미터 $\phi(\theta)$의 닫힌형 해석적 해 및 연장 트로코이드 포락선
@@ -140,7 +140,7 @@ $$
 팁 원호 위치 벡터 $\mathbf{r}_t^{(c)}(\theta)$의 성분을 맞물림 방정식에 직접 대입하고 정리하면, 창성각 $\phi$와 팁 각도 $\theta$ 사이의 엄밀한 대수적 관계식이 도출된다:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r} = \frac{y_{c0} + x_{c0}\cot\theta}{r}
 $$
 
 이 해석적 해는 수치적 비선형 방정식 탐색(Newton-Raphson)을 거치지 않고도, 임의의 팁 파라미터 $\theta$에 대응하는 맞물림 회전각 $\phi$를 기계 정밀도(Machine Epsilon) 한계 내에서 즉각적으로 연산할 수 있음을 의미한다.
@@ -171,10 +171,10 @@ $$
 
 ### 3.4 팁 반경 샤프 코너 극한($\rho_{a0} \to 0$)에서의 특이점 거동 및 언더컷 한계 조건
 
-공구 팁 반경이 $0$으로 수렴하는 극한($\rho_{a0} \to 0$, 샤프 코너 랙)에서 치저 필렛 곡선은 중심 궤적 트로코이드 $\mathbf{r}_C(\phi)$ 자체로 축퇴한다. 창성 궤적 상에서 반경 방향 정체선 및 첨두 특이성(Cusp Singular Line)이 형성되는 조건은 접선 속도의 주성분이 정지하는 한계선이다:
+공구 팁 반경이 $0$으로 수렴하는 극한($\rho_{a0} \to 0$, 샤프 코너 랙)에서 치저 필렛 곡선은 중심 궤적 트로코이드 $\mathbf{r}_C(\phi)$ 자체로 축퇴한다. 한편 유한한 팁 반경 $\rho_{a0} > 0$을 갖는 실제 오프셋 필렛 포락선 $\mathbf{r}_F(\phi)$에서 첨두 특이점(Cusp Singularity)이 발생하는 조건은 중심 궤적의 곡률 반경 $\rho_C(\phi)$가 팁 반경과 같아지는 조건이다 (중심 궤적 $\mathbf{r}_C(\phi)$ 자체는 $h_f > 0$일 때 $\|d\mathbf{r}_C/d\phi\|^2 = h_f^2 + (r\phi)^2 \ge h_f^2 > 0$이므로 모든 실수 $\phi$에서 매끄럽다):
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \mathbf{0} \implies -h_f\cos\phi + r\phi\sin\phi = 0 \iff \tan\phi = \frac{h_f}{r\phi}
+\rho_C(\phi) = \rho_{a0} \iff \kappa_C(\phi) = \frac{1}{\rho_{a0}}
 $$
 
 이 첨두 궤적이 인볼류트 작용선 간섭점 $T_1$($r\sin^2\alpha_0$)을 초과하여 침범할 때 비가역적인 치형 언더컷(Undercutting)이 발생한다. 샤프 코너 공구와 반경 $\rho_{a0} = c^* m$을 갖는 둥근 공구의 언더컷 한계 최소 잇수 $z_{\min}$은 다음과 같이 유도된다:
@@ -204,15 +204,15 @@ $$
 직선 날의 맞물림 파라미터 관계식 $\phi_{\text{inv}}(u)$는 선형 대수식으로 귀결된다:
 
 $$
-\phi_{\text{inv}}(u) = \frac{u - h_a \tan\alpha_0 + \frac{\pi m}{4}\cos\alpha_0}{r \cos\alpha_0}
+\phi_{\text{inv}}(u) = \frac{u/\sin\alpha_0 + \frac{\pi m}{4}}{r}
 $$
 
 ### 4.2 전이점 $T$에서의 위치 연속성 ($C^0$ Continuity)
 
-공구 상에서 직선 날과 팁 원호가 만나는 경계 파라미터는 $\theta = \alpha_0$이며, 이에 대응하는 직선 파라미터는 $u_0 = (x_{c0} + \rho_{a0}\sin\alpha_0 + h_a)/\cos\alpha_0$이다. 두 식에 각각 경계값을 대입하여 블랭크 좌표계에서의 위치 벡터를 계산하면:
+공구 상에서 직선 날과 팁 원호가 만나는 경계 파라미터는 $\theta = \alpha_0$이며, 이에 대응하는 직선 파라미터는 $u_0 = (x_{c0} - \rho_{a0}\sin\alpha_0)/\cos\alpha_0$이다. 두 식에 각각 경계값을 대입하여 블랭크 좌표계에서의 위치 벡터를 계산하면:
 
 $$
-\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} + \rho_{a0}\sin\alpha_0 + h_a}{\cos\alpha_0}
+\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} - \rho_{a0}\sin\alpha_0}{\cos\alpha_0}
 $$
 
 인볼류트 곡선의 시작점과 트로코이드 필렛의 끝점은 블랭크 좌표계 상에서 정확히 단일한 공간 좌표 $\mathbf{r}_T = \mathbf{r}_{Ff}$로 수렴하여 간극이나 분리 없는 **$C^0$ 위치 연속성**을 만족한다.
@@ -264,7 +264,7 @@ $$
 반면, 팁 원호가 소인한 트로코이드 필렛 측의 곡률 반경 $\rho_{\text{fillet}}$ 및 곡률 $\kappa_F$는 오일러-사바리(Euler-Savary) 방정식에 의해 결정된다:
 
 $$
-\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
+\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{(e / \sin\alpha_0)^3}{(e / \sin\alpha_0)^2 + r e}, \quad e = h_f - \rho_{a0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
 $$
 
 수치적으로 모듈 $m=3.0\text{ mm}$, 잇수 $z=18$, 압력각 $\alpha_0=20^\circ$, 팁 반경 계수 $c^*=0.38$인 표준 기어에 대해 계산해보면 인볼류트 측과 트로코이드 측 곡률 사이에는 유한한 단차, 즉 <strong>유한한 곡률 도약(</strong>$C^2$<strong> 곡률 불연속 점프, </strong>$C^2$<strong> Curvature Discontinuity)</strong>이 존재한다:
@@ -336,16 +336,15 @@ def compute_trochoid_fillet_profile(m: float, z: int, alpha_deg: float,
     theta = np.linspace(alpha, np.pi / 2.0, num_points)
     
     # 맞물림 기본방정식에 따른 회전각 phi(theta) 닫힌형 해
-    cot_theta = 1.0 / np.tan(theta)
-    phi = (y_c0 - rho_a0 * np.cos(theta)) / r + ((x_c0 + rho_a0 * np.sin(theta)) / r + 1.0) * cot_theta
+    phi = (y_c0 + x_c0 / np.tan(theta)) / r
     
     # 공구 좌표계 팁 좌표
-    x_t = x_c0 + rho_a0 * np.sin(theta)
-    y_t = y_c0 - rho_a0 * np.cos(theta)
+    x_t = x_c0 - rho_a0 * np.sin(theta)
+    y_t = y_c0 + rho_a0 * np.cos(theta)
     
     # 좌표 변환 행렬 M_1t(phi) 적용
-    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
-    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t - r * (np.cos(phi) + phi * np.sin(phi))
+    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.cos(phi) + phi * np.sin(phi))
+    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
     
     # 전이 경계점(theta = alpha)에서의 단위 접선 벡터 검증
     phi_0 = phi[0]

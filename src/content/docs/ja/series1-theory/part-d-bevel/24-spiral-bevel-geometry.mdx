@@ -44,8 +44,10 @@ $$
 ![ねじれ角 (βm) による重なりかみ合い率と軸方向スラスト](/images/series1/part-d/ja/ch24_fig2_spiral_angle_and_contact_ratio.png)
 
 $$
-\varepsilon_{v\beta} = \frac{b \tan\beta_m}{\pi\, m_{mn}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
+\varepsilon_{v\beta} = \frac{b \sin\beta_m}{\pi\, m_{mn}} = \frac{b \tan\beta_m}{\pi\, m_{mt}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
 $$
+
+上記の $\varepsilon_{v\gamma}$ は ISO 10300-1 Method B2（AGMA 2003）の修正総合かみ合い率であり、仮想円筒歯車近似（Method B1）では線形和 $\varepsilon_{v\gamma} = \varepsilon_{v\alpha} + \varepsilon_{v\beta}$ を用いる。
 
 | 歯車形式 | 標準 $\beta_m$ | 重なりかみ合い率 $\varepsilon_{v\beta}$ | 主な特徴 |
 | :--- | :---: | :---: | :--- |
@@ -56,7 +58,7 @@ $$
 軸方向スラスト $F_a$ はねじれ方向と回転方向により符号が反転するため、前進駆動時にピニオンが頂点から押し出される向きにねじれ方向を選定する。
 
 $$
-F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \tan\beta_m \cos\delta \right)
+F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \sin\beta_m \cos\delta \right)
 $$
 
 ```python
@@ -69,10 +71,10 @@ def spiral_bevel_forces_and_cr(
     an = math.radians(alpha_n_deg)
     bm = math.radians(beta_m_deg)
     dl = math.radians(delta_deg)
-    eps_vb = (b * math.tan(bm)) / (math.pi * m_mn)
+    eps_vb = (b * math.sin(bm)) / (math.pi * m_mn)
     eps_vg = math.hypot(eps_va, eps_vb)
-    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.tan(bm) * math.cos(dl))
-    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.tan(bm) * math.cos(dl))
+    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.sin(bm) * math.cos(dl))
+    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.sin(bm) * math.cos(dl))
     return {
         "eps_v_beta": eps_vb,
         "eps_v_gamma": eps_vg,

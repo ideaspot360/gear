@@ -104,7 +104,7 @@ $$
 
 ### 3.1 包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence) と共通接平面拘束
 
-創成される歯車の実体歯面 $\Sigma_2$ は、工具曲面族 $\mathbf{r}_2(u, \theta, \phi, \psi)$ の包絡面 (Envelope Surface) として幾何学的に決定される。包絡面の微分幾何学における<strong>包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence)</strong>に従い、包絡面 $\Sigma_2$ が存在するための条件は、任意の瞬間接触点において**曲面族のすべての一般化パラメータ偏微分ベクトルが共通接平面 (Common Tangent Plane) に属さなければならない**ことである。
+創成される歯車の実体歯面 $\Sigma_2$ は、工具曲面族 $\mathbf{r}_2(u, \theta, \phi, \psi)$ の包絡面 (Envelope Surface) として幾何学的に決定される。包絡面の微分幾何学における<strong>包絡面存在の必要十分条件 (Necessary and Sufficient Conditions of Envelope Existence)</strong>に従い、包絡面 $\Sigma_2$ が存在するための条件は、任意の瞬間接触点において<strong>曲面族のすべての一般化パラメータ偏微分ベクトルが共通接平面 (Common Tangent Plane) に属さなければならない</strong>ことである。
 
 被削材座標系 $S_2$ における曲面族の位置ベクトルの全微分 $d\mathbf{r}_2$ は次のように展開される：
 
@@ -213,19 +213,19 @@ $$
 歯車ブランクが基準ピッチ円半径 $r = m z / 2$ を基準に角速度 $\omega$ で回転するとき（$\phi = \omega t$, 単位: rad）、ラック工具はピッチ線に沿って $s = r \phi$ の純粋な直線並進移動を行う。ラック座標系 $S_c$ 上で観測される工具とブランク間の相対速度場 $\mathbf{v}_c^{(ct)}$ は次のようになる：
 
 $$
-\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega r \phi - \omega u \cos\alpha_n \\ \omega u \sin\alpha_n \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -r \phi - u \cos\alpha_n \\ u \sin\alpha_n \\ 0 \end{bmatrix}_c
+\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega u \cos\alpha_n \\ \omega (r \phi + u \sin\alpha_n) \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -u \cos\alpha_n \\ r \phi + u \sin\alpha_n \\ 0 \end{bmatrix}_c
 $$
 
 この相対速度ベクトルと単位法線ベクトル $\mathbf{n}_c$ の内積をとり、噛み合い基本方程式 $f(u, \phi) = 0$ を展開すると、顕著な代数的相殺が生じる：
 
 $$
-f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \cos\alpha_n) = 0 \implies u(\phi) = -r \phi \cos\alpha_n
+f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \sin\alpha_n) = 0 \implies u(\phi) = -r \phi \sin\alpha_n
 $$
 
-すなわち、任意の回転角 $\phi$ に対応する直線刃上の接触点パラメータ $u$ は、$u(\phi) = -r \phi \cos\alpha_n$ という唯一の閉形式代数解（Closed-Form Solution）として一意に求まる。この解を歯車ブランクの回転座標系 $S_2$ へ逆変換すると、以下の歯形位置ベクトルが得られる：
+すなわち、任意の回転角 $\phi$ に対応する直線刃上の接触点パラメータ $u$ は、$u(\phi) = -r \phi \sin\alpha_n$ という唯一の閉形式代数解（Closed-Form Solution）として一意に求まる。この解を歯車ブランクの回転座標系 $S_2$ へ逆変換し、基礎円基準のインボリュート転がり角 $\vartheta = \tan\alpha_n - \phi$ を導入すると、標準インボリュート歯形位置ベクトルが得られる：
 
 $$
-\mathbf{r}_2(\phi) = \begin{bmatrix} r_b (\sin\phi - \phi \cos\phi) \\ r_b (\cos\phi + \phi \sin\phi) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
+\mathbf{r}_2(\vartheta) = \begin{bmatrix} r_b (\sin\vartheta - \vartheta \cos\vartheta) \\ r_b (\cos\vartheta + \vartheta \sin\vartheta) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
 $$
 
 ここで $r_b = r \cos\alpha_n$ は基礎円半径である。この導出結果は、幾何学的に純粋定義される<strong>厳密なインボリュート曲線（Exact Involute Curve）</strong>の媒介変数表示と $0.000000\text{ mm}$ の誤差もなく完全一致する。これにより、直線切削刃を持つラックカッタが噛み合い基本方程式に従って包絡する曲面は、必然的にインボリュートヘリコイドであることが数学的に証明される。
@@ -246,7 +246,7 @@ $$
 \Delta = \frac{\partial(f_1, f_2)}{\partial(u, \theta)} = \det \begin{bmatrix} \frac{\partial f_1}{\partial u} & \frac{\partial f_1}{\partial \theta} \\ \frac{\partial f_2}{\partial u} & \frac{\partial f_2}{\partial \theta} \end{bmatrix} \ne 0
 $$
 
-$\Delta \neq 0$ である限り、この方程式の解は曲線（線）ではなく、**単一の孤立した瞬間接触点（Characteristic Point） $M(u^*, \theta^*, \phi_0, \psi_0)$** へと完全に収束する。
+$\Delta \neq 0$ である限り、この方程式の解は曲線（線）ではなく、<strong>単一の孤立した瞬間接触点（Characteristic Point）</strong> $M(u^*, \theta^*, \phi_0, \psi_0)$ へと完全に収束する。
 
 工具と被削材が2次元パラメータ空間 $(\phi, \psi)$ 全体を走査（スキャン）するにつれて、この点 $M$ の2次元軌跡が滑らかな2次元曲面かつ包絡面 (Envelope Surface) $\Sigma_2$ を合成する：
 
@@ -301,7 +301,7 @@ $$
 この特異点判定方程式の解曲線が、実際の歯車の有効噛み合い領域（歯先円 $r_a$ から基礎円 $r_b$ の間）の内部へと侵入する現象こそが、歯車製造現場で最も恐れられる致命的欠陥<strong>「歯元アンダーカット（切り下げ：Undercutting）」</strong>である。転位のない標準平歯車（$x = 0$）においてアンダーカットを回避するための最小歯数条件は、微分幾何学的に次のように導かれる：
 
 $$
-z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 17
+z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 18
 $$
 
 アンダーカットが発生すると、工具の刃先コーナが先行して創成された有効インボリュート歯面の下部を削り取ってしまい、歯厚が急激に薄肉化する。これは有限要素法（FEA）による応力解析において切欠き応力集中係数（$K_t$）を2.5倍以上跳ね上げ、曲げ疲労強度限界を著しく低下させて歯元疲労破壊の直接的原因となる。
@@ -312,38 +312,38 @@ $$
 
 ### 6.1 ラック工具刃先円弧の運動学的包絡軌跡
 
-標準ラック工具の直線刃下部に設けられた先端丸み円弧（$\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$）は、歯車の歯元隅肉部（フィレット）を創成する。ピッチ線からの歯丈距離 $h_f = h_f^* m = 3.750000\text{ mm}$（ここで $h_f^* = 1.25$ は無次元歯元たけ係数）を基準とし、被削材座標系 $S_2$ において観測される刃先円弧中心点 $C$ の運動軌跡は次のように定式化される：
+標準ラック工具の直線刃下部に設けられた先端丸み円弧（$\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$）は、歯車の歯元隅肉部（フィレット）を創成する。全歯元たけ $h_f = h_f^* m = 3.750000\text{ mm}$（$h_f^* = 1.25$）から先端丸み半径を引いた、ピッチ線から円弧中心 $C$ までの距離 $h_{f,\text{center}} = h_f - \rho_{a0} = 2.610000\text{ mm}$ を基準とし、被削材座標系 $S_2$ において観測される刃先円弧中心点 $C$ の運動軌跡は次のように定式化される：
 
 $$
-\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_f) \sin\phi - r \phi \cos\phi \\ (r - h_f) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
+\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_{f,\text{center}}) \sin\phi - r \phi \cos\phi \\ (r - h_{f,\text{center}}) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
 $$
 
 回転角 $\phi$ に関する中心点軌跡の1次導関数（接線速度ベクトル）は以下の通りである：
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_f \cos\phi + r \phi \sin\phi \\ h_f \sin\phi + r \phi \cos\phi \end{bmatrix}
+\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_{f,\text{center}} \cos\phi + r \phi \sin\phi \\ h_{f,\text{center}} \sin\phi + r \phi \cos\phi \end{bmatrix}
 $$
 
-この接線ベクトルを反時計回りに $90^\circ$ 回転して正規化した外向き単位法線ベクトル $\mathbf{n}_C(\phi)$ は次のように求まる：
+この接線ベクトルを反時計回りに $90^\circ$ 回転して正規化した内向き単位法線ベクトル $\mathbf{n}_C(\phi)$（$\mathbf{n}_C(0) = [0, -1]^T$）は次のように求まる：
 
 $$
 \mathbf{n}_C(\phi) = \frac{1}{\left\|\frac{d\mathbf{r}_C}{d\phi}\right\|} \begin{bmatrix} -\frac{dy_C}{d\phi} \\ \frac{dx_C}{d\phi} \end{bmatrix}
 $$
 
-したがって、ラック工具の先端円弧が削り出す歯元フィレット曲線 $\mathbf{r}_{\text{fillet}}$ は、中心軌跡に法線オフセットを重畳した閉形式表示として完結する：
+したがって、ラック工具の先端円弧が削り出す歯元フィレット曲線 $\mathbf{r}_{\text{fillet}}$ は、中心軌跡に内向き法線オフセットを加えた閉形式表示として完結する：
 
 $$
-\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) - \rho_{a0} \, \mathbf{n}_C(\phi)
+\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) + \rho_{a0} \, \mathbf{n}_C(\phi)
 $$
 
 この幾何学的軌跡によって創成される曲線こそが、歯元曲げ応力集中を決定づける<strong>トロコイドフィレット曲線（Trochoid Fillet）</strong>である。
 
 ### 6.2 形状円（Form Circle, $d_{Ff}$）境界点における $C^1$ 連続性の証明
 
-ラック工具上において、直線切削刃と先端円弧が滑らかに接合する幾何学的変曲点パラメータ $u_{\text{trans}}$ は、歯丈 $h_f = h_f^* m$ により以下のように一意に定まる：
+ラック工具上において、直線切削刃と先端円弧が滑らかに接合する変曲点の作用線距離パラメータ $s_{\text{LOA,trans}}$（ラック直線パラメータは $u_{\text{trans}} = h_t / \cos\alpha_n$）は、$h_t = h_f - \rho_{a0}(1 - \sin\alpha_n)$ により以下のように一意に定まる：
 
 $$
-u_{\text{trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
+s_{\text{LOA,trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
 $$
 
 この幾何学的境界点に対応して歯面上に創成される境界直径こそが<strong>歯形形状円直径（Form Circle Diameter, </strong>$d_{Ff}$<strong>）</strong>である。ラック歯形において $u \ge u_{\text{trans}}$ の領域はインボリュート主歯形を創成し、$u < u_{\text{trans}}$ の領域はトロコイドフィレットを創成する：
@@ -368,7 +368,7 @@ $$
 | :--- | :---: | :---: | :---: | :--- |
 | **モジュール (Module)** | $m$ | 3.0 | mm | ISO 53 基本標準モジュール系列 |
 | **標準圧力角 (Pressure Angle)** | $\alpha_n$ | 20.0 (0.349066) | deg (rad) | 基準ピッチ線工具圧力角 |
-| **歯数 (Number of Teeth)** | $z_1$ | 19 | - | アンダーカット限界歯数（$z \ge 17$）満足 |
+| **歯数 (Number of Teeth)** | $z_1$ | 19 | - | アンダーカット限界歯数（$z \ge 18$）満足 |
 | **ピッチ円直径 (Pitch Diameter)** | $d$ | 57.000000 | mm | 基準ピッチ円直径 ($d = m z$) |
 | **基礎円直径 (Base Diameter)** | $d_b$ | 53.562479 | mm | インボリュート発生基礎円直径 ($d_b = d \cos\alpha_n$) |
 | **基礎円ピッチ (Base Pitch)** | $p_b$ | 8.856394 | mm | 法線ピッチおよび作用線歯形間隔 ($p_b = \pi m \cos\alpha_n$) |
@@ -407,7 +407,7 @@ $$
 
 数値計算カーネルの幾何学的収束トレランスは、以下の厳格な基準線に基づいて判定される：
 1. **残差ノルム制限**: $\|\mathbf{F}(\mathbf{x})\| < 10^{-12}$
-2. **座標変位量制限**: $\|\mathbf{x}^{(m+1)} - \mathbf{x}^{(m)}\| < 10^{-9}\text{ mm}$
+2. **座標変位量制限**: $|\Delta u| < 10^{-9}\text{ mm}$、$|\Delta \theta| < 10^{-9}\text{ rad}$（またはスケール済みノルム $\|\mathbf{D}^{-1}\Delta\mathbf{x}\| < 10^{-9}$）
 3. **条件数監視**: $\mathrm{cond}(\mathbf{J}) < 10^6$（特異点接近および数値的発散のリアルタイム検知）
 
 導出された高密度点群データは3次元 NURBS / B-Spline パラメトリック曲面へと再構成され、局所曲率半径の連続性を保証するために最低でも $C^2$ 幾何連続性を満たすよう制御される。
@@ -447,9 +447,9 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
     nx = -dyc / norm
     ny = dxc / norm
     
-    # 包絡線公式: xp = xc - rho * nx, yp = yc - rho * ny
-    xp = xc - rho_f * nx
-    yp = yc - rho_f * ny
+    # 包絡線公式（内向き単位法線）: xp = xc + rho * nx, yp = yc + rho * ny
+    xp = xc + rho_f * nx
+    yp = yc + rho_f * ny
     
     return xp, yp
 ```
@@ -471,11 +471,11 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
 | **噛み合い基本方程式** | $f(u, \theta, \phi) = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ (1式) | $f_1 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\phi)} = 0$, $f_2 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\psi)} = 0$ (2式) |
 | **瞬間接触形態** | 接触特性線 $L_1(\phi)$ (線接触, Line Contact) | 瞬間接触点 $M(\phi, \psi)$ (点接触, Point Contact) |
 | **歯面形状の制御性** | プロファイル転造/ホブ盤の基本形状に従属 | 歯面ねじれ(Twist)およびクラウニングの自由自在な制御 |
-| **特異点/アンダーカット判別** | $3 \times 3$ ヤコビアン判別式 $\det(J) = 0$ | $4 \times 4$ 拡大ヤコビアンのランク低下判別 |
+| **特異点/アンダーカット判別** | $3 \times 3$ ヤコビアン判別式 $\det(J) = 0$ | $5 \times 4$ ヤコビアンのランク低下（$\mathrm{rank} < 4$）判別 |
 | **H-GEAR STUDIO実装** | `_generate_standard_trochoid_fillet` 閉形式解 | 3D LTCA接触点探索ソルバーおよびNURBS B-Rep |
 
 本章で厳密に演繹した2パラメータ包絡面理論と噛み合い基本方程式（$f = \mathbf{n} \cdot \mathbf{v} = 0$）は、3次元空間において2つの剛体が幾何学的干渉を起こすことなく滑らかに動力を伝達するための最小限の運動学的必要条件である。
 
 しかしながら、実機の歯車が高トルク負荷下で噛み合う際に発生する歯面局所応力や弾性変形、荷重伝達誤差（LTE）を正確に評価するためには、歯面の1階微分（法線ベクトル）のみならず、接触点における2階微分、すなわち<strong>主曲率（Principal Curvatures）および測地曲率（Geodesic Curvatures）</strong>の空間的変化を解明しなければならない。
 
-次章 **Ch 2-3** では、微分幾何学の金字塔である**オイラー・サバリー（Euler-Savary）方程式の3次元テンソル一般化**と、共役曲面間における**相対曲率テンソルの厳密な導出プロセス**を深層解剖する。
+次章 **Ch 2-3** では、微分幾何学の金字塔である<strong>オイラー・サバリー（Euler-Savary）方程式の3次元テンソル一般化</strong>と、共役曲面間における**相対曲率テンソルの厳密な導出プロセス**を深層解剖する。

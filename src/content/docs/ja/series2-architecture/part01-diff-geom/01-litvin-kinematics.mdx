@@ -294,13 +294,13 @@ $$
 
 任意の噛み合い瞬間において、歯面1と歯面2が固定系 $S_f$ 上の点 $K$ で接触しているとする。固定系原点 $O_1$ を基準とした点 $K$ の位置ベクトルを $\mathbf{r}_f = [x_f, y_f, 0]^T$ とする。
 
-軸の並進速度 $\mathbf{v}_{\text{trans}}$ を伴う多体剛体機構学における相対運動速度ベクトル(**Relative Velocity Vector**, $\mathbf{v}^{(12)}$)の一般定義式は次の通りである:
+軸 $O_2$ の並進速度 $\mathbf{v}_{O_2}$ および中心距離ベクトル $\mathbf{R} = \vec{O_1 O_2}$ を伴う多体剛体機構学における相対運動速度ベクトル(**Relative Velocity Vector**, $\mathbf{v}^{(12)}$)の一般定義式は次の通りである:
 
 $$
-\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - (\boldsymbol{\omega}_2 \times \mathbf{r}_1 + \mathbf{v}_{\text{trans}})
+\mathbf{v}^{(12)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)} = (\boldsymbol{\omega}_1 \times \mathbf{r}_1) - \bigl(\boldsymbol{\omega}_2 \times (\mathbf{r}_1 - \mathbf{R}) + \mathbf{v}_{O_2}\bigr)
 $$
 
-固定軸平行歯車伝動では $\mathbf{v}_{\text{trans}} = \mathbf{0}$ であるため、各絶対速度は次のように展開される:
+固定軸平行歯車伝動では $\mathbf{v}_{O_2} = \mathbf{0}$ であるため、各絶対速度は次のように展開される:
 
 1. **歯面1に拘束された点 $K$ の絶対速度 $\mathbf{v}_f^{(1)}$**:
 
@@ -370,11 +370,13 @@ $$
 n_{fy} x_f - n_{fx} y_f = \frac{\omega_2}{\omega_1 + \omega_2} a n_{fy} = r_{w1} n_{fy}
 $$
 
-中心線($y_f = 0$)との交点を求めるため $y_f = 0$ を代入すると:
+中心線($y_f = 0$)との交点を求めるため $y_f = 0$ を代入すると ($n_{fy} \neq 0$):
 
 $$
-n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u} = P
+n_{fy} x_f = r_{w1} n_{fy} \implies x_f = r_{w1} = \frac{a}{1 + u}
 $$
+
+すなわち中心線との交点はピッチ点 $P(r_{w1}, 0, 0)$ である。
 
 この代数展開は、<strong>「噛み合い方程式(Equation of Meshing) </strong>$\mathbf{n} \cdot \mathbf{v}^{(12)} = 0$<strong> を満たすすべての接触点における作用線・接触経路(Line of Action / Contact Path)上の共通法線は、中心線上の固定されたピッチ点 </strong>$P(r_{w1}, 0, 0)$<strong> を必ず通過する」</strong>という事実を閉形式で証明する。
 
@@ -486,11 +488,11 @@ $$
 ![図2: ウィリス噛合い法則の幾何学的証明](/images/part1/ja/fig2_willis_law_geometry.png)
 
 上記 [Figure 2] は、証明されたウィリスの法則のすべての幾何学的要素を正確に可視化したものである:
-*(注: 第2節の大数展開では Litvin の標準規約に従い $O_1$ を原点、中心線を水平軸としたが、Figure 2 では視覚的対称性のためにピッチ点 $P$ を原点 $(0, 0)$、中心線を垂直軸として配置している。機構学的不変関係は座標系の平行移動・回転に完全に独立である。)*
+*(注: 第2節の代数展開では Litvin の標準規約に従い $O_1$ を原点、中心線を水平軸としたが、Figure 2 では視覚的対称性のためにピッチ点 $P$ を原点 $(0, 0)$、中心線を垂直軸として配置している。機構学的不変関係は座標系の平行移動・回転に完全に独立である。)*
 
 * **回転中心と中心線**: 下部ピニオン中心 $O_1(0, -r_1)$ と上部大歯車中心 $O_2(0, r_2)$ を結ぶ一点鎖線が中心線である。
 * **ピッチ点 $P$**: 中心線上に位置する原点 $(0, 0)$ であり、運動中不変の幾何学的瞬間中心である。
-* **共通法線 $n-n$ (作用線, Line of Action)**: 接触点 $K$ で接線 $t_K-t_K$ に直交し、ピッチ点 $P$ を一定の噛み合い圧力角 $\alpha = 22.0^\circ$ で貫通する。
+* **共通法線 $n-n$ (作用線, Line of Action)**: 接触点 $K$ で接線 $t_K-t_K$ に直交し、ピッチ点 $P$ を一定の噛み合い圧力角 $\alpha = 22.0^\circ$ (図解用の例示値) で貫通する。
 * **相似直角三角形 $\Delta O_1 N_1 P \sim \Delta O_2 N_2 P$**:
   - 中心 $O_1$ からの垂線の長さ $\overline{O_1 N_1} = r_{b1} = r_1 \cos\alpha$。
   - 中心 $O_2$ からの垂線の長さ $\overline{O_2 N_2} = r_{b2} = r_2 \cos\alpha$。
@@ -918,8 +920,9 @@ def _compute_loa(geom1: GearToothGeometry, geom2: GearToothGeometry,
     T2x = cx2 - rb2 * math.cos(alpha_wt)
     T2y = cy2 + rb2 * math.sin(alpha_wt)
 
-    # ピッチ点 P
-    Px = cx1 + r1
+    # ピッチ点 P (動作ピッチ円半径 rw1)
+    rw1 = rb1 / math.cos(alpha_wt)
+    Px = cx1 + rw1
     Py = cy1
 
     # 噛合い開始点 A および終了点 E の代数的算出

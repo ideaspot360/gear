@@ -1,6 +1,6 @@
 ---
 title: "Kap. 23. Tredgold-Näherung & Herleitung des Ersatzstirnrads"
-description: "Abwicklung des Ergänzungskegels bei Rm nach ISO 10300, Ersatzzähnezahlen zv und zvn mit Spiralwinkelkorrektur βm, virtuelle Überdeckung εvα und Profilverschiebungsaufteilung"
+description: "Abwicklung des Ergänzungskegels bei Rm nach ISO 10300, Ersatzzähnezahlen zv und zvn mit Spiralwinkelkorrektur βm, virtuelle Überdeckung εvα, Unterschnittgrenze und Profilverschiebungsaufteilung"
 sidebar:
   order: 23
   label: "23. Tredgold-Ersatzstirnrad"
@@ -29,7 +29,7 @@ Dieses Kapitel leitet den Ergänzungskegelradius $r_{vm}$, die Ersatzzähnezahl 
 
 ## 1. Ergänzungskegel bei $R_m$ & Ersatzzähnezahlen
 
-Bei $R_m = R_e - 0.5\,b$ gilt $r_m = R_m \sin\delta$ und für den Ergänzungskegelradius $r_{vm}$:
+Bei $R_m = R_e - 0{,}5\,b$ gilt $r_m = R_m \sin\delta$ und für den Ergänzungskegelradius $r_{vm}$:
 
 $$
 r_{vm} = \frac{r_m}{\cos\delta} = R_m \tan\delta
@@ -41,22 +41,24 @@ $$
 z_v = \frac{z}{\cos\delta}, \qquad z_{vn} = \frac{z}{\cos\delta \cdot \cos^3\beta_m}
 $$
 
-## 2. Virtuelle Überdeckung ($\varepsilon_{v\alpha}$) & Profilverschiebung
+## 2. Virtuelle Überdeckung ($\varepsilon_{v\alpha}$), Unterschnittgrenze & Profilverschiebung
 
-Mit dem virtuellen Achsabstand $a_v = r_{vm1} + r_{vm2}$ und Mittelnormalmodul $m_{mn}$ gilt:
+Mit dem virtuellen Achsabstand $a_v = r_{vm1} + r_{vm2}$, dem Mittelstirnmodul $m_{mt} = m_{mn} / \cos\beta_m$ und dem virtuellen Stirneingriffswinkel $\alpha_{vt}$ ($\tan\alpha_{vt} = \tan\alpha_n / \cos\beta_m$, $r_{vb} = r_{vm}\cos\alpha_{vt}$) lautet die allgemeine virtuelle Profilüberdeckung (für Geradkegelräder $\beta_m = 0^\circ$ reduziert sie sich auf $m_{mn}$ und $\alpha_n$):
 
 ![Virtuelle Überdeckung & Unterschnittgrenze](/images/series1/part-d/de/ch23_fig2_virtual_spur_contact_and_undercut.png)
 
 $$
-\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_n}{\pi\, m_{mn} \cos\alpha_n}
+\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_{vt}}{\pi\, m_{mt} \cos\alpha_{vt}}
 $$
 
-| Kegelradtyp | Ersatzzähnezahl $z_{vn}$ | Sphärische Abweichung | ISO 10300 Nutzung |
-| :--- | :--- | :---: | :--- |
-| Geradkegelrad ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $< 0.5\%$ ($\delta < 75^\circ$) | Faktoren $Z_\varepsilon, Y_\varepsilon$ |
-| Spiralkegelrad ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $< 1.0\%$ | Gesamtüberdeckung $\varepsilon_{v\gamma}$ |
+Zur Vermeidung von Unterschnitt bei $h_a^* = 1$ und $\alpha_n = 20^\circ$ liegt die virtuelle Grenzzähnezahl bei $z_{v,\min} = \frac{2 h_a^*}{\sin^2\alpha_n} \approx 17$, woraus die realen Grenzen $z_{\min} = z_{v,\min}\cos\delta$ (Geradkegelrad) bzw. $z_{\min} = z_{v,\min}\cos\delta\cos^3\beta_m$ (Spiralkegelrad) folgen.
 
-Zur ausgeglichenen Gleitgeschwindigkeit empfiehlt ISO 23509 $x_{hm1} = 0.46\,(1 - (z_1/z_2)^2)$.
+| Kegelradtyp | Ersatzzähnezahl $z_{vn}$ | Sphärische Abweichung (Richtwert) | ISO 10300 Nutzung |
+| :--- | :--- | :---: | :--- |
+| Geradkegelrad ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $\lesssim 0{,}5\%$ ($\delta < 75^\circ,\; b/R_e \le 0{,}3$) | Faktoren $Z_\varepsilon, Y_\varepsilon$ |
+| Spiralkegelrad ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $\lesssim 1{,}0\%$ ($b/R_e \le 0{,}3$) | Gesamtüberdeckung $\varepsilon_{v\gamma}$ |
+
+Zur ausgeglichenen Gleitgeschwindigkeit bei $\Sigma = 90^\circ$, $\alpha_n = 20^\circ$ und Summenverschiebung null ($x_{hm2} = -x_{hm1}$) empfiehlt ISO 23509 $x_{hm1} = 0{,}46\,(1 - (z_1/z_2)^2)$. Für $\Sigma = 90^\circ, z_1 = 16, z_2 = 32, m_{mn} = 4\text{ mm}, \beta_m = 0^\circ$ ergeben sich z. B. $\delta_1 = 26{,}57^\circ$, $\delta_2 = 63{,}43^\circ$, $z_{v1} = 17{,}89$, $z_{v2} = 71{,}55$ und $x_{hm1} = 0{,}345$.
 
 ```python
 import math
@@ -64,17 +66,29 @@ import math
 def tredgold_virtual_spur_params(
     m_mn: float, z1: int, z2: int, delta1_deg: float, delta2_deg: float, beta_m_deg: float = 0.0
 ) -> dict[str, float]:
-    """Berechnet Tredgold-Ersatzzähnezahlen zv, zvn und Profilverschiebung x_hm1."""
+    """Berechnet Tredgold-Ersatzgeometrie (m_mt, a_v), Zähnezahlen zv/zvn und Profilverschiebung x_hm1."""
+    if z1 <= 0 or z2 <= 0 or m_mn <= 0.0:
+        raise ValueError("z1, z2, and m_mn must be positive.")
+    if not (0.0 < delta1_deg < 90.0 and 0.0 < delta2_deg < 90.0 and 0.0 <= abs(beta_m_deg) < 90.0):
+        raise ValueError("Cone angles must lie in (0, 90) deg and |beta_m| < 90 deg.")
     d1 = math.radians(delta1_deg)
     d2 = math.radians(delta2_deg)
     bm = math.radians(beta_m_deg)
-    cos3_b = math.cos(bm) ** 3
+    cos_b = math.cos(bm)
+    cos3_b = cos_b ** 3
+    m_mt = m_mn / cos_b
+    r_m1 = 0.5 * m_mt * z1
+    r_m2 = 0.5 * m_mt * z2
+    r_vm1 = r_m1 / math.cos(d1)
+    r_vm2 = r_m2 / math.cos(d2)
     zv1 = z1 / math.cos(d1)
     zv2 = z2 / math.cos(d2)
     zvn1 = zv1 / cos3_b
     zvn2 = zv2 / cos3_b
     x_hm1 = 0.46 * (1.0 - (z1 / z2) ** 2)
     return {
+        "m_mt": m_mt,
+        "a_v": r_vm1 + r_vm2,
         "zv1": zv1,
         "zv2": zv2,
         "zvn1": zvn1,
@@ -83,6 +97,6 @@ def tredgold_virtual_spur_params(
     }
 ```
 
-Im nächsten Kapitel behandeln wir die **3D-Geometrie von Spiral- und Hypoidkegelrädern**.
+Im nächsten Kapitel behandeln wir die **3D-Geometrie und Achsversatz-Kinematik von Spiral- und Hypoidkegelrädern**.
 
 [Quelle: ISO 10300-1:2014 / ISO 23509:2016]

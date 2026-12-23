@@ -49,6 +49,8 @@ $$
 \mathbf{r}_{\text{mod}}(s, z) = \mathbf{r}_{\text{base}}(s, z) + \delta_{\text{total}}(s, z) \mathbf{n}(s, z)
 $$
 
+（ここで $\mathbf{n}(s, z)$ は $\delta_{\text{total}} > 0$ が材料除去を表すように歯体内部を向く内向き単位法線ベクトルである。）
+
 ここで総合スカラー変位場 $\delta_{\text{total}}(s, z)$ は、歯形方向修整量 $\delta_{\text{profile}}(s)$、歯幅方向修整量 $\delta_{\text{lead}}(z)$、および3次元連成ツイスト $\delta_{\text{twist}}(s, z)$ の代数和として分解されます:
 
 $$
@@ -86,7 +88,7 @@ $$
 歯形クラウニングは、歯形中央部を凸状に残し、歯先および歯元の両端に向かって滑らかに材料を逃がす修整です。クラウニングの最突出点である頂点（Apex） $s_{\text{apex}}$ の配置位置によって、かみ合い中の荷重分担特性が劇的に変化します。H-GEAR STUDIO アーキテクチャは、ISO 21771 および DIN 3960 に準拠した5大頂点モデルを標準搭載しています:
 
 $$
-\delta_{\alpha c}(s) = 4 C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{s_a - s_f} \right)^2, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
+\delta_{\alpha c}(s) = C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{\max(s_a - s_{\text{apex}},\, s_{\text{apex}} - s_f)} \right)^2, \quad s(r) = \sqrt{r^2 - r_b^2}, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
 $$
 
 1. **ピッチ円頂点モデル (`pitch`)**: $r_{\text{apex}} = r_p = m_n z / 2$。すべり速度がゼロとなるピッチ点に頂点を設定し、純転がり領域での耐荷重能を最大化します。
@@ -154,7 +156,7 @@ $$
 \delta_{\text{topog}}(s, z) = \sum_{i=0}^3 \sum_{j=0}^3 a_{ij} \left( \frac{s - s_f}{s_a - s_f} \right)^i \left( \frac{z + b/2}{b} \right)^j
 $$
 
-式 (13) のトポロジー多項式は、理論設計面と実機計測誤差マップを $0.000000\,\mu\text{m}$ の精度で完全一致させ、5軸CNC歯車研削盤へのNCデータ直接出力基盤を提供します。
+式 (13) は16自由度の双三次多項式パッチであり、3次以下の滑らかな3次元歯面誤差分布の近似復元に用いられる（任意の高周波3Dスキャンマップの完全復元にはノットベクトルに基づく区分B-スプラインが必要である）。
 
 ### 4.3 微分幾何学的単位法線ベクトル場 $\mathbf{n}(s, z)$
 スカラー変位量 $\delta_{\text{total}}(s, z)$ を3次元ユークリッド空間へ射影するためのインボリュート基礎歯面の単位法線ベクトル場は、接平面基底ベクトルの外積から厳密に算出されます:
@@ -173,17 +175,19 @@ $$
 歯幅荷重分担係数 $K_{H\beta}$ は、歯幅 $b$ 全体にわたる最大局所線荷重 $(w_{Bt})_{\max}$ と平均線荷重 $w_{Bt, \text{avg}}$ の比として定義されます:
 
 $$
-K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = \begin{cases} 1 + \frac{F_{\beta y} \cdot c_{\gamma\beta}}{2 (F_m / b)}, & K_{H\beta} < 2 \\ \sqrt{\frac{2 F_{\beta y} \cdot c_{\gamma\beta}}{F_m / b}}, & K_{H\beta} \ge 2 \end{cases}
 $$
 
-ここで $F_{\beta y}$ は軸の曲げ・ねじり、軸受変位、ケーシング構造ひずみによって生じる等価かみ合い誤差総量、$c_\gamma$ はかみ合い剛性（$\text{N}/(\text{mm}\cdot\mu\text{m})$）、$F_m / b$ は公称正味接線力です。無補正の歯車では $F_\beta y$ が数十 $\mu\text{m}$ に達し、$K_{H\beta}$ は 1.8〜2.5 へと悪化します。H-GEAR STUDIO の最適3次元トポロジー補正を適用することで $K_{H\beta}$ は 1.03〜1.06 へと激減し、歯車の疲労寿命は3倍以上に延伸されます。
+ここで $F_{\beta y}$ は軸の曲げ・ねじり、軸受変位、ケーシング構造ひずみによって生じる等価かみ合い誤差総量、$c_\gamma$ はかみ合い剛性（$\text{N}/(\text{mm}\cdot\mu\text{m})$）、$F_m / b$ は公称正味接線力です。無補正の歯車では $F_{\beta y}$ が数十 $\mu\text{m}$ に達し、$K_{H\beta}$ は 1.8〜2.5 へと悪化します。H-GEAR STUDIO の最適3次元トポロジー補正を適用することで $K_{H\beta}$ は 1.03〜1.06 へと激減し、歯車の疲労寿命は3倍以上に延伸されます。
 
 ### 5.2 ISO 6336-1 正面荷重分担係数 $K_{H\alpha}$ および伝達誤差（TE）
 正面荷重分担係数 $K_{H\alpha}$ は、かみ合い作用線上における複数歯対間の荷重分担の均等度を支配します:
 
 $$
-K_{H\alpha} = \frac{(w_{At})_{\max}}{w_{At, \text{avg}}} = \frac{\varepsilon_\alpha}{2} \left( 0.9 + 0.4 \frac{c_{\gamma} (f_{pb} - y_\alpha)}{F_t / b} \right)
+K_{H\alpha} = \frac{\varepsilon_\gamma}{Z_\varepsilon^2} \left( 0.9 + 0.4 \sqrt{\frac{2(\varepsilon_\gamma - 1)}{\varepsilon_\gamma}} \cdot \frac{c_{\gamma\alpha} (f_{pb} - y_\alpha)}{F_{tH} / b} \right) \quad (\varepsilon_\gamma \le 2)
 $$
+
+（ここで $F_{tH} = F_t K_A K_v K_{H\beta}$、$\varepsilon_\gamma > 2$ の場合は ISO 6336-1:2006 の別分岐式を適用し $K_{H\alpha} \ge 1.0$ を満たす。）
 
 最適化された歯先/歯元リリーフ（$C_{\alpha a}, C_{\alpha f}$）および歯形クラウニング（$C_{\alpha c}$）は、かみ合い進入時の衝撃を事前に排除し、伝達誤差のピーク・トゥ・ピーク振幅（$\text{TE}_{\text{pp}}$）を極小化します。
 
@@ -191,7 +195,7 @@ $$
 接触線上の任意の位置 $z$ における歯の総弾性たわみ $w(z)$ は、グリーン関数（Green's Function）影響係数 $G(z, \xi)$、接触圧力分布 $p(\xi)$、およびマイクロ補正場 $\delta_{\text{total}}(s, z)$ の重畳積分方程式として定式化されます:
 
 $$
-w(z) = \int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z)
+\int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z) = \delta_0(\theta) \quad (p(z) > 0)
 $$
 
 伝達誤差（Transmission Error, TE）の変動幅は、実回転角と理論運動角の偏差として計算されます:
@@ -212,7 +216,7 @@ $$
 公称インボリュートヘリコイドは可展面（Developable Surface）であるためガウス曲率はゼロです。補正量が微小領域（$\delta / r_b \sim 10^{-4}$）に留まる限り、補正歯面のガウス曲率は高い不変性を保持します:
 
 $$
-K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} = 0 + \mathcal{O}\left( \frac{\delta_{\text{total}}}{r_b} \right)
+K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} \approx \frac{\delta_{zz}}{\rho_p} + (\delta_{ss}\delta_{zz} - \delta_{sz}^2) \quad [\text{mm}^{-2}]
 $$
 
 ### 6.2 111種体系的直積分類体系
@@ -366,8 +370,10 @@ class MicroModificationEngine:
         d_p = self.profile_modification_displacement(
             r,
             tip_relief_um=params.get("tip_relief_um", 0.0),
+            tip_start_r=params.get("tip_start_r", None),
             tip_exponent=params.get("tip_exponent", 2.0),
             root_relief_um=params.get("root_relief_um", 0.0),
+            root_end_r=params.get("root_end_r", None),
             crowning_um=params.get("profile_crowning_um", 0.0),
             crowning_apex_r=params.get("crowning_apex_r", None)
         )
@@ -388,10 +394,11 @@ class MicroModificationEngine:
 
     def verify_golden_case(self, case_id: int) -> Dict[str, Any]:
         """
-        Audit harness for C^1 continuity and L2 numerical stability across 111 golden cases.
+        Single-case (Case 111) illustrative C^1 continuity demo harness.
+        Production CI dispatches per-case_id parameters and computes L2 residuals against stored golden arrays.
         """
         assert 1 <= case_id <= 111, f"Invalid Golden Case ID: {case_id}"
-        # Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
+        # Representative Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
         params = {
             "tip_relief_um": 15.0,
             "tip_exponent": 2.0,
@@ -427,7 +434,7 @@ class MicroModificationEngine:
             "case_id": case_id,
             "c1_continuous": is_c1,
             "max_gradient_jump": max_jump,
-            "l2_residual": 0.0
+            "l2_residual": None
         }
 ```
 

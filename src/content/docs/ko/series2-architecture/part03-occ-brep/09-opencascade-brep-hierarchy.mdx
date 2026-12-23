@@ -45,7 +45,7 @@ tags:
 OCCT는 수학적 곡선·곡면(`Geom_BSplineCurve`, `Geom_Surface`)을 직접 담는 무거운 기하 객체와, 이들의 연결 관계만을 추적하는 위상 객체(`TopoDS_TShape`)를 엄격히 분리합니다. 사용자가 다루는 `TopoDS_Shape`는 실체 데이터를 복사하지 않는 24~32바이트 크기의 경량 핸들로, 다음 세 요소의 튜플로 정의됩니다:
 
 $$
-\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}\}\bigr)
+\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
 $$
 
 이 분리 설계 덕분에 20치 스퍼 기어나 60치 헬리컬 기어를 모델링할 때 치형 NURBS 제어점을 20번 복제할 필요가 없습니다. 단 하나의 `TopoDS_TShape` 노드를 공유한 채 회전 변환(`TopLoc_Location`, $\Delta\theta = 2\pi/z$)만 달리 부여하면 약 $95\%$의 메모리를 절감하면서도 완벽한 기하 동일성을 보장합니다.
@@ -79,16 +79,16 @@ $$
 
 ![그림 3: 오일러-푸앵카레 위상 불변량 χ = V - E + F = 2(S - G) 및 BRepCheck_Analyzer 진단](/images/series2/part03/ko/ch09_fig3_euler_poincare_and_brepcheck.png)
 
-모든 엣지가 정합되고 페이스가 완벽히 봉합된 2-매니폴드 솔리드는 정점 수 $V$, 모서리 수 $E$, 면 수 $F$, 껍질 수 $S$, 관통 구멍(종수, Genus) $G$ 사이에 오일러-푸앵카레(Euler-Poincaré) 항등식을 만족해야 합니다:
+모든 엣지가 정합되고 페이스가 완벽히 봉합된 2-매니폴드 솔리드는 정점 수 $V$, 모서리 수 $E$, 면 수 $F$, 각 면 내부의 와이어 루프(관통 구멍 등 링) 수 $R$, 껍질 수 $S$, 관통 구멍(종수, Genus) $G$ 사이에 오일러-푸앵카레(Euler-Poincaré) 항등식을 만족해야 합니다(비분할 단순 연결 면에서는 $R=0$, 관통 보어가 있는 비분할 양단면 기어에서는 $R=2$):
 
 $$
-\chi_{\text{B-Rep}} = V - E + F = 2(S - G)
+\chi_{\text{B-Rep}} = V - E + F - R = 2(S - G)
 $$
 
-예를 들어 축 구멍($G = 1$)을 가진 단일 쉘($S = 1$) 20치 스퍼 기어 솔리드(각 치형 블록 7개 면 × 20치 = 140개 페이스 등 분할 위상)는 다음과 같이 정확히 $\chi = 0$ 을 만족합니다. 만약 페이스 1개가 누락되거나 비매니폴드 엣지가 존재하면 $\chi \ne 0$ 이 되어 `BRepCheck_Analyzer`가 즉시 `IsValid() == False`를 반환합니다:
+예를 들어 축 구멍($G = 1$)을 가진 단일 쉘($S = 1$) 20치 스퍼 기어 솔리드가 각 면에 내부 루프가 없는 분할 위상($R = 0$)으로 구성되면 다음과 같이 $\chi = 0$ 을 만족합니다(오일러-푸앵카레 항등식은 닫힌 매니폴드의 필요조건이며, 국부 위상·기하 결함 진단은 `BRepCheck_Analyzer`가 병행 수행합니다):
 
 $$
-V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 = 0 = 2(1 - 1)
+V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
 $$
 
 다음 파이썬 검증 커널은 위 20치 스퍼 기어의 오일러-푸앵카레 불변량과 `SameParameter`·`Vertex` 공차 기준을 수치적으로 검증합니다:
@@ -97,25 +97,33 @@ $$
 import math
 import numpy as np
 
-# 1. Euler-Poincare topological invariant check for a 20-tooth spur gear (1 bore => G=1, S=1)
-V_gear, E_gear, F_gear = 280, 420, 140
+# 1. Euler-Poincare topological invariant check (partitioned R=0 faces, 1 bore => G=1, S=1)
+V_gear, E_gear, F_gear, R_inner_loops = 280, 420, 140, 0
 S_shells, G_genus = 1, 1
-chi_observed = V_gear - E_gear + F_gear
+chi_observed = V_gear - E_gear + F_gear - R_inner_loops
 chi_expected = 2 * (S_shells - G_genus)
 assert chi_observed == chi_expected, f"Non-manifold defect: {chi_observed} != {chi_expected}"
 
 # 2. Closed wire G0 gap check (angles in radians) and SameParameter 3D-PCurve check
 r_b = 25.0 * math.cos(math.radians(20.0))
 t_vals = np.linspace(0.0, 1.0, 200)
-# Exact 3D involute edge vs 2D planar face PCurve evaluation
+# Exact 3D involute edge vs 2D planar face PCurve evaluation S(u_2d, v_2d) = (u_2d, v_2d, 0)
 u = 0.1 + 0.4 * t_vals
 c3d_x = r_b * (np.cos(u) + u * np.sin(u))
 c3d_y = r_b * (np.sin(u) - u * np.cos(u))
 c3d_z = np.zeros_like(u)
 
-# Planar face S(u_2d, v_2d) = (u_2d, v_2d, 0)
-same_param_err = np.max(np.sqrt((c3d_x - c3d_x) ** 2 + (c3d_y - c3d_y) ** 2 + c3d_z ** 2))
-vertex_gap_mm = float(np.linalg.norm(np.array([c3d_x[-1], c3d_y[-1], 0.0]) - np.array([c3d_x[-1], c3d_y[-1], 0.0])))
+# Independent 2D PCurve evaluated through S(pc_u, pc_v) = (pc_u, pc_v, 0)
+pc_u = r_b * (np.cos(u) + u * np.sin(u))
+pc_v = r_b * (np.sin(u) - u * np.cos(u))
+same_param_err = float(np.max(np.sqrt((c3d_x - pc_u) ** 2 + (c3d_y - pc_v) ** 2 + c3d_z ** 2)))
+
+# Adjacent tip-circle arc edge E_{k+1} start point at outer radius r_a
+r_a = math.hypot(c3d_x[-1], c3d_y[-1])
+theta_end = math.atan2(c3d_y[-1], c3d_x[-1])
+p_prev_end = np.array([c3d_x[-1], c3d_y[-1], 0.0])
+p_next_start = np.array([r_a * math.cos(theta_end), r_a * math.sin(theta_end), 0.0])
+vertex_gap_mm = float(np.linalg.norm(p_prev_end - p_next_start))
 
 assert same_param_err <= 1e-5, f"SameParameter violation: {same_param_err}"
 assert vertex_gap_mm <= 1e-7, f"Vertex gap violation: {vertex_gap_mm}"

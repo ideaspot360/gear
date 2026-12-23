@@ -21,7 +21,7 @@ required_diagrams:
   - "/images/series2/part04/ko/ch15_fig2_khbeta_and_hertz_pressure.png"
 series: architecture
 ---
-작용면 LTCA 솔버가 각 회전 위상 $\theta_k$에서 노드별 접촉 하중 $F_i(\theta_k)$와 강체 접근량 $\Delta(\theta_k)$를 성공적으로 수렴시켰더라도, 이 원시(Raw) 데이터를 그대로 설계자 화면에 뿌려줄 수는 없다. NVH 엔지니어는 <strong>정적 전달오차(STE)</strong>의 피크-투-피크 진폭과 물림 주파수(GMF) 1~3차 고조파 스펙트럼을 확인해야 하고, 강도 설계자는 ISO 6336의 <strong>치폭 하중분포 계수(</strong>$K_{H\beta}$<strong>)</strong>와 치면 전체에 걸친 최대 **Hertz 접촉 압력($p_0$)** 분포를 즉각 판독해야 한다.
+작용면 LTCA 솔버가 각 회전 위상 $\theta_k$에서 노드별 접촉 하중 $F_i(\theta_k)$와 강체 접근량 $\Delta(\theta_k)$를 성공적으로 수렴시켰더라도, 이 원시(Raw) 데이터를 그대로 설계자 화면에 뿌려줄 수는 없다. NVH 엔지니어는 <strong>정적 전달오차(STE)</strong>의 피크-투-피크 진폭과 물림 주파수(GMF) 1~3차 고조파 스펙트럼을 확인해야 하고, 강도 설계자는 ISO 6336의 <strong>치폭 하중분포 계수(</strong>$K_{H\beta}$<strong>)</strong>와 치면 전체에 걸친 최대 <strong>Hertz 접촉 압력(</strong>$p_0$<strong>)</strong> 분포를 즉각 판독해야 한다.
 
 이 장에서는 LTCA 솔버의 수치 해로부터 NVH·내구성 핵심 물리량을 무결점으로 후처리(Post-Processing)하는 3단계 연산 파이프라인을 정립한다.
 
@@ -32,11 +32,11 @@ series: architecture
 정적 전달오차(Static Transmission Error, $\text{STE}$)는 피니언이 이상적인 등속 회전을 할 때, 기어 치아의 탄성 변형과 치형 오차로 인해 종동 기어가 이론 위치보다 뒤처지거나 앞서는 편차를 기초원 접선 방향의 선형 변위($\mu\text{m}$)로 환산한 값이다.
 
 $$
-\text{STE}(\theta) = \Delta(\theta) = r_{b1}\theta_1 - r_{b2}\theta_2 \quad [\mu\text{m}]
+\text{STE}(\theta) = \Delta(\theta) = \bigl(r_{b1}\theta_1 - r_{b2}\theta_2\bigr) \times 10^3 \quad [\mu\text{m}] \quad (r_b\text{ in mm},\;\theta\text{ in rad})
 $$
 
 단일 피치($\Delta\theta_p = 2\pi / z_1$) 구간을 $N_\theta$ 스텝으로 등간격 샘플링한 $\text{STE}(\theta_k)$ 배열로부터 다음 두 지표를 산출한다.
-1. **Peak-to-Peak STE ($\Delta\text{TE}_{\text{pp}}$)**: $\max(\text{STE}) - \min(\text{STE})$. 기어 Whine 소음의 총 여기 에너지(Excitation Energy)를 대표한다.
+1. <strong>Peak-to-Peak STE (</strong>$\Delta\text{TE}_{\text{pp}}$<strong>)</strong>: $\max(\text{STE}) - \min(\text{STE})$. 기어 Whine 소음의 총 여기 에너지(Excitation Energy)를 대표한다.
 2. **FFT 차수 스펙트럼**: 이산 푸리에 변환(DFT)을 적용하여 1차 GMF($f_z$), 2차 GMF($2 f_z$), 3차 GMF($3 f_z$) 진폭을 분리한다. 특정 하우징 공진 대역과 겹치는 고조파 차수를 치형 수정(Tip Relief)으로 선택적 억제하는 데 활용한다.
 
 ## 2. 치폭 하중분포 계수($K_{H\beta}$)와 국소 Hertz 접촉 압력
@@ -52,8 +52,10 @@ $$
 동시에 모든 활성 접촉 노드 $i$에서 피니언·기어의 국소 곡률반경 $\rho_{1,i}, \rho_{2,i}$로부터 등가 곡률반경 $\rho_{\text{eq},i}$를 구하고, 유효 탄성계수 $E^*$를 이용해 최대 Hertz 접촉 압력 $p_{0,i}$를 계산한다.
 
 $$
-p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}
+p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \qquad \frac{1}{\rho_{\text{eq},i}} = \frac{1}{\rho_{1,i}} \pm \frac{1}{\rho_{2,i}}
 $$
+
+(여기서 $w_{n,i} = F_i / \Delta b_m$ [N/mm]은 노드 $i$의 국소 선하중이며, 등가 곡률반경 부호는 외접 `+`, 내접 `-`이다.)
 
 | 후처리 지표 | 정의식 | 공학적 판정 기준 | 활용 분야 |
 | :--- | :--- | :--- | :--- |
@@ -71,10 +73,12 @@ def postprocess_ste_and_khbeta(
     total_force_n: float,
     total_width_mm: float,
 ) -> dict[str, float | np.ndarray]:
-    """STE 피크-투-피크, GMF 고조파(1~3차) 및 KHbeta 산출."""
+    """단일 피치 등간격(endpoint=False, n >= 8) 기준 STE 피크-투-피크, GMF 고조파(1~3차) 및 KHbeta 산출."""
     te_pp = float(np.max(ste_um) - np.min(ste_um))
     n = len(ste_um)
     fft_amp = 2.0 * np.abs(np.fft.rfft(ste_um - np.mean(ste_um))) / n
+    if n % 2 == 0:
+        fft_amp[-1] *= 0.5  # Nyquist bin must not be doubled
     q_avg = total_force_n / total_width_mm
     q_max = float(np.max(slice_forces_n) / slice_width_mm)
     kh_beta = q_max / q_avg

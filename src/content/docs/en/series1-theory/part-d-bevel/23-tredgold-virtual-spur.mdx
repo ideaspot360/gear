@@ -1,6 +1,6 @@
 ---
 title: "Chapter 23. Tredgold's Approximation & Virtual Spur Gear Derivation"
-description: "Tredgold back-cone unfolding at mean cone distance Rm per ISO 10300, virtual tooth counts zv and zvn with spiral angle βm correction, virtual contact ratio εvα, and bevel profile-shift balancing"
+description: "Tredgold back-cone unfolding at mean cone distance Rm per ISO 10300, virtual tooth counts zv and zvn with spiral angle βm correction, virtual contact ratio εvα, undercut limit, and bevel profile-shift balancing"
 sidebar:
   order: 23
   label: "23. Tredgold Virtual Spur"
@@ -41,22 +41,24 @@ $$
 z_v = \frac{z}{\cos\delta}, \qquad z_{vn} = \frac{z}{\cos\delta \cdot \cos^3\beta_m}
 $$
 
-## 2. Virtual Contact Ratio ($\varepsilon_{v\alpha}$) & Profile-Shift Balancing
+## 2. Virtual Contact Ratio ($\varepsilon_{v\alpha}$), Undercut Limit & Profile-Shift Balancing
 
-Using virtual center distance $a_v = r_{vm1} + r_{vm2}$ and mean normal module $m_{mn}$, the virtual transverse contact ratio is:
+Using virtual center distance $a_v = r_{vm1} + r_{vm2}$, mean transverse module $m_{mt} = m_{mn} / \cos\beta_m$, and virtual transverse pressure angle $\alpha_{vt}$ ($\tan\alpha_{vt} = \tan\alpha_n / \cos\beta_m$, $r_{vb} = r_{vm}\cos\alpha_{vt}$), the general virtual transverse contact ratio is (reducing to $m_{mn}$ and $\alpha_n$ for straight bevels with $\beta_m = 0^\circ$):
 
 ![Virtual Spur Contact Ratio & Undercut Limit](/images/series1/part-d/en/ch23_fig2_virtual_spur_contact_and_undercut.png)
 
 $$
-\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_n}{\pi\, m_{mn} \cos\alpha_n}
+\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_{vt}}{\pi\, m_{mt} \cos\alpha_{vt}}
 $$
 
-| Bevel Type | Virtual Teeth $z_{vn}$ | Spherical Error | ISO 10300 Role |
-| :--- | :--- | :---: | :--- |
-| Straight Bevel ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $< 0.5\%$ ($\delta < 75^\circ$) | Computes $Z_\varepsilon, Y_\varepsilon$ |
-| Spiral Bevel ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $< 1.0\%$ | Total contact ratio $\varepsilon_{v\gamma}$ |
+To avoid undercut at standard addendum $h_a^* = 1$ and $\alpha_n = 20^\circ$, the virtual spur threshold is $z_{v,\min} = \frac{2 h_a^*}{\sin^2\alpha_n} \approx 17$, giving actual bevel limits of $z_{\min} = z_{v,\min}\cos\delta$ (straight bevel) and $z_{\min} = z_{v,\min}\cos\delta\cos^3\beta_m$ (spiral bevel).
 
-To balance sliding and bending strength, ISO 23509 recommends $x_{hm1} = 0.46\,(1 - (z_1/z_2)^2)$.
+| Bevel Type | Virtual Teeth $z_{vn}$ | Spherical Error (Rule of Thumb) | ISO 10300 Role |
+| :--- | :--- | :---: | :--- |
+| Straight Bevel ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $\lesssim 0.5\%$ ($\delta < 75^\circ,\; b/R_e \le 0.3$) | Computes $Z_\varepsilon, Y_\varepsilon$ |
+| Spiral Bevel ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $\lesssim 1.0\%$ ($b/R_e \le 0.3$) | Total contact ratio $\varepsilon_{v\gamma}$ |
+
+To balance sliding and bending strength for orthogonal gears ($\Sigma = 90^\circ$, $\alpha_n = 20^\circ$, zero-sum shift $x_{hm2} = -x_{hm1}$), ISO 23509 recommends $x_{hm1} = 0.46\,(1 - (z_1/z_2)^2)$. For example, with $\Sigma = 90^\circ, z_1 = 16, z_2 = 32, m_{mn} = 4\text{ mm}, \beta_m = 0^\circ$, one obtains $\delta_1 = 26.57^\circ$, $\delta_2 = 63.43^\circ$, $z_{v1} = 17.89$, $z_{v2} = 71.55$, and $x_{hm1} = 0.345$.
 
 ```python
 import math
@@ -64,17 +66,29 @@ import math
 def tredgold_virtual_spur_params(
     m_mn: float, z1: int, z2: int, delta1_deg: float, delta2_deg: float, beta_m_deg: float = 0.0
 ) -> dict[str, float]:
-    """Compute Tredgold virtual tooth counts zv, zvn and ISO 23509 shift x_hm1."""
+    """Compute Tredgold virtual geometry (m_mt, a_v), tooth counts zv/zvn, and ISO 23509 shift x_hm1."""
+    if z1 <= 0 or z2 <= 0 or m_mn <= 0.0:
+        raise ValueError("z1, z2, and m_mn must be positive.")
+    if not (0.0 < delta1_deg < 90.0 and 0.0 < delta2_deg < 90.0 and 0.0 <= abs(beta_m_deg) < 90.0):
+        raise ValueError("Cone angles must lie in (0, 90) deg and |beta_m| < 90 deg.")
     d1 = math.radians(delta1_deg)
     d2 = math.radians(delta2_deg)
     bm = math.radians(beta_m_deg)
-    cos3_b = math.cos(bm) ** 3
+    cos_b = math.cos(bm)
+    cos3_b = cos_b ** 3
+    m_mt = m_mn / cos_b
+    r_m1 = 0.5 * m_mt * z1
+    r_m2 = 0.5 * m_mt * z2
+    r_vm1 = r_m1 / math.cos(d1)
+    r_vm2 = r_m2 / math.cos(d2)
     zv1 = z1 / math.cos(d1)
     zv2 = z2 / math.cos(d2)
     zvn1 = zv1 / cos3_b
     zvn2 = zv2 / cos3_b
     x_hm1 = 0.46 * (1.0 - (z1 / z2) ** 2)
     return {
+        "m_mt": m_mt,
+        "a_v": r_vm1 + r_vm2,
         "zv1": zv1,
         "zv2": zv2,
         "zvn1": zvn1,

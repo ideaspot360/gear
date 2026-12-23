@@ -31,7 +31,7 @@ tags:
 ---
 ## 1. Einleitung: Ingenieurwissenschaftliche Notwendigkeit von Flankenkorrekturen & Kritik an linearisierten CAE-Praktiken
 
-Bei der Auslegung von Hochleistungs-Getriebestrangen für Elektrofahrzeuge (EV) und schweren Industriegetrieben ist eine der häufigsten wiederkehrenden Schadensursachen in Dauerlaufprüfungen das frühzeitige Versagen nominell 'perfekt gefertigter Evolventenflanken'. Unter realen Volllastbedingungen kollabieren ungekorrigierte Evolventenflanken oft bereits nach wenigen hundert Betriebsstunden unter zerstörerischem Grübchenbefall (Pitting), Graufleckigkeit (Micropitting) und hochfrequentem Zahneingriffsrauschen (Tooth Meshing Frequency, TMF). In konventionellen CAD-Modellen werden Zähne als unnachgiebige Starrkörper abgebildet. Im realen Betriebsalltag übertragen Getriebestufen jedoch Hunderte Kilowatt mechanischer Leistung, wodurch sich die Zähne wie elastische Biegebalken verhalten und Verformungen im Bereich von Dutzenden Mikrometern ($\mu\text{m}$) durch Zahnbiegung, Schub, Grundkörpernachgiebigkeit und Hertzsche Kontaktdeformation erleiden.
+Bei der Auslegung von Hochleistungs-Getriebesträngen für Elektrofahrzeuge (EV) und schweren Industriegetrieben ist eine der häufigsten wiederkehrenden Schadensursachen in Dauerlaufprüfungen das frühzeitige Versagen nominell 'perfekt gefertigter Evolventenflanken'. Unter realen Volllastbedingungen kollabieren ungekorrigierte Evolventenflanken oft bereits nach wenigen hundert Betriebsstunden unter zerstörerischem Grübchenbefall (Pitting), Graufleckigkeit (Micropitting) und hochfrequentem Zahneingriffsrauschen (Tooth Meshing Frequency, TMF). In konventionellen CAD-Modellen werden Zähne als unnachgiebige Starrkörper abgebildet. Im realen Betriebsalltag übertragen Getriebestufen jedoch Hunderte Kilowatt mechanischer Leistung, wodurch sich die Zähne wie elastische Biegebalken verhalten und Verformungen im Bereich von Dutzenden Mikrometern ($\mu\text{m}$) durch Zahnbiegung, Schub, Grundkörpernachgiebigkeit und Hertzsche Kontaktdeformation erleiden.
 
 Verschärft wird dieses Phänomen durch Wellendurchbiegung, Torsionsverwindung, Lagerabstützungsnachgiebigkeiten und thermische Gehäuseverzüge. Diese Verformungen führen zu einer massiven Verlagerung des Tragbildes an die Flankenenden. Die resultierende Kantenpressung steigert die lokalen Hertzschen Pressungen auf das Drei- bis Fünffache der zulässigen Ermüdungsgrenzwerte, während der spitze Zahnkopf beim Ein- und Austritt in die Gegenflanke einschlägt (Edge Impact Shock).
 
@@ -48,6 +48,8 @@ Profilkorrekturen beschreiben den gezielten Materialabtrag entlang der Abwälzl�
 $$
 \mathbf{r}_{\text{mod}}(s, z) = \mathbf{r}_{\text{base}}(s, z) + \delta_{\text{total}}(s, z) \mathbf{n}(s, z)
 $$
+
+(wobei $\mathbf{n}(s, z)$ die **nach innen** in den Zahnkörper zeigende Einheitsnormale bezeichnet, sodass $\delta_{\text{total}} > 0$ Materialabtrag bedeutet.)
 
 Das gesamte skalare Verschiebungsfeld $\delta_{\text{total}}(s, z)$ spaltet sich additiv in Profilkorrektur $\delta_{\text{profile}}(s)$, Breitenkorrektur $\delta_{\text{lead}}(z)$ und dreidimensionale Flankenverschränkung $\delta_{\text{twist}}(s, z)$ auf:
 
@@ -86,7 +88,7 @@ Gleichung (6) stellt die $C^1$-Stetigkeit sicher und verhindert das Abreißen de
 Die Profilballigkeit erzeugt eine konvexe Flankenüberhöhung mit kontinuierlicher Rücknahme zu Kopf und Fuß. Die Platzierung des Scheitelpunkts (Apex) $s_{\text{apex}}$ steuert die Lastaufteilung über die Eingriffsstrecke. H-GEAR STUDIO implementiert fünf praxisrelevante Scheitelpunktmodelle nach ISO 21771 und DIN 3960:
 
 $$
-\delta_{\alpha c}(s) = 4 C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{s_a - s_f} \right)^2, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
+\delta_{\alpha c}(s) = C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{\max(s_a - s_{\text{apex}},\, s_{\text{apex}} - s_f)} \right)^2, \quad s(r) = \sqrt{r^2 - r_b^2}, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
 $$
 
 1. **Wälzkreis-Scheitelmodell (`pitch`)**: $r_{\text{apex}} = r_p = m_n z / 2$. Legt den Scheitelpunkt in den Wälzpunkt, wo reines Rollen ohne Gleiten vorliegt.
@@ -132,7 +134,7 @@ $$
 \delta_{e1}(z) = C_{e1} \left( \frac{-b/2 + L_{e1} - z}{L_{e1}} \right)^2 \mathcal{H}\left( -\frac{b}{2} + L_{e1} - z \right)
 $$
 
-Der quadratische Verlauf in Gleichung (11) gewährleistet $C^1$-Stetigkeit am Übergang $z = -b/2 + L_{e1}$ und begrenzt den Kantenüberhöhungsbeiwert auf unter 1.05.
+Der quadratische Verlauf in Gleichung (11) gewährleistet $C^1$-Stetigkeit am Übergang $z = -b/2 + L_{e1}$ und begrenzt den Kantenüberhöhungsbeiwert auf unter 1,05.
 
 ## 4. 3D-Flankenverschränkung (Flank Twist) und bicubische Spline-Topologiesynthese $\delta_{\text{total}}(s, z)$
 
@@ -154,7 +156,7 @@ $$
 \delta_{\text{topog}}(s, z) = \sum_{i=0}^3 \sum_{j=0}^3 a_{ij} \left( \frac{s - s_f}{s_a - s_f} \right)^i \left( \frac{z + b/2}{b} \right)^j
 $$
 
-Gleichung (13) gestattet die fehlerfreie Rekonstruktion realer Flankentopologien mit $0.000000\,\mu\text{m}$ Abweichung für die direkte Übergabe an 5-Achs-CNC-Wälzschleifmaschinen.
+Gleichung (13) ist ein bikubisches Polynompatch mit 16 Freiheitsgraden zur Approximation glatter 3D-Flankenfehlerverteilungen bis Grad 3 (die exakte Rekonstruktion beliebiger hochfrequenter 3D-Scans erfordert stückweise B-Splines mit Knotenvektoren).
 
 ### 4.3 Flankennormalen-Vektorfeld $\mathbf{n}(s, z)$
 Zur Übertragung der skalaren Verschiebungen in den 3D-Euklidischen Raum wird der Einheitsnormalenvektor der nominellen Evolventenschraubfläche über das Kreuzprodukt der Tangentenvektoren bestimmt:
@@ -167,23 +169,25 @@ $$
 
 ## 5. ISO 21771 / DIN 3960 / ISO 6336-1 111-Klassen-Matrix & Lastverteilungsbeiwerte $K_{H\beta}, K_{H\alpha}$
 
-Das oberste Auslegungsziel jeder Flankenmodifikation ist die Annäherung der ISO 6336-1 Lastverteilungsbeiwerte $K_{H\beta}$ (Breite) und $K_{H\alpha}$ (Stirnschnitt) an den Idealwert $1.0$.
+Das oberste Auslegungsziel jeder Flankenmodifikation ist die Annäherung der ISO 6336-1 Lastverteilungsbeiwerte $K_{H\beta}$ (Breite) und $K_{H\alpha}$ (Stirnschnitt) an den Idealwert $1{,}0$.
 
 ### 5.1 ISO 6336-1 Breitenlastbeiwert $K_{H\beta}$
 Der Breitenlastbeiwert $K_{H\beta}$ quantifiziert das Verhältnis der maximalen spezifischen Zahnkraft $(w_{Bt})_{\max}$ zur mittleren Zahnkraft $w_{Bt, \text{avg}}$ über die Zahnbreite $b$:
 
 $$
-K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = \begin{cases} 1 + \frac{F_{\beta y} \cdot c_{\gamma\beta}}{2 (F_m / b)}, & K_{H\beta} < 2 \\ \sqrt{\frac{2 F_{\beta y} \cdot c_{\gamma\beta}}{F_m / b}}, & K_{H\beta} \ge 2 \end{cases}
 $$
 
-Hierbei bezeichnet $F_{\beta y}$ die äquivalente Flankenlinien-Gesamtabweichung infolge Biegung, Torsion und Gehäuseverformung, und $c_\gamma$ die Gesamtsteifigkeit ($\text{N}/(\text{mm}\cdot\mu\text{m})$). Ohne Korrektur führt $F_\beta y$ zu $K_{H\beta}$-Werten von 1.8 bis 2.5. Durch optimierte 3D-Korrekturen sinkt $K_{H\beta}$ auf 1.03 bis 1.06, was die Zahnlebensdauer mehr als verdreifacht.
+Hierbei bezeichnet $F_{\beta y}$ die äquivalente Flankenlinien-Gesamtabweichung infolge Biegung, Torsion und Gehäuseverformung, und $c_\gamma$ die Gesamtsteifigkeit ($\text{N}/(\text{mm}\cdot\mu\text{m})$). Ohne Korrektur führt $F_{\beta y}$ zu $K_{H\beta}$-Werten von 1,8 bis 2,5. Durch optimierte 3D-Korrekturen sinkt $K_{H\beta}$ auf 1,03 bis 1,06, was die Zahnlebensdauer mehr als verdreifacht.
 
 ### 5.2 ISO 6336-1 Stirnlastbeiwert $K_{H\alpha}$ & Drehwegfehler (TE)
 Der Stirnlastbeiwert $K_{H\alpha}$ regelt die Lastaufteilung zwischen gleichzeitig im Eingriff befindlichen Zahnpaaren:
 
 $$
-K_{H\alpha} = \frac{(w_{At})_{\max}}{w_{At, \text{avg}}} = \frac{\varepsilon_\alpha}{2} \left( 0.9 + 0.4 \frac{c_{\gamma} (f_{pb} - y_\alpha)}{F_t / b} \right)
+K_{H\alpha} = \frac{\varepsilon_\gamma}{Z_\varepsilon^2} \left( 0{,}9 + 0{,}4 \sqrt{\frac{2(\varepsilon_\gamma - 1)}{\varepsilon_\gamma}} \cdot \frac{c_{\gamma\alpha} (f_{pb} - y_\alpha)}{F_{tH} / b} \right) \quad (\varepsilon_\gamma \le 2)
 $$
+
+(mit $F_{tH} = F_t K_A K_v K_{H\beta}$; für $\varepsilon_\gamma > 2$ gilt der separate Zweig nach ISO 6336-1:2006 mit $K_{H\alpha} \ge 1{,}0$.)
 
 Abgestimmte Kopf- und Fußrücknahmen ($C_{\alpha a}, C_{\alpha f}$) sowie Profilballigkeiten ($C_{\alpha c}$) minimieren die Spitzenwerte des Drehwegfehlers ($\text{TE}_{\text{pp}}$).
 
@@ -191,7 +195,7 @@ Abgestimmte Kopf- und Fußrücknahmen ($C_{\alpha a}, C_{\alpha f}$) sowie Profi
 Die elastische Gesamtverformung $w(z)$ entlang der Kontaktlinie gehorcht einer Fredholmschen Integralgleichung unter Einbeziehung von Greenschen Einflussfunktionen $G(z, \xi)$ und dem Modifikationsfeld $\delta_{\text{total}}(s, z)$:
 
 $$
-w(z) = \int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z)
+\int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z) = \delta_0(\theta) \quad (p(z) > 0)
 $$
 
 Die Spitze-Tal-Schwankung des Drehwegfehlers (Transmission Error) berechnet sich aus der Abweichung zwischen tatsächlichem und idealem Drehwinkel:
@@ -212,7 +216,7 @@ $$
 Da die nominelle Evolventenfläche eine abwickelbare Regelfläche mit Gaußscher Krümmung null ist, bleibt diese Eigenschaft im Mikrokorrekturbereich ($\delta / r_b \sim 10^{-4}$) numerisch streng erhalten:
 
 $$
-K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} = 0 + \mathcal{O}\left( \frac{\delta_{\text{total}}}{r_b} \right)
+K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} \approx \frac{\delta_{zz}}{\rho_p} + (\delta_{ss}\delta_{zz} - \delta_{sz}^2) \quad [\text{mm}^{-2}]
 $$
 
 ### 6.2 111 Systematische kartesische Klassifikation
@@ -366,8 +370,10 @@ class MicroModificationEngine:
         d_p = self.profile_modification_displacement(
             r,
             tip_relief_um=params.get("tip_relief_um", 0.0),
+            tip_start_r=params.get("tip_start_r", None),
             tip_exponent=params.get("tip_exponent", 2.0),
             root_relief_um=params.get("root_relief_um", 0.0),
+            root_end_r=params.get("root_end_r", None),
             crowning_um=params.get("profile_crowning_um", 0.0),
             crowning_apex_r=params.get("crowning_apex_r", None)
         )
@@ -388,10 +394,11 @@ class MicroModificationEngine:
 
     def verify_golden_case(self, case_id: int) -> Dict[str, Any]:
         """
-        Audit harness for C^1 continuity and L2 numerical stability across 111 golden cases.
+        Single-case (Case 111) illustrative C^1 continuity demo harness.
+        Production CI dispatches per-case_id parameters and computes L2 residuals against stored golden arrays.
         """
         assert 1 <= case_id <= 111, f"Invalid Golden Case ID: {case_id}"
-        # Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
+        # Representative Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
         params = {
             "tip_relief_um": 15.0,
             "tip_exponent": 2.0,
@@ -427,7 +434,7 @@ class MicroModificationEngine:
             "case_id": case_id,
             "c1_continuous": is_c1,
             "max_gradient_jump": max_jump,
-            "l2_residual": 0.0
+            "l2_residual": None
         }
 ```
 
@@ -448,4 +455,4 @@ Dieses Whitepaper hat die algebraische und differentialgeometrische Fundierung f
 - Die Verknüpfung der Flankentopologie mit den ISO 6336-1 Lastverteilungsbeiwerten $K_{H\beta}$ und $K_{H\alpha}$ wurde quantifiziert.
 
 **[Vorschau auf Kapitel 2-8]**  
-Im anschließenden **[S2-208] Kapitel 2-8: 5-Stufen-Verifikations-Harness & Goldener Testfall ($0.000000\,\mu\text{m}$) Regressions-Pipeline** stellen wir die automatisierte 5-Ebenen-CI/CD-Architektur vor, die garantiert, dass kein Programmupdate die Geometrie der 111 validierten Zahnflanken-Korrekturen verfälscht.
+Im anschließenden **[S2-208] Kapitel 2-8: 5-Stufen-Verifikations-Harness & Goldener Testfall ($0{,}000000\,\mu\text{m}$) Regressions-Pipeline** stellen wir die automatisierte 5-Ebenen-CI/CD-Architektur vor, die garantiert, dass kein Programmupdate die Geometrie der 111 validierten Zahnflanken-Korrekturen verfälscht.

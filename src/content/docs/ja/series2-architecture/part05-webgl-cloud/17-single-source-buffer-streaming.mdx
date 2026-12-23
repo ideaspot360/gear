@@ -1,5 +1,5 @@
 ---
-title: "Ch 2-17. バックエンド・フロントエンド単一幾何学エンジン化 (Float32BufferGeometry 直結ストリーミング)"
+title: "Ch 2-17. バックエンド・フロントエンド単一幾何学エンジン化 (BufferGeometry / InterleavedBuffer 直結ストリーミング)"
 description: "Webベース3D CAE/CADプラットフォームにおいて、バックエンドの精密B-Repテッセレーション結果をフロントエンド再計算なしでFloat32Array・Uint32ArrayバイナリとしてThree.js BufferGeometryへZero-Copy転送する設計"
 sidebar:
   order: 17
@@ -33,13 +33,13 @@ H-GEAR STUDIOでは<strong>単一真実供給源（Single Source of Truth）</st
 
 16バイトのヘッダに続き、4バイト境界に整列した `Float32Array` 頂点データと `Uint32Array` インデックスを連結する**バイナリパケット**により、パース負荷を完全に排除できる。
 
-![Float32BufferGeometry インターリーブ・バイナリ構造](/images/series2/part05/ja/ch17_fig2_float32_buffer_layout.png)
+![BufferGeometry インターリーブ・バイナリ構造](/images/series2/part05/ja/ch17_fig2_float32_buffer_layout.png)
 
 | 転送方式 | 10万頂点サイズ | ブラウザ解析時間 | GCヒープ負荷 | 形状整合性 |
 | :--- | :---: | :---: | :---: | :--- |
 | フロントエンドJS再計算 | N/A | 150–400 ms | 高 | B-Repと乖離の危険 |
 | JSON頂点配列転送 | ~42 MB | 320–650 ms | 極めて高 | 一致 |
-| **バイナリTypedArray直結** | **~5.2 MB (87%削減)** | **< 2 ms (Zero-Parse)** | **0 B (Viewのみ)** | **100% 単一ソース一致** |
+| **バイナリTypedArray直結** | **~5.2 MB (87.6%削減)** | **< 2 ms (Zero-Parse)** | **~0 B (O(1) View)** | **100% 単一ソース一致** |
 
 ## 2. インターリーブ・バッファ構造とGPUアップロード
 
@@ -49,7 +49,7 @@ $$
 N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
 $$
 
-ここで $V$ は頂点数、$I$ はインデックス数である。全領域が4バイト整列されているため、`ArrayBuffer` に直接 `THREE.InterleavedBuffer` を張ってWebGL VBOへ転送できる。
+ここで $V$ は頂点数、$I$ はインデックス数である。全領域が4バイト整列されているため、`new Float32Array(buffer, 16, 7 * V)` ビューを作成して `new THREE.InterleavedBuffer(view, 7)` へ渡しWebGL VBOへ転送できる。
 
 ```python
 import struct
@@ -60,12 +60,11 @@ def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: 
     v_count = vertices_xyz.shape[0]
     i_count = indices.size
     header = struct.pack("<IIII", v_count, i_count, 7, 0)
-    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
-    idx_u32 = indices.astype(np.uint32, copy=False)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.dtype("<f4"), copy=False)
+    idx_u32 = indices.astype(np.dtype("<u4"), copy=False)
     return header + interleaved.tobytes() + idx_u32.tobytes()
 ```
 
 次章では、このGPUバッファ上に**カスタムGLSL応力コンターシェーダと60fpsインスタンシング描画**を実装する。
 
-[出典: ISO 10303-214 / Khronos WebGL 2.0 Specification]
-[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]
+[出典: ISO 10303-214 / Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

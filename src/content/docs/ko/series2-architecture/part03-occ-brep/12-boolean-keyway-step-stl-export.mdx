@@ -51,7 +51,7 @@ $$
 
 ![무손실 STEP AP214 B-Rep 교환 vs 바이너리 STL 이산화 분기](/images/series2/part03/ko/ch12_fig2_step_ap214_vs_binary_stl.png)
 
-ASCII STL은 정점 좌표를 텍스트 문자열로 반복 기록하므로 패싯 12만 개 수준에서도 파일 크기가 $198\,\text{MB}$까지 팽창하지만, 바이너리 STL은 80바이트 헤더, 4바이트 패싯 개수 정수, 그리고 패싯당 고정 50바이트(법선 $12\,\text{B}$, 정점 $36\,\text{B}$, 속성 $2\,\text{B}$)만 기록한다:
+ASCII STL은 정점 좌표를 텍스트 문자열로 반복 기록하므로 패싯 12만 개 수준에서도 파일 크기가 약 $30.4\,\text{MB}$(표준 float32 기준, 패싯당 약 $253\,\text{B}$)까지 팽창하지만, 바이너리 STL은 80바이트 헤더, 4바이트 패싯 개수 정수, 그리고 패싯당 고정 50바이트(법선 $12\,\text{B}$, 정점 $36\,\text{B}$, 속성 $2\,\text{B}$)만 기록한다:
 
 $$
 \text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
@@ -74,7 +74,8 @@ max_faces_gate3 = expected_faces + 10
 n_facets = 120000
 binary_bytes = 80 + 4 + 50 * n_facets
 binary_mb_dec = binary_bytes / 1e6
-ascii_mb_dec = 198.0
+ascii_bytes_per_facet = 253  # typical float32 ASCII STL facet record length
+ascii_mb_dec = (ascii_bytes_per_facet * n_facets) / 1e6
 reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
 
 print(
@@ -91,4 +92,4 @@ print(
 | <strong>보어·키홈 불리언 툴</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | 공면 슬리버 페이스 생성 차단 |
 | <strong>하드 게이트 3 면 수 감사</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | 기준 $138$면 (상한 $148$면) | 불리언 후 다면체 패싯 폭증 탐지 |
 | <strong>STEP AP214 교환</strong> | <code>STEPControl_AsIs</code> | B-Rep 원형 보존 (오차 $0\,\mu\text{m}$) | 자유곡면 CAM 정밀도 손실 방지 |
-| <strong>IEEE 754 바이너리 STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ (ASCII $198\,\text{MB}$ 대비 $96.97\%$ 절감) | 대용량 ASCII I/O 병목 원천 차단 |
+| <strong>IEEE 754 바이너리 STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ (ASCII $30.4\,\text{MB}$ 대비 $80.2\%$ 절감) | 대용량 ASCII I/O 병목 원천 차단 |

@@ -1,6 +1,6 @@
 ---
 title: "Kap. 2-11. Drei-Harte-Gates-Solid-Vernähung und OCCT-C++-Kernel-Integritätsaudit"
-description: "Entwickler-Whitepaper zu zweistufigem BRepBuilderAPI_Sewing (1e-6 bis 1e-5 mm), BRepBuilderAPI_MakeSolid und den drei harten Kernel-Gates (Einzel-Solid, BRepCheck_Analyzer::IsValid() == True, 2 Planarkappen und >= 6*z C2-BSpline-Flanken ohne Facetten)."
+description: "Entwickler-Whitepaper zu BRepBuilderAPI_Sewing (1e-6 bis 1e-5 mm), BRepBuilderAPI_MakeSolid und den drei harten Kernel-Gates (Einzel-Solid, BRepCheck_Analyzer::IsValid() == True, 2 Planarkappen und >= 6*z C2-BSpline-Flanken ohne Facetten)."
 series: architecture
 part: 3
 chapter: 11
@@ -52,7 +52,7 @@ $$
 
 ### 11.2.2 Gate 2: C++-Kernel-Prüfung mit `BRepCheck_Analyzer`
 
-`BRepCheck_Analyzer` auditiert `SameParameter`-Konsistenz, Vertextoleranzen, Orientierung und null freie Kanten:
+`BRepCheck_Analyzer` auditiert `SameParameter`-Konsistenz, Vertextoleranzen, Draht-Selbstschnitt und Orientierung; null freie Kanten werden über `BRepBuilderAPI_Sewing::NbFreeEdges()` bzw. Kanten-Flächen-Adjazenz geprüft (allgemeine 3D-Flächen-Selbstschnitte erfordern `BRepExtrema_SelfIntersection` / `BOPAlgo_ArgumentAnalyzer`):
 
 $$
 \text{Hard Gate 2}:\quad \text{BRepCheck\_Analyzer}(S).\text{IsValid}() = \text{True} \;\land\; N_{\text{free\_edges}} = 0
@@ -81,7 +81,7 @@ $$
 | Hartes Gate | OCCT C++ / Python Ziel | Null-Fehler-Kriterium | Blockierter Fehlertyp |
 | :--- | :--- | :--- | :--- |
 | **Hard Gate 1** | `ShapeType(S)`, `len(Solids)` | `Solid` und `1` | Offene `Shell`, fragmentiertes `Compound` |
-| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` und `0` freie Kanten | Selbstschnitt, `SameParameter`-Fehler |
+| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` und `0` freie Kanten | Draht-Selbstschnitt, `SameParameter`-Fehler |
 | **Hard Gate 3** | `TopExp_Explorer` (`Geom_Plane`, `BSpline`) | `2` Kappen, $\ge 6z$ Flanken, `0` Facetten | Facettenexplosion ($F \approx 45z$) |
 
 Der ausführbare Python-Verifikationskern prüft alle drei harten Gates für $z = 21$:

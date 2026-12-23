@@ -66,22 +66,22 @@ Im Wälzpunkt $P$ wälzen die beiden Wälzkreise schlupffrei aufeinander ab (rei
 
 Im momentanen Berührungspunkt $K$ berühren sich die konjugierten Zahnflanken $\Sigma_1$ und $\Sigma_2$ mit der gemeinsamen Flächennormale $\mathbf{n}$. Der Krümmungsmittelpunkt des Ritzelprofils sei $C_1$, jener des Radprofils $C_2$.
 
-Unter dem Aspekt der momentanen Kinematik bildet die geometrische Gesamtheit aller Punkte des bewegten Systems, deren Relativnormalbeschleunigung verschwindet, einen durch den Wälzpunkt $P$ verlaufenden Kreis: den **Wendekreis (Bresse-Kreis)**. Dessen Durchmesser $D_i$ wird durch Achsabstand und Betriebseingriffswinkel $\alpha_w$ bestimmt:
+Unter dem Aspekt der momentanen Kinematik bildet die geometrische Gesamtheit aller Punkte des bewegten Systems, deren Relativnormalbeschleunigung verschwindet, einen durch den Wälzpunkt $P$ verlaufenden Kreis: den **Wendekreis (Bresse-Kreis)**. Dessen Durchmesser $D_i$ und die von der Eingriffslinie (unter Winkel $\alpha_w$) abgeschnittene Sehnenlänge $\overline{PI}$ werden durch die Betriebswälzkreisradien bestimmt:
 
 $$
-D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+D_i = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} = \frac{r_{w1} r_{w2}}{r_{w1} + r_{w2}}, \qquad \overline{PI} = D_i \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
 $$
 
-Für den Berührungspunkt $K$ auf der gemeinsamen Normale, seinen Krümmungsmittelpunkt $C_1$ und den Schnittpunkt $I_1$ der Normale mit dem Wendekreis gilt die projektive Beziehung von Euler-Savary:
+Für die vorzeichenbehafteten Abstände $r_1 = \overline{PC}_1$ und $r_2 = \overline{PC}_2$ der Krümmungsmittelpunkte vom Wälzpunkt $P$ entlang der gemeinsamen Normale gilt die projektive Beziehung von Euler-Savary:
 
 $$
-\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+\frac{1}{r_2} - \frac{1}{r_1} = \frac{1}{\overline{PI}} = \frac{1}{D_i \sin\alpha_w} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
-Verknüpft man diese projektive Bedingung für beide Flankenprofile und eliminiert den Abstand zum Wendepol $I$, so resultiert die klassische **Euler-Savary-Gleichung** für außenverzahnte Zahnradpaarungen:
+Mit dem vorzeichenbehafteten Kontaktabstand $l = \overline{PK}$ gilt für die konvex-konvexe Außenverzahnung $r_1 = l - \rho_1$ und $r_2 = l + \rho_2$, woraus die klassische **Euler-Savary-Gleichung** resultiert:
 
 $$
-\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
 Fällt der Kontaktpunkt mit dem Wälzpunkt zusammen ($K \equiv P$), so betragen die Krümmungsradien $\rho_1 = r_{w1} \sin\alpha_w$ und $\rho_2 = r_{w2} \sin\alpha_w$. Damit lässt sich der äquivalente reduzierte Relativkrümmungsradius $\rho_{\mathrm{red}}$ im Wälzpunkt $P$ exakt analytisch angeben:
@@ -136,7 +136,7 @@ $$
 \mathrm{I} = d\mathbf{r} \cdot d\mathbf{r} = E\,du^2 + 2F\,du\,d\theta + G\,d\theta^2
 $$
 
-Hierbei sind die Koeffizienten $E, F, G$ die Komponenten des Riemannschen Maßrändertensors, die sich aus den Skalarprodukten der Tangentenbasisvektoren ergeben:
+Hierbei sind die Koeffizienten $E, F, G$ die Komponenten des Riemannschen Maßtensors, die sich aus den Skalarprodukten der Tangentenbasisvektoren ergeben:
 
 $$
 E = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial u}, \quad F = \frac{\partial \mathbf{r}}{\partial u} \cdot \frac{\partial \mathbf{r}}{\partial \theta}, \quad G = \frac{\partial \mathbf{r}}{\partial \theta} \cdot \frac{\partial \mathbf{r}}{\partial \theta}
@@ -210,7 +210,7 @@ $$
 
 - $K > 0$ (Elliptischer Punkt): Die Hauptkrümmungen besitzen identische Vorzeichen; die Dupinsche Indikatrix ist eine Ellipse (z. B. ballig modifizierte Kegel- und Schrägzahnflanken).
 - $K < 0$ (Hyperbolischer Punkt): Die Hauptkrümmungen besitzen entgegengesetzte Vorzeichen; die Dupinsche Indikatrix bildet ein Paar konjugierter Hyperbeln (z. B. Sattelflächen von Hypoidritzeln).
-- $K = 0$ (Paraboler Punkt): Eine Hauptkrümmung verschwindet; die Dupinsche Indikatrix entartet zu zwei parallelen Geraden (z. B. unmodifizierte Geradzahnflanken mit zahnbreitenparalleler Krümmung $\kappa_{II} = 0$).
+- $K = 0$ (Parabolischer Punkt): Eine Hauptkrümmung verschwindet; die Dupinsche Indikatrix entartet zu zwei parallelen Geraden (z. B. unmodifizierte Geradzahnflanken mit zahnbreitenparalleler Krümmung $\kappa_{II} = 0$).
 
 ---
 
@@ -419,7 +419,7 @@ def compute_local_compliance(
     return c_total, k_unit
 ```
 
-Diese Rechenkernfunktion lässt sich über die Befehlszeile mit Float64-Genauigkeit sofort validieren:
+Diese Rechenkernfunktion lässt sich über die Befehlszeile mit Float64-Genauigkeit sofort validieren (Hinweis: `L_T1T2=62.95` ist ein synthetischer Smoke-Test-Eingabewert; die physikalische Eingriffsstrecke beträgt `(r_w1+r_w2) sin α_w ≈ 22,92 mm`):
 
 ```bash
 python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
@@ -435,7 +435,7 @@ python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from
 | Bewertungskriterium | Differentialgeometrie 1. Ordnung (Eingriffsgleichung) | Differentialgeometrie 2. Ordnung (Euler-Savary & Krümmungstensoren) |
 | :--- | :--- | :--- |
 | **Mathematische Werkzeuge** | Tangentialebene $T_M \Sigma$, Flächennormale $\mathbf{n}$ | 1. und 2. Fundamentalform, Formoperator $\mathbf{S}$, Dupinsche Indikatrix |
-| **Grundgleichung** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **Grundgleichung** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}$ |
 | **Physikalische Garantie** | Kollisionsfreier Eingriff und kinematisches Übersetzungsverhältnis | Lokale Flankenpressung $p_{\max}$, Halbachsen der Kontaktellipse $(a_H, b_H)$ |
 | **Schadensmechanismen** | Geometrischer Zahneingriffsschnitt, Klemmen | Mikropitting, Flankenausbrüche, Spalling, Kantenbrüche |
 | **Begleitendes Bezugssystem** | Raumfestes Inertialsystem $S_f$ | Begleitendes Darboux-Dreibein $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ entlang der Eingriffsspur |
@@ -445,4 +445,4 @@ Die in diesem Kapitel hergeleitete Euler-Savary-Gleichung und die zweitgradigen 
 
 Doch selbst bei fehlerfreier Auslegung der Evolventenhauptflanke führt eine unterbrochene tangentiale Stetigkeit am Übergang zur Trochoiden-Fußausrundung (SAP, Beginn des aktiven Flankenprofils) unweigerlich zu scharfen Kerbspannungskonzentrationen und vorzeitigem Zahnfußbruch.
 
-Im folgenden **Kapitel 2-4** werden die **geschlossenen Hüllengleichungen der Trochoidenausrundung** bei Wälzwerkzeugen mit Kopfradius hergeleitet und der strenge mathematische Beweis der **$C^1/G^1$-geometrischen Glattheit** mit exakt $0.000000^\circ$ Knickfreiheit am aktiven Profilbeginn (SAP) erbracht.
+Im folgenden **Kapitel 2-4** werden die **geschlossenen Hüllengleichungen der Trochoidenausrundung** bei Wälzwerkzeugen mit Kopfradius hergeleitet und der strenge mathematische Beweis der **$C^1/G^1$-geometrischen Glattheit** mit exakt $0{,}000000^\circ$ Knickfreiheit am aktiven Profilbeginn (SAP) erbracht.

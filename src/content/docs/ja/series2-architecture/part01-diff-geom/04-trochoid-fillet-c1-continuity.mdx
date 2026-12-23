@@ -66,7 +66,7 @@ category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 インボリュート歯形を切削するラック工具の主切削刃は、ピッチ線法線に対して基準圧力角 $\alpha_0$ の傾斜をなす直線である。切削刃に沿った位置を表す1次元パラメータを $u$ とすると、直線部の位置ベクトル $\mathbf{r}_t^{(s)}(u)$ は以下のように定式化される：
 
 $$
-\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 - h_a \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
+\mathbf{r}_t^{(s)}(u) = \begin{bmatrix} u \cos\alpha_0 \\ u \sin\alpha_0 + \frac{\pi m}{4} \end{bmatrix}
 $$
 
 ここで $u$ は直線に沿ったパラメータ距離であり、一定の圧力角 $\alpha_0$ により、直線の単位法線ベクトル $\mathbf{n}_t^{(s)}$ は全領域で不変の方向を保持する：
@@ -86,7 +86,7 @@ $$
 この幾何学的中心座標を基準として、角度パラメータ $\theta \in [\alpha_0, \, \pi/2]$ をパラメータとする刃先先端円弧部の位置ベクトル $\mathbf{r}_t^{(c)}(\theta)$ は次式で表される：
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 刃先円弧の外向き単位法線ベクトル $\mathbf{n}_t^{(c)}(\theta)$ は、$\theta$ の三角関数から直接導出される：
@@ -118,7 +118,7 @@ $$
 工具座標系 $S_t$ の点を歯車座標系 $S_1$ に写像する $3 \times 3$ 同次変換行列 $\mathbf{M}_{1t}(\phi)$ は、ラックの直線送り運動と歯車の回転を合成して次のように構成される：
 
 $$
-\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\sin\phi - \phi\cos\phi) \\ \sin\phi & \cos\phi & -r(\cos\phi + \phi\sin\phi) \\ 0 & 0 & 1 \end{bmatrix}
+\mathbf{M}_{1t}(\phi) = \begin{bmatrix} \cos\phi & -\sin\phi & r(\cos\phi + \phi\sin\phi) \\ \sin\phi & \cos\phi & r(\sin\phi - \phi\cos\phi) \\ 0 & 0 & 1 \end{bmatrix}
 $$
 
 ### 3.2 相対速度場 $\mathbf{v}_t^{(t1)}$ とリトヴィンかみ合い基本方程式
@@ -126,13 +126,13 @@ $$
 ラック工具上の点 $(x_t, y_t)$ における歯車素材に対するラックの相対速度ベクトル $\mathbf{v}_t^{(t1)}$ を工具座標系で表すと次のようになる（歯車回転角速度を $\omega_1 = 1$ に正規化）：
 
 $$
-\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1 y_t \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t \\ -x_t \end{bmatrix}
+\mathbf{v}_t^{(t1)} = \mathbf{v}_t^{(t)} - \mathbf{v}_t^{(1)} = \begin{bmatrix} 0 \\ r\omega_1 \end{bmatrix} - \begin{bmatrix} -\omega_1(y_t - r\phi) \\ \omega_1(x_t + r) \end{bmatrix} = \omega_1 \begin{bmatrix} y_t - r\phi \\ -x_t \end{bmatrix}
 $$
 
 リトヴィンの包絡面創成理論に従い、工具プロファイルが包絡線を形成するための必要十分条件は、接触点において工具法線ベクトルと相対速度ベクトルが直交すること（かみ合い基本方程式 $f = \mathbf{n} \cdot \mathbf{v}^{(t1)} = 0$）である：
 
 $$
-f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( y_t^{(c)}(\theta)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
+f(\theta, \phi) = \mathbf{n}_t^{(c)}(\theta) \cdot \mathbf{v}_t^{(t1)} = \omega_1 \left( (y_t^{(c)}(\theta) - r\phi)\sin\theta + x_t^{(c)}(\theta)\cos\theta \right) = 0
 $$
 
 ### 3.3 回転角パラメータ $\phi(\theta)$ の閉形式解と延長トロコイド包絡線
@@ -140,7 +140,7 @@ $$
 先端円弧位置ベクトル $\mathbf{r}_t^{(c)}(\theta)$ の成分をかみ合い方程式に代入して整理すると、創成回転角 $\phi$ と先端角 $\theta$ 間の厳密な代数関係式が得られる：
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r} = \frac{y_{c0} + x_{c0}\cot\theta}{r}
 $$
 
 この閉形式解により、ニュートン・ラフソン法等の非線形数値探索を行うことなく、任意の先端パラメータ $\theta$ に対応するかみ合い回転角 $\phi$ をマシンイプシロンの極限精度で即座に演算できる。
@@ -171,10 +171,10 @@ $$
 
 ### 3.4 刃先先端シャープ限界（$\rho_{a0} \to 0$）における特異点挙動とアンダーカット限界条件
 
-工具先端半径が $0$ に収束する極限（$\rho_{a0} \to 0$、シャープエッジラック工具）において、歯底フィレット曲線は中心軌跡トロコイド $\mathbf{r}_C(\phi)$ そのものへ縮退する。創成軌跡上で径方向の停滞尖点特異線（Cusp Singular Line）が形成される条件は、接線速度の主成分がゼロとなる限界線である：
+工具先端半径が $0$ に収束する極限（$\rho_{a0} \to 0$、シャープエッジラック工具）において、歯底フィレット曲線は中心軌跡トロコイド $\mathbf{r}_C(\phi)$ そのものへ縮退する。一方、有限の先端半径 $\rho_{a0} > 0$ を持つ平行オフセットフィレット包絡線 $\mathbf{r}_F(\phi)$ で尖点特異点（Cusp Singularity）が発生する条件は、中心軌跡の曲率半径 $\rho_C(\phi)$ が $\rho_{a0}$ に一致する条件である（中心軌跡 $\mathbf{r}_C(\phi)$ 自体は $h_f > 0$ において $\|d\mathbf{r}_C/d\phi\|^2 = h_f^2 + (r\phi)^2 \ge h_f^2 > 0$ のためすべての実数 $\phi$ で滑らかである）：
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \mathbf{0} \implies -h_f\cos\phi + r\phi\sin\phi = 0 \iff \tan\phi = \frac{h_f}{r\phi}
+\rho_C(\phi) = \rho_{a0} \iff \kappa_C(\phi) = \frac{1}{\rho_{a0}}
 $$
 
 この尖点軌跡がインボリュート作用線干渉限界点 $T_1$（$r\sin^2\alpha_0$）を超えて侵入したとき、不可逆的な歯形アンダーカット（切下げ、Undercutting）が発生する。シャープ工具および丸み半径 $\rho_{a0} = c^* m$ を有する丸み工具のアンダーカット限界最小歯数 $z_{\min}$ は次式で導出される：
@@ -204,15 +204,15 @@ $$
 直線刃のかみ合いパラメータ関係式 $\phi_{\text{inv}}(u)$ は線形代数方程式に帰着する：
 
 $$
-\phi_{\text{inv}}(u) = \frac{u - h_a \tan\alpha_0 + \frac{\pi m}{4}\cos\alpha_0}{r \cos\alpha_0}
+\phi_{\text{inv}}(u) = \frac{u/\sin\alpha_0 + \frac{\pi m}{4}}{r}
 $$
 
 ### 4.2 接続点 $T$ における位置連続性（$C^0$ Continuity）
 
-工具上において直線刃と刃先円弧が接合する境界パラメータは $\theta = \alpha_0$ であり、対応する直線パラメータは $u_0 = (x_{c0} + \rho_{a0}\sin\alpha_0 + h_a)/\cos\alpha_0$ である。両式にそれぞれの境界値を代入して歯車座標系における位置ベクトルを求めると：
+工具上において直線刃と刃先円弧が接合する境界パラメータは $\theta = \alpha_0$ であり、対応する直線パラメータは $u_0 = (x_{c0} - \rho_{a0}\sin\alpha_0)/\cos\alpha_0$ である。両式にそれぞれの境界値を代入して歯車座標系における位置ベクトルを求めると：
 
 $$
-\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} + \rho_{a0}\sin\alpha_0 + h_a}{\cos\alpha_0}
+\mathbf{r}_{\text{fillet}}(\alpha_0) = \mathbf{r}_{\text{inv}}(u_0) = \mathbf{r}_T = \mathbf{r}_{Ff}, \quad u_0 = \frac{x_{c0} - \rho_{a0}\sin\alpha_0}{\cos\alpha_0}
 $$
 
 インボリュート曲線の開始点とトロコイドフィレットの終点は、歯車座標系上で単一の空間座標 $\mathbf{r}_T = \mathbf{r}_{Ff}$ に完全に一致し、隙間や段差のない$C^0$<strong> 位置連続性</strong>を満たす。
@@ -264,7 +264,7 @@ $$
 一方、刃先円弧が創成したトロコイドフィレット側の曲率半径 $\rho_{\text{fillet}}$ および曲率 $\kappa_F$ は、オイラー・サヴァリ（Euler-Savary）方程式によって決定される：
 
 $$
-\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{\left( r\sin\alpha_0 - (y_{c0} - \rho_{a0}\cos\alpha_0) \right)^2}{r\sin\alpha_0 \cos\alpha_0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
+\rho_{\text{fillet}}(T) = \rho_{a0} + \frac{(e / \sin\alpha_0)^3}{(e / \sin\alpha_0)^2 + r e}, \quad e = h_f - \rho_{a0}, \quad \kappa_F(\phi_{\text{trans}}) = \frac{1}{\rho_{\text{fillet}}(T)}
 $$
 
 標準歯車（$m=3.0\text{ mm}, z=18, \alpha_0=20^\circ, c^*=0.38$）に対して計算すると、両領域の曲率の間には有限の段差、すなわち<strong>有限な曲率跳躍（</strong>$C^2$<strong> 曲率不連続ジャンプ, </strong>$C^2$<strong> Curvature Discontinuity）</strong>が存在する：
@@ -336,16 +336,15 @@ def compute_trochoid_fillet_profile(m: float, z: int, alpha_deg: float,
     theta = np.linspace(alpha, np.pi / 2.0, num_points)
     
     # かみ合い基本方程式による創成角 phi(theta) 閉形式解
-    cot_theta = 1.0 / np.tan(theta)
-    phi = (y_c0 - rho_a0 * np.cos(theta)) / r + ((x_c0 + rho_a0 * np.sin(theta)) / r + 1.0) * cot_theta
+    phi = (y_c0 + x_c0 / np.tan(theta)) / r
     
     # 工具座標系先端座標
-    x_t = x_c0 + rho_a0 * np.sin(theta)
-    y_t = y_c0 - rho_a0 * np.cos(theta)
+    x_t = x_c0 - rho_a0 * np.sin(theta)
+    y_t = y_c0 + rho_a0 * np.cos(theta)
     
     # 座標変換行列 M_1t(phi) の適用
-    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
-    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t - r * (np.cos(phi) + phi * np.sin(phi))
+    x_1 = np.cos(phi) * x_t - np.sin(phi) * y_t + r * (np.cos(phi) + phi * np.sin(phi))
+    y_1 = np.sin(phi) * x_t + np.cos(phi) * y_t + r * (np.sin(phi) - phi * np.cos(phi))
     
     # 接続境界点（theta = alpha）における単位接線ベクトル検証
     phi_0 = phi[0]

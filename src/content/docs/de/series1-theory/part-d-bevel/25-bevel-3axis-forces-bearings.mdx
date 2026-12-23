@@ -22,7 +22,7 @@ required_diagrams:
 series: theory
 reserved_at: "2026-12-28 15:26:18"
 ---
-In Kegelradgetrieben treten vorzeitige Lagerermüdung (Pitting/Spalling) und unzulässige axiale Ritzelverschiebungen weitaus häufiger auf als Zahnbruch. Anders als Stirnräder besitzen Kegelräder geneigte Teilkegel mit dem Teilkegelwinkel $\delta$; daher entstehen bereits bei Geradkegelrädern gleichzeitig Radial- und Axialkräfte. Kommt ein mittlerer Spiralwinkel $\beta_m$ hinzu, verdoppelt sich je nach Kombination aus Spiral- und Drehrichtung die Axialkraft oder kehrt ihr Vorzeichen um und zieht das Ritzel in die Zahnlücke hinein.
+In Kegelradgetrieben treten vorzeitige Lagerermüdung (Pitting/Spalling) und unzulässige axiale Ritzelverschiebungen weitaus häufiger auf als Zahnbruch. Anders als Stirn- und Schrägstirnräder besitzen Kegelräder geneigte Teilkegel mit dem Teilkegelwinkel $\delta$; daher entstehen bereits bei Geradkegelrädern gleichzeitig Radial- und Axialkräfte. Kommt ein mittlerer Spiralwinkel $\beta_m$ hinzu, verdoppelt sich je nach Kombination aus Spiral- und Drehrichtung die Axialkraft oder kehrt ihr Vorzeichen um und zieht das Ritzel in die Zahnlücke hinein.
 
 Die Kraftberechnung erfolgt bezogen auf den Zahnmittelpunkt $P_m$ auf halber Zahnbreite. Dieses Kapitel leitet die orthogonalen Kraftkomponenten ($F_t, F_r, F_a$) am mittleren Teilkreisdurchmesser $d_{m1}$ her, definiert die Schubumkehr-Regeln und erläutert die Kegelrollenlager-Anordnung.
 
@@ -42,7 +42,7 @@ $$
 F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
 $$
 
-Die Vorzeichen ($\pm, \mp$) hängen von Spiralrichtung und Drehsinn ab. Bei rechtwinkliger Achsanordnung ($\delta_1 + \delta_2 = 90^\circ$) entspricht die Ritzel-Axialkraft der Tellerrad-Radialkraft ($F_{a1} = F_{r2}$) und die Ritzel-Radialkraft der entgegengesetzten Tellerrad-Axialkraft ($F_{r1} = F_{a2}$).
+Die Vorzeichen ($\pm, \mp$) hängen von Spiralrichtung und Drehsinn ab: das **untere Vorzeichen** entspricht dem Wegdrücken ($+F_a$, `push_out=True`) von der Kegelspitze $O$, das obere dem Einziehen ($-F_a$, `push_out=False`). In der lokalen Koordinatenkonvention ($+F_r$ zur eigenen Achse, $+F_a$ weg von $O$) gilt bei rechtwinkliger Achsanordnung ($\Sigma = 90^\circ$, $\delta_1 + \delta_2 = 90^\circ$) nach dem dritten Newtonschen Gesetz $F_{a1} = F_{r2}$ und $F_{r1} = F_{a2}$ (als globale Vektoren sind beide Paare entgegengesetzt gleich groß).
 
 | Kraftkomponente | Mechanische Wirkung | Geradkegelrad ($\beta_m = 0$) | Spiralkegelrad ($\beta_m > 0$) |
 | :--- | :--- | :--- | :--- |
@@ -91,6 +91,6 @@ if __name__ == "__main__":
 
 ## 3. Dynamisch äquivalente Belastung ($P$) und Lebensdauer ($L_{10h}$)
 
-Die Radialkraft $F_r$ verteilt sich gemäß Momentengleichgewicht auf Vorder- und Hinterlager, während der äußere Axialschub $F_a$ mit den lagerinternen Axialkräften ($0.5 F_r / Y$) zur äquivalenten dynamischen Lagerbelastung $P = X F_r + Y F_a$ nach ISO 281 verknüpft wird. Bei großen Übersetzungen ($\delta_1 < 25^\circ$) übersteigt $F_{a1}$ bei $\beta_m = 35^\circ$ regelmäßig 50 % von $F_t$, weshalb eine gekoppelte 3-Achs-Kraft- und $L_{10h}$-Prüfung zwingend ist.
+Die Radialkraft $F_r$ verteilt sich gemäß Momentengleichgewicht auf Vorder- und Hinterlager; zudem erzeugt der exzentrisch am mittleren Radius $r_m = d_{m1}/2$ angreifende Axialschub ein Kippmoment $M_a = F_a \cdot (d_{m1}/2)$, das in die Lagerreaktionen eingeht. Der äußere Axialschub $F_a$ wird mit den lagerinternen Axialkräften ($0{,}5\,F_r / Y$) anhand von $F_a / F_r \le e$ bzw. $> e$ zur äquivalenten dynamischen Lagerbelastung $P = X F_r + Y F_a$ nach ISO 281 verknüpft. Im Python-Beispiel (`push_out=True`) ergeben sich $F_t = 5000{,}00\text{ N}$, $F_r = 1000{,}49\text{ N}$ und $F_a = 4023{,}92\text{ N}$ ($M_a = 144{,}86\text{ N}\cdot\text{m}$). Bei großen Übersetzungen ($\delta_1 < 25^\circ$) übersteigt $F_{a1}$ bei $\beta_m = 35^\circ$ regelmäßig 50 % von $F_t$, weshalb eine gekoppelte 3-Achs-Kraft- und $L_{10h}$-Prüfung zwingend ist.
 
-[Quelle: ISO 23509:2016, ISO 10300-1 und ISO 281:2007 (Stand Dezember 2026)] [Source: ISO 23509 & ISO 281]
+[Quelle: ISO 23509:2016, ISO 10300-1 und ISO 281:2007 (Stand Dezember 2026)]

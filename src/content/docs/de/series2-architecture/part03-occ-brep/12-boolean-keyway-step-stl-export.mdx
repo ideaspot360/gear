@@ -1,6 +1,6 @@
 ---
 title: "Kap. 2-12. Bohrungs-/Passfedernut-Boolean-Cut und verlustfreie STEP- / Binär-STL-Serialisierung"
-description: "Kernel-Architektur-Whitepaper zu koplanarfreier DIN 6885-1 / ISO 773 Bohrungs- und Passfedernut-Subtraktion mit +/-2.0 mm Axial-Überstand, verlustfreiem STEP-AP214-Export und 84 + 50*N Byte IEEE 754 Binär-STL"
+description: "Kernel-Architektur-Whitepaper zu koplanarfreier DIN 6885-1 / ISO 773 Bohrungs- und Passfedernut-Subtraktion mit +/-2,0 mm Axial-Überstand, verlustfreiem STEP-AP214-Export und 84 + 50*N Byte IEEE 754 Binär-STL"
 sidebar:
   order: 12
   label: "2-12. Boolean & STEP/STL"
@@ -33,10 +33,10 @@ $$
 
 ![Bohrungs- & Passfedernut-Boolean-Cut (DIN 6885-1) mit Axial-Überstand](/images/series2/part03/de/ch12_fig1_bore_keyway_boolean_cut.png)
 
-Beide Werkzeuge ragen an jeder Stirnseite um $2.0\,\text{mm}$ über die Zahnbreite $b$ hinaus. Bei einer 90-Grad-Doppelnut (<code>kw_cnt == 2</code>) wird ein zweiter orthogonaler Quader vor dem Schnitt verschmolzen und ein etwaiger Einzel-Solid-<code>Compound</code> direkt ausgepackt:
+Beide Werkzeuge ragen an jeder Stirnseite um $2{,}0\,\text{mm}$ über die Zahnbreite $b$ hinaus. Bei einer 90-Grad-Doppelnut (<code>kw_cnt == 2</code>) wird ein zweiter orthogonaler Quader vor dem Schnitt verschmolzen und ein etwaiger Einzel-Solid-<code>Compound</code> direkt ausgepackt:
 
 $$
-h_{\text{ext}} = b + 4.0\,\text{mm}, \qquad z_{\text{start}} = -\frac{b}{2} - 2.0\,\text{mm}
+h_{\text{ext}} = b + 4{,}0\,\text{mm}, \qquad z_{\text{start}} = -\frac{b}{2} - 2{,}0\,\text{mm}
 $$
 
 Da Bohrung und Nut zusätzliche analytische Flächen einbringen, erhöht Hard Gate 3 die erwartete Flächenbasis um $+10$:
@@ -47,11 +47,11 @@ $$
 
 ## 2. Verlustfreies STEP AP214 vs IEEE 754 Binär-STL
 
-Nach der Prüfung verzweigt der Export. Für CAM und CAD-Datenaustausch bewahrt STEP AP214 (<code>STEPControl_Writer</code>) alle <code>Geom_BSplineSurface</code>-Flanken ohne Tessellierungsverlust. Für Viewer- und 3D-Druck-Ausgaben tesselliert <code>MeshPart.meshFromShape</code> mit $0.08\,\text{mm}$ linearer und $0.15\,\text{rad}$ Winkelabweichung und schreibt ausschließlich als <strong>Binär-STL</strong>.
+Nach der Prüfung verzweigt der Export. Für CAM und CAD-Datenaustausch bewahrt STEP AP214 (<code>STEPControl_Writer</code>) alle <code>Geom_BSplineSurface</code>-Flanken ohne Tessellierungsverlust. Für Viewer- und 3D-Druck-Ausgaben tesselliert <code>MeshPart.meshFromShape</code> mit $0{,}08\,\text{mm}$ linearer und $0{,}15\,\text{rad}$ Winkelabweichung und schreibt ausschließlich als <strong>Binär-STL</strong>.
 
 ![Verlustfreier STEP-AP214-Export vs Binär-STL-Tessellierung](/images/series2/part03/de/ch12_fig2_step_ap214_vs_binary_stl.png)
 
-Während ASCII-STL bei 120.000 Dreiecken auf rund $198\,\text{MB}$ anwächst, benötigt IEEE 754 Binär-STL nur einen 80-Byte-Header, 4 Byte für die Dreieckszahl sowie exakt 50 Byte je Facette ($12\,\text{B}$ Normale, $36\,\text{B}$ Eckpunkte, $2\,\text{B}$ Attribut):
+Während ASCII-STL bei 120.000 Dreiecken auf rund $30{,}4\,\text{MB}$ (float32-ASCII, $\approx 253\,\text{B/Facet}$) anwächst, benötigt IEEE 754 Binär-STL nur einen 80-Byte-Header, 4 Byte für die Dreieckszahl sowie exakt 50 Byte je Facette ($12\,\text{B}$ Normale, $36\,\text{B}$ Eckpunkte, $2\,\text{B}$ Attribut):
 
 $$
 \text{Size}_{\text{BinarySTL}}(N) = 80 + 4 + 50\,N \quad [\text{bytes}]
@@ -59,7 +59,7 @@ $$
 
 ![IEEE 754 Binär-STL 84 + 50*N Byte-Layout & Größenvergleich](/images/series2/part03/de/ch12_fig3_binary_stl_byte_layout.png)
 
-Der folgende Python-Verifikationskern prüft Überstand, Gate-3-Flächenlimit und Binär-STL-Kompression für $z = 21$, $b = 28.0\,\text{mm}$ und $N = 120{,}000$:
+Der folgende Python-Verifikationskern prüft Überstand, Gate-3-Flächenlimit und Binär-STL-Kompression für $z = 21$, $b = 28{,}0\,\text{mm}$ und $N = 120\,000$:
 
 ```python
 z_teeth = 21
@@ -74,7 +74,8 @@ max_faces_gate3 = expected_faces + 10
 n_facets = 120000
 binary_bytes = 80 + 4 + 50 * n_facets
 binary_mb_dec = binary_bytes / 1e6
-ascii_mb_dec = 198.0
+ascii_bytes_per_facet = 253  # typical float32 ASCII STL facet record length
+ascii_mb_dec = (ascii_bytes_per_facet * n_facets) / 1e6
 reduction_pct = (1.0 - binary_mb_dec / ascii_mb_dec) * 100.0
 
 print(
@@ -88,7 +89,7 @@ print(
 
 | Pipeline-Stufe / Format | Kernparameter | Richtwert ($z=21, b=28\,\text{mm}$) | Verhinderter Kernel-Fehler |
 | :--- | :--- | :--- | :--- |
-| <strong>Bohrungs-/Nut-Werkzeug</strong> | $h_{\text{ext}} = b + 4.0\,\text{mm}$ | $h_{\text{ext}} = 32.0\,\text{mm},\; z_{\text{start}} = -16.0\,\text{mm}$ | Koplanare Sliver-Face-Entartung |
+| <strong>Bohrungs-/Nut-Werkzeug</strong> | $h_{\text{ext}} = b + 4{,}0\,\text{mm}$ | $h_{\text{ext}} = 32{,}0\,\text{mm},\; z_{\text{start}} = -16{,}0\,\text{mm}$ | Koplanare Sliver-Face-Entartung |
 | <strong>Hard Gate 3 Flächenaudit</strong> | $F_{\text{expected}} = 6z + 2 + 10$ | $138$ Basis ($148$ Obergrenze) | Polyedrische Facettenexplosion |
 | <strong>STEP AP214 Export</strong> | <code>STEPControl_AsIs</code> | Exaktes B-Rep ($0\,\mu\text{m}$ Verlust) | Freiformflächen-Approximation |
-| <strong>IEEE 754 Binär-STL</strong> | $84 + 50N$ Bytes | $6.000\,\text{MB}$ ($96.97\%$ kleiner vs $198\,\text{MB}$) | Massiver ASCII-I/O-Engpass |
+| <strong>IEEE 754 Binär-STL</strong> | $84 + 50N$ Bytes | $6{,}000\,\text{MB}$ ($80{,}2\%$ kleiner vs $30{,}4\,\text{MB}$) | Massiver ASCII-I/O-Engpass |

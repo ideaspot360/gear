@@ -1,6 +1,6 @@
 ---
 title: "Chapter 2-11. Three-Hard-Gate Solid Sewing and C++ Kernel Geometric Integrity Audit"
-description: "Developer whitepaper detailing two-stage BRepBuilderAPI_Sewing (1e-6 to 1e-5 mm), BRepBuilderAPI_MakeSolid conversion, and the Three-Hard-Gate C++ kernel audit (single True Solid, BRepCheck_Analyzer::IsValid() == True, 2 planar caps and >= 6*z C2 BSpline flanks with zero polyhedral facets)."
+description: "Developer whitepaper detailing BRepBuilderAPI_Sewing (1e-6 to 1e-5 mm), BRepBuilderAPI_MakeSolid conversion, and the Three-Hard-Gate C++ kernel audit (single True Solid, BRepCheck_Analyzer::IsValid() == True, 2 planar caps and >= 6*z C2 BSpline flanks with zero polyhedral facets)."
 series: architecture
 part: 3
 chapter: 11
@@ -52,7 +52,7 @@ $$
 
 ### 11.2.2 Gate 2: C++ `BRepCheck_Analyzer` Kernel Validity
 
-Calling OCCT's `BRepCheck_Analyzer` verifies edge `SameParameter` consistency, vertex tolerances, shell orientation, and zero free edges:
+Calling OCCT's `BRepCheck_Analyzer` verifies edge `SameParameter` consistency, vertex tolerances, wire self-intersection, and shell orientation, while `BRepBuilderAPI_Sewing::NbFreeEdges()` (or edge-face adjacency) explicitly verifies zero free edges (general 3D face-to-face self-intersection requires `BRepExtrema_SelfIntersection` / `BOPAlgo_ArgumentAnalyzer`):
 
 $$
 \text{Hard Gate 2}:\quad \text{BRepCheck\_Analyzer}(S).\text{IsValid}() = \text{True} \;\land\; N_{\text{free\_edges}} = 0
@@ -81,7 +81,7 @@ $$
 | Hard Gate | OCCT C++ / Python Target | Zero-Defect Criterion | Blocked Failure Mode |
 | :--- | :--- | :--- | :--- |
 | **Hard Gate 1** | `ShapeType(S)`, `len(Solids)` | `Solid` and `1` | Open `Shell`, fragmented `Compound` |
-| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` and `0` free edges | Self-intersection, `SameParameter` drift |
+| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` and `0` free edges | Wire self-intersection, `SameParameter` drift |
 | **Hard Gate 3** | `TopExp_Explorer` (`Geom_Plane`, `BSpline`) | `2` caps, $\ge 6z$ flanks, `0` facets | Polyhedral facet bloat ($F \approx 45z$) |
 
 The executable Python verification kernel below validates all three hard gates and the sewing tolerance window for $z = 21$:

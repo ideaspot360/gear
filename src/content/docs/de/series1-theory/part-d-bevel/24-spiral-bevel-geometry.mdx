@@ -29,7 +29,7 @@ Dieses Kapitel behandelt die Messerkopf-Geometrie ($r_c, \beta_m$), die virtuell
 
 ## 1. Stirnmesserkopf-Geometrie
 
-Beim Einzelteilverfahren erzeugt ein Messerkopf mit Radius $r_c$ bei Achsabstand $R_c$ auf dem Planrad den Spiralbogen:
+Beim Einzelteilverfahren erzeugt ein Messerkopf mit Radius $r_c$ im Radialabstand $R_c$ vom Planradmittelpunkt den Spiralbogen:
 
 $$
 R_c^2 = R_m^2 + r_c^2 - 2 R_m r_c \sin\beta_m
@@ -44,19 +44,21 @@ Durch den Spiralwinkel $\beta_m$ entsteht die virtuelle Sprungüberdeckung $\var
 ![Einfluss des Spiralwinkels (βm) auf Sprungüberdeckung](/images/series1/part-d/de/ch24_fig2_spiral_angle_and_contact_ratio.png)
 
 $$
-\varepsilon_{v\beta} = \frac{b \tan\beta_m}{\pi\, m_{mn}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
+\varepsilon_{v\beta} = \frac{b \sin\beta_m}{\pi\, m_{mn}} = \frac{b \tan\beta_m}{\pi\, m_{mt}}, \qquad \varepsilon_{v\gamma} = \sqrt{\varepsilon_{v\alpha}^2 + \varepsilon_{v\beta}^2}
 $$
+
+Dieses $\varepsilon_{v\gamma}$ ist die modifizierte Gesamtüberdeckung (ISO 10300-1 Methode B2 / AGMA 2003); Methode B1 verwendet die lineare Summe $\varepsilon_{v\gamma} = \varepsilon_{v\alpha} + \varepsilon_{v\beta}$.
 
 | Kegelradbauart | Spiralwinkel $\beta_m$ | Sprungüberdeckung $\varepsilon_{v\beta}$ | Merkmal |
 | :--- | :---: | :---: | :--- |
 | Geradkegelrad | $0^\circ$ | $0$ | Gleichzeitiger Eingriff, niedrige Drehzahl |
 | Zerol-Kegelrad | $0^\circ$ (gebogen) | $0$ | Schleifbarer Ersatz für Geradkegelrad |
-| **Spiralkegelrad** | **$30^\circ\text{–}38^\circ$** | **$1.2\text{–}2.0$** | **Stetiger Mehrfacheingriff, hohe Laufruhe** |
+| **Spiralkegelrad** | **$30^\circ\text{–}38^\circ$** | **$1{,}2\text{–}2{,}0$** | **Stetiger Mehrfacheingriff, hohe Laufruhe** |
 
 Da die Axialkraft $F_a$ je nach Spiralrichtung und Drehrichtung das Vorzeichen wechselt, wird die Spiralrichtung so gewählt, dass das Ritzel unter Hauptlast aus der Verzahnung herausgedrückt wird:
 
 $$
-F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \tan\beta_m \cos\delta \right)
+F_a = \frac{F_t}{\cos\beta_m} \left( \tan\alpha_n \sin\delta \pm \sin\beta_m \cos\delta \right)
 $$
 
 ```python
@@ -69,10 +71,10 @@ def spiral_bevel_forces_and_cr(
     an = math.radians(alpha_n_deg)
     bm = math.radians(beta_m_deg)
     dl = math.radians(delta_deg)
-    eps_vb = (b * math.tan(bm)) / (math.pi * m_mn)
+    eps_vb = (b * math.sin(bm)) / (math.pi * m_mn)
     eps_vg = math.hypot(eps_va, eps_vb)
-    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.tan(bm) * math.cos(dl))
-    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.tan(bm) * math.cos(dl))
+    fa_away = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) + math.sin(bm) * math.cos(dl))
+    fa_toward = (ft / math.cos(bm)) * (math.tan(an) * math.sin(dl) - math.sin(bm) * math.cos(dl))
     return {
         "eps_v_beta": eps_vb,
         "eps_v_gamma": eps_vg,

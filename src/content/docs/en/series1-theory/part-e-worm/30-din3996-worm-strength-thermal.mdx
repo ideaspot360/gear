@@ -23,7 +23,7 @@ reserved_at: "2027-01-02 09:27:44"
 ---
 In continuous-duty worm gearboxes, the catalog power rating is usually capped not by tooth breakage, but by **thermal equilibrium (Thermal Rating)**. A case-hardened ground steel worm meshing with a phosphor-bronze (CuSn12) wheel is built to endure high sliding loads, yet at 75% mesh efficiency, a full 25% of input power turns directly into heat. Once sump oil temperature exceeds its oxidation threshold ($85\text{–}100^\circ\text{C}$), EHL film collapse triggers rapid flank wear and scuffing.
 
-Standards **DIN 3996** and **ISO 14521** address this coupled mechanics by verifying four distinct failure modes: flank wear, pitting, root breakage, and thermal safety. This chapter summarizes those rating equations and the steady-state thermal dissipation model.
+Standards **DIN 3996** and **ISO/TS 14521** address this coupled mechanics by verifying four distinct failure modes: flank wear, pitting, root breakage, and thermal safety (alongside worm shaft deflection $\delta_m$). This chapter summarizes those rating equations and the steady-state thermal dissipation model.
 
 ![DIN 3996 / ISO 14521 Four Worm Gear Failure-Mode Checks](/images/series1/part-e/en/ch30_fig1_din3996_4_failure_modes.png)
 
@@ -41,10 +41,10 @@ Unlike spur gears where bending and pitting suffice, worm gears require explicit
 The pitting contact stress $\sigma_{Hm}$ and wheel root shear stress $\tau_F$ are evaluated as:
 
 $$
-\sigma_{Hm} = \sqrt{\frac{F_{t2}}{d_2 \, b_{2H}} \, p_m^*} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
+\sigma_{Hm} = \frac{0.5}{\pi}\sqrt{\frac{p_m^* \, T_2 \cdot 10^3 \, E_{\text{red}}}{a^3}} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
 $$
 
-where $b_{2H}$ and $b_{2R}$ denote effective wheel facewidths for pitting and root shear, and $Y_\gamma = 1/\cos\gamma$ accounts for the inclined tooth geometry.
+where $p_m^*$ is the dimensionless mean contact stress parameter, $E_{\text{red}}$ ($\text{N/mm}^2$) is the reduced modulus of elasticity, $T_2$ ($\text{N}\cdot\text{m}$) is output torque, and $a$ ($\text{mm}$) is center distance. $b_{2R}$ denotes the effective wheel facewidth for root shear (assuming rim factor $Y_K = 1.0$), and $Y_\gamma = 1/\cos\gamma$ accounts for the inclined tooth geometry.
 
 ## 2. Thermal Equilibrium & Sump Oil Temperature Prediction
 
@@ -53,8 +53,10 @@ Total internal power loss $P_V$ ($\text{W}$) sums tooth sliding loss $P_{Vz}$, n
 ![Worm Gearbox Thermal Equilibrium & Sump Oil Temperature Model](/images/series1/part-e/en/ch30_fig2_worm_thermal_equilibrium.png)
 
 $$
-P_V = P_{\text{in}}(1 - \eta) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
+P_V = P_{\text{in}}(1 - \eta_z) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
 $$
+
+where $\eta_z$ is the tooth mesh efficiency (`eta_mesh` in Python), distinguished from overall efficiency $\eta$ to avoid double-counting $P_{V0}$, $P_{VB}$, and $P_{VD}$.
 
 ```python
 def evaluate_worm_thermal_equilibrium(

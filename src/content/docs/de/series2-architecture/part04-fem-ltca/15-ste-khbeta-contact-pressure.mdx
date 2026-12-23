@@ -21,7 +21,7 @@ required_diagrams:
   - "/images/series2/part04/de/ch15_fig2_khbeta_and_hertz_pressure.png"
 series: architecture
 ---
-Auch wenn der LTCA-Löser Knotenkräfte $F_i(\theta_k)$ und die Starrkörperannäherung $\Delta(\theta_k)$ konvergiert berechnet, benötigt der Konstrukteur direkt interpretierbare Kenngrößen: Peak-to-Peak-Wert und GMF-Harmonische des **statischen Drehwegfehlers (STE)**, den **Breitenlastfaktor ($K_{H\beta}$)** nach ISO 6336 sowie die maximale **Hertzsche Pressung ($p_0$)**.
+Auch wenn der LTCA-Löser Knotenkräfte $F_i(\theta_k)$ und die Starrkörperannäherung $\Delta(\theta_k)$ konvergiert berechnet, benötigt der Konstrukteur direkt interpretierbare Kenngrößen: Peak-to-Peak-Wert und GMF-Harmonische des **statischen Drehwegfehlers (STE)**, den <strong>Breitenlastfaktor (</strong>$K_{H\beta}$<strong>)</strong> nach ISO 6336 sowie die maximale <strong>Hertzsche Pressung (</strong>$p_0$<strong>)</strong>.
 
 Dieses Kapitel beschreibt die dreistufige Nachbearbeitungspipeline für LTCA-Ergebnisse.
 
@@ -32,11 +32,11 @@ Dieses Kapitel beschreibt die dreistufige Nachbearbeitungspipeline für LTCA-Erg
 Der statische Drehwegfehler ($\text{STE}$) beschreibt die Abweichung von der idealen Drehübertragung als Weg entlang der Eingriffslinie ($\mu\text{m}$):
 
 $$
-\text{STE}(\theta) = \Delta(\theta) = r_{b1}\theta_1 - r_{b2}\theta_2 \quad [\mu\text{m}]
+\text{STE}(\theta) = \Delta(\theta) = \bigl(r_{b1}\theta_1 - r_{b2}\theta_2\bigr) \times 10^3 \quad [\mu\text{m}] \quad (r_b\text{ in mm},\;\theta\text{ in rad})
 $$
 
 Aus $N_\theta$ Schritten über eine Teilung ($\Delta\theta_p = 2\pi / z_1$) folgen:
-1. **Peak-to-Peak STE ($\Delta\text{TE}_{\text{pp}}$)**: $\max(\text{STE}) - \min(\text{STE})$ als Maß der Geräuschanregung.
+1. <strong>Peak-to-Peak STE (</strong>$\Delta\text{TE}_{\text{pp}}$<strong>)</strong>: $\max(\text{STE}) - \min(\text{STE})$ als Maß der Geräuschanregung.
 2. **FFT-Spektrum**: Zerlegung in 1., 2. und 3. Zahneingriffsordnung (GMF) zur gezielten Entschärfung von Gehäuseresonanzen.
 
 ## 2. Breitenlastfaktor ($K_{H\beta}$) & Lokale Hertzsche Pressung
@@ -52,13 +52,15 @@ $$
 An jedem aktiven Knoten $i$ liefert der Ersatzkrümmungsradius $\rho_{\text{eq},i}$ die lokale Hertzsche Pressung $p_{0,i}$:
 
 $$
-p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}
+p_{0,i} = \sqrt{\frac{w_{n,i}\, E^*}{\pi\, \rho_{\text{eq},i}}}, \qquad \frac{1}{E^*} = \frac{1 - \nu_1^2}{E_1} + \frac{1 - \nu_2^2}{E_2}, \qquad \frac{1}{\rho_{\text{eq},i}} = \frac{1}{\rho_{1,i}} \pm \frac{1}{\rho_{2,i}}
 $$
+
+(mit lokaler Linienlast $w_{n,i} = F_i / \Delta b_m$ [N/mm]; `+` für Außenverzahnung, `-` für Innenverzahnung.)
 
 | Kennwert | Definition | Richtwert | Anwendung |
 | :--- | :--- | :--- | :--- |
-| $\Delta\text{TE}_{\text{pp}}$ | $\max(\text{STE}) - \min(\text{STE})$ | $< 1.0\,\mu\text{m}$ bei EV-Antrieben | NVH-Optimierung |
-| $K_{H\beta}$ | $q_{\max} / q_{\text{avg}}$ | $1.03\text{–}1.15$ mit Balligkeit | Flankenlinienkorrektur |
+| $\Delta\text{TE}_{\text{pp}}$ | $\max(\text{STE}) - \min(\text{STE})$ | $< 1{,}0\,\mu\text{m}$ bei EV-Antrieben | NVH-Optimierung |
+| $K_{H\beta}$ | $q_{\max} / q_{\text{avg}}$ | $1{,}03\text{–}1{,}15$ mit Balligkeit | Flankenlinienkorrektur |
 | $p_{0,\max}$ | $\max_i \sqrt{w_{n,i} E^* / (\pi \rho_{\text{eq},i})}$ | Unter ISO 6336-2 $\sigma_{HP}$ | Grübchentragfähigkeit |
 
 ```python
@@ -71,10 +73,12 @@ def postprocess_ste_and_khbeta(
     total_force_n: float,
     total_width_mm: float,
 ) -> dict[str, float | np.ndarray]:
-    """Berechnung von Peak-to-Peak-STE, 1x-3x GMF-Harmonischen und KHbeta."""
+    """Berechnung von Peak-to-Peak-STE, 1x-3x GMF-Harmonischen (eine Teilung, endpoint=False, n >= 8) und KHbeta."""
     te_pp = float(np.max(ste_um) - np.min(ste_um))
     n = len(ste_um)
     fft_amp = 2.0 * np.abs(np.fft.rfft(ste_um - np.mean(ste_um))) / n
+    if n % 2 == 0:
+        fft_amp[-1] *= 0.5  # Nyquist bin must not be doubled
     q_avg = total_force_n / total_width_mm
     q_max = float(np.max(slice_forces_n) / slice_width_mm)
     kh_beta = q_max / q_avg

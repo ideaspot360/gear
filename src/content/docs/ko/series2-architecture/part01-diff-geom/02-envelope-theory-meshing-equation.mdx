@@ -104,7 +104,7 @@ $$
 
 ### 3.1 포락면 존재의 필요충분조건(Necessary and Sufficient Conditions of Envelope Existence)과 공통 접평면 구속
 
-피삭치차의 치면 $\Sigma_2$는 공구 곡면족 $\mathbf{r}_2(u, \theta, \phi, \psi)$의 포락면(Envelope Surface)으로 정의된다. 미분기하학의 포락면 존재의 필요충분조건(Necessary and Sufficient Conditions of Envelope Existence)에 의해, 포락면 $\Sigma_2$가 존재하기 위한 수학적 조건은 임의의 순간 접촉점에서 **곡면족의 모든 일반화 파라미터 편미분 벡터들이 공통 접평면(Common Tangent Plane)에 속해야 한다**는 것이다.
+피삭치차의 치면 $\Sigma_2$는 공구 곡면족 $\mathbf{r}_2(u, \theta, \phi, \psi)$의 포락면(Envelope Surface)으로 정의된다. 미분기하학의 포락면 존재의 필요충분조건(Necessary and Sufficient Conditions of Envelope Existence)에 의해, 포락면 $\Sigma_2$가 존재하기 위한 수학적 조건은 임의의 순간 접촉점에서 <strong>곡면족의 모든 일반화 파라미터 편미분 벡터들이 공통 접평면(Common Tangent Plane)에 속해야 한다</strong>는 것이다.
 
 피삭재 좌표계 $S_2$에서 곡면족의 미소 변위 $d\mathbf{r}_2$는 다음과 같다:
 
@@ -213,19 +213,19 @@ $$
 블랭크가 피치원 반경 $r = m z / 2$를 기준으로 각속도 $\omega$로 회전할 때($\phi = \omega t$, 단위: rad), 랙 커터는 피치선을 따라 $s = r \phi$의 순수 직선 이송을 수행한다. 랙 좌표계 $S_c$에서 관측된 공구와 블랭크의 상대 속도장 $\mathbf{v}_c^{(ct)}$는 다음과 같다:
 
 $$
-\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega r \phi - \omega u \cos\alpha_n \\ \omega u \sin\alpha_n \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -r \phi - u \cos\alpha_n \\ u \sin\alpha_n \\ 0 \end{bmatrix}_c
+\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega u \cos\alpha_n \\ \omega (r \phi + u \sin\alpha_n) \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -u \cos\alpha_n \\ r \phi + u \sin\alpha_n \\ 0 \end{bmatrix}_c
 $$
 
 이를 단위 법선 벡터 $\mathbf{n}_c$와 내적하여 맞물림 기본방정식 $f(u, \phi) = 0$을 전개하면 놀라운 대수적 상쇄가 일어난다:
 
 $$
-f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \cos\alpha_n) = 0 \implies u(\phi) = -r \phi \cos\alpha_n
+f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \sin\alpha_n) = 0 \implies u(\phi) = -r \phi \sin\alpha_n
 $$
 
-즉, 회전각 $\phi$에 대응하는 공구 직선 날 위의 접촉 위치 매개변수 $u$는 $u(\phi) = -r \phi \cos\alpha_n$으로 단 하나의 닫힌 형태(Closed-Form)로 확정된다. 이 해를 기어 블랭크의 회전 좌표계 $S_2$로 역변환하면 다음과 같은 치형 위치벡터를 획득한다:
+즉, 회전각 $\phi$에 대응하는 공구 직선 날 위의 접촉 위치 매개변수 $u$는 $u(\phi) = -r \phi \sin\alpha_n$으로 단 하나의 닫힌 형태(Closed-Form)로 확정된다. 이 해를 기어 블랭크의 회전 좌표계 $S_2$로 역변환하고, 기초원 기준 인벌류트 구름각(Roll Angle) $\vartheta = \tan\alpha_n - \phi$를 도입하면 다음과 같은 표준 인벌류트 치형 위치벡터를 획득한다:
 
 $$
-\mathbf{r}_2(\phi) = \begin{bmatrix} r_b (\sin\phi - \phi \cos\phi) \\ r_b (\cos\phi + \phi \sin\phi) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
+\mathbf{r}_2(\vartheta) = \begin{bmatrix} r_b (\sin\vartheta - \vartheta \cos\vartheta) \\ r_b (\cos\vartheta + \vartheta \sin\vartheta) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
 $$
 
 여기서 $r_b = r \cos\alpha_n$은 기초원 반경이다. 이 방정식은 순수 기하학적으로 유도된 <strong>인벌류트 곡선(Exact Involute Curve)</strong>의 매개변수 방정식과 $0.000000\text{ mm}$ 오차 없이 완벽히 일치한다. 이로써 랙 커터의 직선 절삭날이 맞물림 기본방정식에 의해 창성하는 포락면은 필연적으로 인벌류트 헬리코이드임이 미분기하학적으로 엄밀하게 증명된다.
@@ -292,7 +292,7 @@ $$
 df = \frac{\partial f}{\partial u} du + \frac{\partial f}{\partial \theta} d\theta + \frac{\partial f}{\partial \phi} d\phi = 0
 $$
 
-접촉점의 속도 정지 조건 $\mathbf{v}_r^{(2)} = \mathbf{0}$을 스칼라 좌표 성분별($x, y$)로 연립하면, 비자명해를 갖기 위한 대수적 필요충분조건은 다음 **$3 \times 3$ 야코비 행렬(Jacobian Matrix)의 행렬식이 0이 되는 것**이다:
+접촉점의 속도 정지 조건 $\mathbf{v}_r^{(2)} = \mathbf{0}$을 스칼라 좌표 성분별($x, y$)로 연립하면, 비자명해를 갖기 위한 대수적 필요충분조건은 다음 $3 \times 3$ <strong>야코비 행렬(Jacobian Matrix)의 행렬식이 0이 되는 것</strong>이다:
 
 $$
 F_{\text{undercut}}(u, \theta, \phi) = \det \begin{bmatrix} \frac{\partial x_1}{\partial u} & \frac{\partial x_1}{\partial \theta} & -v_{x1}^{(12)} \\ \frac{\partial y_1}{\partial u} & \frac{\partial y_1}{\partial \theta} & -v_{y1}^{(12)} \\ \frac{\partial f}{\partial u} & \frac{\partial f}{\partial \theta} & -\frac{\partial f}{\partial \phi} \end{bmatrix} = 0
@@ -301,7 +301,7 @@ $$
 이 특이점 판별식의 해 곡선이 실제 기어의 유효 치면 작용 구간(치선원 $r_a$부터 기초원 $r_b$ 사이) 내부로 침범하는 현상이 바로 현업에서 치명적인 불량으로 꼽히는 <strong>치근 언더컷(Undercutting)</strong>이다. 전위가 없는 표준 평치차($x = 0$)의 경우, 언더컷이 발생하지 않기 위한 최소 잇수 조건은 미분기하학적으로 다음과 같이 산출된다:
 
 $$
-z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 17
+z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 18
 $$
 
 언더컷이 발생하면 공구의 이끝 모서리가 이미 창성된 유효 인볼류트 치면의 하부를 파먹어 버려 치두께를 급격히 감소시킨다. 이는 유한요소 해석(FEA) 상에서 노치 응력 집중 계수($K_t$)를 2.5배 이상 폭증시키며, 굽힘 피로 한도를 급격히 저하시켜 치근 균열 파손의 직접적인 도화선이 된다.
@@ -312,38 +312,38 @@ $$
 
 ### 6.1 랙 공구 이끝 원호의 기구학적 포락 궤적
 
-랙 공구의 직선부 하단에 위치한 이끝 둥글기 원호($\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$)는 치근 여유 홈을 창성하는 역할을 담당한다. 피치선으로부터 랙 이끝 원호 중심까지의 치높이 거리 $h_f = h_f^* m = 3.750000\text{ mm}$ (여기서 $h_f^* = 1.25$는 무차원 이뿌리 높이 계수)를 기준으로, 피삭재 좌표계 $S_2$에서 관측된 이끝 원호 중심점 $C$의 운동 궤적은 다음과 같다:
+랙 공구의 직선부 하단에 위치한 이끝 둥글기 원호($\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$)는 치근 여유 홈을 창성하는 역할을 담당한다. 전체 이뿌리 높이 $h_f = h_f^* m = 3.750000\text{ mm}$ ($h_f^* = 1.25$)에서 공구 이끝 원호 반경을 뺀, 피치선으로부터 원호 중심 $C$까지의 거리 $h_{f,\text{center}} = h_f - \rho_{a0} = 2.610000\text{ mm}$를 기준으로, 피삭재 좌표계 $S_2$에서 관측된 이끝 원호 중심점 $C$의 운동 궤적은 다음과 같다:
 
 $$
-\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_f) \sin\phi - r \phi \cos\phi \\ (r - h_f) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
+\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_{f,\text{center}}) \sin\phi - r \phi \cos\phi \\ (r - h_{f,\text{center}}) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
 $$
 
 회전각 $\phi$에 대한 중심점 궤적의 1차 도함수(접선 속도 벡터)는 다음과 같다:
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_f \cos\phi + r \phi \sin\phi \\ h_f \sin\phi + r \phi \cos\phi \end{bmatrix}
+\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_{f,\text{center}} \cos\phi + r \phi \sin\phi \\ h_{f,\text{center}} \sin\phi + r \phi \cos\phi \end{bmatrix}
 $$
 
-접선 벡터를 $90^\circ$ 회전하여 정규화한 단위 법선 벡터 $\mathbf{n}_C(\phi)$는 다음과 같다:
+접선 벡터를 $90^\circ$ 회전하여 정규화한 단위 법선 벡터 $\mathbf{n}_C(\phi)$는 다음과 같다 ($\phi = 0$에서 $\mathbf{n}_C(0) = [0, -1]^T$로 치차 중심 방향을 향함):
 
 $$
 \mathbf{n}_C(\phi) = \frac{1}{\left\|\frac{d\mathbf{r}_C}{d\phi}\right\|} \begin{bmatrix} -\frac{dy_C}{d\phi} \\ \frac{dx_C}{d\phi} \end{bmatrix}
 $$
 
-따라서 랙 공구 이끝 원호가 빚어내는 치근 필렛 곡선 $\mathbf{r}_{\text{fillet}}$은 중심 궤적에 법선 오프셋을 적용한 닫힌 형태로 완결된다:
+따라서 랙 공구 이끝 원호가 빚어내는 치근 필렛 곡선 $\mathbf{r}_{\text{fillet}}$은 중심 궤적에 내측 법선 오프셋을 더한 닫힌 형태로 완결된다:
 
 $$
-\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) - \rho_{a0} \, \mathbf{n}_C(\phi)
+\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) + \rho_{a0} \, \mathbf{n}_C(\phi)
 $$
 
 이 수식에 의해 생성되는 곡선이 바로 기어 치근의 응력 집중을 지배하는 <strong>트로코이드 필렛 곡선(Trochoid Fillet)</strong>이다.
 
 ### 6.2 형태원(Form Circle, $d_{Ff}$) 경계점에서의 $C^1$ 연속성 증명
 
-랙 공구 상에서 직선부와 이끝 원호가 매끄럽게 만나는 접점 매개변수 $u_{\text{trans}}$는 다음과 같이 치높이 $h_f = h_f^* m$에 의해 유일하게 결정된다:
+랙 공구 상에서 직선부와 이끝 원호가 매끄럽게 만나는 접점의 작용선 거리 매개변수 $s_{\text{LOA,trans}}$ (랙 직선 매개변수는 $u_{\text{trans}} = h_t / \cos\alpha_n$)는 다음과 같이 치높이 $h_t = h_f - \rho_{a0}(1 - \sin\alpha_n)$에 의해 유일하게 결정된다:
 
 $$
-u_{\text{trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
+s_{\text{LOA,trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
 $$
 
 이 전환점에서 창성되는 기어 치면 상의 직경이 바로 <strong>치형 형태원 직경(Form Circle Diameter, </strong>$d_{Ff}$<strong>)</strong>이다. 랙 치형에서 $u \ge u_{\text{trans}}$인 영역은 인벌류트 주치형을 창성하고, $u < u_{\text{trans}}$인 영역은 트로코이드 필렛을 창성한다:
@@ -368,7 +368,7 @@ $$
 | :--- | :---: | :---: | :---: | :--- |
 | **모듈 (Module)** | $m$ | 3.0 | mm | ISO 53 기본 표준 모듈 계열 |
 | **표준 압력각 (Pressure Angle)** | $\alpha_n$ | 20.0 (0.349066) | deg (rad) | 기준 피치선 공구 압력각 |
-| **잇수 (Number of Teeth)** | $z_1$ | 19 | - | 언더컷 한계 잇수($z \ge 17$) 만족 |
+| **잇수 (Number of Teeth)** | $z_1$ | 19 | - | 언더컷 한계 잇수($z \ge 18$) 만족 |
 | **피치원 직경 (Pitch Diameter)** | $d$ | 57.000000 | mm | 기준 피치원 직경 ($d = m z$) |
 | **기초원 직경 (Base Diameter)** | $d_b$ | 53.562479 | mm | 인벌류트 발생 기초원 직경 ($d_b = d \cos\alpha_n$) |
 | **기초원 피치 (Base Pitch)** | $p_b$ | 8.856394 | mm | 법선 피치 및 작용선 치형 간격 ($p_b = \pi m \cos\alpha_n$) |
@@ -407,7 +407,7 @@ $$
 
 수치 커널의 엄격한 수렴 공차는 다음과 같이 헌법적 기준선에 맞추어 제어된다:
 1. **잔차 벡터 놈**: $\|\mathbf{F}(\mathbf{x})\| < 10^{-12}$
-2. **좌표 갱신 오차**: $\|\mathbf{x}^{(m+1)} - \mathbf{x}^{(m)}\| < 10^{-9}\text{ mm}$
+2. **좌표 갱신 오차**: $|\Delta u| < 10^{-9}\text{ mm}$, $|\Delta \theta| < 10^{-9}\text{ rad}$ (또는 스케일드 무차원 놈 $\|\mathbf{D}^{-1}\Delta\mathbf{x}\| < 10^{-9}$)
 3. **조건수 감시**: $\mathrm{cond}(\mathbf{J}) < 10^6$ (특이점 및 수치적 발산 실시간 차단)
 
 도출된 고정밀 이산 접촉점 클라우드는 3차원 NURBS / B-Spline 매개변수 곡면으로 인터폴레이션되며, 이 과정에서 곡률 반경의 연속성을 보장하기 위해 최소 $C^2$ 연속성을 반드시 만족하도록 제어된다.
@@ -447,9 +447,9 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
     nx = -dyc / norm
     ny = dxc / norm
     
-    # 포락선 공식: xp = xc - rho * nx, yp = yc - rho * ny
-    xp = xc - rho_f * nx
-    yp = yc - rho_f * ny
+    # 포락선 공식: 내측 단위 법선(n_C(0)=[0,-1]) 기준 xp = xc + rho * nx, yp = yc + rho * ny
+    xp = xc + rho_f * nx
+    yp = yc + rho_f * ny
     
     return xp, yp
 ```
@@ -471,11 +471,11 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
 | **맞물림 기본방정식** | $f(u, \theta, \phi) = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ (1개) | $f_1 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\phi)} = 0$, $f_2 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\psi)} = 0$ (2개) |
 | **순간 접촉 형상** | 접촉 특성선 $L_1(\phi)$ (선접촉, Line Contact) | 순간 접촉점 $M(\phi, \psi)$ (점접촉, Point Contact) |
 | **치면 형상 제어력** | 프로파일 전조/호빙 기본 형상에 종속 | 치면 비틀림(Twist) 및 크라우닝 자유 자재 제어 |
-| **특이점/언더컷 판별** | $3 \times 3$ 야코비안 판별식 $\det(J) = 0$ | $4 \times 4$ 확대 야코비안 랭크 저하 판별 |
+| **특이점/언더컷 판별** | $3 \times 3$ 야코비안 판별식 $\det(J) = 0$ | $5 \times 4$ 야코비안 랭크 저하 ($\mathrm{rank} < 4$) 판별 |
 | **H-GEAR STUDIO 구현** | `_generate_standard_trochoid_fillet` 닫힌 해 | 3D LTCA 접촉점 탐색 솔버 및 NURBS B-Rep |
 
 본 장에서 유도한 2매개변수 포락면과 맞물림 기본방정식($f = \mathbf{n} \cdot \mathbf{v} = 0$)은 3차원 공간 상에서 두 물체가 간섭 없이 부드럽게 동력을 전달하기 위한 최소한의 기구학적 필요조건이다. 
 
 그러나 실제 기어가 고토크 조건에서 맞물릴 때 치면 국부 응력과 탄성 변형을 계산하기 위해서는 치면의 1차 도함수(법선 벡터)뿐만 아니라, 접촉점에서의 2차 도함수, 즉 <strong>치면 주곡률(Principal Curvatures)과 측지곡률(Geodesic Curvatures)</strong>을 알아야만 한다.
 
-다음 **Ch 2-3**에서는 미분기하학의 또 다른 금자탑인 **오일러-사바리(Euler-Savary) 방정식의 3차원 텐서 일반화**와 **공액 곡면 사이의 상대 곡률 텐서 유도 과정**을 심층 해부한다.
+다음 **Ch 2-3**에서는 미분기하학의 또 다른 금자탑인 <strong>오일러-사바리(Euler-Savary) 방정식의 3차원 텐서 일반화</strong>와 **공액 곡면 사이의 상대 곡률 텐서 유도 과정**을 심층 해부한다.

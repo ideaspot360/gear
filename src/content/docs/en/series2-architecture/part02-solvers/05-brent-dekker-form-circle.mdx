@@ -72,13 +72,13 @@ $$
 The tip corner of the generating rack cutter is shaped as a circular arc of radius $\rho_{a0}$. In the tool coordinate system $S_t$, the position vector parameterized by angle $\theta \in [\alpha_0, \pi/2]$ is given by:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 Here $x_{c0} = -(h_f - \rho_{a0})$ and $y_{c0} = \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0}$. Applying Litvin's equation of meshing $f(\theta, \phi) = \mathbf{n}_t \cdot \mathbf{v}_t^{(t1)} = 0$ yields the exact closed-form solution for the generating roll angle $\phi(\theta)$:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r_p} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r_p} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r_p} = \frac{y_{c0} + x_{c0}\cot\theta}{r_p}
 $$
 
 Transforming this into the workpiece gear coordinate system $S_1$ via the homogeneous transformation matrix $\mathbf{M}_{1t}(\phi)$ yields the generated trochoidal fillet profile $\mathbf{r}_F(\theta)$:
@@ -117,11 +117,11 @@ $$
 
 As the first derivative approaches zero, the Newton correction step divisor vanishes, triggering catastrophic numerical divergence or infinite oscillation cycles.
 
-### 3.2 Cheng (2007) High-Order Padé Initial Guess & Halley Rational Iteration
-To eliminate this numerical instability, the kernel implements Cheng's (2007) high-order asymptotic expansion as the initial seed $\alpha^{(0)}$:
+### 3.2 High-Order Asymptotic Series Reversion Seed & Halley Rational Iteration
+To eliminate this numerical instability, the kernel uses a 4-term asymptotic series reversion of the inverse involute function as the initial seed $\alpha^{(0)}$:
 
 $$
-\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{35}(3\Theta)^{2/3} + \frac{104}{17325}(3\Theta)^{4/3} \right]
+\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{15}(3\Theta)^{2/3} + \frac{3}{175}(3\Theta)^{4/3} - \frac{2}{1575}(3\Theta)^2 \right]
 $$
 
 This seed guarantees a relative error within $10^{-6}$ even directly adjacent to the base circle. A 3rd-order Halley rational iteration incorporating second-derivative curvature is then executed for 1 to 2 steps, achieving full double-precision convergence:
@@ -162,14 +162,14 @@ $$
 ### 4.2 Brent's 5-Condition Strict Guards
 To prevent interpolated candidate steps $x_{\text{cand}}$ from stalling or oscillating, Brent's five rigorous validation criteria are enforced:
 
-1. **Condition 1**: Does $x_{\text{cand}}$ reside strictly within the bracket $[\frac{3a+b}{4}, b]$?
+1. **Condition 1**: Does $x_{\text{cand}}$ reside strictly within the bracket $[\min(\frac{3a+b}{4}, b), \max(\frac{3a+b}{4}, b)]$?
 2. **Condition 2**: Following a bisection step, does the step $|\delta|$ shrink by more than half ($|\delta| < \frac{1}{2}|b - c|$)?
 3. **Condition 3**: Following an interpolation step, does the step shrink by more than half the penultimate step ($|\delta| < \frac{1}{2}|c - d|$)?
-4. **Condition 4**: Is the step magnitude larger than machine tolerance $\text{tol} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}$?
-5. **Condition 5**: Is meaningful bracket contraction achieved without stagnation?
+4. **Condition 4**: Following a bisection step, is $|b - c| < \delta_{\min}$ ($\delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t$)?
+5. **Condition 5**: Following an interpolation step, is $|c - d| < \delta_{\min}$?
 
 $$
-|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}
+|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > \delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t
 $$
 
 If any of these five guards is violated, the candidate interpolation is rejected, and a guaranteed bisection step is forced:
@@ -194,7 +194,7 @@ $$
 The analytical partial derivatives of the involute coordinate components with respect to radius $r$ are evaluated in closed form:
 
 $$
-\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r} \cos\phi_{\text{inv}} \end{aligned}
+\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r_b} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r_b} \cos\phi_{\text{inv}} \end{aligned}
 $$
 
 ### 5.2 2D Multidimensional Correction Step and Machine Precision
@@ -264,7 +264,7 @@ from typing import Tuple, Optional
 
 def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) -> float:
     """
-    High-precision inverse involute solver combining Padé initial seed with 3rd-order Halley iteration.
+    High-precision inverse involute solver combining an asymptotic series reversion seed with 3rd-order Halley iteration.
     Overcomes derivative singularity near the base circle (theta -> 0).
     All angular quantities are evaluated in radians (rad).
     """
@@ -272,22 +272,24 @@ def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) ->
         return 0.0
     
     cur = (3.0 * theta) ** (1.0 / 3.0)
-    alpha = cur * (1.0 - (2.0 / 35.0) * (cur**2) + (104.0 / 17325.0) * (cur**4))
+    u2 = cur * cur
+    alpha = cur * (1.0 - (2.0 / 15.0) * u2 + (3.0 / 175.0) * (u2 * u2) - (2.0 / 1575.0) * (u2 * u2 * u2))
     
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
         f_val = tan_a - alpha - theta
-        if abs(f_val) < tol:
-            break
         f_prime = tan_a * tan_a
         sec_a = 1.0 / math.cos(alpha)
         f_double_prime = 2.0 * tan_a * (sec_a * sec_a)
         
         denom = 2.0 * (f_prime * f_prime) - f_val * f_double_prime
         if abs(denom) < 1e-20:
-            alpha -= f_val / max(f_prime, 1e-12)
+            delta = f_val / max(f_prime, 1e-12)
         else:
-            alpha -= (2.0 * f_val * f_prime) / denom
+            delta = (2.0 * f_val * f_prime) / denom
+        alpha -= delta
+        if abs(delta) < tol:
+            break
             
     return alpha
 
@@ -329,7 +331,7 @@ def solve_form_circle_brent_dekker(
         
     if not is_undercut:
         # Brent-Dekker bracketing interval [a, b]
-        a = r_b + 1e-5
+        a = r_b
         b = r_b + 2.0 * m
         fa = residual_func(a)
         fb = residual_func(b)
@@ -350,7 +352,8 @@ def solve_form_circle_brent_dekker(
         d = 0.0
         
         for _ in range(max_iter):
-            if abs(fb) < tol:
+            tol_act = 2.0 * 2.220446049250313e-16 * abs(b) + 0.5 * tol
+            if abs(fb) <= tol or abs(b - a) <= tol_act:
                 break
                 
             if fa != fc and fb != fc:
@@ -424,7 +427,7 @@ print('Status: Deterministic Zero-Residual Convergence OK (100%)')
 | :--- | :--- | :--- | :--- |
 | **Convergence Order ($p$)** | Linear ($p = 1.0$) | Quadratic ($p = 2.0$, ideal conditions) | **Superlinear + Quadratic ($p \approx 1.839 \to 2.0$)** |
 | **Mean Iteration Count** | $45 \sim 52$ steps | $8 \sim 15$ steps (divergence risk) | **$5.2$ steps (with 1 polishing step)** |
-| **Singularity Handling** | Insensitive (derivative-free) | **Fatal divergence ($\tan^2\alpha \to 0$)** | **Padé seed + Halley robust inversion** |
+| **Singularity Handling** | Insensitive (derivative-free) | **Fatal divergence ($\tan^2\alpha \to 0$)** | **Series reversion seed + Halley robust inversion** |
 | **Global Stability** | 100% unconditional | Oscillates near inflections | **100.000% guaranteed via 5-step safeguards** |
 | **Final Residual Precision** | $10^{-7}\,\text{mm}$ (runtime-limited) | $10^{-11}\,\text{mm}$ (stagnation risk) | **$< 10^{-15}\,\text{mm}$ (machine epsilon limit)** |
 | **CAD/FEM Interoperability** | Node distortion in mesh | B-Rep wire gap defects | **Fully compliant with OpenCASCADE wires** |

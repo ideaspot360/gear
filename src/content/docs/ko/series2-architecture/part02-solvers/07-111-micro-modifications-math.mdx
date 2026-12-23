@@ -49,6 +49,8 @@ $$
 \mathbf{r}_{\text{mod}}(s, z) = \mathbf{r}_{\text{base}}(s, z) + \delta_{\text{total}}(s, z) \mathbf{n}(s, z)
 $$
 
+(여기서 양의 $\delta_{\text{total}} > 0$은 재료 제거를 의미하므로 $\mathbf{n}(s, z)$는 치형 내부를 향하는 내향 단위 법선 벡터이다.)
+
 여기서 종합 스칼라 변위장 $\delta_{\text{total}}(s, z)$은 치형 방향 수정량 $\delta_{\text{profile}}(s)$, 치폭 방향 수정량 $\delta_{\text{lead}}(z)$, 그리고 3차원 연성 트위스트 $\delta_{\text{twist}}(s, z)$의 대수적 중첩으로 분해됩니다:
 
 $$
@@ -86,7 +88,7 @@ $$
 프로파일 크라우닝은 치형 중앙부를 볼록하게 남겨두고 이끝과 이뿌리 양단을 대칭 또는 비대칭으로 깎아내는 보정입니다. 크라우닝의 최고 돌출점인 정점(Apex) $s_{\text{apex}}$을 어디에 배치하느냐에 따라 맞물림 하중 분담률이 완전히 달라집니다. H-GEAR STUDIO 아키텍처는 ISO 21771 및 DIN 3960의 모든 현장 요구조건을 만족하는 5대 정점 모델을 내장합니다:
 
 $$
-\delta_{\alpha c}(s) = 4 C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{s_a - s_f} \right)^2, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
+\delta_{\alpha c}(s) = C_{\alpha c} \left( \frac{s - s_{\text{apex}}}{\max(s_a - s_{\text{apex}},\, s_{\text{apex}} - s_f)} \right)^2, \quad s(r) = \sqrt{r^2 - r_b^2}, \quad \left. \frac{d\delta_{\alpha c}}{ds} \right|_{s = s_{\text{apex}}} = 0
 $$
 
 1. **피치원 정점 모델 (`pitch`)**: $r_{\text{apex}} = r_p = m_n z / 2$. 순수 구름 접촉이 일어나는 피치점을 정점으로 설정하여 슬립 속도가 0인 위치에서 최대 하중을 지지하도록 유도합니다.
@@ -154,7 +156,7 @@ $$
 \delta_{\text{topog}}(s, z) = \sum_{i=0}^3 \sum_{j=0}^3 a_{ij} \left( \frac{s - s_f}{s_a - s_f} \right)^i \left( \frac{z + b/2}{b} \right)^j
 $$
 
-식 (13)의 토폴로지 다항식은 FEA 위상 최적화(Topology Optimization)나 광학식 비접촉 3D 스캐너로 획득한 실측 기어 치면의 마이크로 형상 오차 맵을 $0.000000\,\mu\text{m}$의 오차로 정밀 복원할 수 있는 수학적 완전성을 제공합니다.
+식 (13)의 16-자유도 바이큐빅 다항식 패치(Bicubic Polynomial Patch)는 3차 이하의 매끄러운 3차원 치면 오차 분포를 근사 복원하는 데 사용된다(임의의 고주파 3D 스캔 맵을 완전 복원하려면 매듭 벡터 기반 구간별 B-스플라인이 필요하다).
 
 ### 4.3 법선 벡터장 $\mathbf{n}(s, z)$의 미분기하학적 정밀 산출
 수정량 $\delta_{\text{total}}(s, z)$을 공간상에 투영하기 위한 공칭 인볼류트 치면의 단위 법선 벡터장은 접평면 기저벡터들의 외적(Cross Product)으로부터 엄밀하게 유도됩니다:
@@ -173,7 +175,7 @@ $$
 종방향 하중분포계수 $K_{H\beta}$는 기어 치폭 $b$에 걸쳐 발생하는 단위 길이당 최대 선하중 $(w_{Bt})_{\max}$과 평균 선하중 $w_{Bt, \text{avg}}$의 비율로 정의됩니다:
 
 $$
-K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = 1 + \frac{F_{\beta y} \cdot c_\gamma}{2 (F_m / b)}
+K_{H\beta} = \frac{(w_{Bt})_{\max}}{w_{Bt, \text{avg}}} = \begin{cases} 1 + \frac{F_{\beta y} \cdot c_{\gamma\beta}}{2 (F_m / b)}, & K_{H\beta} < 2 \\ \sqrt{\frac{2 F_{\beta y} \cdot c_{\gamma\beta}}{F_m / b}}, & K_{H\beta} \ge 2 \end{cases}
 $$
 
 여기서 $F_{\beta y}$는 피니언과 기어의 축 변형, 베어링 변위, 기어박스 하우징 뒤틀림에 의해 발생하는 총 등가 메시 오차(Mesh Misalignment)이며, $c_\gamma$는 치형 맞물림 강성(Mesh Stiffness, $\text{N}/(\text{mm}\cdot\mu\text{m})$), $F_m / b$는 공칭 접선 선하중입니다. 적절한 마이크로 보정($C_\beta, f_{H\beta}, C_e$)이 결여된 순수 인볼류트 기어의 경우, 고부하 운전 시 $F_{\beta y}$가 수십 $\mu\text{m}$에 달하여 $K_{H\beta}$가 1.8–2.5까지 치솟습니다. 반면 H-GEAR STUDIO의 최적 3차원 보정이 적용되면 $K_{H\beta}$는 1.03–1.06 수준으로 급감하여 피로 수명이 300% 이상 연장됩니다.
@@ -182,8 +184,10 @@ $$
 횡방향 하중분포계수 $K_{H\alpha}$는 맞물림 진행선 상에서 2쌍 물림과 1쌍 물림 사이의 하중 분담 불균형을 나타내며, 단면 맞물림률 $\varepsilon_\alpha$와 기초원 피치 오차 $f_{pb}$, 치형 강성 $c_\gamma$에 의해 지배됩니다:
 
 $$
-K_{H\alpha} = \frac{(w_{At})_{\max}}{w_{At, \text{avg}}} = \frac{\varepsilon_\alpha}{2} \left( 0.9 + 0.4 \frac{c_{\gamma} (f_{pb} - y_\alpha)}{F_t / b} \right)
+K_{H\alpha} = \frac{\varepsilon_\gamma}{Z_\varepsilon^2} \left( 0.9 + 0.4 \sqrt{\frac{2(\varepsilon_\gamma - 1)}{\varepsilon_\gamma}} \cdot \frac{c_{\gamma\alpha} (f_{pb} - y_\alpha)}{F_{tH} / b} \right) \quad (\varepsilon_\gamma \le 2)
 $$
+
+(여기서 $F_{tH} = F_t K_A K_v K_{H\beta}$, $\varepsilon_\gamma > 2$일 때는 ISO 6336-1:2006에 따라 별도 분기식을 적용하며 $K_{H\alpha} \ge 1.0$을 만족한다.)
 
 치형 이끝/이뿌리 릴리프($C_{\alpha a}, C_{\alpha f}$)와 5대 정점 크라우닝($C_{\alpha c}$)은 물림 진입부에서의 간섭 충격을 선제적으로 회피하여 치물림 전달오차의 피크-투-피크 값($\text{TE}_{\text{pp}}$)을 극소화합니다.
 
@@ -191,7 +195,7 @@ $$
 치면의 임의의 접촉선 위치 $z$에서의 총 탄성 변위 $w(z)$는 그린 함수(Green's Function) 영향계수 $G(z, \xi)$와 접촉 압력 분포 $p(\xi)$, 그리고 마이크로 보정 변위장 $\delta_{\text{total}}(s, z)$의 중첩 적분으로 정식화됩니다:
 
 $$
-w(z) = \int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z)
+\int_{-b/2}^{b/2} G(z, \xi) p(\xi) d\xi + \delta_{\text{total}}(s, z) = \delta_0(\theta) \quad (p(z) > 0)
 $$
 
 식 (17)에서 전달오차(Transmission Error, TE)의 피크-투-피크 변동폭은 회전각 $\theta$에 대한 이상적 회전각과의 차이로 산출됩니다:
@@ -212,7 +216,7 @@ $$
 공칭 인볼류트 헬리코이드의 가우스 곡률은 가전면(Developable Surface)의 특성에 의해 0입니다. 마이크로 보정량이 치형 치수 대비 극미한 영역($\delta / r_b \sim 10^{-4}$)에 머무를 때, 변형된 치면의 가우스 곡률은 여전히 엄밀한 불변성을 유지합니다:
 
 $$
-K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} = 0 + \mathcal{O}\left( \frac{\delta_{\text{total}}}{r_b} \right)
+K_{\text{Gauss}} = \frac{L_{\text{mod}} N_{\text{mod}} - M_{\text{mod}}^2}{E_{\text{mod}} G_{\text{mod}} - F_{\text{mod}}^2} \approx \frac{\delta_{zz}}{\rho_p} + (\delta_{ss}\delta_{zz} - \delta_{sz}^2) \quad [\text{mm}^{-2}]
 $$
 
 ### 6.2 111종 체계적 마이크로 보정 카르테시안 분류 체계
@@ -366,8 +370,10 @@ class MicroModificationEngine:
         d_p = self.profile_modification_displacement(
             r,
             tip_relief_um=params.get("tip_relief_um", 0.0),
+            tip_start_r=params.get("tip_start_r", None),
             tip_exponent=params.get("tip_exponent", 2.0),
             root_relief_um=params.get("root_relief_um", 0.0),
+            root_end_r=params.get("root_end_r", None),
             crowning_um=params.get("profile_crowning_um", 0.0),
             crowning_apex_r=params.get("crowning_apex_r", None)
         )
@@ -388,10 +394,11 @@ class MicroModificationEngine:
 
     def verify_golden_case(self, case_id: int) -> Dict[str, Any]:
         """
-        111종 골든 케이스의 C^1 연속성 및 L2 수치 안정성 감사 하네스.
+        단일 대표 케이스(Case 111) C^1 연속성 시연 하네스.
+        실제 CI에서는 case_id별 파라미터 디스패치 및 저장된 골든 배열 대비 L2 비교를 수행한다.
         """
         assert 1 <= case_id <= 111, f"Invalid Golden Case ID: {case_id}"
-        # Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
+        # Representative Case 111: Fully Coupled 3D Topology (Tip + Root + Crowning + Lead + Twist)
         params = {
             "tip_relief_um": 15.0,
             "tip_exponent": 2.0,
@@ -427,7 +434,7 @@ class MicroModificationEngine:
             "case_id": case_id,
             "c1_continuous": is_c1,
             "max_gradient_jump": max_jump,
-            "l2_residual": 0.0
+            "l2_residual": None
         }
 ```
 

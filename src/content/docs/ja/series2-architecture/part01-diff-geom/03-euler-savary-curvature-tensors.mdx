@@ -66,22 +66,22 @@ $$
 
 任意の瞬間接触点 $K$ において、両歯面 $\Sigma_1$ と $\Sigma_2$ が共通法線 $\mathbf{n}$ を共有して接触している。ピニオン歯形の接触点 $K$ における歯形曲率中心を $C_1$、歯車歯形の曲率中心を $C_2$ と定義する。
 
-瞬間相対運動の観点から相対法線加速度が $0$ となる幾何学的軌跡はピッチ点 $P$ を通る円を形成し、機構学において<strong>変曲円（Inflection Circle または Bresse Circle）</strong>と呼ばれる。変曲円の直径 $D_i$ は軸間距離および噛み合い圧力角 $\alpha_w$ により次式で決定される：
+瞬間相対運動の観点から相対法線加速度が $0$ となる幾何学的軌跡はピッチ点 $P$ を通る円を形成し、機構学において<strong>変曲円（Inflection Circle または Bresse Circle）</strong>と呼ばれる。変曲円の直径 $D_i$ および作用線（圧力角 $\alpha_w$）が変曲円を切り取る弦の長さ $\overline{PI}$ は、動作ピッチ円半径により次式で決定される：
 
 $$
-D_i = R_0 \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
+D_i = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} = \frac{r_{w1} r_{w2}}{r_{w1} + r_{w2}}, \qquad \overline{PI} = D_i \sin\alpha_w = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)^{-1} \sin\alpha_w
 $$
 
-共通法線上の接触点 $K$、ピニオン曲率中心 $C_1$、および変曲円と法線が交わる変曲極 $I_1$ の間には、オイラー・サヴァリの射影幾何学的関係が成立する：
+共通法線上においてピッチ点 $P$ を原点とする両歯形曲率中心の符号付き位置 $r_1 = \overline{PC}_1$, $r_2 = \overline{PC}_2$ と変曲円弦 $\overline{PI}$ の間には、オイラー・サヴァリの射影幾何学的関係が成立する：
 
 $$
-\frac{1}{\overline{PK}} - \frac{1}{\overline{PC}_1} = \frac{1}{\overline{PI}_1} = \frac{1}{r_{w1} \sin\alpha_w}
+\frac{1}{r_2} - \frac{1}{r_1} = \frac{1}{\overline{PI}} = \frac{1}{D_i \sin\alpha_w} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
-両歯形に対して変曲円射影条件を適用し、変曲極距離を消去することにより、外接歯車対に対する微分幾何学の古典的金字塔である**オイラー・サヴァリ（Euler-Savary）方程式**が導出される：
+接触点 $K$ の作用線符号付き距離を $l = \overline{PK}$ とすると、外接凸曲面対では $r_1 = l - \rho_1$、$r_2 = l + \rho_2$ となるため、外接歯車対に対する微分幾何学の古典的金字塔である**オイラー・サヴァリ（Euler-Savary）方程式**が導出される：
 
 $$
-\left(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}\right) - \left(\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}\right) = 0
+\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}
 $$
 
 接触点がピッチ点と一致する瞬間（$K \equiv P$）、接触点における各歯形の曲率半径は $\rho_1 = r_{w1} \sin\alpha_w$、$\rho_2 = r_{w2} \sin\alpha_w$ となる。したがって、ピッチ点 $P$ における両凸曲面間の等価相対曲率半径 $\rho_{\mathrm{red}}$ は次の厳密な閉形式として導かれる：
@@ -296,7 +296,7 @@ $$
 b_H = \sqrt{\frac{4 F_n \rho_{\mathrm{red}}}{\pi E^* b_w}}, \quad \sigma_{H0} = \sqrt{\frac{F_n E^*}{\pi \rho_{\mathrm{red}} b_w}} = \frac{2 F_n}{\pi b_H b_w}
 $$
 
-この解析式は、ISO 6336-2規格の歯面耐ピッチング強度計算においてゾーン係数 $Z_H$、弾性係数 $Z_E$、接触線係数 $Z_\epsilon$ として標準化されている物理的基礎である。しかし、純粋な線接触は軸ミスアライメントや荷重下のたわみが発生した瞬間に歯幅端部に極端な応力集中（エッジロード）を誘発し、歯端欠損を引き起こす。したがって高性能歯車設計では、プロファイルクラウニング（$C_\alpha$）およびリードクラウニング（$C_\beta$）を意図的に付与し、線接触を制御された局所楕円点接触（Point Contact）へと移行させることで応力分散を実現する。
+この解析式は、ISO 6336-2規格の歯面耐ピッチング強度計算においてゾーン係数 $Z_H$、弾性係数 $Z_E$、かみ合い率係数 $Z_\epsilon$ として標準化されている物理的基礎である。しかし、純粋な線接触は軸ミスアライメントや荷重下のたわみが発生した瞬間に歯幅端部に極端な応力集中（エッジロード）を誘発し、歯端欠損を引き起こす。したがって高性能歯車設計では、プロファイルクラウニング（$C_\alpha$）およびリードクラウニング（$C_\beta$）を意図的に付与し、線接触を制御された局所楕円点接触（Point Contact）へと移行させることで応力分散を実現する。
 
 ---
 
@@ -348,7 +348,7 @@ H-GEAR STUDIOの3次元LTCA（Loaded Tooth Contact Analysis）解析エンジン
 import math
 
 def compute_involute_curvature_radius(r: float, r_base: float) -> float:
-    # 任意の直径 r におけるインボリュート歯形の局所曲率半径 rho 算出: rho = sqrt(r^2 - r_base^2)
+    # 任意の半径 r におけるインボリュート歯形の局所曲率半径 rho 算出: rho = sqrt(r^2 - r_base^2)
     if r < r_base:
         return 0.0
     return math.sqrt(r**2 - r_base**2)
@@ -419,7 +419,7 @@ def compute_local_compliance(
     return c_total, k_unit
 ```
 
-このカーネル関数は、Float64倍精度CLIコマンドにより即座に検証可能である：
+このカーネル関数は、Float64倍精度CLIコマンドにより即座に検証可能である（注：`L_T1T2=62.95` はコード経路確認用の合成スモークテスト入力であり、物理的な作用線長さは `(r_w1+r_w2) sin α_w ≈ 22.92 mm`）：
 
 ```bash
 python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from engine_3d_ltca import compute_local_compliance; c_tot, k_u = compute_local_compliance(10.0, {'rb1':15.97, 'rb2':46.98, 'L_T1T2':62.95, 'module':2.0, 'rf1':14.5, 'rf2':47.5}); print('Curvature & Compliance OK, k_u=', k_u)"
@@ -435,7 +435,7 @@ python -c "import sys; sys.path.insert(0, '../01_gear/prototype2/backend'); from
 | 比較項目 | 1次微分幾何学（噛み合い方程式） | 2次微分幾何学（オイラー・サヴァリ & 曲率テンソル） |
 | :--- | :--- | :--- |
 | **数学的ツール** | 接平面 $T_M \Sigma$, 単位法線 $\mathbf{n}$ | 第1・第2基本形式, 形状作用素 $\mathbf{S}$, デュパンの標数 |
-| **支配方程式** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $(\frac{1}{\rho_1} - \frac{1}{r_{w1}\sin\alpha_w}) - (\frac{1}{\rho_2} + \frac{1}{r_{w2}\sin\alpha_w}) = 0$ |
+| **支配方程式** | $f = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ | $\frac{1}{\rho_1 - l} + \frac{1}{\rho_2 + l} = \left(\frac{1}{r_{w1}} + \frac{1}{r_{w2}}\right)\frac{1}{\sin\alpha_w}$ |
 | **物理的保証** | 干渉のない形状接触および幾何学的速度比 | 局所接触面圧 $p_{\max}$, 接触楕円寸法 $(a_H, b_H)$ |
 | **破損モードとの連動** | 幾何学的干渉、噛み合いロック | マイクロピッチング、歯面剥離、スポーリング、エッジロード |
 | **移動標構体系** | 基準慣性座標系 $S_f$ | 接触線に沿うダルブー移動標構 $(\mathbf{T}, \mathbf{V}, \mathbf{n})$ |

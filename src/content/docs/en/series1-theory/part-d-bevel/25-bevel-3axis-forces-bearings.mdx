@@ -42,7 +42,7 @@ $$
 F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
 $$
 
-The alternating signs ($\pm, \mp$) depend on the spiral hand and driving rotation sense. For an orthogonal $90^\circ$ shaft angle ($\delta_1 + \delta_2 = 90^\circ$), the pinion axial thrust equals the ring gear radial force ($F_{a1} = F_{r2}$), while the pinion radial force equals the ring gear axial thrust ($F_{r1} = F_{a2}$) in opposite sense.
+The alternating signs ($\pm, \mp$) depend on the spiral hand and driving rotation sense: the **lower sign** corresponds to push-out ($+F_a$, `push_out=True`) away from pitch apex $O$, and the upper sign to pull-in ($-F_a$, `push_out=False`). Under the local gear sign convention ($+F_r$ toward each gear's own axis, $+F_a$ away from apex $O$), Newton's third law for orthogonal bevel gears ($\Sigma = 90^\circ$, $\delta_1 + \delta_2 = 90^\circ$) gives $F_{a1} = F_{r2}$ and $F_{r1} = F_{a2}$ (equal and opposite for both pairs as global vectors).
 
 | Component | Mechanical Role | Straight Bevel ($\beta_m = 0$) | Spiral Bevel ($\beta_m > 0$) |
 | :--- | :--- | :--- | :--- |
@@ -91,6 +91,6 @@ if __name__ == "__main__":
 
 ## 3. Equivalent Dynamic Load ($P$) and Bearing Life ($L_{10h}$) Verification
 
-Radial force $F_r$ distributes across the front and rear bearings by shaft span moment balance, whereas external axial thrust $F_a$ combines with induced internal axial loads ($0.5 F_r / Y$) to determine the ISO 281 equivalent dynamic load $P = X F_r + Y F_a$. For high-ratio pinions ($\delta_1 < 25^\circ$), $\cos\delta_1$ is large enough that $F_{a1}$ at $\beta_m = 35^\circ$ routinely exceeds 50% of $F_t$, making coupled 3-axis force and $L_{10h}$ verification mandatory.
+Radial force $F_r$ distributes across the front and rear bearings by shaft span moment balance, and the eccentric thrust at mean radius $r_m = d_{m1}/2$ introduces an overturning couple $M_a = F_a \cdot (d_{m1}/2)$ that must be included in the bearing reaction equilibrium. External axial thrust $F_a$ combines with induced internal axial loads ($0.5 F_r / Y$) under the $F_a / F_r \le e$ vs. $> e$ criterion to determine the ISO 281 equivalent dynamic load $P = X F_r + Y F_a$. For the Python example (`push_out=True`), $F_t = 5000.00\text{ N}$, $F_r = 1000.49\text{ N}$, and $F_a = 4023.92\text{ N}$ ($M_a = 144.86\text{ N}\cdot\text{m}$). For high-ratio pinions ($\delta_1 < 25^\circ$), $\cos\delta_1$ is large enough that $F_{a1}$ at $\beta_m = 35^\circ$ routinely exceeds 50% of $F_t$, making coupled 3-axis force and $L_{10h}$ verification mandatory.
 
 [Source: ISO 23509:2016, ISO 10300-1, and ISO 281:2007 (December 2026)]

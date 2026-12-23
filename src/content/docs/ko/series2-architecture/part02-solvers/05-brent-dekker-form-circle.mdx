@@ -72,13 +72,13 @@ $$
 호빙 랙 공구(Generating Rack Cutter)의 치선 팁 모서리는 팁 반경 $\rho_{a0}$를 갖는 원호로 설계된다. 공구 좌표계 $S_t$에서 이 원호의 매개변수 $\theta \in [\alpha_0, \pi/2]$에 따른 위치 벡터는 다음과 같다:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 여기서 $x_{c0} = -(h_f - \rho_{a0})$이며, $y_{c0} = \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0}$이다. 리트빈(Litvin) 맞물림 기본방정식 $f(\theta, \phi) = \mathbf{n}_t \cdot \mathbf{v}_t^{(t1)} = 0$을 적용하면 회전각 $\phi(\theta)$의 닫힌 해(Closed-form Solution)가 다음과 같이 정확히 도출된다:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r_p} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r_p} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r_p} = \frac{y_{c0} + x_{c0}\cot\theta}{r_p}
 $$
 
 공작물 기어 좌표계 $S_1$으로 동차 변환 행렬 $\mathbf{M}_{1t}(\phi)$를 적용한 트로코이드 포락선 치형 $\mathbf{r}_F(\theta)$는 다음과 같이 완결된다:
@@ -117,11 +117,11 @@ $$
 
 도함수가 $0$에 수렴함에 따라 뉴턴법의 분모가 소멸하여 보정 스텝이 극단적으로 발산하거나 무한 루프에 빠지는 치명적 결함이 발생한다.
 
-### 3.2 Cheng(2007) 고차 Padé 근사 초기 추정치 및 Halley 유리 반복법
-이 특이성을 근본적으로 제거하기 위해, 필자의 커널에서는 Cheng(2007)의 고차 점근 급수를 초기 추정치 $\alpha^{(0)}$로 투입한다:
+### 3.2 고차 점근 급수 역전(Series Reversion) 초기 추정치 및 Halley 유리 반복법
+이 특이성을 근본적으로 제거하기 위해, 필자의 커널에서는 역 인볼류트 함수의 4항 점근 급수 역전식을 초기 추정치 $\alpha^{(0)}$로 투입한다:
 
 $$
-\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{35}(3\Theta)^{2/3} + \frac{104}{17325}(3\Theta)^{4/3} \right]
+\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{15}(3\Theta)^{2/3} + \frac{3}{175}(3\Theta)^{4/3} - \frac{2}{1575}(3\Theta)^2 \right]
 $$
 
 이 초기값은 기초원 근방에서도 상대 오차 $10^{-6}$ 이내의 우수한 근사 정밀도를 보장한다. 이어서 2차 도함수 곡률을 고려하는 3차 할리(Halley) 유리 반복법을 단 $1 \sim 2$회 적용하여 배정밀도(Float64) 한계 오차 이내로 즉각 수렴시킨다:
@@ -162,14 +162,14 @@ $$
 ### 4.2 브렌트의 5대 동적 안전 가드 (Brent's 5-Condition Strict Guards)
 산출된 보간 스텝 후보 $x_{\text{cand}}$가 진동하거나 수렴을 지연시키는 것을 차단하기 위해, 브렌트(Brent)의 5대 엄밀 판별식을 검사한다:
 
-1. **조건 1**: 산출된 보간값 $x_{\text{cand}}$가 현재 수렴 구간 $[\frac{3a+b}{4}, b]$ 내에 엄격히 존재하는가?
+1. **조건 1**: 산출된 보간값 $x_{\text{cand}}$가 현재 수렴 구간 $[\min(\frac{3a+b}{4}, b), \max(\frac{3a+b}{4}, b)]$ 내에 엄격히 존재하는가?
 2. **조건 2**: 직전 단계가 이분법이었을 때, 현재 스텝 크기 $|\delta|$가 직전 스텝 절반 이하($|\delta| < \frac{1}{2}|b - c|$)로 감소하는가?
 3. **조건 3**: 직전 단계가 보간법이었을 때, 현재 스텝 크기가 전전 스텝 절반 이하($|\delta| < \frac{1}{2}|c - d|$)로 감쇠하는가?
-4. **조건 4**: 현재 스텝 크기가 기계 허용오차 $\text{tol} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}$보다 큰가?
-5. **조건 5**: 수렴 진척도가 정체되지 않고 유의미한 구간 축소를 달성하는가?
+4. **조건 4**: 직전 단계가 이분법이었을 때, $|b - c| < \delta_{\min}$ ($\delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t$)인가?
+5. **조건 5**: 직전 단계가 보간법이었을 때, $|c - d| < \delta_{\min}$인가?
 
 $$
-|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}
+|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > \delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t
 $$
 
 위 5대 가드 중 단 1개라도 위반될 경우, 알고리즘은 즉시 보간 스텝을 기각하고 무조건 구간을 반으로 쪼개는 이분법(Bisection)으로 강제 전환한다:
@@ -194,7 +194,7 @@ $$
 인볼류트 좌표 성분의 반경 $r$에 대한 편미분은 다음과 같이 해석적으로 닫힌 형태로 계산된다:
 
 $$
-\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r} \cos\phi_{\text{inv}} \end{aligned}
+\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r_b} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r_b} \cos\phi_{\text{inv}} \end{aligned}
 $$
 
 ### 5.2 2D 다차원 보정 스텝 및 기계 정밀도 도달
@@ -264,7 +264,7 @@ from typing import Tuple, Optional
 
 def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) -> float:
     """
-    Padé 초기 추정치 기반 3차 Halley 반복법을 통한 초정밀 역 인볼류트 해석기.
+    점근 급수 역전 초기 추정치 기반 3차 Halley 반복법을 통한 초정밀 역 인볼류트 해석기.
     기초원 근방(theta -> 0)의 자코비안 소멸 특이성을 완벽히 극복.
     모든 각도 단위는 라디안(rad)을 기준으로 연산한다.
     """
@@ -272,22 +272,24 @@ def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) ->
         return 0.0
     
     cur = (3.0 * theta) ** (1.0 / 3.0)
-    alpha = cur * (1.0 - (2.0 / 35.0) * (cur**2) + (104.0 / 17325.0) * (cur**4))
+    u2 = cur * cur
+    alpha = cur * (1.0 - (2.0 / 15.0) * u2 + (3.0 / 175.0) * (u2 * u2) - (2.0 / 1575.0) * (u2 * u2 * u2))
     
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
         f_val = tan_a - alpha - theta
-        if abs(f_val) < tol:
-            break
         f_prime = tan_a * tan_a
         sec_a = 1.0 / math.cos(alpha)
         f_double_prime = 2.0 * tan_a * (sec_a * sec_a)
         
         denom = 2.0 * (f_prime * f_prime) - f_val * f_double_prime
         if abs(denom) < 1e-20:
-            alpha -= f_val / max(f_prime, 1e-12)
+            delta = f_val / max(f_prime, 1e-12)
         else:
-            alpha -= (2.0 * f_val * f_prime) / denom
+            delta = (2.0 * f_val * f_prime) / denom
+        alpha -= delta
+        if abs(delta) < tol:
+            break
             
     return alpha
 
@@ -329,8 +331,8 @@ def solve_form_circle_brent_dekker(
         return r_val / math.sqrt(val)
         
     if not is_undercut:
-        # Brent-Dekker 브라케팅 구간 설정 [a, b]
-        a = r_b + 1e-5
+        # Brent-Dekker 브라케팅 구간 설정 [a, b] (간략화 1D 작용선 시연 하네스)
+        a = r_b
         b = r_b + 2.0 * m
         fa = residual_func(a)
         fb = residual_func(b)
@@ -351,7 +353,8 @@ def solve_form_circle_brent_dekker(
         d = 0.0
         
         for _ in range(max_iter):
-            if abs(fb) < tol:
+            tol_act = 2.0 * 2.220446049250313e-16 * abs(b) + 0.5 * tol
+            if abs(fb) <= tol or abs(b - a) <= tol_act:
                 break
                 
             if fa != fc and fb != fc:
@@ -425,7 +428,7 @@ print('Status: Deterministic Zero-Residual Convergence OK (100%)')
 | :--- | :--- | :--- | :--- |
 | **수렴 차수 ($p$)** | 선형 수렴 ($p = 1.0$) | 2차 수렴 ($p = 2.0$, 이상적 조건) | **초선형 + 2차 ($p \approx 1.839 \to 2.0$)** |
 | **평균 반복 횟수** | $45 \sim 52$ 회 | $8 \sim 15$ 회 (발산 위험 상존) | **$5.2$ 회 (단 1회의 뉴턴 연마 결합)** |
-| **자코비안 소멸 대처**| 무관 (도함수 미사용) | **치명적 발산 ($\tan^2\alpha \to 0$ 파탄)** | **Padé 초기치 + Halley로 완전 극복** |
+| **자코비안 소멸 대처**| 무관 (도함수 미사용) | **치명적 발산 ($\tan^2\alpha \to 0$ 파탄)** | **점근 급수 역전 초기치 + Halley로 완전 극복** |
 | **안정성 (Stability)**| 100% 무조건 수렴 | 변곡점 및 극치 근방 진동/발산 | **5대 안전 가드 기반 100.000% 절대 수렴** |
 | **최종 잔차 정밀도** | $10^{-7}\,\text{mm}$ (연산 지연 한계) | $10^{-11}\,\text{mm}$ (국부 정체 가능) | **$< 10^{-15}\,\text{mm}$ (배정밀도 한계 달성)** |
 | **CAD/FEM 연계성** | 메쉬 노드 오차 유발 | CAD 와이어 갭 발생 위험 | **OpenCASCADE 닫힌 와이어 완벽 호환** |

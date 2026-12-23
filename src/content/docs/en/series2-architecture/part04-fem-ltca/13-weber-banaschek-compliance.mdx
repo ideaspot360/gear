@@ -1,6 +1,6 @@
 ---
 title: "Ch 2-13. Weber-Banaschek Tooth Compliance & Flexibility Matrix"
-description: "Weber-Banaschek tapered cantilever model for LTCA solvers: analytical integrals for bending (δ_B), shear (δ_S), and elastic half-space foundation (δ_F), plus multi-point flexibility matrix [C] assembly"
+description: "Weber-Banaschek tapered cantilever model for LTCA solvers: bending (δ_B) and shear (δ_S) integrals, elastic half-space foundation (δ_F) overview, and multi-point flexibility matrix [C] assembly"
 sidebar:
   order: 13
   label: "2-13. Weber-Banaschek Compliance"
@@ -37,7 +37,7 @@ $$
 
 1. **Bending Deflection ($\delta_B$)**: Integrated from the root ($y = 0$) to the load point ($y = y_c$) over the variable tooth thickness $2 s(y)$ using plane-strain modulus $E' = E / (1 - \nu^2)$:
    $$
-   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{(y_c - y)^2}{(2 s(y))^3}\,dy
+   \delta_B = \frac{12 w_n \cos^2 \alpha_y}{E'} \int_0^{y_c} \frac{\bigl[(y_c - y) - s(y_c)\tan\alpha_y\bigr]^2}{(2 s(y))^3}\,dy
    $$
 2. **Shear Deformation ($\delta_S$)**: Integrated using the Timoshenko shear correction factor ($\kappa = 1.2$):
    $$
@@ -60,7 +60,7 @@ In multi-tooth meshing and sliced helical models, candidate contact points $i = 
 With initial geometric separation $\delta_{0,i}$ (including micro-modifications) and rigid-body approach $\Delta$, contact compatibility and force equilibrium require:
 
 $$
-[C] \{F\} + \{\delta_0\} = \{\Delta\} \quad (F_i \ge 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}})
+[C] \{F\} + \{\delta_0\} \ge \{\Delta\} \quad \bigl(F_i \ge 0,\; F_i ([C]\{F\} + \{\delta_0\} - \{\Delta\})_i = 0,\; \sum_{i=1}^{N} F_i = F_{\text{total}}\bigr)
 $$
 
 Solved via a non-negative Quadratic Programming (QP) or active-set solver, the resulting rigid-body approach $\Delta(\theta)$ divided by the base radius $r_{b1}$ yields the Transmission Error ($\text{TE}$).
@@ -77,13 +77,19 @@ def weber_banaschek_slice_compliance(
     nu: float = 0.3,
 ) -> float:
     """Numerical integration of bending + shear compliance per unit facewidth (mm^2/N)."""
+    # Include exact endpoint y_c if it falls between grid nodes
     mask = y_vals <= y_c
     y = y_vals[mask]
     s2 = 2.0 * half_thickness[mask]
+    if y[-1] < y_c:
+        y = np.append(y, y_c)
+        s2 = np.append(s2, 2.0 * np.interp(y_c, y_vals, half_thickness))
+    s_yc = float(np.interp(y_c, y_vals, half_thickness))
     E_prime = E / (1.0 - nu ** 2)
     cos2 = np.cos(alpha_y_rad) ** 2
 
-    integrand_b = ((y_c - y) ** 2) / (s2 ** 3)
+    lever = (y_c - y) - s_yc * np.tan(alpha_y_rad)
+    integrand_b = (lever ** 2) / (s2 ** 3)
     integrand_s = 1.0 / s2
 
     delta_b = (12.0 * cos2 / E_prime) * np.trapezoid(integrand_b, y)

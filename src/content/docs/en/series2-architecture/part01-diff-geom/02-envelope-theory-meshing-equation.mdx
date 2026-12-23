@@ -180,7 +180,7 @@ This validates the two-parameter envelope theory as the parent framework encompa
 
 When governed by a single constraint $f(u, \theta, \phi) = 0$, consider a fixed motion state $\phi = \phi_0$.
 
-With two unknown surface parameters $(u, \theta)$ and one scalar constraint, the Implicit Function Theorem ensures that where $\frac{\partial f}{\partial u} \neq 0$, the solution forms the Contact Lines on Conjugate Surfaces, defining **one-dimensional spatial Characteristic Lines $L_1(\phi_0)$** on the tool:
+With two unknown surface parameters $(u, \theta)$ and one scalar constraint, the Implicit Function Theorem ensures that where $\frac{\partial f}{\partial u} \neq 0$, the solution forms the Contact Lines on Conjugate Surfaces, defining <strong>one-dimensional spatial Characteristic Lines</strong> $L_1(\phi_0)$ on the tool:
 
 $$
 L_1(\phi_0): \quad u = \chi(\theta, \phi_0) \quad \iff \quad \mathbf{r}_1(u(\theta, \phi_0), \theta)
@@ -213,19 +213,19 @@ $$
 As the blank rotates at angular velocity $\omega$ (rotation angle $\phi = \omega t$, unit: rad) about pitch radius $r = m z / 2$, the rack performs pure translation along its pitch line with velocity $v = r \omega$ and displacement $s = r \phi$. The relative velocity vector $\mathbf{v}_c^{(ct)}$ expressed in rack frame $S_c$ is:
 
 $$
-\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega r \phi - \omega u \cos\alpha_n \\ \omega u \sin\alpha_n \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -r \phi - u \cos\alpha_n \\ u \sin\alpha_n \\ 0 \end{bmatrix}_c
+\mathbf{v}_c^{(ct)} = \begin{bmatrix} -\omega u \cos\alpha_n \\ \omega (r \phi + u \sin\alpha_n) \\ 0 \end{bmatrix}_c = \omega \begin{bmatrix} -u \cos\alpha_n \\ r \phi + u \sin\alpha_n \\ 0 \end{bmatrix}_c
 $$
 
 Evaluating the scalar product with unit normal $\mathbf{n}_c$ to form the equation of meshing $f(u, \phi) = 0$ reveals an exact algebraic cancellation:
 
 $$
-f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \cos\alpha_n) = 0 \implies u(\phi) = -r \phi \cos\alpha_n
+f(u, \phi) = \mathbf{n}_c \cdot \mathbf{v}_c^{(ct)} = -\omega (u + r \phi \sin\alpha_n) = 0 \implies u(\phi) = -r \phi \sin\alpha_n
 $$
 
-The surface parameter $u$ along the straight cutting edge is solved in explicit closed form as $u(\phi) = -r \phi \cos\alpha_n$. Transforming this contact solution into the rotating workpiece frame $S_2$ yields the generated flank profile:
+The surface parameter $u$ along the straight cutting edge is solved in explicit closed form as $u(\phi) = -r \phi \sin\alpha_n$. Transforming this contact solution into the rotating workpiece frame $S_2$ and introducing the involute roll angle $\vartheta = \tan\alpha_n - \phi$ measured from the base circle yields the standard involute flank profile:
 
 $$
-\mathbf{r}_2(\phi) = \begin{bmatrix} r_b (\sin\phi - \phi \cos\phi) \\ r_b (\cos\phi + \phi \sin\phi) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
+\mathbf{r}_2(\vartheta) = \begin{bmatrix} r_b (\sin\vartheta - \vartheta \cos\vartheta) \\ r_b (\cos\vartheta + \vartheta \sin\vartheta) \\ \theta \\ 1 \end{bmatrix}_2 \quad (r_b = r \cos\alpha_n)
 $$
 
 Where $r_b = r \cos\alpha_n$ is the base circle radius. This equation is identical to the parametric equation of the **exact involute curve** with $0.000000\text{ mm}$ residual error. This proves rigorously that the geometric envelope of a translating rack cutter flank is mathematically guaranteed to be an exact involute profile.
@@ -246,7 +246,7 @@ $$
 \Delta = \frac{\partial(f_1, f_2)}{\partial(u, \theta)} = \det \begin{bmatrix} \frac{\partial f_1}{\partial u} & \frac{\partial f_1}{\partial \theta} \\ \frac{\partial f_2}{\partial u} & \frac{\partial f_2}{\partial \theta} \end{bmatrix} \ne 0
 $$
 
-Provided $\Delta \neq 0$, the solution does not form a line, but contracts into **an isolated instantaneous characteristic point $M(u^*, \theta^*, \phi_0, \psi_0)$**.
+Provided $\Delta \neq 0$, the solution does not form a line, but contracts into <strong>an isolated instantaneous characteristic point</strong> $M(u^*, \theta^*, \phi_0, \psi_0)$.
 
 Scanning the entire two-dimensional parameter domain $(\phi, \psi)$ synthesizes the smooth 2D tooth flank and Envelope Surface $\Sigma_2$:
 
@@ -301,7 +301,7 @@ $$
 When this singularity curve encroaches into the active profile region (between base radius $r_b$ and tip radius $r_a$), **tooth undercutting** occurs. For standard unshifted spur gears ($x = 0$), the theoretical minimum tooth threshold is:
 
 $$
-z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 17
+z_{\min} = \frac{2 h_a^*}{\sin^2\alpha_n} = \frac{2 \times 1.0}{\sin^2(20^\circ)} \approx 17.097 \implies z \ge 18
 $$
 
 Undercutting scoops out base material near the tooth root, severing the active involute and creating an acute geometric notch. In FEA calculations, this escalates the notch stress concentration factor $K_t$ by a factor exceeding 2.5, precipitating catastrophic root fatigue fractures under high-cycle torque loading.
@@ -312,38 +312,38 @@ Undercutting scoops out base material near the tooth root, severing the active i
 
 ### 6.1 Kinematic Trajectory of Rack Cutter Tip Round
 
-The circular tip rounding (radius $\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$) of an ISO 53 rack cutter generates the root fillet geometry. Setting the radial dedendum offset from pitch line as $h_f = h_f^* m = 3.750000\text{ mm}$ (where $h_f^* = 1.25$ is the dimensionless dedendum factor), the trajectory of the tip circle center $C$ in workpiece frame $S_2$ is parameterized by rotation angle $\phi$:
+The circular tip rounding (radius $\rho_{a0} = \rho_{fP}^* m = 1.140000\text{ mm}$) of an ISO 53 rack cutter generates the root fillet geometry. Subtracting the tip radius from total dedendum $h_f = h_f^* m = 3.750000\text{ mm}$ ($h_f^* = 1.25$) gives the pitch-line-to-center distance $h_{f,\text{center}} = h_f - \rho_{a0} = 2.610000\text{ mm}$. The trajectory of the tip circle center $C$ in workpiece frame $S_2$ is parameterized by rotation angle $\phi$:
 
 $$
-\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_f) \sin\phi - r \phi \cos\phi \\ (r - h_f) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
+\mathbf{r}_C(\phi) = \begin{bmatrix} (r - h_{f,\text{center}}) \sin\phi - r \phi \cos\phi \\ (r - h_{f,\text{center}}) \cos\phi + r \phi \sin\phi \end{bmatrix}_2
 $$
 
 Differentiating with respect to $\phi$ yields the tangent velocity vector of the tip center path:
 
 $$
-\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_f \cos\phi + r \phi \sin\phi \\ h_f \sin\phi + r \phi \cos\phi \end{bmatrix}
+\frac{d\mathbf{r}_C}{d\phi} = \begin{bmatrix} -h_{f,\text{center}} \cos\phi + r \phi \sin\phi \\ h_{f,\text{center}} \sin\phi + r \phi \cos\phi \end{bmatrix}
 $$
 
-Rotating this vector by $90^\circ$ yields the unit normal vector $\mathbf{n}_C(\phi)$:
+Rotating this vector by $90^\circ$ yields the inward-pointing unit normal vector $\mathbf{n}_C(\phi)$ ($\mathbf{n}_C(0) = [0, -1]^T$):
 
 $$
 \mathbf{n}_C(\phi) = \frac{1}{\left\|\frac{d\mathbf{r}_C}{d\phi}\right\|} \begin{bmatrix} -\frac{dy_C}{d\phi} \\ \frac{dx_C}{d\phi} \end{bmatrix}
 $$
 
-Offsetting the center trajectory along this unit normal produces the exact closed-form envelope of the trochoid root fillet $\mathbf{r}_{\text{fillet}}$:
+Offsetting the center trajectory along this inward unit normal produces the exact closed-form envelope of the trochoid root fillet $\mathbf{r}_{\text{fillet}}$:
 
 $$
-\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) - \rho_{a0} \, \mathbf{n}_C(\phi)
+\mathbf{r}_{\text{fillet}}(\phi) = \mathbf{r}_C(\phi) + \rho_{a0} \, \mathbf{n}_C(\phi)
 $$
 
 This analytical curve governs the actual root fillet geometry and root stress concentration.
 
 ### 6.2 Proof of $C^1$ Continuity at Form Circle Diameter $d_{Ff}$
 
-The tangency transition point $u_{\text{trans}}$ between the straight cutting flank and the tip circular arc on the rack tool is uniquely evaluated with dedendum $h_f = h_f^* m$ as:
+The line-of-action distance parameter $s_{\text{LOA,trans}}$ at the tangency transition point (rack flank parameter $u_{\text{trans}} = h_t / \cos\alpha_n$) is uniquely evaluated with $h_t = h_f - \rho_{a0}(1 - \sin\alpha_n)$ as:
 
 $$
-u_{\text{trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
+s_{\text{LOA,trans}} = \frac{h_f - \rho_{a0} (1 - \sin\alpha_n)}{\sin\alpha_n}
 $$
 
 The radial position swept by this transition point on the gear tooth defines the **Form Circle Diameter ($d_{Ff}$)**:
@@ -358,7 +358,7 @@ $$
 \mathbf{r}_{\text{inv}}(u_{\text{trans}}) = \mathbf{r}_{\text{fillet}}(u_{\text{trans}}), \quad \mathbf{n}_{\text{inv}}(u_{\text{trans}}) = \mathbf{n}_{\text{fillet}}(u_{\text{trans}})
 $$
 
-This establishes the differential geometric proof that the transition between the active involute profile and the trochoidal root fillet maintains strict **$C^1$ continuity (Smooth Transition)** without geometric steps or slope kinks.
+This establishes the differential geometric proof that the transition between the active involute profile and the trochoidal root fillet maintains strict $C^1$ <strong>continuity (Smooth Transition)</strong> without geometric steps or slope kinks.
 
 ### 6.3 Float64 Precision Proportions & Parameter Verification
 
@@ -368,7 +368,7 @@ The following table summarizes the verified Float64 double-precision geometric p
 | :--- | :---: | :---: | :---: | :--- |
 | **Standard Module** | $m$ | 3.0 | mm | ISO 53 Standard Module Series |
 | **Normal Pressure Angle** | $\alpha_n$ | 20.0 (0.349066) | deg (rad) | Standard Generating Rack Pressure Angle |
-| **Number of Teeth** | $z_1$ | 19 | - | Exceeds Undercutting Threshold ($z \ge 17$) |
+| **Number of Teeth** | $z_1$ | 19 | - | Exceeds Undercutting Threshold ($z \ge 18$) |
 | **Reference Pitch Diameter** | $d$ | 57.000000 | mm | Pitch Diameter ($d = m z$) |
 | **Base Circle Diameter** | $d_b$ | 53.562479 | mm | Involute Base Circle ($d_b = d \cos\alpha_n$) |
 | **Base Pitch (Normal Pitch)** | $p_b$ | 8.856394 | mm | Contact Pitch along Action Line ($p_b = \pi m \cos\alpha_n$) |
@@ -407,7 +407,7 @@ $$
 
 Convergence tolerances adhere strictly to constitutional standards:
 1. **Residual vector norm**: $\|\mathbf{F}(\mathbf{x})\| < 10^{-12}$
-2. **Coordinate update precision**: $\|\mathbf{x}^{(m+1)} - \mathbf{x}^{(m)}\| < 10^{-9}\text{ mm}$
+2. **Coordinate update precision**: $|\Delta u| < 10^{-9}\text{ mm}$, $|\Delta \theta| < 10^{-9}\text{ rad}$ (or scaled norm $\|\mathbf{D}^{-1}\Delta\mathbf{x}\| < 10^{-9}$)
 3. **Condition number monitoring**: $\mathrm{cond}(\mathbf{J}) < 10^6$ (intercepting numerical divergence)
 
 The resulting precision contact point cloud is fitted into a non-uniform rational B-spline (NURBS) surface satisfying $C^2$ continuity, guaranteeing curvature smoothness without artificial discontinuities.
@@ -447,9 +447,9 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
     nx = -dyc / norm
     ny = dxc / norm
     
-    # Envelope equation: xp = xc - rho * nx, yp = yc - rho * ny
-    xp = xc - rho_f * nx
-    yp = yc - rho_f * ny
+    # Envelope equation (inward unit normal): xp = xc + rho * nx, yp = yc + rho * ny
+    xp = xc + rho_f * nx
+    yp = yc + rho_f * ny
     
     return xp, yp
 ```
@@ -471,7 +471,7 @@ def _generate_standard_trochoid_fillet(R, h_f_center, rho_f, t_start, t_end, num
 | **Equations of Meshing** | $f(u, \theta, \phi) = \mathbf{n} \cdot \mathbf{v}^{(12)} = 0$ (1 scalar equation) | $f_1 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\phi)} = 0$, $f_2 = \mathbf{N}_1 \cdot \mathbf{v}_1^{(\psi)} = 0$ (2 equations) |
 | **Instantaneous Contact Geometry** | Contact characteristic line $L_1(\phi)$ (Line Contact) | Isolated characteristic point $M(\phi, \psi)$ (Point Contact) |
 | **Flank Controllability** | Restricted to tool profile translation and roll | Direct synthesis of flank twist, bias, and crowning |
-| **Undercutting Limit Criterion** | $3 \times 3$ Jacobian determinant $\det(J) = 0$ | $4 \times 4$ Augmented Jacobian rank deficiency |
+| **Undercutting Limit Criterion** | $3 \times 3$ Jacobian determinant $\det(J) = 0$ | $5 \times 4$ Jacobian rank deficiency ($\mathrm{rank} < 4$) |
 | **H-GEAR STUDIO Kernel Architecture** | `_generate_standard_trochoid_fillet` closed form | 3D LTCA contact solver and NURBS B-Rep synthesis |
 
 The two-parameter envelope framework and the fundamental equation of meshing ($f = \mathbf{n} \cdot \mathbf{v} = 0$) establish the kinematic necessity for smooth, interference-free power transmission in arbitrary 3D space.

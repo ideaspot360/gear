@@ -36,7 +36,7 @@ tags:
 
 While spur gear solids can be extruded directly along Z (`BRepPrimAPI_MakePrism`), helical and spiral bevel flanks twist continuously across the face width while carrying micron-level lead crowning ($\delta_n$). Early kernel prototypes using `BRepOffsetAPI_ThruSections(isSolid=True, isRuled=True)` produced faceted $C^0$ creases between slices that caused artificial Hertzian stress spikes in FEM, whereas naive degree-8 global lofting triggered severe Runge oscillations and self-intersections at the end faces.
 
-Starting from the 31-layer Z-discretization in `occ_cad_worker.py`, this chapter derives how tensor-product cubic B-Spline surfaces $\mathbf{S}(u, v)$ achieve $C^2$ continuity with chordal error below $0.038\,\mu\text{m}$, and presents production OCCT 7.9 / 8.0 lofting configurations for both helical and bevel gears.
+Starting from the 31-layer Z-discretization in `occ_cad_worker.py`, this chapter derives how tensor-product cubic B-Spline surfaces $\mathbf{S}(u, v)$ achieve $C^2$ continuity with chordal error below $0.037\,\mu\text{m}$, and presents production OCCT 7.9 / 8.0 lofting configurations for both helical and bevel gears.
 
 ![Fig 1: 31-Layer Z-Discretization Twist Angle (θk) and BRepOffsetAPI_ThruSections Pipeline](/images/series2/part03/en/ch10_fig1_zlayer_helical_twist_discretization.png)
 
@@ -53,7 +53,7 @@ $$
 At each layer $z_k$, the cross-section is rotated by helix twist angle $\theta_k$ (in radians) about the gear axis after applying normal micro-modification $\delta_n(r, z_k)$:
 
 $$
-\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \delta_n(r, z_k)\,\mathbf{n}(r)\right) + z_k\,\mathbf{e}_z
+\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \frac{\delta_n(r, z_k)}{\cos\beta_b}\,\mathbf{n}_{2D}(r)\right) + z_k\,\mathbf{e}_z
 $$
 
 ### 10.2.2 Tensor-Product B-Spline Surface S(u, v) and C² Continuity
@@ -81,7 +81,7 @@ In production, `BRepOffsetAPI_ThruSections` requires `isRuled=False`, `CheckComp
 | `isRuled=True` | Linear ($q=1$) | $1.14\,\mu\text{m}$ ($9.1\,\mu\text{m}$ at 11) | Fail ($C^0$) | Faceted creases, unsuitable for contact FEM |
 | `IsoParametric` (Deg 8) | High-degree ($q=8$) | $\approx 11.2\,\mu\text{m}$ (ripple) | $42\%$ | Runge oscillation & self-intersection |
 | `ChordLength` (Deg 5) | Quintic chord-length | $\le 0.08\,\mu\text{m}$ | $91\%$ | Standard helical gear blanks |
-| `Centripetal` + `Smoothing` | Cubic centripetal ($p=3$) | $0.038\,\mu\text{m}$ | $100\%$ | **Production high-precision helical & bevel** |
+| `Centripetal` + `Smoothing` | Cubic centripetal ($p=3$) | $0.037\,\mu\text{m}$ | $100\%$ | **Production high-precision helical & bevel** |
 
 The executable Python verification kernel below confirms the 31-layer twist angle ($\theta_{\max} = 13.06^\circ$), Cox-de Boor partition of unity, and $O(N_z^{-3})$ chordal convergence:
 
@@ -129,7 +129,7 @@ print(f"rp={rp:.4f} mm | theta_max={theta_deg[-1]:.2f} deg | crown_mid={delta_um
 For spiral bevel flanks (`bevel_profile_service.py`), section radii scale linearly with cone distance $R_k$ along pitch cone angle $\delta$ from toe to heel while preserving identical wire edge topology to maintain $O(N_z^{-3})$ convergence and `IsCN(2) == True`:
 
 $$
-r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left(N_z^{-3}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
+r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left((N_z - 1)^{-4}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
 $$
 
 ## 10.5 Production B-Rep Lofting Checklist

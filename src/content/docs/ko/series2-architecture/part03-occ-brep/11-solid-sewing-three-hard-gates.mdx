@@ -1,6 +1,6 @@
 ---
 title: "Ch 2-11. 3대 하드 게이트 기반 솔리드 봉합(Sewing) 및 C++ 커널 기하 무결성 감사"
-description: "OpenCASCADE(OCCT 7.9 / 8.0) 커널에서 BRepBuilderAPI_Sewing 2단계 정밀 봉합(1e-6~1e-5 mm), BRepBuilderAPI_MakeSolid 변환, 그리고 단일 솔리드 성립·BRepCheck_Analyzer::IsValid()·평면 캡 2개 및 C² BSpline 플랭크 면 수(6·z) 검증을 강제하는 3대 하드 게이트 무결성 감사 파이프라인 백서"
+description: "OpenCASCADE(OCCT 7.9 / 8.0) 커널에서 BRepBuilderAPI_Sewing 정밀 봉합(1e-6~1e-5 mm), BRepBuilderAPI_MakeSolid 변환, 그리고 단일 솔리드 성립·BRepCheck_Analyzer::IsValid()·평면 캡 2개 및 C² BSpline 플랭크 면 수(6·z) 검증을 강제하는 3대 하드 게이트 무결성 감사 파이프라인 백서"
 series: architecture
 part: 3
 chapter: 11
@@ -52,7 +52,7 @@ $$
 
 ### 11.2.2 Gate 2: C++ `BRepCheck_Analyzer` 커널 무결성
 
-OCCT C++ 검증기 `BRepCheck_Analyzer` 를 호출해 모든 엣지의 `SameParameter` 일치성, 정점 공차, 쉘 방향성 및 자유 엣지(Free Edge) 0건을 검증합니다:
+OCCT C++ 검증기 `BRepCheck_Analyzer` 로 `SameParameter` 일치성, 정점 공차, 와이어 자기교차, 쉘 방향성을 검증하고, `BRepBuilderAPI_Sewing::NbFreeEdges()` 또는 에지-페이스 인접 맵핑으로 자유 엣지(Free Edge) 0건을 병행 검증합니다(3D 면 간 자기교차는 별도 `BRepExtrema_SelfIntersection` / `BOPAlgo_ArgumentAnalyzer` 필요):
 
 $$
 \text{Hard Gate 2}:\quad \text{BRepCheck\_Analyzer}(S).\text{IsValid}() = \text{True} \;\land\; N_{\text{free\_edges}} = 0
@@ -81,7 +81,7 @@ $$
 | 감사 게이트 | OCCT C++ / Python 검증 대상 | 합격 기준 (Zero-Defect) | 위반 시 차단 대상 |
 | :--- | :--- | :--- | :--- |
 | **Hard Gate 1** | `ShapeType(S)`, `len(Solids)` | `Solid` 및 `1`개 | 열린 `Shell`, 분리된 `Compound` |
-| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` 및 자유 엣지 `0`개 | 자기교차, `SameParameter` 불일치 |
+| **Hard Gate 2** | `BRepCheck_Analyzer::IsValid()` | `True` 및 자유 엣지 `0`개 | 와이어 자기교차, `SameParameter` 불일치 |
 | **Hard Gate 3** | `TopExp_Explorer` (`Geom_Plane`, `BSpline`) | 평면 캡 `2`개, 플랭크 $\ge 6z$, 패싯 `0` | 다면체 근사 패싯 폭발($F \approx 45z$) |
 
 다음 파이썬 검증 코드는 $z = 21$ 기어 솔리드에 대해 3대 하드 게이트 조건과 $10^{-6} \sim 10^{-5}\,\text{mm}$ 봉합 공차 범위를 직접 검산합니다:

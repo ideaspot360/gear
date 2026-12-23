@@ -23,7 +23,7 @@ reserved_at: "2027-01-02 09:27:44"
 ---
 連続運転されるウォーム減速機において、カタログ定格出力を制限するボトルネックは歯折損などの機械的強度ではなく、<strong>潤滑油の温度上昇（熱定格, Thermal Rating）</strong>である場合が大半を占める。浸炭研削鋼ウォームとリン青銅（CuSn12）ホイールの組合せは高いすべり荷重に耐えるものの、効率 $\eta$ が 75% であれば入力動力の 25% がそのまま摩擦熱へ変換される。油温が酸化限界（$85\text{–}100^\circ\text{C}$）を超えると油膜が破断し、摩耗とスコーリングが急激に進行する。
 
-国際規格 **DIN 3996** および **ISO 14521** は、歯面摩耗・ピッチング・歯元折損・熱的安全性の4大破損モードを統合的に検証する。本章ではそれらの評価式と熱平衡放熱設計モデルを整理する。
+国際規格 **DIN 3996** および **ISO/TS 14521** は、歯面摩耗・ピッチング・歯元折損・熱的安全性の4大破損モード（およびウォーム軸たわみ $\delta_m$ の検証）を統合的に検証する。本章ではそれらの評価式と熱平衡放熱設計モデルを整理する。
 
 ![DIN 3996 / ISO 14521 ウォーム減速機 4大破損モード検証](/images/series1/part-e/ja/ch30_fig1_din3996_4_failure_modes.png)
 
@@ -41,10 +41,10 @@ reserved_at: "2027-01-02 09:27:44"
 平均歯面接触応力 $\sigma_{Hm}$ とホイール歯元せん断応力 $\tau_F$ は次式で与えられる。
 
 $$
-\sigma_{Hm} = \sqrt{\frac{F_{t2}}{d_2 \, b_{2H}} \, p_m^*} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
+\sigma_{Hm} = \frac{0.5}{\pi}\sqrt{\frac{p_m^* \, T_2 \cdot 10^3 \, E_{\text{red}}}{a^3}} \le \frac{\sigma_{HG}}{S_H}, \qquad \tau_F = \frac{F_{t2}}{b_{2R} \, m_x} \, Y_F \, Y_\varepsilon \, Y_\gamma \le \frac{\tau_{FG}}{S_F}
 $$
 
-ここで $b_{2H}, b_{2R}$ はそれぞれの有効歯幅、$Y_\gamma = 1/\cos\gamma$ はリード角補正係数である。
+ここで $p_m^*$ は無次元平均接触応力係数、$E_{\text{red}}$（$\text{N/mm}^2$）は等価弾性係数、$T_2$（$\text{N}\cdot\text{m}$）は出力トルク、$a$（$\text{mm}$）は中心距離である。$b_{2R}$ は歯元せん断の有効歯幅（リム厚係数 $Y_K = 1.0$ 仮定）、$Y_\gamma = 1/\cos\gamma$ はリード角補正係数である。
 
 ## 2. 熱平衡放熱設計および油温予測モデル
 
@@ -53,8 +53,10 @@ $$
 ![ウォーム減速機の熱平衡放熱設計および油温予測モデル](/images/series1/part-e/ja/ch30_fig2_worm_thermal_equilibrium.png)
 
 $$
-P_V = P_{\text{in}}(1 - \eta) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
+P_V = P_{\text{in}}(1 - \eta_z) + P_{V0} + P_{VB} + P_{VD}, \qquad T_{\text{oil}} = T_{\text{amb}} + \frac{P_V}{\alpha_L \, A_{\text{eff}}} \le T_{\text{oil},\max}
 $$
+
+ここで $\eta_z$ はかみあい効率（Python コードの `eta_mesh`）であり、無負荷・軸受・シール損失（$P_{V0}, P_{VB}, P_{VD}$）の二重計上を防ぐため総合効率 $\eta$ と区別している。
 
 ```python
 def evaluate_worm_thermal_equilibrium(
@@ -87,4 +89,4 @@ if __name__ == "__main__":
 
 自然対流（$\alpha_L \approx 15\text{–}20\text{ W/m}^2\text{K}$）で $T_{\text{oil},\max}$ を超える場合は、入力軸直結ファン（$\alpha_L \approx 35\text{–}55\text{ W/m}^2\text{K}$）の追加、冷却フィン面積 $A_{\text{eff}}$ の拡大、あるいは PAO/PAG 合成油の採用によって摩擦係数低減と許容油温引き上げを同時に図る。以上により Part E（ウォームギヤ工学体系）が完結する。
 
-[出典: DIN 3996:2019 および ISO 14521:2020（2026年12月時点）] [Source: DIN 3996 & ISO 14521]
+[出典: DIN 3996:2019 および ISO/TS 14521:2020（2026年12月時点）]

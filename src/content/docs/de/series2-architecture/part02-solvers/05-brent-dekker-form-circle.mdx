@@ -31,7 +31,7 @@ category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 ---
 ## 1. Einleitung: Der kritische Engpass von Zahnrad-CAD/CAE-Kerneln — Ingenieurtechnische Bedeutung des Formkreisdurchmessers ($d_{Ff}$) und der SAP-Nullstellensuche
 
-Bei der Entwicklung von Hochpräzisionsgetrieben und computergestützten Kinematik-Kerneln gehören topologische Modellierungsfehler (`Topological Modeling Failure`) in 3D-Volumenmodellierern zu den schwerwiegendsten Absturzursachen. Wenn Zahnrad-CAD-Software B-Rep-Volumenkörper (Boundary Representation) durch Verknüpfung der Evolventenflanke mit der trochoidischen Zahnfußausrundung aufbaut, führt bereits eine Abweichung von $0.000001\,\text{mm}$ am analytischen Übergangspunkt—dem **Formkreisdurchmesser (Form Circle Diameter, $d_{Ff}$)**—zu einem geometrischen Spalt (Geometry Gap). Dies löst in industriellen Geometriekernen wie OpenCASCADE sofortige Ausnahmen beim Schließen von Konturzügen (Sewing/Stitching Failure) aus.
+Bei der Entwicklung von Hochpräzisionsgetrieben und computergestützten Kinematik-Kerneln gehören topologische Modellierungsfehler (`Topological Modeling Failure`) in 3D-Volumenmodellierern zu den schwerwiegendsten Absturzursachen. Wenn Zahnrad-CAD-Software B-Rep-Volumenkörper (Boundary Representation) durch Verknüpfung der Evolventenflanke mit der trochoidischen Zahnfußausrundung aufbaut, führt bereits eine Abweichung von $0{,}000001\,\text{mm}$ am analytischen Übergangspunkt—dem **Formkreisdurchmesser (Form Circle Diameter, $d_{Ff}$)**—zu einem geometrischen Spalt (Geometry Gap). Dies löst in industriellen Geometriekernen wie OpenCASCADE sofortige Ausnahmen beim Schließen von Konturzügen (Sewing/Stitching Failure) aus.
 
 Ein noch gefährlicheres Problem stellt die Fehlbeurteilung des Eingriffseingriffs dar. Gemäß ISO 21771 und DIN 3960 markiert der **aktive Profilbeginn (Start of Active Profile: SAP, $d_{Na}$)** die physikalische Grenze, an der die Zahnkopfkante des Gegenrades entlang der Eingriffslinie (Line of Action) erstmals Kontakt aufnimmt. Um ein Eingraben des Gegenradkopfes in die trochoidische Fußausrundung (Tip-to-Root Digging Interference) auszuschließen, muss zwischen dem aktiven Kontaktdurchmesser $d_{Na}$ und dem erzeugten Formkreisdurchmesser $d_{Ff}$ zwingend ein positiver Sicherheitsabstand ($\Delta d > 0$) gewahrt bleiben ($d_{Ff} \le d_{Na}$ oder $d_{Ff} < d_A$):
 
@@ -43,7 +43,7 @@ Wird der Formkreisdurchmesser $d_{Ff}$ infolge numerischer Instabilitäten über
 
 Behelfsmäßige Berechnungswerkzeuge greifen häufig auf kubische Splines (Cubic Splines) oder lineare Übergänge zurück, um die Nahtstelle zwischen Evolvente und Trochoide zu überbrücken. Dieser Kompromiss erzeugt jedoch künstliche Wendepunkte (Inflection Points) und lokale Krümmungsanomalien. Bei der FEM-Netzgenerierung führt dies zu Elementverzerrungen und negativen Jacobi-Determinanten (Negative Jacobian), welche die elastoplastische Kontaktspannungsanalyse unbrauchbar machen.
 
-Ein industrietauglicher Zahnrad-Kernel erfordert daher eine deterministische, robuste numerische Löserarchitektur (Robust Numerical Solver Architecture), welche den exakten nichtlinearen Schnittpunkt zwischen Evolvente und Trochoide (Involute-Trochoid Intersection) mit Maschinengenauigkeit (Machine Epsilon $\epsilon_{\text{mach}} \approx 2.22 \times 10^{-16}$) und verschwindendem Restfehler ($\|\mathbf{R}\| < 10^{-15}\,\text{mm}$) garantiert auflöst.
+Ein industrietauglicher Zahnrad-Kernel erfordert daher eine deterministische, robuste numerische Löserarchitektur (Robust Numerical Solver Architecture), welche den exakten nichtlinearen Schnittpunkt zwischen Evolvente und Trochoide (Involute-Trochoid Intersection) mit Maschinengenauigkeit (Machine Epsilon $\epsilon_{\text{mach}} \approx 2{,}22 \times 10^{-16}$) und verschwindendem Restfehler ($\|\mathbf{R}\| < 10^{-15}\,\text{mm}$) garantiert auflöst.
 
 ![Abbildung 1: SAP-Geometrie (Start of Active Profile) und Suchraum für den Evolventen-Trochoiden-Schnittpunkt](/images/series2/part02/de/ch05_fig1_sap_geometry_root_finding.png)
 
@@ -72,13 +72,13 @@ $$
 Die Kopfkante der Wälzfräser-Zahnstange (Generating Rack Cutter) ist als Kreisbogen mit dem Rundungsradius $\rho_{a0}$ ausgeführt. Im Werkzeugkoordinatensystem $S_t$ lautet der Ortsvektor in Abhängigkeit des Bogenparameters $\theta \in [\alpha_0, \pi/2]$:
 
 $$
-\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} + \rho_{a0}\sin\theta \\ y_{c0} - \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
+\mathbf{r}_t^{(c)}(\theta) = \begin{bmatrix} x_{c0} - \rho_{a0}\sin\theta \\ y_{c0} + \rho_{a0}\cos\theta \end{bmatrix}, \quad \theta \in \left[\alpha_0, \, \frac{\pi}{2}\right]
 $$
 
 Hierbei gilt $x_{c0} = -(h_f - \rho_{a0})$ und $y_{c0} = \frac{\pi m}{4} - h_f \tan\alpha_0 - \frac{\rho_{a0}(1 - \sin\alpha_0)}{\cos\alpha_0}$. Die Anwendung der Litvin-Eingriffsgleichung $f(\theta, \phi) = \mathbf{n}_t \cdot \mathbf{v}_t^{(t1)} = 0$ liefert die geschlossene analytische Lösung für den Wälzwinkel $\phi(\theta)$:
 
 $$
-\phi(\theta) = \frac{y_{c0} - \rho_{a0}\cos\theta}{r_p} + \left( \frac{x_{c0} + \rho_{a0}\sin\theta}{r_p} + 1 \right) \cot\theta
+\phi(\theta) = \frac{y_t^{(c)}(\theta) + x_t^{(c)}(\theta)\cot\theta}{r_p} = \frac{y_{c0} + x_{c0}\cot\theta}{r_p}
 $$
 
 Durch Transformation in das Werkstück-Koordinatensystem $S_1$ mittels der homogenen Transformationsmatrix $\mathbf{M}_{1t}(\phi)$ wird das trochoidische Profil $\mathbf{r}_F(\theta)$ exakt beschrieben:
@@ -117,11 +117,11 @@ $$
 
 Da die Ableitung gegen Null strebt, divergiert der Newton-Korrekturschritt und verfällt in instabile Schwingungen.
 
-### 3.2 Padé-Startwert nach Cheng (2007) und rationale Halley-Iteration
-Um diese Singularität zu beherrschen, nutzt der Rechenkern die asymptotische Reihenentwicklung nach Cheng (2007) als Startwert $\alpha^{(0)}$:
+### 3.2 Asymptotische Reihenumkehrung als Startwert und rationale Halley-Iteration
+Um diese Singularität zu beherrschen, nutzt der Rechenkern eine 4-gliedrige asymptotische Reihenumkehrung der inversen Evolventenfunktion als Startwert $\alpha^{(0)}$:
 
 $$
-\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{35}(3\Theta)^{2/3} + \frac{104}{17325}(3\Theta)^{4/3} \right]
+\alpha^{(0)} = (3\Theta)^{1/3} \left[ 1 - \frac{2}{15}(3\Theta)^{2/3} + \frac{3}{175}(3\Theta)^{4/3} - \frac{2}{1575}(3\Theta)^2 \right]
 $$
 
 Dieser Startwert sichert selbst unmittelbar am Grundkreis einen relativen Fehler unter $10^{-6}$. Eine anschließende rationale Halley-Iteration 3. Ordnung konvergiert in $1 \sim 2$ Schritten auf Maschinengenauigkeit (Float64):
@@ -136,15 +136,15 @@ Durch diese optimierte Berechnungsfolge konvergiert die inverse Involutfunktion 
 
 Die klassische Bisektionsmethode (Bisection Method) garantiert bei Vorzeichenwechsel im Einschachtelungsintervall (Bracketing Interval) absolute Konvergenz, weist jedoch lediglich eine lineare Rate ($p=1$) auf. Reine Newton- oder Sekantenverfahren (Secant Method) divergieren hingegen bei verschwindender Ableitung.
 
-Unser Rechenkern implementiert den Brent-Dekker-Algorithmus (Brent-Dekker Method / Brent's Root-Finding Algorithm), welcher die absolute Zuverlässigkeit der Bisektion mit der superlinearen Konvergenz (Superlinear Convergence) der inversen quadratischen Interpolation (Inverse Quadratic Interpolation: IQI, $p \approx 1.839$) verbindet.
+Unser Rechenkern implementiert den Brent-Dekker-Algorithmus (Brent-Dekker Method / Brent's Root-Finding Algorithm), welcher die absolute Zuverlässigkeit der Bisektion mit der superlinearen Konvergenz (Superlinear Convergence) der inversen quadratischen Interpolation (Inverse Quadratic Interpolation: IQI, $p \approx 1{,}839$) verbindet.
 
 ![Abbildung 2: Zustandsübergangsdiagramm und Konvergenzmechanismus des mehrdimensionalen Brent-Dekker-Solvers](/images/series2/part02/de/ch05_fig2_brent_dekker_algorithm_convergence.png)
 
 ### 4.1 Inverse quadratische Interpolation (IQI) und Sekantenschritt
-Der Löser startet aus einem verifizierten Einschachtelungsintervall mit $f(a) \cdot f(b) < 0$. Als Abbruchkriterium dient die maschinengenaue Toleranz (Machine Epsilon $\epsilon_{\text{mach}} = 2^{-52} \approx 2.2204 \times 10^{-16}$) $\text{tol} = 2 \epsilon_{\text{mach}} |b| + t$:
+Der Löser startet aus einem verifizierten Einschachtelungsintervall mit $f(a) \cdot f(b) < 0$. Als Abbruchkriterium dient die maschinengenaue Toleranz (Machine Epsilon $\epsilon_{\text{mach}} = 2^{-52} \approx 2{,}2204 \times 10^{-16}$) $\text{tol} = 2 \epsilon_{\text{mach}} |b| + t$:
 
 $$
-f(a) \cdot f(b) < 0, \quad \text{with } \text{tol} = 2 \epsilon_{\text{mach}} |b| + t, \quad \epsilon_{\text{mach}} = 2^{-52} \approx 2.2204 \times 10^{-16}
+f(a) \cdot f(b) < 0, \quad \text{with } \text{tol} = 2 \epsilon_{\text{mach}} |b| + t, \quad \epsilon_{\text{mach}} = 2^{-52} \approx 2{,}2204 \times 10^{-16}
 $$
 
 Liegen drei paarweise verschiedene Funktionswerte vor ($f_a \neq f_b \neq f_c$), ermittelt die inverse quadratische Interpolation den Nullstellenkandidaten $x_{\text{IQI}}$:
@@ -162,14 +162,14 @@ $$
 ### 4.2 Die fünf dynamischen Sicherheitsprüfungen nach Brent
 Um Schwingungen oder Stagnation auszuschließen, prüft der Algorithmus fünf strenge Kriterien:
 
-1. **Bedingung 1**: Liegt $x_{\text{cand}}$ strikt im Intervall $[\frac{3a+b}{4}, b]$?
+1. **Bedingung 1**: Liegt $x_{\text{cand}}$ strikt im Intervall $[\min(\frac{3a+b}{4}, b), \max(\frac{3a+b}{4}, b)]$?
 2. **Bedingung 2**: Schrumpft nach einer Bisektion der Schritt $|\delta|$ um mehr als die Hälfte ($|\delta| < \frac{1}{2}|b - c|$)?
 3. **Bedingung 3**: Schrumpft nach einer Interpolation der Schritt um mehr als die Hälfte des vorletzten Intervalls ($|\delta| < \frac{1}{2}|c - d|$)?
-4. **Bedingung 4**: Ist der Schritt größer als die Maschinentoleranz $\text{tol} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}$?
-5. **Bedingung 5**: Wird eine signifikante Intervallverkleinerung ohne Stagnation erreicht?
+4. **Bedingung 4**: Ist nach einer Bisektion $|b - c| < \delta_{\min}$ ($\delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t$)?
+5. **Bedingung 5**: Ist nach einer Interpolation $|c - d| < \delta_{\min}$?
 
 $$
-|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > 2\epsilon_{\text{mach}}|b| + \frac{1}{2}\text{tol}
+|\delta| < \frac{1}{2}|\delta_{\text{old}}| \quad \text{and} \quad |\delta| > \delta_{\min} = 2\epsilon_{\text{mach}}|b| + \frac{1}{2}t
 $$
 
 Wird auch nur ein Kriterium verletzt, erzwingt der Algorithmus sofort einen stabilen Bisektionsschritt:
@@ -194,7 +194,7 @@ $$
 Die partiellen Ableitungen der Evolventenkoordinaten nach dem Radius $r$ lauten analytisch:
 
 $$
-\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r} \cos\phi_{\text{inv}} \end{aligned}
+\begin{aligned} \frac{\partial x_{\text{inv}}}{\partial r} &= \cos\phi_{\text{inv}} + r \sin\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \cos\phi_{\text{inv}} + \frac{\sqrt{r^2 - r_b^2}}{r_b} \sin\phi_{\text{inv}} \\ \frac{\partial y_{\text{inv}}}{\partial r} &= \sin\phi_{\text{inv}} - r \cos\phi_{\text{inv}} \frac{d\text{inv}(\alpha_r)}{dr} = \sin\phi_{\text{inv}} - \frac{\sqrt{r^2 - r_b^2}}{r_b} \cos\phi_{\text{inv}} \end{aligned}
 $$
 
 ### 5.2 Mehrdimensionaler 2D-Korrekturschritt und Konvergenzniveau
@@ -220,7 +220,7 @@ $$
 Bei Standardrädern ohne Hinterschnitt gilt $d_{Ff} > d_b$. Bei extremer negativer Profilverschiebung oder Unterschreitung der Grenzzähnezahl $z_{\min}$ reicht die Trochoide unter den Grundkreis ($d_{Ff} \le d_b$):
 
 $$
-z_{\min}(x) = \frac{2(h_{a0} - x)}{\sin^2\alpha_0} = \frac{2(1.0 - x)}{\sin^2 20^\circ} \approx 17.097(1.0 - x)
+z_{\min}(x) = \frac{2(h_{a0} - x)}{\sin^2\alpha_0} = \frac{2(1{,}0 - x)}{\sin^2 20^\circ} \approx 17{,}097(1{,}0 - x)
 $$
 
 In diesem Bereich verschwindet die Funktionaldeterminante der Trochoiden-Hüllkurve, was zu einer Spitzen-Singularität (Cusp) führt:
@@ -238,13 +238,13 @@ $$
 ![Abbildung 3: Solver-Benchmark und mehrdimensionale Konvergenzrobustheit an 111 profilverschobenen Zahnrädern](/images/series2/part02/de/ch05_fig3_solver_benchmark_and_robustness.png)
 
 ### 6.2 Benchmark-Ergebnisse an 111 profilverschobenen Zahnrädern
-Die H-GEAR STUDIO Geometrie-Prüfsuite analysierte 111 Zahnradvarianten von starkem Hinterschnitt ($z=14, x=-0.3$) bis extremer Kopfspitzung ($z=85, x=+0.6$):
+Die H-GEAR STUDIO Geometrie-Prüfsuite analysierte 111 Zahnradvarianten von starkem Hinterschnitt ($z=14, x=-0{,}3$) bis extremer Kopfspitzung ($z=85, x=+0{,}6$):
 
-- **Konvergenzrate**: 100.000% (111 von 111 Fällen konvergiert, 0 Divergenzen)
-- **Mittlere Brent-Dekker-Iterationen**: $5.2$ Schritte (über 9-mal schneller als reine Bisektion mit 48 Schritten)
-- **Mittlere Newton-Polierschritte**: $1.05$ Schritte
-- **Mittlere CPU-Rechenzeit**: $0.068\,\text{ms}$ (Single-Core Python-Interpreter)
-- **Maximaler Restfehlernorm $\|\mathbf{R}\|$**: $2.22 \times 10^{-16}\,\text{mm}$ (Maschinengenauigkeit)
+- **Konvergenzrate**: 100,000 % (111 von 111 Fällen konvergiert, 0 Divergenzen)
+- **Mittlere Brent-Dekker-Iterationen**: $5{,}2$ Schritte (über 9-mal schneller als reine Bisektion mit 48 Schritten)
+- **Mittlere Newton-Polierschritte**: $1{,}05$ Schritte
+- **Mittlere CPU-Rechenzeit**: $0{,}068\,\text{ms}$ (Single-Core Python-Interpreter)
+- **Maximaler Restfehlernorm $\|\mathbf{R}\|$**: $2{,}22 \times 10^{-16}\,\text{mm}$ (Maschinengenauigkeit)
 
 ## 7. Direkte Code-Zuordnung zum H-GEAR STUDIO Rechenkern
 
@@ -264,7 +264,7 @@ from typing import Tuple, Optional
 
 def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) -> float:
     """
-    Hochpräzise inverse Involut-Funktion über Padé-Startwert und Halley-Iteration 3. Ordnung.
+    Hochpräzise inverse Involut-Funktion über einen Reihenumkehrungs-Startwert und Halley-Iteration 3. Ordnung.
     Behebt die Ableitungssingularität nahe dem Grundkreis (theta -> 0).
     Alle Winkelwerte werden im Bogenmaß (rad) berechnet.
     """
@@ -272,22 +272,24 @@ def inv_involute_halley(theta: float, tol: float = 1e-15, max_iter: int = 10) ->
         return 0.0
     
     cur = (3.0 * theta) ** (1.0 / 3.0)
-    alpha = cur * (1.0 - (2.0 / 35.0) * (cur**2) + (104.0 / 17325.0) * (cur**4))
+    u2 = cur * cur
+    alpha = cur * (1.0 - (2.0 / 15.0) * u2 + (3.0 / 175.0) * (u2 * u2) - (2.0 / 1575.0) * (u2 * u2 * u2))
     
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
         f_val = tan_a - alpha - theta
-        if abs(f_val) < tol:
-            break
         f_prime = tan_a * tan_a
         sec_a = 1.0 / math.cos(alpha)
         f_double_prime = 2.0 * tan_a * (sec_a * sec_a)
         
         denom = 2.0 * (f_prime * f_prime) - f_val * f_double_prime
         if abs(denom) < 1e-20:
-            alpha -= f_val / max(f_prime, 1e-12)
+            delta = f_val / max(f_prime, 1e-12)
         else:
-            alpha -= (2.0 * f_val * f_prime) / denom
+            delta = (2.0 * f_val * f_prime) / denom
+        alpha -= delta
+        if abs(delta) < tol:
+            break
             
     return alpha
 
@@ -329,7 +331,7 @@ def solve_form_circle_brent_dekker(
         
     if not is_undercut:
         # Brent-Dekker-Suchintervall [a, b]
-        a = r_b + 1e-5
+        a = r_b
         b = r_b + 2.0 * m
         fa = residual_func(a)
         fb = residual_func(b)
@@ -350,7 +352,8 @@ def solve_form_circle_brent_dekker(
         d = 0.0
         
         for _ in range(max_iter):
-            if abs(fb) < tol:
+            tol_act = 2.0 * 2.220446049250313e-16 * abs(b) + 0.5 * tol
+            if abs(fb) <= tol or abs(b - a) <= tol_act:
                 break
                 
             if fa != fc and fb != fc:
@@ -422,10 +425,10 @@ print('Status: Deterministic Zero-Residual Convergence OK (100%)')
 
 | Bewertungskriterium | Klassische reine Bisektion | Klassisches reines Newton-Verfahren | Vorgeschlagener Hybrid Brent-Dekker + Newton |
 | :--- | :--- | :--- | :--- |
-| **Konvergenzordnung ($p$)**| Linear ($p = 1.0$) | Quadratisch ($p = 2.0$, idealisiert) | **Superlinear + Quadratisch ($p \approx 1.839 \to 2.0$)** |
-| **Mittlere Iterationszahl**| $45 \sim 52$ Schritte | $8 \sim 15$ Schritte (Divergenzrisiko) | **$5.2$ Schritte (mit 1 Polierschritt)** |
-| **Singularitätsverhalten** | Unempfindlich (ableitungsfrei) | **Fataler Abbruch ($\tan^2\alpha \to 0$)** | **Padé-Startwert + Halley stabil** |
-| **Globale Stabilität** | 100% bedingungslos | Oszillation bei Wendepunkten | **100.000% garantiert über 5 Sicherheitskriterien** |
+| **Konvergenzordnung ($p$)**| Linear ($p = 1{,}0$) | Quadratisch ($p = 2{,}0$, idealisiert) | **Superlinear + Quadratisch ($p \approx 1{,}839 \to 2{,}0$)** |
+| **Mittlere Iterationszahl**| $45 \sim 52$ Schritte | $8 \sim 15$ Schritte (Divergenzrisiko) | **$5{,}2$ Schritte (mit 1 Polierschritt)** |
+| **Singularitätsverhalten** | Unempfindlich (ableitungsfrei) | **Fataler Abbruch ($\tan^2\alpha \to 0$)** | **Reihenumkehrungs-Startwert + Halley stabil** |
+| **Globale Stabilität** | 100% bedingungslos | Oszillation bei Wendepunkten | **100,000 % garantiert über 5 Sicherheitskriterien** |
 | **Residuengenauigkeit** | $10^{-7}\,\text{mm}$ (Laufzeitgrenze) | $10^{-11}\,\text{mm}$ (Stagnationsgefahr) | **$< 10^{-15}\,\text{mm}$ (Maschinengenauigkeit)** |
 | **CAD/FEM-Kopplung** | Elementverzerrung im Netz | Geometriespalten im B-Rep | **Voll kompatibel mit OpenCASCADE-Drähten** |
 

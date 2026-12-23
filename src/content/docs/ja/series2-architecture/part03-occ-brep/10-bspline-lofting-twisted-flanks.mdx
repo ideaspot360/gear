@@ -36,7 +36,7 @@ tags:
 
 平歯車ソリッドは2D閉ワイヤをZ軸へ直線押出し（`BRepPrimAPI_MakePrism`）するだけで構築できますが、はすば歯車やスパイラルベベル歯車は歯幅方向に断面が連続的にねじれ、さらにミクロン単位の歯すじクラウニング（$\delta_n$）が重畳する3次元自由曲面です。`BRepOffsetAPI_ThruSections(isSolid=True, isRuled=True)` で直線補間すると断面間に $C^0$ の折れ線ファセットが生じて接触応力解析で異常ピークが発生し、逆に無制限の8次補間を行うと端部でルンゲ（Runge）振動が増幅して自己交差エラーを引き起こします。
 
-本章では `occ_cad_worker.py` の31層 Zレイヤー分割を起点に、テンソル積3次 B-Spline 曲面 $\mathbf{S}(u, v)$ がいかにして $C^2$ 連続性と $0.038\,\mu\text{m}$ 以下の弦誤差を達成するかを厳密に解説します。
+本章では `occ_cad_worker.py` の31層 Zレイヤー分割を起点に、テンソル積3次 B-Spline 曲面 $\mathbf{S}(u, v)$ がいかにして $C^2$ 連続性と $0.037\,\mu\text{m}$ 以下の弦誤差を達成するかを厳密に解説します。
 
 ![図1: 31層 Zレイヤーねじれ角(θk)離散化および BRepOffsetAPI_ThruSections ロフティング構造](/images/series2/part03/ja/ch10_fig1_zlayer_helical_twist_discretization.png)
 
@@ -53,7 +53,7 @@ $$
 各層 $z_k$ において、法線マイクロ修正 $\delta_n(r, z_k)$ を加えた2D輪郭を基準ピッチ半径 $r_p$ に対するねじれ角 $\theta_k$（ラジアン基準）だけ回転させ、3次元断面座標 $\mathbf{p}_{3D}(r, z_k)$ を生成します：
 
 $$
-\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \delta_n(r, z_k)\,\mathbf{n}(r)\right) + z_k\,\mathbf{e}_z
+\theta_k = \frac{z_k \tan\beta}{r_p} \quad [\text{rad}], \qquad \mathbf{p}_{3D}(r, z_k) = \mathbf{R}_z(\theta_k)\!\left(\mathbf{p}_{2D}(r) + \frac{\delta_n(r, z_k)}{\cos\beta_b}\,\mathbf{n}_{2D}(r)\right) + z_k\,\mathbf{e}_z
 $$
 
 ### 10.2.2 テンソル積 B-Spline 曲面 S(u, v) と C² 連続条件
@@ -81,7 +81,7 @@ $$
 | `isRuled=True` | 線形補間 ($q=1$) | $1.14\,\mu\text{m}$ (11層 $9.1\,\mu\text{m}$) | 不可 ($C^0$) | 多面体折れ発生、接触FEM不適 |
 | `IsoParametric` (Deg 8) | 高次大域補間 ($q=8$) | $\approx 11.2\,\mu\text{m}$ (振動) | $42\%$ | Runge振動・自己交差が多発 |
 | `ChordLength` (Deg 5) | 5次弦長パラメータ化 | $\le 0.08\,\mu\text{m}$ | $91\%$ | 標準はすば歯車ブランク |
-| `Centripetal` + `Smoothing` | 3次求心パラメータ化 ($p=3$) | $0.038\,\mu\text{m}$ | $100\%$ | **高精度はすば・かさ歯車標準** |
+| `Centripetal` + `Smoothing` | 3次求心パラメータ化 ($p=3$) | $0.037\,\mu\text{m}$ | $100\%$ | **高精度はすば・かさ歯車標準** |
 
 以下の実行可能 Python 検証カーネルは、31層最大ねじれ角（$\theta_{\max} = 13.06^\circ$）、1の分割恒等式、および $O(N_z^{-3})$ 弦誤差収束を直接検算します：
 
@@ -129,7 +129,7 @@ print(f"rp={rp:.4f} mm | theta_max={theta_deg[-1]:.2f} deg | crown_mid={delta_um
 まがりばかさ歯車（`bevel_profile_service.py`）はピッチ円錐角 $\delta$ に沿って小端から大端へ断面半径がスケーリングされますが、全層で同一の Edge トポロジを維持することで $O(N_z^{-3})$ 収束と `IsCN(2) == True` を達成します：
 
 $$
-r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left(N_z^{-3}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
+r_k(R_k) = r_{\text{outer}} \cdot \frac{R_k}{R_{\text{outer}}}, \qquad \delta_{\text{chord}} \propto \mathcal{O}\!\left((N_z - 1)^{-4}\right) \le 0.05\,\mu\text{m} \quad (N_z = 31)
 $$
 
 ## 10.5 本番 B-Rep ロフティングチェックリスト

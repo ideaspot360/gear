@@ -33,13 +33,13 @@ Ein fein tesselierter Schrägstirnradsatz überschreitet leicht 100.000 Vertices
 
 Ein 16-Byte-Header gefolgt von `Float32Array`-Vertexdaten und `Uint32Array`-Indizes eliminiert jegliches Text-Parsing.
 
-![Float32BufferGeometry Binäres Speicherlayout](/images/series2/part05/de/ch17_fig2_float32_buffer_layout.png)
+![BufferGeometry Binäres Speicherlayout](/images/series2/part05/de/ch17_fig2_float32_buffer_layout.png)
 
 | Übertragungsart | Payload (100k Vertices) | Parse-Zeit | GC-Last | Geometriekonsistenz |
 | :--- | :---: | :---: | :---: | :--- |
 | Frontend-JS-Neuberechnung | N/A | 150–400 ms | Hoch | Abweichung vom B-Rep |
 | JSON-Vertex-Arrays | ~42 MB | 320–650 ms | Sehr hoch | Exakt |
-| **Binär-TypedArray direkt** | **~5.2 MB (87 % kleiner)** | **< 2 ms (Zero-Parse)** | **0 B (View)** | **100 % Single-Source** |
+| **Binär-TypedArray direkt** | **~5,2 MB (87,6 % kleiner)** | **< 2 ms (Zero-Parse)** | **~0 B (O(1) View)** | **100 % Single-Source** |
 
 ## 2. Interleaved-Layout & GPU-Upload
 
@@ -49,7 +49,7 @@ $$
 N_{\text{bytes}} = 16 + 28\,V + 4\,I \quad [\text{bytes}]
 $$
 
-Mit Vertex-Anzahl $V$ und Index-Anzahl $I$ bleibt jeder Abschnitt 4-Byte-ausgerichtet und kann direkt als `THREE.InterleavedBuffer` in den WebGL-VBO geladen werden.
+Mit Vertex-Anzahl $V$ und Index-Anzahl $I$ bleibt jeder Abschnitt 4-Byte-ausgerichtet und kann über eine `new Float32Array(buffer, 16, 7 * V)`-Ansicht und `new THREE.InterleavedBuffer(view, 7)` direkt in den WebGL-VBO geladen werden.
 
 ```python
 import struct
@@ -60,12 +60,11 @@ def pack_mesh_binary(vertices_xyz: np.ndarray, normals_xyz: np.ndarray, stress: 
     v_count = vertices_xyz.shape[0]
     i_count = indices.size
     header = struct.pack("<IIII", v_count, i_count, 7, 0)
-    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.float32, copy=False)
-    idx_u32 = indices.astype(np.uint32, copy=False)
+    interleaved = np.column_stack([vertices_xyz, normals_xyz, stress]).astype(np.dtype("<f4"), copy=False)
+    idx_u32 = indices.astype(np.dtype("<u4"), copy=False)
     return header + interleaved.tobytes() + idx_u32.tobytes()
 ```
 
 Im nächsten Kapitel ergänzen wir diese Pipeline um **benutzerdefinierte GLSL-Spannungsshader und 60-fps-Instancing**.
 
-[Quelle: ISO 10303-214 / Khronos WebGL 2.0 Specification]
-[Source: Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]
+[Quelle: ISO 10303-214 / Khronos WebGL 2.0 Specification / Three.js BufferGeometry Docs]

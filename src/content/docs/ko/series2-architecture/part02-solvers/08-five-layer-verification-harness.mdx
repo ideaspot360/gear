@@ -57,7 +57,7 @@ $$
 
 ## 3. Layer 3: 다중 단면 회전 맞물림 간섭 감사
 
-단일 기어의 정적 치형 좌표가 정확하더라도, 한 쌍의 기어가 실제로 맞물려 회전할 때 물리적 간섭(Interference)이나 치면 들뜸(Separation)이 발생하면 설계 엔진은 불합격입니다. Layer 3에서는 전체 물림 구간 $\phi_k \in [\phi_{\text{start}}, \phi_{\text{end}}]$에 걸쳐 다중 단면을 회전시키며 이론 접촉 궤적 $\mathcal{C}_1(\phi_k) \subset \Gamma_1(\phi_k)$ 위의 각 점 $\mathbf{p}_1$과 $\Gamma_2(\phi_k)$ 위의 대응점 $\mathbf{p}_2^*(\mathbf{p}_1)$ 사이의 부호 법선 거리 최대치를 감사합니다:
+단일 기어의 정적 치형 좌표가 정확하더라도, 한 쌍의 기어가 실제로 맞물려 회전할 때 물리적 간섭(Interference)이나 치면 들뜸(Separation)이 발생하면 설계 엔진은 불합격입니다. Layer 3에서는 전체 물림 구간 $\phi_k \in [\phi_{\text{start}}, \phi_{\text{end}}]$에 걸쳐 다중 단면을 회전시키며 이론 접촉 궤적 $\mathcal{C}_1(\phi_k) \subset \Gamma_1(\phi_k)$ 위의 각 점 $\mathbf{p}_1$과 $\Gamma_2(\phi_k)$ 위의 대응점 $\mathbf{p}_2^*(\mathbf{p}_1)$ 사이의 최대 절대 법선 거리(부호 $s < 0$ 간섭, $s > 0$ 들뜸으로 구분)를 감사합니다:
 
 $$
 d_{\text{mesh}}(\phi_k) = \max_{\mathbf{p}_1 \in \mathcal{C}_1(\phi_k)} \left| \left( \mathbf{p}_1 - \mathbf{p}_2^*(\mathbf{p}_1) \right) \cdot \mathbf{n}_1(\mathbf{p}_1) \right| < 1.0\;\mu\text{m}
@@ -67,13 +67,13 @@ $$
 
 ## 4. Layer 4: 골든 케이스 111종 L2 / 유향 하우스도르프(Hausdorff) 무회귀 검증
 
-Layer 4(`verify_regression_harness.py`)는 현업에서 검증된 **111종 골든 케이스**(평치차, 헬리컬 기어, 극단 전위계수, 내치차 및 111종 마이크로 치형 보정 조합)를 대상으로 신규 커널의 출력 점군 $U$와 기준 골든 점군 $V$ 사이의 <strong>양방향 유향 하우스도르프 거리(Directed Hausdorff Distance)</strong>를 계산합니다:
+Layer 4(`verify_regression_harness.py`)는 현업에서 검증된 **111종 골든 케이스**(평치차, 헬리컬 기어, 극단 전위계수, 내치차 및 111종 마이크로 치형 보정 조합)를 대상으로 신규 커널의 출력 점군 $U$와 기준 골든 점군 $V$ 사이의 <strong>대칭 하우스도르프 거리(Symmetric Hausdorff Distance, </strong>$L_\infty$<strong> 최악 점별 유클리드 오차)</strong>를 계산합니다:
 
 $$
-d_H(U, V) = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} = 0.000000\;\mu\text{m}
+d_H(U, V) = \max \left\{ h(U, V), \; h(V, U) \right\} = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
 $$
 
-실무 파이프라인에서는 점대점 엄격 비교와 함께 최신 **SciPy 1.17.1**의 `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)` (SPEC-007 표준에 따라 `seed`에서 `rng`로 전환된 시그니처 적용) 및 **NumPy 2.4.4**의 `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, strict=False)`를 결합하여 단 1개의 아웃라이어 점도 놓치지 않습니다:
+실무 파이프라인에서는 점대점 엄격 비교와 함께 최신 **SciPy 1.17.1**의 `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)` (SPEC-007 표준에 따라 `seed`에서 `rng`로 전환된 시그니처 적용) 및 **NumPy 2.4.4**의 `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)`를 결합하여 단 1개의 아웃라이어 점이나 NaN도 놓치지 않습니다:
 
 $$
 \left| \text{actual}_i - \text{desired}_i \right| \le \text{atol} + \text{rtol} \cdot \left| \text{desired}_i \right|, \quad \text{atol} = 10^{-12}\;\text{mm}, \; \text{rtol} = 10^{-12}
@@ -86,15 +86,17 @@ $$
 2차원 단면과 3차원 점군이 완벽하더라도, 이를 CAD 솔리드 모델로 로프트(Loft) 및 불리언(Boolean) 결합할 때 자기 교차(Self-Intersection)나 열려 있는 쉘(Open Shell)이 발생하면 STEP/IGES 내보내기가 실패합니다. 따라서 Layer 5에서는 OpenCASCADE `BRepCheck_Analyzer`를 구동해 오일러-푸앙카레 위상 항등식과 수밀성(Watertightness)을 실측합니다:
 
 $$
-\chi_{\text{B-Rep}} = V - E + F = 2(S - G), \quad N_{\text{Solids}} = 1, \quad N_{\text{Shells}} = 1, \quad \text{Valid} = \text{True}
+\chi_{\text{B-Rep}} = V - E + F - R = 2(S - G), \quad N_{\text{Solids}} = 1, \quad N_{\text{Shells}} = 1, \quad \text{Valid} = \text{True}
 $$
+
+여기서 $R$은 각 면 내부의 와이어 루프(관통 보어 등 내부 구멍 경계 링) 개수입니다(구멍이 없는 단순 연결 면에서는 $R = 0$).
 
 | 검증 계층 | 핵심 검증 모듈 / 표준 | 판정 허용 임계치 | 누적 실행 시간 (s) | 게이트 차단 조건 |
 | :--- | :--- | :--- | :---: | :--- |
 | **Layer 1** | 리트빈 대수 닫힌 해 & SymPy | 잔차 $< 10^{-12}$ | 0.42 | 대수 항등식 또는 물리 차원 불일치 |
 | **Layer 2** | `verify_base_profile_invariant.py` | $\Delta r_{\text{base}} = 0.000000\;\text{mm}$ | 1.15 | 무보정 인볼류트 좌표 $10^{-12}\text{mm}$ 초과 편차 |
 | **Layer 3** | 다중 단면 동적 회전 맞물림 감사 | 간섭 $< 1.0\;\mu\text{m}$ | 3.80 | 물림 구간 내 치면 침투 또는 들뜸 |
-| **Layer 4** | `verify_regression_harness.py` (111종) | $d_H = 0.000000\;\mu\text{m}$ | 6.95 | 111개 골든 케이스 중 1건이라도 L2 > 0 |
+| **Layer 4** | `verify_regression_harness.py` (111종) | $d_H < 10^{-6}\;\mu\text{m}$ | 6.95 | 111개 골든 케이스 중 1건이라도 $d_H \ge 10^{-6}\;\mu\text{m}$ |
 | **Layer 5** | OpenCASCADE `BRepCheck_Analyzer` | `Solids=1`, `Valid=True` | 11.40 | 비수밀 쉘, 자기 교차, 체적 오차 $> 10^{-6}$ |
 
 ![그림 3: OpenCASCADE B-Rep 위상 검증 및 CI/CD 배치 하네스 성능](/images/series2/part02/ko/ch08_fig3_occ_brep_and_ci_blocking_matrix.png)
@@ -116,7 +118,9 @@ from scipy.spatial.distance import directed_hausdorff
 
 # 5중 다중 검증 하네스: Layer 1~4 핵심 수치 무회귀 검증 모듈
 def solve_involute_angle(target_inv: float, tol: float = 1e-13, max_iter: int = 30) -> float:
-    # Layer 1: 비선형 인볼류트 역함수 Newton-Raphson 반복 수렴 (잔차 < 1e-13)
+    # Layer 1: 비선형 인볼류트 역함수 Newton-Raphson 반복 수렴 (잔차 < 1e-13, Fail-Closed)
+    if target_inv < 0.0:
+        raise ValueError(f"target_inv must be non-negative, got {target_inv}")
     alpha = max(0.05, (3.0 * target_inv) ** (1.0 / 3.0))
     for _ in range(max_iter):
         tan_a = math.tan(alpha)
@@ -125,7 +129,7 @@ def solve_involute_angle(target_inv: float, tol: float = 1e-13, max_iter: int = 
             return alpha
         deriv = tan_a * tan_a
         alpha -= residual / deriv
-    return alpha
+    raise RuntimeError(f"Involute Newton-Raphson did not converge within {max_iter} iterations")
 
 
 def generate_involute_flank(m_n: float = 3.0, z: int = 24, alpha_deg: float = 20.0, n_pts: int = 40) -> np.ndarray:
@@ -148,14 +152,15 @@ inv_val = math.tan(alpha_ref) - alpha_ref
 alpha_solved = solve_involute_angle(inv_val)
 assert abs(alpha_solved - alpha_ref) < 1e-12
 
+# 동일 함수 호출은 스모크 체크 예시이며, 실제 CI에서는 저장된 독립 골든 배열과 비교한다.
 golden_flank = generate_involute_flank(m_n=3.0, z=24, alpha_deg=20.0, n_pts=40)
 candidate_flank = generate_involute_flank(m_n=3.0, z=24, alpha_deg=20.0, n_pts=40)
 
 d_forward, _, _ = directed_hausdorff(candidate_flank, golden_flank, rng=0)
 d_backward, _, _ = directed_hausdorff(golden_flank, candidate_flank, rng=0)
-l2_hausdorff_um = max(d_forward, d_backward) * 1000.0
+hausdorff_um = max(d_forward, d_backward) * 1000.0
 
-np.testing.assert_allclose(candidate_flank, golden_flank, rtol=1e-12, atol=1e-12, strict=False)
-assert l2_hausdorff_um == 0.0
-print(f"L2_HAUSDORFF_UM={l2_hausdorff_um:.6f} | ALPHA_RESIDUAL={abs(alpha_solved - alpha_ref):.2e}")
+np.testing.assert_allclose(candidate_flank, golden_flank, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)
+assert hausdorff_um < 1e-6
+print(f"SYMM_HAUSDORFF_UM={hausdorff_um:.6f} | ALPHA_RESIDUAL={abs(alpha_solved - alpha_ref):.2e}")
 ```

@@ -43,20 +43,22 @@ $$
 
 ## 2. 가상 물림률($\varepsilon_{v\alpha}$)과 언더컷·전위 배분
 
-구축된 가상 평치차 쌍($z_{v1}, z_{v2}$)의 가상 중심거리는 $a_v = r_{vm1} + r_{vm2}$로 정의되며, 중원추 법선 모듈 $m_{mn}$과 법선 압력각 $\alpha_n$을 적용해 가상 물림률 $\varepsilon_{v\alpha}$를 구한다.
+구축된 가상 평치차 쌍($z_{v1}, z_{v2}$)의 가상 중심거리는 $a_v = r_{vm1} + r_{vm2}$로 정의된다. 중원추 횡모듈 $m_{mt} = m_{mn} / \cos\beta_m$와 가상 횡압력각 $\alpha_{vt}$ ($\tan\alpha_{vt} = \tan\alpha_n / \cos\beta_m$, $r_{vb} = r_{vm}\cos\alpha_{vt}$)를 적용하면 일반화된 가상 횡물림률 $\varepsilon_{v\alpha}$는 다음과 같다(직선 베벨 $\beta_m = 0^\circ$일 때 $m_{mt} = m_{mn}$, $\alpha_{vt} = \alpha_n$으로 환원된다).
 
 ![베벨 상당 평치차의 가상 물림률 및 언더컷 한계](/images/series1/part-d/ko/ch23_fig2_virtual_spur_contact_and_undercut.png)
 
 $$
-\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_n}{\pi\, m_{mn} \cos\alpha_n}
+\varepsilon_{v\alpha} = \frac{\sqrt{r_{va1}^2 - r_{vb1}^2} + \sqrt{r_{va2}^2 - r_{vb2}^2} - a_v \sin\alpha_{vt}}{\pi\, m_{mt} \cos\alpha_{vt}}
 $$
 
-| 기어 형식 | 가상 잇수 $z_{vn}$ | 구면 대비 근사 오차 | ISO 10300 적용 |
-| :--- | :--- | :---: | :--- |
-| 직선 베벨 ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $< 0.5\%$ ($\delta < 75^\circ$) | $Z_\varepsilon, Y_\varepsilon$ 계수 산출 |
-| 스파이럴 베벨 ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $< 1.0\%$ | 종합 물림률 $\varepsilon_{v\gamma}$ 계산 |
+또한 언더컷(Undercut)을 방지하기 위한 가상 최소 잇수는 표준 이끝높이 계수 $h_a^* = 1$, $\alpha_n = 20^\circ$ 기준 $z_{v,\min} = \frac{2 h_a^*}{\sin^2\alpha_n} \approx 17$이며, 실제 베벨 기어의 최소 잇수 한계는 직선 베벨에서 $z_{\min} = z_{v,\min}\cos\delta$, 스파이럴 베벨에서 $z_{\min} = z_{v,\min}\cos\delta\cos^3\beta_m$로 계산된다.
 
-또한 ISO 23509에서는 피니언과 링기어의 치근 굽힘 강도와 미끄럼률을 균형 맞추기 위해 피니언 중원추 전위계수 $x_{hm1} = 0.46\,(1 - (z_1/z_2)^2)$ 근사식을 표준 배분 기준으로 권장한다.
+| 기어 형식 | 가상 잇수 $z_{vn}$ | 구면 대비 근사 오차(경험치) | ISO 10300 적용 |
+| :--- | :--- | :---: | :--- |
+| 직선 베벨 ($\beta_m = 0^\circ$) | $z / \cos\delta$ | $\lesssim 0.5\%$ ($\delta < 75^\circ,\; b/R_e \le 0.3$) | $Z_\varepsilon, Y_\varepsilon$ 계수 산출 |
+| 스파이럴 베벨 ($\beta_m = 35^\circ$) | $z / (\cos\delta \cdot \cos^3\beta_m)$ | $\lesssim 1.0\%$ ($b/R_e \le 0.3$) | 종합 물림률 $\varepsilon_{v\gamma}$ 계산 |
+
+또한 ISO 23509에서는 직교 축각($\Sigma = 90^\circ$), $\alpha_n = 20^\circ$, 합전위 0($x_{hm2} = -x_{hm1}$) 조건에서 피니언과 링기어의 치근 굽힘 강도와 미끄럼률을 균형 맞추기 위해 피니언 중원추 전위계수 $x_{hm1} = 0.46\,(1 - (z_1/z_2)^2)$ 근사식을 표준 배분 기준으로 권장한다. 예를 들어 $\Sigma = 90^\circ, z_1 = 16, z_2 = 32, m_{mn} = 4\text{ mm}, \beta_m = 0^\circ$ 직선 베벨에서는 $\delta_1 = 26.57^\circ$, $\delta_2 = 63.43^\circ$, $z_{v1} = 17.89$, $z_{v2} = 71.55$, $x_{hm1} = 0.345$가 산출된다.
 
 ```python
 import math
@@ -64,17 +66,29 @@ import math
 def tredgold_virtual_spur_params(
     m_mn: float, z1: int, z2: int, delta1_deg: float, delta2_deg: float, beta_m_deg: float = 0.0
 ) -> dict[str, float]:
-    """트레드골드 근사법 기반 베벨 기어 가상 잇수 zv, zvn 및 ISO 23509 권장 전위 x_hm1 산출."""
+    """트레드골드 근사법 기반 베벨 기어 가상 기하(m_mt, r_vm, a_v), 가상 잇수(zv, zvn) 및 ISO 23509 권장 전위 x_hm1 산출."""
+    if z1 <= 0 or z2 <= 0 or m_mn <= 0.0:
+        raise ValueError("z1, z2, and m_mn must be positive.")
+    if not (0.0 < delta1_deg < 90.0 and 0.0 < delta2_deg < 90.0 and 0.0 <= abs(beta_m_deg) < 90.0):
+        raise ValueError("Cone angles must lie in (0, 90) deg and |beta_m| < 90 deg.")
     d1 = math.radians(delta1_deg)
     d2 = math.radians(delta2_deg)
     bm = math.radians(beta_m_deg)
-    cos3_b = math.cos(bm) ** 3
+    cos_b = math.cos(bm)
+    cos3_b = cos_b ** 3
+    m_mt = m_mn / cos_b
+    r_m1 = 0.5 * m_mt * z1
+    r_m2 = 0.5 * m_mt * z2
+    r_vm1 = r_m1 / math.cos(d1)
+    r_vm2 = r_m2 / math.cos(d2)
     zv1 = z1 / math.cos(d1)
     zv2 = z2 / math.cos(d2)
     zvn1 = zv1 / cos3_b
     zvn2 = zv2 / cos3_b
     x_hm1 = 0.46 * (1.0 - (z1 / z2) ** 2)
     return {
+        "m_mt": m_mt,
+        "a_v": r_vm1 + r_vm2,
         "zv1": zv1,
         "zv2": zv2,
         "zvn1": zvn1,
@@ -85,4 +99,4 @@ def tredgold_virtual_spur_params(
 
 다음 장에서는 직선 베벨을 넘어 **스파이럴 베벨(Spiral Bevel)과 하이포이드(Hypoid) 기어의 3차원 곡선 치형 및 오프셋 기구학**을 다룬다.
 
-[출처: ISO 10300-1:2014 / ISO 23509:2016 (2026년 12월 기준)]
+[출처: ISO 10300-1:2014 / ISO 23509:2016]

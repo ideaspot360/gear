@@ -40,11 +40,11 @@ Die $2 \times 2$ reduzierte Integration (Barlow-Punkte) verhindert Schubversteif
 | Elementtyp | Knoten | Verzerrungsgrad | Zahnfußabbildung | Integration |
 | :--- | :---: | :--- | :--- | :--- |
 | Q4 (Linear) | 4 | Konstant / Linear | Stückweise linear | $2 \times 2$ |
-| **QUAD8 (Serendipity)** | **8** | **Linear / Quadratisch** | **Parabolisch exakt** | **$2 \times 2$ reduziert / $3 \times 3$** |
+| **QUAD8 (Serendipity)** | **8** | **Vollständig linear / unvollständig quadratisch** | **Parabolische Näherung** | **$2 \times 2$ reduziert / $3 \times 3$** |
 
 ## 2. J2-Return-Mapping im ebenen Spannungszustand
 
-Bei $\sigma_{33} = 0$ wird die Dickenverzerrung $\varepsilon_{33}$ aus der Fließbedingung bestimmt.
+Bei $\sigma_{33} = 0$ folgt die Dickenverzerrung $\varepsilon_{33}$ aus der ebenen Spannungsbedingung (Hookesches Gesetz) und der plastischen Inkompressibilität ($\dot{\varepsilon}_{33}^p = -(\dot{\varepsilon}_{11}^p + \dot{\varepsilon}_{22}^p)$).
 
 ![Ebener Spannungszustand: J2-Return-Mapping-Verfahren](/images/series2/part04/de/ch16_fig2_j2_return_mapping_newton.png)
 

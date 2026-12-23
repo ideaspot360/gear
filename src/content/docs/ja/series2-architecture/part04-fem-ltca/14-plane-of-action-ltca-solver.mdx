@@ -53,7 +53,7 @@ series: architecture
 外側反復で対角ヘルツコンプライアンス $C_{H,ii}(F_i^{(k)})$ を更新し、内側ループで非負制約（$F_i \ge 0$）と釣合い条件を課したQPを解く。
 
 $$
-\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} = \{\Delta\} \quad \text{s.t.}\; F_i^{(k+1)} \ge 0,\; \sum F_i^{(k+1)} = F_{\text{total}}
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} = \{g\}, \quad F_i^{(k+1)} \ge 0,\; g_i \ge 0,\; F_i^{(k+1)} g_i = 0,\; \sum_i F_i^{(k+1)} = F_{\text{total}}
 $$
 
 初期隙間 $\delta_{0,i}$ には歯形・歯筋修整量およびミスアライメントが含まれるため、非接触端部は活性集合から自動的に除外（$F_i = 0$）される。
@@ -86,12 +86,20 @@ def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max
         f_new[idx] = f_sub
 
         if np.all(f_sub >= -1e-12):
-            f = np.maximum(f_new, 0.0)
-            break
+            f_cand = np.maximum(f_new, 0.0)
+            if not np.all(active):
+                gap = C @ f_cand + delta0 - delta_rigid
+                inactive_idx = np.where(~active)[0]
+                min_gap_pos = int(np.argmin(gap[inactive_idx]))
+                if gap[inactive_idx[min_gap_pos]] < -1e-12:
+                    active[inactive_idx[min_gap_pos]] = True
+                    continue
+            f = f_cand
+            return f, delta_rigid
         worst = idx[int(np.argmin(f_sub))]
         active[worst] = False
 
-    return f, delta_rigid
+    raise RuntimeError(f"Active-Set QP failed to converge within {max_iter} iterations")
 ```
 
 次章では、得られた3次元荷重分布 $F_i$ と**ハイブリッドFEM歯元曲げ応力評価**との連携を扱う。

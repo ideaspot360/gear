@@ -11,7 +11,7 @@ tags: ["gear", "worm-gear", "sliding-velocity", "efficiency", "self-locking", "I
 status: RESERVED
 kernel_verified: true
 fact_check_sources:
-  - "ISO 14521:2020 (Calculation of load capacity of worm gears)"
+  - "ISO/TS 14521:2020 (Calculation of load capacity of worm gears)"
   - "DIN 3975-1:2017 (Cylindrical worm gear units — Definitions and geometry)"
   - "https://www.iso.org/standard/70671.html"
 verification_date: "2026-12-17"
@@ -29,13 +29,13 @@ Dieses Kapitel leitet die Zahngleitgeschwindigkeit $v_g$ aus dem Geschwindigkeit
 
 ## 1. Zahngleitgeschwindigkeit ($v_g$) und Reibungszahl ($\mu_z$)
 
-Bei rechtwinkligem Achswinkel ($\Sigma = 90^\circ$) stehen die Umfangsgeschwindigkeiten $v_1$ (Schnecke) und $v_2$ (Rad) senkrecht aufeinander; ihre Vektorsumme bildet die relative Gleitgeschwindigkeit $v_g$ ($\text{m/s}$) entlang der Schraubenlinie:
+Bei rechtwinkligem Achswinkel ($\Sigma = 90^\circ$) stehen die Umfangsgeschwindigkeiten $v_1$ (Schnecke, $d_1$: mm, $n_1$: $\text{min}^{-1}$) und $v_2$ (Rad) senkrecht aufeinander; ihre Vektordifferenz bildet die relative Gleitgeschwindigkeit $v_g$ ($\text{m/s}$) entlang der Schraubenlinie:
 
 $$
 v_1 = \frac{\pi d_1 n_1}{60000}, \qquad v_g = \sqrt{v_1^2 + v_2^2} = \frac{v_1}{\cos\gamma}
 $$
 
-Nach ISO 14521 hängt die Zahnreibungszahl $\mu_z$ von $v_g$, Ölviskosität, Bronzelegierung und Flankenrauheit $R_a$ ab. Mit steigendem $v_g$ bildet sich ein elastohydrodynamischer (EHD-)Schmierfilm aus, sodass die Reibung entlang der **Stribeck-Kurve** sinkt.
+Nach ISO/TS 14521 hängt die Zahnreibungszahl $\mu_z$ von $v_g$, Ölviskosität, Bronzelegierung und Flankenrauheit $R_a$ ab. Mit steigendem $v_g$ bildet sich ein elastohydrodynamischer (EHD-)Schmierfilm aus, sodass die Reibung entlang der **Stribeck-Kurve** sinkt.
 
 | Betriebsbereich | Gleitgeschw. $v_g$ | Reibungszahl $\mu_z$ | Schmierungszustand |
 | :--- | :--- | :--- | :--- |
@@ -86,4 +86,4 @@ if __name__ == "__main__":
 
 Im Stillstand ($\mu_s \approx 0{,}11$, $\rho_s \approx 6{,}7^\circ$) hält eine eingängige Schnecke mit $\gamma = 5{,}5^\circ$ sicher. Bei Vibrationen oder Aufbau eines Schmierfilms sinkt $\mu_d$ jedoch auf $\approx 0{,}04$ ($\rho_d \approx 2{,}4^\circ$), wodurch $\gamma > \rho_d$ wird und die Last durchrutscht. Hebezeuge benötigen daher stets eine zusätzliche Haltebremse.
 
-[Quelle: ISO 14521:2020 und DIN 3975-1:2017 (Stand Dezember 2026)] [Source: ISO 14521 & DIN 3975]
+[Quelle: ISO/TS 14521:2020 und DIN 3975-1:2017 (Stand Dezember 2026)]
