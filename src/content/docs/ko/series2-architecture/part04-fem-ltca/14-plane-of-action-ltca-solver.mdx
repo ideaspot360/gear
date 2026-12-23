@@ -53,7 +53,10 @@ series: architecture
 따라서 솔버는 외부 피카르(Picard) 또는 뉴턴-랩슨 반복 루프 안에서 국소 헤르츠 대각 컴플라이언스 $C_{H,ii}(F_i^{(k)})$를 갱신하고, 내부 루프에서 다음 선형 상보 문제(LCP) / 비음수 QP를 푼다.
 
 $$
-\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} = \{g\}, \quad F_i^{(k+1)} \ge 0,\; g_i \ge 0,\; F_i^{(k+1)} g_i = 0,\; \sum_i F_i^{(k+1)} = F_{\text{total}}
+\begin{aligned}
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} &= \{g\} \\
+F_i^{(k+1)} \ge 0,\quad g_i \ge 0,\quad F_i^{(k+1)} g_i = 0,\quad \sum_i F_i^{(k+1)} &= F_{\text{total}}
+\end{aligned}
 $$
 
 초기 간극 $\delta_{0,i}$에는 치형 크라우닝(Tip Relief), 리드 크라우닝(Lead Crowning), 그리고 조립 축 어긋남(Misalignment)이 모두 포함되므로, 접촉하지 않는 모서리 노드는 활성 집합에서 자동 탈락($F_i = 0$)하여 물리적 편하중과 접촉 폭 축소를 정확하게 재현한다.

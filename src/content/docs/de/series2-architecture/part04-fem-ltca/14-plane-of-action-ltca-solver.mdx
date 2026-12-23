@@ -53,7 +53,10 @@ Während $[C_{\text{tooth}}]$ linear ist, hängt die lokale Hertzsche Abplattung
 Die äußere Schleife aktualisiert $C_{H,ii}(F_i^{(k)})$, während der innere Active-Set-QP-Löser $F_i \ge 0$ und das Kräftegleichgewicht erzwingt:
 
 $$
-\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} = \{g\}, \quad F_i^{(k+1)} \ge 0,\; g_i \ge 0,\; F_i^{(k+1)} g_i = 0,\; \sum_i F_i^{(k+1)} = F_{\text{total}}
+\begin{aligned}
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} &= \{g\} \\
+F_i^{(k+1)} \ge 0,\quad g_i \ge 0,\quad F_i^{(k+1)} g_i = 0,\quad \sum_i F_i^{(k+1)} &= F_{\text{total}}
+\end{aligned}
 $$
 
 Da $\delta_{0,i}$ Profilrücknahme, Breitenballigkeit und Achsabweichung enthält, fallen unbelastete Randknoten automatisch aus der aktiven Menge ($F_i = 0$).

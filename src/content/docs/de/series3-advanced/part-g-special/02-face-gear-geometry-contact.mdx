@@ -130,7 +130,6 @@ def analyze_face_gear(
         raise ValueError("Empfohlene Zähnezahldifferenz Δz liegt zwischen 1 und 3.")
 
     alpha0 = math.radians(alpha0_deg)
-    r_p1 = 0.5 * module_mm * z1
     r0_fg = 0.5 * module_mm * z2
     r_singular = r0_fg * math.cos(alpha0)
 

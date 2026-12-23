@@ -53,7 +53,10 @@ While bending, shear, and foundation compliance $[C_{\text{tooth}}]$ is linear, 
 The outer Picard/Newton loop updates the diagonal Hertzian compliance $C_{H,ii}(F_i^{(k)})$, while the inner Active-Set QP enforces non-negative contact forces ($F_i \ge 0$) and equilibrium:
 
 $$
-\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} = \{g\}, \quad F_i^{(k+1)} \ge 0,\; g_i \ge 0,\; F_i^{(k+1)} g_i = 0,\; \sum_i F_i^{(k+1)} = F_{\text{total}}
+\begin{aligned}
+\left( [C_{\text{tooth}}] + [C_H(F^{(k)})] \right) \{F^{(k+1)}\} + \{\delta_0\} - \{\Delta\} &= \{g\} \\
+F_i^{(k+1)} \ge 0,\quad g_i \ge 0,\quad F_i^{(k+1)} g_i = 0,\quad \sum_i F_i^{(k+1)} &= F_{\text{total}}
+\end{aligned}
 $$
 
 Because $\delta_{0,i}$ encodes tip relief, lead crowning, and shaft misalignment, unloaded nodes naturally drop from the active set ($F_i = 0$).
