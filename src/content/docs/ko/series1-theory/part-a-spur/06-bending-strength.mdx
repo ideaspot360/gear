@@ -92,7 +92,7 @@ $$
 \left| \frac{dx(t)}{dy(t)} \right| = \tan 30^\circ = \frac{1}{\sqrt{3}} \approx 0.57735
 $$
 
-이 초월방정식을 만족하는 필렛 상의 양측 접점 $F_1(-x_{30}, y_{30})$과 $F_2(x_{30}, y_{30})$를 연결한 선분이 바로 <strong>위험단면 현 이두께 </strong>$s_{Fn}$입니다:
+이 초월방정식을 만족하는 필렛 상의 양측 접점 $F_1(-x_{30}, y_{30})$과 $F_2(x_{30}, y_{30})$를 연결한 선분이 바로 <strong>위험단면 현 이두께</strong> $s_{Fn}$입니다:
 - 위험단면 이두께: $s_{Fn} = 2 \cdot x_{30}$
 - 접점 위치 높이: $y_{Fn} = y_{30}$
 - 접점에서의 트로코이드 국부 곡률반경: $\rho_F = \frac{(x'^2 + y'^2)^{3/2}}{|x' y'' - y' x''|}$
@@ -111,7 +111,7 @@ $$
 s_D = s_A + p_b = s_A + \pi m \cos\alpha_0
 $$
 
-점 $D$에서의 물림 반경 $r_D$ 및 접촉 압력각 $\alpha_D$는 다음과 같습니다:
+점 $D$에서의 물림 반경 $r_D$ 및 접촉 압력각 $\alpha_D$는 다음과 같습니다 (작용선 상 기초원 접점 $T_1$ 좌표는 $s_{T1} = -r_{b1}\tan\alpha_w$):
 
 $$
 r_D = \sqrt{r_{b1}^2 + (s_D - s_{T1})^2},\quad \alpha_D = \arccos\left(\frac{r_{b1}}{r_D}\right)
@@ -145,7 +145,7 @@ $$
 Y_F = \frac{6 \frac{h_{Fe}}{m_n} \cos\alpha_{Fen}}{\left(\frac{s_{Fn}}{m_n}\right)^2 \cos\alpha_n}
 $$
 
-여기에 치근 필렛의 급격한 형상 불연속으로 인한 2차원 응력 집중 효과를 보정하기 위해, Dolan & Broghamer의 광탄성 실험식을 ISO에서 정밀 보정한 <strong>응력수정계수(Stress Correction Factor) </strong>$Y_S$를 적용합니다. 치근 노치 파라미터 $q_s$는 다음과 같습니다:
+여기에 치근 필렛의 급격한 형상 불연속으로 인한 2차원 응력 집중 효과를 보정하기 위해, Dolan & Broghamer의 광탄성 실험식을 ISO에서 정밀 보정한 <strong>응력수정계수(Stress Correction Factor)</strong> $Y_S$를 적용합니다 (유효 범위: $1 \le q_s < 8$). 치근 노치 파라미터 $q_s$는 다음과 같습니다:
 
 $$
 q_s = \frac{s_{Fn}}{2 \rho_F}
@@ -155,19 +155,19 @@ $$
 Y_S = (1.2 + 0.13 L) q_s^{\frac{1}{1.21 + 2.3 / L}},\quad L = \frac{s_{Fn}}{h_{Fe}}
 $$
 
-최종적으로 HPSTC 하중 조건에서의 치근 공칭 굽힘 응력 $\sigma_{F0}$는 나선각 계수 $Y_\beta$ (평치차의 경우 $Y_\beta = 1.0$)를 반영하여 다음과 같이 계산됩니다:
+최종적으로 HPSTC 하중 조건에서의 치근 공칭 굽힘 응력 $\sigma_{F0}$는 나선각 계수 $Y_\beta$, 림 두께 계수 $Y_B$, 고치 계수 $Y_{DT}$를 반영하여 다음과 같이 계산됩니다 (중실 평치차 $\epsilon_\alpha < 2.05$에서 $Y_\beta = Y_B = Y_{DT} = 1.0$):
 
 $$
-\sigma_{F0} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta
+\sigma_{F0} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta Y_B Y_{DT}
 $$
 
-실제 사용 환경에서의 운전 굽힘 응력 $\sigma_F$는 사용 계수($K_A$), 동적 하중 계수($K_v$), 치폭 하중 분포 계수($K_{F\beta}$), 횡하중 분담 계수($K_{F\alpha}$)를 곱하여 결정되며 허용 굽힘 응력 $\sigma_{FP}$ 이하를 만족해야 합니다:
+실제 사용 환경에서의 운전 굽힘 응력 $\sigma_F$는 사용 계수($K_A$), 메쉬 하중 계수($K_\gamma$, 단일 동력 경로 시 $1.0$), 동적 하중 계수($K_v$), 치폭 하중 분포 계수($K_{F\beta}$), 횡하중 분담 계수($K_{F\alpha}$)를 곱하여 결정되며 허용 굽힘 응력 $\sigma_{FP}$ 이하를 만족해야 합니다:
 
 $$
-\sigma_F = \sigma_{F0} K_A K_v K_{F\beta} K_{F\alpha} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta Y_B Y_{DT} K_A K_\gamma K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
-재료의 허용 치근 굽힘 응력 $\sigma_{FP}$는 재료 고유의 굽힘 피로 한도 $\sigma_{F\lim}$에 시험기어 응력보정계수($Y_{ST}$), 수명 계수($Y_{NT}$), 상대 노치 감도 계수($Y_{\delta\mathrm{rel}T}$), 표면 조도 계수($Y_{R\mathrm{rel}T}$), 크기 계수($Y_X$) 및 최소 안전율($S_{F\min}$)을 반영하여 결정됩니다:
+재료의 허용 치근 굽힘 응력 $\sigma_{FP}$는 재료 고유의 굽힘 피로 한도 $\sigma_{F\lim}$에 표준 시험기어 응력보정계수(ISO 6336-3 고정 상수 $Y_{ST} = 2.0$), 수명 계수($Y_{NT}$), 상대 노치 감도 계수($Y_{\delta\mathrm{rel}T}$), 표면 조도 계수($Y_{R\mathrm{rel}T}$), 크기 계수($Y_X$) 및 최소 안전율($S_{F\min}$)을 반영하여 결정됩니다:
 
 $$
 \sigma_{FP} = \frac{\sigma_{F\lim} Y_{ST} Y_{NT}}{S_{F\min}} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X
@@ -221,12 +221,12 @@ $$
 - 잇수비 (Gear Ratio): $u = z_2 / z_1 = 50 / 17 \approx 2.941176 \ge 1.0$
 - 변속비 (Transmission Ratio): $i = \omega_1 / \omega_2 = n_1 / n_2 = u = 2.941176$
 - 치폭: $b = 30.0\,\text{mm}$, 피니언 입력 토크: $T_1 = 150.0\,\text{N}\cdot\text{m}$
-- 피니언 재질: 침탄 열처리 합금강 SCM415 ($\sigma_{F\lim} = 430\,\text{MPa}$, $S_{F\min} = 1.30$, $Y_{ST} = 1.0, Y_{NT} = 1.0, Y_X = 1.0$)
+- 피니언 재질: 침탄 열처리 합금강 SCM415 ($\sigma_{F\lim} = 430\,\text{MPa}$, $S_{F\min} = 1.30$, ISO 6336-3 시험기어 계수 $Y_{ST} = 2.0$, $Y_{NT} = 1.0, Y_X = 1.0$, 중실 단일 경로 $K_\gamma = Y_B = Y_{DT} = 1.0$)
 
 #### 1단계: 작용선 기하학 및 피니언 HPSTC(점 D) 산출
 - 기준 피치원 직경: $d_1 = 17 \times 3.0 = 51.0\,\text{mm}$, $d_2 = 50 \times 3.0 = 150.0\,\text{mm}$
 - 기초원 반경: $r_{b1} = 25.5 \cos 20^\circ = 23.9622\,\text{mm}$, $r_{b2} = 75.0 \cos 20^\circ = 70.4769\,\text{mm}$
-- 이끝원 반경: $r_{a1} = 25.5 + (1 + 0.3) \times 3.0 = 29.4\,\text{mm}$, $r_{a2} = 75.0 + 3.0 = 78.0\,\text{mm}$ (이끝 치두께 $s_{a1} \ge 0.25 m = 0.75\,\text{mm}$ 안전 영역 보존)
+- 이끝원 반경: $r_{a1} = 25.5 + (1 + 0.3) \times 3.0 = 29.4\,\text{mm}$, $r_{a2} = 75.0 + 3.0 = 78.0\,\text{mm}$ (이끝 치두께 $s_{a1} = 1.6027\,\text{mm} \ge 0.25 m = 0.75\,\text{mm}$ 보존; 참고: 이끝 높이 단축 $k = y - (x_1 + x_2) = -0.009248$ 미적용 시 실제 이끝틈새는 $0.7223\,\text{mm} = 0.2408 m$)
 - 물림 압력각: $\alpha_w = 21.3133^\circ$, 접촉 시작점 $s_A = -5.9249\,\text{mm}$, 기초원 피치 $p_b = 8.8564\,\text{mm}$
 - HPSTC 위치: $s_D = s_A + p_b = -5.9249 + 8.8564 = 2.9315\,\text{mm}$
 - HPSTC 반경: $r_D = \sqrt{23.9622^2 + (2.9315 - (-9.3489))^2} = 26.9257\,\text{mm}$ ($d_D = 53.8513\,\text{mm}$)
@@ -241,30 +241,29 @@ $$
 
 #### 3단계: 치형계수 $Y_F$ 및 응력수정계수 $Y_S$ 산출
 - 치형계수:
-  $$Y_F = \frac{6 \times 1.6032 \times \cos 22.4793^\circ}{2.0700^2 \times \cos 20.0^\circ} = \frac{9.6192 \times 0.9240}{4.2849 \times 0.9397} = \frac{8.8881}{4.0265} = 2.2074$$
+  $$Y_F = \frac{6 \times 1.6032 \times \cos 22.4793^\circ}{2.0700^2 \times \cos 20.0^\circ} = 2.2075$$
 - 치근 노치 파라미터:
   $$q_s = \frac{6.2099}{2 \times 1.4307} = 2.1702$$
 - 응력수정계수:
   $$Y_S = \left(1.2 + 0.13 \times \frac{6.2099}{4.8096}\right) 2.1702^{\frac{1}{1.21 + 2.3 / (6.2099 / 4.8096)}} = 1.3679 \times 2.1702^{0.3343} = 1.7723$$
-- 형상 계수 곱: $Y_F \cdot Y_S = 2.2074 \times 1.7723 = 3.9122$
+- 형상 계수 곱: $Y_F \cdot Y_S = 2.2075 \times 1.7723 = 3.9123$
 
 #### 4단계: 치근 굽힘 응력 및 피로 안전율 판정
 - 원주 유효 접선력: $F_t = \frac{2000 \cdot T_1}{d_1} = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}$
 - 기본 공칭 치근 응력 ($m_n = 3.0\,\text{mm}, Y_\beta = 1.0$):
-  $$\sigma_{F0} = \frac{5882.35}{30.0 \times 3.0} \times 3.9122 = 65.359 \times 3.9122 = 255.69\,\text{MPa}$$
-- 정밀 등급 및 운전 계수 적용 ($K_A=1.25, K_v=1.08, K_{F\beta}=1.12, K_{F\alpha}=1.0$):
-  $$\sigma_F = 255.69 \times (1.25 \times 1.08 \times 1.12 \times 1.0) = 255.69 \times 1.512 = 386.60\,\text{MPa}$$
-- 치근 굽힘 한계 응력 ($\sigma_{F\lim}=430\,\text{MPa}$, $Y_{ST}=1.0$, $Y_{NT}=1.0$, $Y_{\delta\mathrm{rel}T}=1.10$, $Y_{R\mathrm{rel}T}=1.05$, $Y_X=1.0$):
-  $$\sigma_{FG} = 430 \times 1.10 \times 1.05 = 496.65\,\text{MPa},\quad \sigma_{FP} = \frac{\sigma_{FG}}{S_{F\min}} = \frac{496.65}{1.30} = 382.04\,\text{MPa}$$
+  $$\sigma_{F0} = \frac{5882.35}{30.0 \times 3.0} \times 3.9123 = 65.359 \times 3.9123 = 255.71\,\text{MPa}$$
+- 정밀 등급 및 운전 계수 적용 ($K_A=1.25, K_\gamma=1.0, K_v=1.08, K_{F\beta}=1.12, K_{F\alpha}=1.0$):
+  $$\sigma_F = 255.71 \times (1.25 \times 1.08 \times 1.12 \times 1.0) = 255.71 \times 1.512 = 386.63\,\text{MPa}$$
+- 치근 굽힘 한계 응력 (ISO 6336-3 고정 상수 $Y_{ST}=2.0$, $\sigma_{F\lim}=430\,\text{MPa}$, $Y_{NT}=1.0$, $Y_{\delta\mathrm{rel}T}=1.10$, $Y_{R\mathrm{rel}T}=1.05$, $Y_X=1.0$):
+  $$\sigma_{FG} = 430 \times 2.0 \times 1.10 \times 1.05 = 993.30\,\text{MPa},\quad \sigma_{FP} = \frac{\sigma_{FG}}{S_{F\min}} = \frac{993.30}{1.30} = 764.08\,\text{MPa}$$
 - 굽힘 안전율 산출:
-  $$S_F = \frac{496.65}{386.60} = 1.285 < S_{F\min} = 1.30$$
+  $$S_F = \frac{993.30}{386.63} = 2.569 \ge S_{F\min} = 1.30 \quad (\text{PASS})$$
 
-**엔지니어링 트러블슈팅 제언**:
-위 계산에서 실효 운전 응력 $\sigma_F = 386.60\,\text{MPa}$가 허용 응력 $\sigma_{FP} = 382.04\,\text{MPa}$를 $1.2\%$ 초과하며, 굽힘 안전율 역시 $S_F = 1.285$로 목표 안전율($1.30$)에 소폭 미달합니다. 
-설계 현장에서 이를 해소하기 위한 3가지 최적 개선안은 다음과 같습니다:
-1. 치폭 $b$를 $30\,\text{mm}$에서 $35\,\text{mm}$로 증대 ($+16.7\%$).
-2. 모듈 $m$을 $3.0\,\text{mm}$에서 $3.5\,\text{mm}$로 상향 조정.
-3. 피니언 전위계수를 $x_1 = +0.30$에서 $+0.40$으로 추가 배분하여 치근 위험단면 두께($s_{Fn}$)를 증대하고 치형계수 $Y_F$를 낮추어 $S_F \ge 1.30$ 확보.
+**엔지니어링 설계 여유 및 증강 지침**:
+ISO 6336-3 표준 시험기어 보정계수($Y_{ST} = 2.0$)를 정확히 적용하면 실효 운전 응력 $\sigma_F = 386.63\,\text{MPa}$는 허용 응력 $\sigma_{FP} = 764.08\,\text{MPa}$ 이하에 안정적으로 수렴하며, 굽힘 피로 안전율 **$S_F = 2.569 \ge 1.30$**으로 충분한 여유를 확보합니다. 향후 더 높은 토크나 충격 하중 조건에서 안전율 마진이 부족해질 경우 적용할 수 있는 3대 개선 레버는 다음과 같습니다:
+1. 치폭 $b$ 증대 (예: $30\,\text{mm} \to 35\,\text{mm}$, $+16.7\%$).
+2. 모듈 $m$ 상향 조정 (예: $3.0\,\text{mm} \to 3.5\,\text{mm}$).
+3. 피니언 전위계수 $x_1$ 추가 배분 (예: $+0.30 \to +0.40$)으로 위험단면 두께($s_{Fn}$) 증대 및 치형계수 $Y_F$ 저감.
 
 ---
 

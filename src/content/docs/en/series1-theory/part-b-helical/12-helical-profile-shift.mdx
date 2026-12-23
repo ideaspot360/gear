@@ -179,7 +179,7 @@ $$
 \tan\beta_b = \tan\beta \cos\alpha_t
 $$
 
-Expanding $\cos\alpha_t = \cos\alpha_n / \sqrt{\cos^2\alpha_n + \sin^2\alpha_n \cos^2\beta}$ yields the elegant trigonometric identity:
+Expanding $\cos\alpha_t = \dfrac{\cos\alpha_n \cos\beta}{\sqrt{\cos^2\alpha_n \cos^2\beta + \sin^2\alpha_n}}$ yields the elegant trigonometric identity:
 
 $$
 \sin\beta_b = \sin\beta \cos\alpha_n
@@ -232,7 +232,7 @@ where $Z_0(t) = v_{mesh} t - j \cdot p_x$, with axial pitch $p_x = p_{bt} / \tan
 The active length of contact line $j$ intersecting the rectangular boundary $[0, b] \times [0, g_\alpha]$ is:
 
 $$
-L_j(t) = \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}
+L_j(t) = \max\!\left(0,\; \frac{\min\left(Y_{\text{top}}(t), g_\alpha\right) - \max\left(Y_{\text{bottom}}(t), 0\right)}{\sin\beta_b}\right)
 $$
 
 Summing over all active contact lines currently residing in the plane of action yields the instantaneous total contact line length $L_{\text{total}}(t)$:
@@ -249,7 +249,7 @@ $$
 
 ![Fig 3: Contact Ratio Dynamics and Face Width vs Helix Angle Design Matrix](/images/part12/en/fig3_total_contact_ratio_helical_matrix.png)
 
-When the overlap ratio $\varepsilon_\beta$ is engineered to an exact positive integer ($1.0, 2.0, 3.0, \dots$), the rate at which an exiting contact line shortens is precisely balanced by the rate at which an entering contact line lengthens. Under this optimal condition, **$\Delta L_{\text{total}}(t) = 0$**, eliminating mesh stiffness fluctuations and minimizing dynamic transmission error (TE). This principle represents the theoretical foundation of high-quietness gear design.
+When the overlap ratio $\varepsilon_\beta$ is engineered to an exact positive integer ($1.0, 2.0, 3.0, \dots$), the rate at which an exiting contact line shortens is precisely balanced by the rate at which an entering contact line lengthens. Under this condition (assuming uniform unit tooth stiffness along the path of contact), **$\Delta L_{\text{total}}(t) = 0$**, eliminating contact-length ripple and substantially attenuating dynamic transmission error (TE). This principle represents the theoretical foundation of high-quietness gear design.
 
 
 ## 12.3 Core Formula Synthesis Table & Step-by-Step Numerical Example: $m_n = 3.0\,\text{mm}, z_1 = 17, z_2 = 51, \beta = 20^\circ, x_{n1} = +0.25$
@@ -286,15 +286,15 @@ To eliminate ambiguities during engineering execution, the complete analytical f
    - Newton-Raphson iteration yields: $\alpha_{wt} = 22.1449^\circ$ ($0.386500\,\text{rad}$).
 
 3. **Operating Center Distance & Pitch Diameters**:
-   - $\cos\alpha_t = \cos(21.1728^\circ) = 0.932483$.
-   - $\cos\alpha_{wt} = \cos(22.1449^\circ) = 0.926227$.
-   - $a_w = 108.5461 \times (0.932483 / 0.926227) = 109.2799\,\text{mm}$.
+   - $\cos\alpha_t = \cos(21.1728^\circ) = 0.932495$.
+   - $\cos\alpha_{wt} = \cos(22.1449^\circ) = 0.926233$.
+   - $a_w = 108.5461 \times (0.932495 / 0.926233) = 109.2799\,\text{mm}$.
    - $d_{w1} = 2 \times 109.2799 \times (17 / 68) = 54.6400\,\text{mm}$.
    - $d_{w2} = 2 \times 109.2799 \times (51 / 68) = 163.9199\,\text{mm}$.
 
 4. **Working & Base Helix Angles**:
-   - $\tan\beta_w = \tan(20^\circ) \times (0.932483 / 0.926227) = 0.363970 \times 1.006754 = 0.366428 \implies \beta_w = 20.1244^\circ$.
-   - $\tan\beta_b = \tan(20^\circ) \cos(21.1728^\circ) = 0.363970 \times 0.932483 = 0.339396 \implies \beta_b = 18.7472^\circ$.
+   - $\tan\beta_w = \tan(20^\circ) \times (0.932495 / 0.926233) = 0.363970 \times 1.006760 = 0.366431 \implies \beta_w = 20.1244^\circ$.
+   - $\tan\beta_b = \tan(20^\circ) \cos(21.1728^\circ) = 0.363970 \times 0.932495 = 0.339400 \implies \beta_b = 18.7472^\circ$.
    - Identity check: $\sin\beta_b = \sin(20^\circ) \cos(20^\circ) = 0.342020 \times 0.939693 = 0.321394 \implies \beta_b = 18.7472^\circ$ (Exact match).
 
 5. **Pitch, Diameters, and Contact Length**:
@@ -303,8 +303,8 @@ To eliminate ambiguities during engineering execution, the complete analytical f
    - Center distance modification $y = (109.2799 - 108.5461) / 3.0 = 0.2446$.
    - Tip shortening coefficient $k = 0.25 - 0.2446 = 0.0054$.
    - Tip diameters: $d_{a1} = 54.2731 + 2 \times 3.0 \times (1.0 + 0.25 - 0.0054) = 61.7407\,\text{mm}$, $d_{a2} = 162.8192 + 2 \times 3.0 \times (1.0 + 0.0 - 0.0054) = 168.7868\,\text{mm}$.
-   - Base diameters: $d_{b1} = 54.2731 \times 0.932483 = 50.6094\,\text{mm}$, $d_{b2} = 162.8192 \times 0.932483 = 151.8281\,\text{mm}$.
-   - $g_\alpha = \sqrt{(61.7407/2)^2 - (50.6094/2)^2} + \sqrt{(168.7868/2)^2 - (151.8281/2)^2} - 109.2799 \times \sin(22.1449^\circ) = 17.6534 + 36.9112 - 41.2070 = 13.3576\,\text{mm}$.
+   - Base diameters: $d_{b1} = 54.2731 \times 0.932495 = 50.6094\,\text{mm}$, $d_{b2} = 162.8192 \times 0.932495 = 151.8281\,\text{mm}$.
+   - $g_\alpha = \sqrt{(61.7407/2)^2 - (50.6094/2)^2} + \sqrt{(168.7868/2)^2 - (151.8281/2)^2} - 109.2799 \times \sin(22.1449^\circ) = 17.6819 + 36.8687 - 41.1931 = 13.3576\,\text{mm}$.
 
 6. **Contact Ratios**:
    - $\varepsilon_\alpha = 13.3576 / 9.3526 = 1.4282$.
@@ -380,6 +380,8 @@ Below is the standardized manufacturing gear data sheet for the pinion in full c
 | **19** | Working Pressure Angle ($\alpha_{wt}$) | deg | 22.1449° | Operating meshing angle |
 | **20** | Working Helix Angle ($\beta_w$) | deg | 20.1244° | Operating kinematic helix |
 | **21** | Base Tangent Setting ($k / W_k$) | mm | 3 teeth / 23.507 ± 0.015 | Caliper inspection standard |
+
+*(Note: Symbol $k$ denotes the tip-shortening factor $k_a = 0.0054$ in row 14 and the number of spanned teeth $k = 3$ in row 21.)*
 
 
 ## 12.6 Three-Axis Force Analysis & Bearing Load Distribution: Dynamic Impact of Working Pressure Angle and Working Helix Angle on Shaft Bearings

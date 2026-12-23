@@ -29,7 +29,7 @@ series: theory
 
 ## 1. 法線またぎ歯厚（$W_k$）と最小歯幅の制約
 
-はすば歯車の基礎円筒（$d_b = d\cos\alpha_t$）上で歯面法線方向に測る法線またぎ歯厚 $W_k$ は、正面またぎ長さ $W_{kt}$ に $\cos\beta_b$ を乗じて求められる。厳密恒等式 $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ が成立するため、仮想平歯車近似を用いずに実歯数 $z$ と正面インボリュート関数 $\operatorname{inv}\alpha_t$ の閉じた式で表される：
+はすば歯車の基礎円筒（$d_b = d\cos\alpha_t$）上で歯面法線方向に測る法線またぎ歯厚 $W_k$ は、正面またぎ長さ $W_{kt}$ に $\cos\beta_b$ を乗じて求められる。厳密恒等式 $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ が成立するため（外歯車・基準歯厚 $A_{sn}=0$ 前提）、仮想平歯車近似を用いずに実歯数 $z$ と正面インボリュート関数 $\operatorname{inv}\alpha_t$ の閉じた式で表される：
 
 $$
 W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
@@ -40,8 +40,10 @@ $$
 測定子が歯元フィレットや歯先面取りを避け、かつ歯幅端面から外れないようにするには、またぎ歯数 $k$ と最小歯幅 $b_{\min}$ の両条件を満たす必要がある：
 
 $$
-k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+k = \operatorname{round}\!\left( \frac{z\,\alpha_t^\circ}{180^\circ} - \frac{2\,x_n\tan\alpha_n}{\pi} + 0.5 \right), \qquad b > b_{\min} = W_k \sin\beta_b
 $$
+
+*（ピッチ円接線接触基準の厳密式。選定した $k$ に対して $d_f < d_c < d_a$ と測定子幅・面取り余裕を確認すること。）*
 
 $m_n = 3.0\,\text{mm}$、$z = 23$、$\alpha_n = 20^\circ$、$\beta = 18^\circ$、$x_n = +0.25$ の右ねじれ歯車では、$\alpha_t = 20.9419^\circ$、$\beta_b = 16.8808^\circ$、$k = 3$ に対して $W_k = 23.7690\,\text{mm}$、$b_{\min} = 6.9021\,\text{mm}$ となる。実歯幅 $b = 28\,\text{mm}$ であれば安全に $W_k$ を測定できる。
 
@@ -57,10 +59,10 @@ $$
 
 ![はすば歯車オーバボール径 (M_dK) 3D法線接触幾何](/images/series1/part-b/ja/ch16_fig2_helical_over_ball_mdk.png)
 
-ニュートン・ラフソン法で $\alpha_M$ を求め、ボール中心径 $d_M$ を算出した後、偶数歯と奇数歯に応じて最終値 $M_{dK}$ が決まる：
+ニュートン・ラフソン法で $\alpha_M$ を求め、ボール中心径 $d_M$ を算出した後、同一断面平面上の2球が歯先円外へ突出（$M_{dK} > d_a$）する前提で偶数歯・奇数歯の最終値 $M_{dK}$ が決まる：
 
 $$
-d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ 偶数}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ 奇数}) \end{cases}
 $$
 
 以下の Python 検証カーネルは $z = 23$ のはすば歯車に対する $W_k$、$b_{\min}$、$M_{dK}$ を検算する：
@@ -74,6 +76,9 @@ alpha_n_deg = 20.0
 beta_deg = 18.0
 xn = 0.25
 dK = 5.5
+b_face = 28.0
+if z <= 0 or mn <= 0 or dK <= 0 or not (0.0 < alpha_n_deg < 90.0) or not (0.0 <= abs(beta_deg) < 90.0):
+    raise ValueError("Invalid helical gear inspection parameters.")
 
 an = math.radians(alpha_n_deg)
 beta = math.radians(beta_deg)
@@ -82,28 +87,40 @@ bb = math.atan(math.tan(beta) * math.cos(at))
 
 inv = lambda a: math.tan(a) - a
 
-z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
-k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+k = round(z * math.degrees(at) / 180.0 - 2.0 * xn * math.tan(an) / math.pi + 0.5)
 Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
 b_min = Wk * math.sin(bb)
 
 d = z * mn / math.cos(beta)
+da = d + 2.0 * mn * (1.0 + xn)
 db = d * math.cos(at)
 inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+if inv_aM <= 0.0:
+    raise ValueError(f"inv_aM={inv_aM:.6f} <= 0: ball does not seat on involute flank.")
 
-aM = at
-for _ in range(25):
-    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+aM = max(at, inv_aM ** (1.0 / 3.0))
+for _ in range(50):
+    f = math.tan(aM) - aM - inv_aM
+    df = math.tan(aM) ** 2
+    if df < 1e-15:
+        raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+    aM -= f / df
+    if aM <= 0.0 or aM >= math.pi / 2.0:
+        aM = max(1e-4, min(aM, math.pi / 2.0 - 1e-4))
+    if abs(f) < 1e-13:
+        break
+else:
+    raise RuntimeError("Alpha_M solver did not converge.")
 
 dM = db / math.cos(aM)
 MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
 
-print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm (ok={b_face > b_min}) | dM={dM:.4f} mm | MdK={MdK:.4f} mm (protrudes={MdK > da})")
 ```
 
 ## 3. ISO 1328-1:2013 誤差検査および図面要目表の実務
 
-歯厚（$W_k$ または $M_{dK}$）が公差内であっても、歯形全誤差（$F_\alpha$）や歯すじ全誤差（$F_\beta$）が悪化すれば負荷時に高周波のギヤ鳴り（Gear Whine）が発生する。量産ラインではマスタ歯車との両歯面かみあい試験（$F_i''$）で偏心や打痕を高速選別し、抜き取りの歯車測定機では ISO 1328-1:2013 に基づき $F_\alpha$、$F_\beta$、$F_p$ を分離評価する。
+歯厚（$W_k$ または $M_{dK}$）が公差内であっても、歯形全誤差（$F_\alpha$）や歯すじ全誤差（$F_\beta$）が悪化すれば負荷時に高周波のギヤ鳴り（Gear Whine）が発生する。量産ラインではマスタ歯車との両歯面かみあい試験（$F_i'', f_i''$）で偏心や打痕を高速選別し、抜き取りの歯車測定機では ISO 1328-1:2013 に基づき $F_\alpha$、$F_\beta$、$F_p$ を分離評価する。
 
 ![ISO 1328-1 歯車誤差チャートおよび図面要目表の必須項目](/images/series1/part-b/ja/ch16_fig3_helical_inspection_and_drawing.png)
 
@@ -113,6 +130,8 @@ print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={Md
 | :--- | :--- | :--- | :--- |
 | **基本歯車諸元** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | 歯直角基準（ホブ基準）を明記 |
 | **ねじれ角・ねじれ方向** | $\beta$ / 方向 | $18^\circ$（右ねじれ） | 方向誤記は組立不能に直結 |
-| **法線またぎ歯厚** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > W_k\sin\beta_b$ の成立確認 |
-| **オーバボール径** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | 円筒ピン不可、鋼球径を固定 |
-| **歯車精度等級** | ISO 1328-1:2013 | 5級 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 歯形・歯すじ・ピッチ許容値 |
+| **法線またぎ歯厚** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > b_{\min} = W_k\sin\beta_b$ の成立確認 |
+| **オーバボール径** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.124}^{-0.056}$ | 円筒ピン不可、鋼球径を固定 |
+| **歯車精度等級** | ISO 1328-1:2013 | 例：5級 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 規格参考値（$\approx 8.1 / 8.4\,\mu\text{m}$）要照合 |
+
+*（注：$M_{dK}$ の公差は $W_k$ と同一の歯厚公差帯に対し $\Delta M_{dK} \approx \frac{\cos(\pi/2z)}{\sin\alpha_M\cos\beta_b}\Delta W_k$ で連動算出した値。）*

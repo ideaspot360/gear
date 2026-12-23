@@ -48,7 +48,7 @@ tags:
 
 구동축에 인가되는 전달 토크를 $T_1$ [$\text{N}\cdot\text{m}$], 피니언의 기준 피치원 직경을 $d_1 = z_1 \cdot m$ [$\text{mm}$], 물림 피치원 직경을 $d_{w1}$ [$\text{mm}$]라 할 때, 피치점에서 치면이 상대 치차를 회전 방향으로 밀어붙이는 원주 접선력(Tangential Force, $F_t$)은 다음과 같이 토크와 피치원 반경의 관계로부터 유도됩니다:
 
-$$F_t = \frac{2 T_1}{d_{w1}} = \frac{2 T_2}{d_{w2}} = \frac{2000 \cdot T_1}{d_{w1}} \quad [\text{N}]$$
+$$F_t = \frac{2 T_1}{d_{w1}\,\text{[m]}} = \frac{2 T_2}{d_{w2}\,\text{[m]}} = \frac{2000 \cdot T_1}{d_{w1}\,\text{[mm]}} \quad [\text{N}]$$
 
 표준 기어 맞물림(Standard Center Distance, 전위의 합 $\Sigma x = 0$) 조건에서는 작동 피치원 직경이 기준 피치원 직경과 정확히 일치하므로($d_{w1} = d_1 = z_1 \cdot m$), 계산식은 아래와 같이 단순화됩니다:
 
@@ -205,7 +205,7 @@ $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 | 04 | 잇수 (Number of Teeth) | $z$ | 19 | 정수 (치차 고유 잇수, 기수 Odd) |
 | 05 | 전위계수 (Profile Shift Coefficient) | $x$ | +0.350 | 부호 명시 (+: 양전위, -: 음전위) |
 | 06 | 기준 피치원 직경 (Reference Diameter) | $d$ | 57.000 | $d = z \cdot m$ (소수점 이하 3자리) |
-| 07 | 이끝원 직경 (Tip Diameter) | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, h7 공차 |
+| 07 | 이끝원 직경 (Tip Diameter) | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, h7 공차 (이끝 단축량 $k = \Sigma x - y = 0.0062$ 미반영; 반영 시 $65.063\,\text{mm}$) |
 | 08 | 이뿌리원 직경 (Root Diameter) | $d_f$ | 51.600 (참고 치수) | $d_f = d - 2m(h_a^* + c^* - x)$, 가공 참고값 |
 | 09 | 치수 검사 방식 1: 걸치기 이두께 | $W_k$ ($k=3$) | $23.658_{-0.064}^{-0.030}$ | DIN 3967 e25 백래시 공차 연동 |
 | 10 | 치수 검사 방식 2: 오버핀 치수 | $M_d$ ($d_p=5.250$) | $65.779_{-0.144}^{-0.068}$ | 정밀 게이지 핀 직경 명시 |

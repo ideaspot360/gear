@@ -147,9 +147,9 @@ $$z_v \ge \frac{2 h_a^*}{\sin^2\alpha_n} \implies z_{\min} = \frac{2 h_a^* \cos^
 
 For a high-torque helical pinion with $\alpha_n = 20^\circ, h_a^* = 1.0$, and helix angle $\beta = 25^\circ$:
 
-$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744432}{0.116978} = 12.728 \approx 13$$
+$$z_{\min} = \frac{2 \times 1.0 \times \cos^3(25^\circ)}{\sin^2(20^\circ)} = \frac{2 \times 0.744436}{0.116978} = 12.728 \approx 13$$
 
-The threshold tooth count drops dramatically from 17 down to **13 teeth**. A 14-tooth helical pinion possesses a virtual tooth count of $z_v = 14 / 0.744432 = 18.81$, comfortably clearing the 17-tooth threshold with positive margin. This structural advantage permits ultra-compact pinion sizing without root weakness or mandatory profile shift.
+The threshold tooth count drops dramatically from 17 (strict ceiling 18, unshifted $x_n=0$ sharp-cornered rack) down to **13 teeth**. A 14-tooth helical pinion possesses a virtual tooth count of $z_v = 14 / 0.744436 = 18.81$, comfortably clearing the 17-tooth threshold with positive margin. This structural advantage permits ultra-compact pinion sizing without root weakness or mandatory profile shift.
 
 ![Figure 2. Actual Helical Flank vs Virtual Spur Gear (dv = d/cos²β, zv = z/cos³β) & Undercut Prevention Mechanism](/images/part11/en/fig2_virtual_spur_gear_mapping.png)
 
@@ -157,7 +157,7 @@ The threshold tooth count drops dramatically from 17 down to **13 teeth**. A 14-
 
 Thomas Tredgold (1788–1829) originally developed the back-cone approximation to analyze spherical bevel gear profiles on a planar projection. Early twentieth-century literature frequently extended this concept to helical gears by substituting equivalent conical surfaces.
 
-However, differential geometry reveals intrinsic limitations in Tredgold's formulation. The normal cut of a cylinder is strictly an ellipse, whose curvature equals $\rho_n = r/\cos^2\beta$ only at the pitch point. Away from the pitch point toward tip and root, the elliptical curvature diverges from a constant circle. The relative geometric deviation $\varepsilon$ between the classical cone approximation ($z_{v,\text{approx}} = z/\cos^2\beta$) and the rigorous cubic law ($z_v = z/\cos^3\beta$) is formulated as:
+However, differential geometry reveals intrinsic limitations in Tredgold's formulation. The normal cut of a cylinder is strictly an ellipse, whose curvature equals $\rho_n = r/\cos^2\beta$ only at the pitch point. Away from the pitch point toward tip and root, the elliptical curvature diverges from a constant circle. (Note: Strictly, **Tredgold's approximation** applies to bevel-gear back cones $r_v = r/\cos\delta$; the helical expression $z_{v,\text{approx}} = z/\cos^2\beta$ equals $d_v/m_t$, omitting one $\cos\beta$ normal-module conversion factor.) The relative geometric deviation $\varepsilon$ between $z/\cos^2\beta$ and the rigorous cubic law ($z_v = z/\cos^3\beta$) is formulated as:
 
 $$\varepsilon = \left| \frac{z_{v,\text{approx}} - z_v}{z_v} \right| = 1 - \cos\beta$$
 
@@ -172,7 +172,7 @@ Nominal root bending stress $\sigma_F$ is formulated as:
 
 $$\sigma_F = \frac{F_t}{b \cdot m_n} \cdot Y_F \cdot Y_S \cdot Y_\beta \cdot Y_B \cdot Y_{DT} \le \sigma_{FP}$$
 
-The pivotal **Tooth Form Factor ($Y_F$)** and **Stress Correction Factor ($Y_S$)** are evaluated on the virtual tooth count $z_n = z_{vb} = z / \cos^3\beta_b$ via the standard 30° tangent method:
+The pivotal **Tooth Form Factor ($Y_F$)** and **Stress Correction Factor ($Y_S$)** are evaluated on the ISO 6336-3 virtual tooth count **$z_n = z / (\cos^2\beta_b \cos\beta)$** (approximated in some texts as $z_{vb} = z / \cos^3\beta_b$) via the standard 30° tangent method:
 
 $$Y_F = f(z_n, x_n, \alpha_n), \quad Y_S = f(z_n, s_{Fn}, h_{Fe})$$
 
@@ -183,11 +183,11 @@ Contact stress $\sigma_H$ is governed by:
 
 $$\sigma_H = Z_B \cdot Z_H \cdot Z_E \cdot Z_\epsilon \cdot Z_\beta \sqrt{\frac{F_t}{d_1 \cdot b} \frac{u+1}{u}} \le \sigma_{HP}$$
 
-The **Zone Factor ($Z_H$)** normalizes pitch point tooth flank curvature:
+The **Zone Factor ($Z_H$)** (with $\alpha_{tw}$ the operating transverse pressure angle) normalizes pitch point tooth flank curvature:
 
 $$Z_H = \sqrt{\frac{2 \cos\beta_b}{\cos^2\alpha_t \cdot \tan\alpha_{tw}}}$$
 
-Meanwhile, the 3D normal tooth-flank curvature radii at the pitch point are $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$ and $\rho_{Cn2} = \frac{d_2 \sin\alpha_t}{2 \cos\beta_b}$, so the reduced equivalent radius of curvature $\rho_{red}$ equals their harmonic mean:
+Meanwhile, for unshifted gears ($x_{n1}+x_{n2}=0, d_{w1}=d_1, \alpha_{tw}=\alpha_t$), the 3D normal tooth-flank curvature radii at the pitch point are $\rho_{Cn1} = \frac{d_1 \sin\alpha_t}{2 \cos\beta_b}$ and $\rho_{Cn2} = \frac{d_2 \sin\alpha_t}{2 \cos\beta_b}$, so the reduced equivalent radius of curvature $\rho_{red}$ equals their harmonic mean:
 
 $$\rho_{red} = \frac{\rho_{Cn1} \cdot \rho_{Cn2}}{\rho_{Cn1} + \rho_{Cn2}} = \frac{d_1 \cdot d_2 \sin\alpha_t}{2(d_1 + d_2) \cos\beta_b}$$
 
@@ -204,7 +204,7 @@ The foundational formulations for virtual spur gear theory are summarized below:
 | **Minor Vertex Curvature** | $\rho_n = r / \cos^2\beta$ | Local osculating radius at active pitch point $P$ |
 | **Virtual Pitch Diameter** | $d_v = d / \cos^2\beta$ | Reference diameter of equivalent planar spur gear |
 | **Virtual Tooth Count** | $z_v = z / \cos^3\beta$ | Governs generating tool selection & undercutting |
-| **Base Virtual Tooth Count** | $z_{vb} = z / \cos^3\beta_b$ | ISO 6336 root form factor ($Y_F, Y_S$) calculation base |
+| **ISO 6336 Virtual Teeth** | $z_n = z / (\cos^2\beta_b \cos\beta)$ | ISO 6336-3 root form factor ($Y_F, Y_S$) standard base (approx: $z_{vb}=z/\cos^3\beta_b$) |
 | **Minimum Tooth Limit** | $z_{\min} = \frac{2 h_a^* \cos^3\beta}{\sin^2\alpha_n}$ | Undercut threshold scaled by $\cos^3\beta$ |
 
 ### 11.3.1 Concrete Numerical Calculation Benchmark
@@ -215,30 +215,30 @@ We evaluate an actual production EV speed reducer stage:
 **[Step 1] Trigonometric Constants**:
 - $\cos(25^\circ) = 0.906308$
 - $\cos^2(25^\circ) = 0.821394$
-- $\cos^3(25^\circ) = 0.744432$
+- $\cos^3(25^\circ) = 0.744436$
 
 **[Step 2] Transverse Module and Reference Diameters**:
 - Transverse module: $m_t = 2.5 / 0.906308 = 2.75844\,\text{mm}$
-- Pinion pitch diameter: $d_1 = 14 \times 2.75844 = 38.618\,\text{mm}$ ($r_1 = 19.309\,\text{mm}$)
-- Wheel pitch diameter: $d_2 = 42 \times 2.75844 = 115.855\,\text{mm}$ ($r_2 = 57.927\,\text{mm}$)
+- Pinion pitch diameter: $d_1 = 14 \times 2.75844 = 38.6182\,\text{mm}$ ($r_1 = 19.3091\,\text{mm}$)
+- Wheel pitch diameter: $d_2 = 42 \times 2.75844 = 115.8547\,\text{mm}$ ($r_2 = 57.9274\,\text{mm}$)
 
 **[Step 3] Virtual Spur Gear Tooth Counts & Diameters**:
 - Pinion virtual tooth count:
-$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744432} = 18.806 \approx 19$$
+$$z_{v1} = \frac{z_1}{\cos^3\beta} = \frac{14}{(0.906308)^3} = \frac{14}{0.744436} = 18.806 \approx 19$$
 - Wheel virtual tooth count:
-$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744432} = 56.419 \approx 56$$
+$$z_{v2} = \frac{z_2}{\cos^3\beta} = \frac{42}{0.744436} = 56.419 \approx 56$$
 - Pinion virtual pitch diameter:
-$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.618}{(0.906308)^2} = \frac{38.618}{0.821394} = 47.015\,\text{mm}$$
+$$d_{v1} = \frac{d_1}{\cos^2\beta} = \frac{38.6182}{(0.906308)^2} = \frac{38.6182}{0.821394} = 47.0155\,\text{mm}$$
 
 **[Step 4] Transverse Pressure Angle & Base Helix Angle**:
 $$ \tan\alpha_t = \frac{\tan\alpha_n}{\cos\beta} = \frac{\tan(20^\circ)}{\cos(25^\circ)} = \frac{0.363970}{0.906308} = 0.401597 \implies \alpha_t = 21.880^\circ$$
-$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927964} = 0.917765 \implies \beta_b = 23.399^\circ$$
+$$ \cos\beta_b = \frac{\cos\beta \cdot \cos\alpha_n}{\cos\alpha_t} = \frac{0.906308 \times 0.939693}{0.927965} = 0.917762 \implies \beta_b = 23.399^\circ$$
 
-**[Step 5] Base Virtual Tooth Count**:
-$$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.773010} = 18.111$$
+**[Step 5] ISO 6336-3 Virtual Tooth Count ($z_n$) & Approximate $z_{vb}$**:
+$$z_{n1} = \frac{z_1}{\cos^2\beta_b \cos\beta} = \frac{14}{(0.917762)^2 \cdot 0.906308} = 18.340 \quad (\text{approx. } z_{vb1} = \frac{14}{(0.917762)^3} = 18.111)$$
 
 **[Step 6] Undercut Verification**:
-- Undercut threshold: $z_{\min} = 17.097 \times 0.744432 = 12.728$ teeth.
+- Undercut threshold: $z_{\min} = 17.097 \times 0.744436 = 12.728$ teeth.
 - Actual pinion tooth count $z_1 = 14 \ge 12.728$: Zero undercutting rigorously confirmed!
 
 ### 11.3.2 Automated Python Calculation Harness
@@ -248,7 +248,13 @@ $$z_{vb1} = \frac{z_1}{\cos^3\beta_b} = \frac{14}{(0.917765)^3} = \frac{14}{0.77
 # ISO 21771 / DIN 3960 / ISO 6336 Compliant Geometry and Rating Factors
 import math
 
-def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0):
+def calculate_virtual_spur_gear(
+    mn: float, z: int, beta_deg: float, alpha_n_deg: float = 20.0, ha_star: float = 1.0
+):
+    if mn <= 0 or z <= 0 or ha_star <= 0:
+        raise ValueError("mn, z, and ha_star must be positive.")
+    if not (-90.0 < beta_deg < 90.0) or not (0.0 < alpha_n_deg < 90.0):
+        raise ValueError("Require -90 < beta_deg < 90 and 0 < alpha_n_deg < 90.")
     beta = math.radians(beta_deg)
     alpha_n = math.radians(alpha_n_deg)
 
@@ -265,24 +271,25 @@ def calculate_virtual_spur_gear(mn: float, z: int, beta_deg: float, alpha_n_deg:
     beta_b = math.atan(tan_bb)
     cos_bb = math.cos(beta_b)
 
-    # 3. Virtual spur gear parameters (Differential geometry)
+    # 3. Virtual spur gear parameters (Differential geometry & ISO 6336-3)
     rho_n = r / (cos_b ** 2)
     dv = 2.0 * rho_n
     zv = z / (cos_b ** 3)
+    z_n = z / ((cos_bb ** 2) * cos_b)  # ISO 6336-3 exact virtual tooth count
     zv_base = z / (cos_bb ** 3)
 
-    # 4. Undercut threshold tooth count (ha* = 1.0)
-    z_min = 2.0 * 1.0 * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
+    # 4. Undercut threshold tooth count (unshifted rack)
+    z_min = 2.0 * ha_star * (cos_b ** 3) / (math.sin(alpha_n) ** 2)
 
-    # 5. Tredgold approximation error rate
-    zv_tredgold = z / (cos_b ** 2)
-    tredgold_error = abs(zv_tredgold - zv) / zv * 100.0
+    # 5. Relative error of z / cos^2(beta) (missing normal module conversion)
+    zv_sq = z / (cos_b ** 2)
+    cos_sq_error = abs(zv_sq - zv) / zv * 100.0
 
     return {
         "mn": mn, "z": z, "beta_deg": beta_deg, "mt": mt, "d": d,
         "alpha_t_deg": math.degrees(alpha_t), "beta_b_deg": math.degrees(beta_b),
-        "rho_n": rho_n, "dv": dv, "zv": zv, "zv_base": zv_base,
-        "z_min": z_min, "tredgold_error_pct": tredgold_error
+        "rho_n": rho_n, "dv": dv, "zv": zv, "z_n": z_n, "zv_base": zv_base,
+        "z_min": z_min, "tredgold_error_pct": cos_sq_error
     }
 
 # Calculation Example: z=14, mn=2.5 mm, beta=25.0 deg, alpha_n=20.0 deg
@@ -297,9 +304,9 @@ print(f"Tredgold Approx Error = {res['tredgold_error_pct']:.3f} %")
 
 ## 11.4 Manufacturing Metrology & Inspection Engineering
 
-### 11.4.1 Generating Cutter & Hob Selection via Virtual Tooth Count
+### 11.4.1 Involute Form Milling Cutter Selection via Virtual Tooth Count
 
-When generating helical gears via standard hobbing or shaping machines, cutter profiles are indexed not by physical tooth count $z$, but strictly by **virtual tooth count $z_v$**:
+Because hobbing and shaping are **generating processes**, a single hob or pinion cutter of matching module and pressure angle cuts any tooth count—the `#1–#8` cutter-number table does **not** apply to them. When cutting gears with **involute form milling disc cutters**, however, cutter numbers must be indexed strictly by **virtual tooth count $z_v$**:
 
 | Cutter Number | Target Virtual Tooth Range ($z_v$) | Benchmark Pinion ($z_1=14, z_{v1}=18.8$) |
 | :---: | :---: | :---: |
@@ -329,15 +336,15 @@ Production blueprints require comprehensive gear data blocks conforming to inter
 | **Normal Module ($m_n$)** | $2.500\,\text{mm}$ | Tooling Reference Module |
 | **Transverse Module ($m_t$)** | $2.758\,\text{mm}$ | $m_t = m_n / \cos\beta$ |
 | **Normal Pressure Angle ($\alpha_n$)** | $20.000^\circ$ ($20^\circ 00' 00"$) | Tooling Pressure Angle |
-| **Transverse Pressure Angle ($\alpha_t$)** | $21.880^\circ$ ($21^\circ 52' 48"$) | Working Operating Angle |
+| **Transverse Pressure Angle ($\alpha_t$)** | $21.880^\circ$ ($21^\circ 52' 49"$) | Working Operating Angle |
 | **Helix Angle & Hand ($\beta$)** | $25.000^\circ$ Right Hand (RH) | Measured on Pitch Cylinder |
 | **Physical Number of Teeth ($z$)** | $14$ | Physical Kinematic Count |
 | **Virtual Number of Teeth ($z_v$)** | $18.806$ ($\approx 19$) | Tool Selection & ISO Rating |
 | **Reference Pitch Diameter ($d$)** | $38.618\,\text{mm}$ | $d = z \cdot m_t$ |
 | **Virtual Pitch Diameter ($d_v$)** | $47.015\,\text{mm}$ | $d_v = d / \cos^2\beta$ |
 | **Base Circle Diameter ($d_b$)** | $35.836\,\text{mm}$ | $d_b = d \cdot \cos\alpha_t$ |
-| **Tip Circle Diameter ($d_a$)** | $43.618\,\text{mm}$ | $d_a = d + 2 m_n$ |
-| **Root Circle Diameter ($d_f$)** | $32.368\,\text{mm}$ | $d_f = d - 2.5 m_n$ |
+| **Tip Circle Diameter ($d_a$)** | $43.618\,\text{mm}$ | $d_a = d + 2 m_n$ ($x_n=0, h_a^*=1.0$) |
+| **Root Circle Diameter ($d_f$)** | $32.368\,\text{mm}$ | $d_f = d - 2.5 m_n$ ($x_n=0, c^*=0.25$) |
 | **Active Face Width ($b$)** | $35.000\,\text{mm}$ | Full Facewidth |
 | **Accuracy Grade** | ISO 1328-1 Grade 6 | Case Carburized & Ground |
 
@@ -351,13 +358,13 @@ $$F_r = F_t \cdot \tan\alpha_t = F_t \cdot \frac{\tan\alpha_n}{\cos\beta}$$
 
 $$F_a = F_t \cdot \tan\beta$$
 
-For our benchmark drive ($T_1 = 180\,\text{N}\cdot\text{m}, d_1 = 38.618\,\text{mm}$):
+For our benchmark drive ($T_1 = 180\,\text{N}\cdot\text{m}$, unrounded $d_1 = 38.6182\,\text{mm}$):
 1. **Tangential Force ($F_t$)**:
-   $$F_t = \frac{2000 \times 180}{38.618} = 9,322.08\,\text{N} \approx 9.32\,\text{kN}$$
+   $$F_t = \frac{2000 \times 180}{38.6182} = 9,322.02\,\text{N} \approx 9.32\,\text{kN}$$
 2. **Radial Force ($F_r$)**:
-   $$F_r = 9322.08 \times \tan(21.880^\circ) = 9322.08 \times 0.401597 = 3,743.72\,\text{N} \approx 3.74\,\text{kN}$$
+   $$F_r = 9322.02 \times \tan(21.880^\circ) = 3,743.69\,\text{N} \approx 3.74\,\text{kN}$$
 3. **Axial Thrust Force ($F_a$)**:
-   $$F_a = 9322.08 \times \tan(25.0^\circ) = 9322.08 \times 0.466308 = 4,346.96\,\text{N} \approx 4.35\,\text{kN}$$
+   $$F_a = 9322.02 \times \tan(25.0^\circ) = 4,346.93\,\text{N} \approx 4.35\,\text{kN}$$
 
 The substantial axial thrust of 4.35 kN (46.6% of tangential load) necessitates robust preloaded **tapered roller bearings** or **angular contact ball bearings** in back-to-back configurations to prevent housing deflection and misalignment under load.
 
@@ -366,8 +373,8 @@ The substantial axial thrust of 4.35 kN (46.6% of tangential load) necessitates 
 | Standard Code | Full Standard Title | Core Specifics on Virtual Spur Geometry |
 | :--- | :--- | :--- |
 | **ISO 21771:2007** | Gears - Cylindrical involute gears and gear pairs - Concepts and geometry | Defines pitch cylinder coordinate transformations and $\rho_n = r/\cos^2\beta$ |
-| **ISO 6336:2019** | Calculation of load capacity of spur and helical gears (Parts 1, 2, 3) | Designates $z_n = z/\cos^3\beta_b$ as authoritative base for form factor $Y_F$ |
-| **DIN 3960** | Begriffsbestimmungen und Bestimmungsgrößen für Stirnräder und Stirnradpaare | Origin of the German Ersatzzahnrad theory and normal plane conventions |
+| **ISO 6336:2019** | Calculation of load capacity of spur and helical gears (Parts 1, 2, 3) | Designates $z_n = z/(\cos^2\beta_b \cos\beta)$ as authoritative base for form factor $Y_F$ |
+| **DIN 3960** | Begriffsbestimmungen und Bestimmungsgrößen für Stirnräder und Stirnradpaare | Legacy German standard (superseded by DIN ISO 21771); origin of Ersatzzahnrad theory |
 | **KS B 0002 / 1405** | Technical drawings for gears and helical tooth standards | Korean Industrial Standards for drawing data tables and normal modules |
 | **AGMA 911-A94** | Guidelines for Carburized and Ground Gears | US standard mapping load sharing directly via normal section $J$-factor |
 

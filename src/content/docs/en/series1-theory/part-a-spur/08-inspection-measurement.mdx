@@ -1,6 +1,6 @@
 ---
 title: "Chapter 8. Precision Inspection Engineering: Base Tangent Length (Wk) and Measurement Over Pins (Md) — Involute Metrology and ISO/DIN Tolerance Systems"
-description: "Non-contact measurement limits of pitch circle tooth thickness, rigorous derivation of Base Tangent Length (Wk) via base cylinder unwrapping invariance, permissible span teeth (k) window, transcendental Newton-Raphson solver for Measurement Over Pins (Md), even vs odd tooth number chordal corrections, 1/sin α sensitivity mechanics, DIN 3967 backlash translation and gear drawing data sheet practice — Chapter 8"
+description: "Non-contact measurement limits of pitch circle tooth thickness, rigorous derivation of Base Tangent Length (Wk) via base cylinder unwrapping invariance, permissible span teeth (k) window, transcendental Newton-Raphson solver for Measurement Over Pins (Md), even vs odd tooth number chordal corrections, cot α sensitivity mechanics, DIN 3967 backlash translation and gear drawing data sheet practice — Chapter 8"
 series: theory
 part: 1
 chapter: 8
@@ -42,7 +42,7 @@ In troubleshooting transmissions in aerospace and heavy industrial machinery, im
 
 To transcend these physical measurement barriers, gear engineering established two non-destructive, gold-standard metrological systems:
 1. **Base Tangent Length (Span Measurement / Wildhaber Method / Zahnweite, $W_k$)**: Clamping $k$ teeth across parallel disk micrometer anvils, exploiting the absolute geometric invariance of tangent planes unwrapping from the involute base cylinder.
-2. **Measurement Over Pins or Balls ($M_d$ / Rollenmaß / DOP / MOP)**: Seating calibrated precision gage pins into diametrically or chordally opposed tooth spaces, amplifying microscopic tooth thickness variations by roughly three times ($1/\sin \alpha$) for unmatched shop-floor sensitivity.
+2. **Measurement Over Pins or Balls ($M_d$ / Rollenmaß / DOP / MOP)**: Seating calibrated precision gage pins into diametrically or chordally opposed tooth spaces, amplifying microscopic tooth thickness variations by roughly $2.75\times$ ($\cot \alpha = \cos\alpha / \sin\alpha$) for unmatched shop-floor sensitivity.
 
 ---
 
@@ -52,7 +52,7 @@ To transcend these physical measurement barriers, gear engineering established t
 
 The defining characteristic of an involute profile is that it represents the trajectory traced by a point on a taut cord unwrapping from a base cylinder of diameter $d_b = d \cos \alpha$. Consequently, any straight line tangent to the base cylinder is **everywhere normal to the involute flank** at its point of contact.
 
-When opposing flanks of two teeth separated by $k$ teeth are held between two parallel planar measuring faces (disk micrometer anvils), as long as the measuring planes remain tangent to the base cylinder, **the measured distance between the parallel anvils is entirely independent of the radial insertion depth or slight hand-held angular tilt**. This establishes the fundamental invariance principle of span measurement in involute metrology (Wildhaber Principle).
+When opposing flanks spanning $k$ teeth are held between two parallel planar measuring faces (disk micrometer anvils), as long as the common normal (line of action) connecting the two contact points is tangent to the base cylinder and the flat anvils remain perpendicular to that tangent, **the measured distance between the parallel anvils is entirely independent of the radial insertion depth or slight hand-held angular tilt**. This establishes the fundamental invariance principle of span measurement in involute metrology (Wildhaber Principle).
 
 ### 8.2.2 Mathematical Formulation of $W_k$
 
@@ -105,7 +105,7 @@ This equation demonstrates that profile shifting expands the span length by exac
 For a span measurement to be valid, contact points $C_1$ and $C_2$ between the micrometer anvils and the gear teeth must reside strictly on the active, unmodified involute profile. They must neither slip into the trochoidal root fillet ($d_{Ff}$) nor drop off the tip circle chamfer ($d_a$). The active contact diameter $d_c$ must strictly obey:
 
 $$
-d_{Ff} < d_c < d_a
+d_{Ff} < d_c < d_a, \quad d_c = \sqrt{d_b^2 + W_k^2}
 $$
 
 The pressure angle at the tip circle $\alpha_a$, referenced to standard rack addendum coefficient $h_a^* = 1.0$, is:
@@ -114,7 +114,7 @@ $$
 \cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
 $$
 
-The theoretical recommended span tooth count formulation defined in ISO 21771 / DIN 3960 is:
+Thus the permissible span window $[k_{\min}, k_{\max}]$ consists of all integers satisfying $d_{Ff} < \sqrt{d_b^2 + W_k^2} < d_a$. The theoretical recommended span tooth count formulation defined in ISO 21771 / DIN 3960 is:
 
 $$
 k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
@@ -202,7 +202,7 @@ When placing pins in opposing spaces, the total tooth count $z$ determines wheth
    $$
 
 3. **Internal Gears ($M_i$, Measurement Between Pins)**:
-   For internal rings, the micrometer measures inside clearance between pins, subtracting the pin diameter:
+   For internal rings, using positive tooth count $|z| > 0$ and the ISO 21771/DIN 3960 profile-shift sign convention ($x < 0$ widens the internal tooth space and shifts the pin outward), the involute equation becomes $\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{2x\tan\alpha}{|z|} - \frac{d_p}{m|z|\cos\alpha} + \frac{\pi}{2|z|}$, and the micrometer measures inside clearance between pins, subtracting the pin diameter:
    $$
    M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
    $$
@@ -239,11 +239,12 @@ Differentiating the measurement equations with respect to circular tooth thickne
    At $\alpha = 20^\circ$, $\cos 20^\circ = 0.9397$. A $10\,\mu\text{m}$ thinning of tooth thickness produces a $9.4\,\mu\text{m}$ reduction in span measurement, a near 1:1 response.
 
 2. **Over-Pin Measurement Sensitivity**:
+   Differentiating $\operatorname{inv}\alpha_M$ and $M_d = \frac{d_b}{\cos\alpha_M}\cos\theta + d_p$ with respect to pitch-circle circular tooth thickness $s$ gives (with $\theta = 0$ even, $\theta = \pi/(2z)$ odd):
    $$
-   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   \frac{\partial M_d}{\partial s} = \frac{\cos \alpha}{\sin \alpha_M} \cos \theta
    $$
-   For $\alpha \approx 20^\circ$, $\frac{1}{\sin 20^\circ} \approx 2.924$.
-   **A $10\,\mu\text{m}$ tooth thickness variation induces a $29.2\,\mu\text{m}$ change in pin measurement**. This nearly threefold amplification makes over-pin measurement exceptionally sensitive for CNC hobbing in-process adjustments.
+   For even teeth ($\cos\theta = 1$) and $\alpha_M \approx \alpha = 20^\circ$, $\cot 20^\circ = \frac{\cos 20^\circ}{\sin 20^\circ} \approx 2.7475$.
+   **A $10\,\mu\text{m}$ tooth thickness variation induces a $27.5\,\mu\text{m}$ change in pin measurement**. This roughly 2.75-fold amplification makes over-pin measurement exceptionally sensitive for CNC hobbing in-process adjustments.
 
 ---
 
@@ -262,8 +263,10 @@ A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk}
 $$
 
 $$
-A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+A_{Mne} \approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
 $$
+
+(Use $1$ in place of $\cos(90^\circ/z)$ for even tooth counts.) Approximate backlash conversions from tooth thickness reduction $\Delta s < 0$ are $j_n \approx -\Delta s \cos\alpha$, $j_t = j_n / \cos\alpha$, and $j_r = j_n / (2\sin\alpha)$.
 
 ---
 
@@ -296,7 +299,7 @@ To validate the theoretical formulations, a complete benchmark calculation is pe
    - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
    - Selected span teeth: $k_1 = \operatorname{round}(2.692) = 3$
    - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
-   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$ (contact diameter $d_{c1} = \sqrt{53.5625^2 + 23.6575^2} = 58.554\,\text{mm} \in (51.600, 65.100)$)
    - Tolerances: $A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$, $A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
    - **Pinion Base Tangent Length: $W_3 = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
 3. **Over-Pin Dimension $M_{d1}$**:
@@ -306,9 +309,9 @@ To validate the theoretical formulations, a complete benchmark calculation is pe
    - Pin center radius: $r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
    - Odd teeth factor: $\theta_1 = 90^\circ / 19 = 4.7368^\circ$, $\cos(4.7368^\circ) = 0.996584$
    - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
-   - Sensitivity factor: $\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
-   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$, $A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
-   - **Pinion Over-Pin Dimension: $M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+   - Sensitivity factor: $\frac{\cos(20^\circ)\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.939693 \times 0.996584}{0.471457} = 1.9864$
+   - $A_{Mne1} = -0.032 \times 1.9864 = -0.064\,\text{mm}$, $A_{Mni1} = -0.068 \times 1.9864 = -0.135\,\text{mm}$
+   - **Pinion Over-Pin Dimension: $M_{d1}(\phi 5.250) = 65.779_{-0.135}^{-0.064}\,\text{mm}$**
 
 ---
 
@@ -321,7 +324,7 @@ To validate the theoretical formulations, a complete benchmark calculation is pe
 2. **Span Length $W_{k2}$**:
    - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
    - Optimal span teeth: $k_2 = \operatorname{round}(6.255) = 6$
-   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ) = 50.690\,\text{mm}$
+   - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ) = 50.690\,\text{mm}$ (contact diameter $d_{c2} = \sqrt{146.5921^2 + 50.6898^2} = 155.109\,\text{mm} \in (147.900, 161.400)$)
    - Tolerances: $A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$, $A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
    - **Gear Base Tangent Length: $W_6 = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
 3. **Over-Pin Dimension $M_{d2}$**:
@@ -331,9 +334,9 @@ To validate the theoretical formulations, a complete benchmark calculation is pe
    - Pin center radius: $r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
    - Collinear diametral alignment ($z_2 = 52$): $\theta_2 = 0^\circ$
    - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
-   - Sensitivity factor: $1 / \sin(21.6633^\circ) = 2.7089$
-   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
-   - **Gear Over-Pin Dimension: $M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+   - Sensitivity factor: $\frac{\cos(20^\circ)}{\sin(21.6633^\circ)} = \frac{0.939693}{0.369151} = 2.5456$
+   - $A_{Mne2} = -0.040 \times 2.5456 = -0.102\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.5456 = -0.216\,\text{mm}$
+   - **Gear Over-Pin Dimension: $M_{d2}(\phi 5.250) = 162.983_{-0.216}^{-0.102}\,\text{mm}$**
 
 ---
 
@@ -371,9 +374,9 @@ Gage Pin Diameter (d_p)              5.250 mm (Grade 0)          5.250 mm (Grade
 Pin Center Pressure Angle (alpha_M)  28.1289°                    21.6633°                    Newton-Raphson Root
 Odd Tooth Offset Angle (th)          4.7368° (cos = 0.996584)    0.0000° (Collinear)         Odd tooth correction
 Nominal Over-Pin Dimension (Md)      65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
-Upper Over-Pin Limit (Md_max)        65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
-Lower Over-Pin Limit (Md_min)        65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
-Drawing Dimension Specification      65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   In-Process Metrology
+Upper Over-Pin Limit (Md_max)        65.715 mm                   162.881 mm                  Md + Asne*cos(a)/sin(aM)*cos(th)
+Lower Over-Pin Limit (Md_min)        65.644 mm                   162.766 mm                  Md + Asni*cos(a)/sin(aM)*cos(th)
+Drawing Dimension Specification      65.779 (-0.064 / -0.135)    162.983 (-0.102 / -0.216)   In-Process Metrology
 ====================================================================================================
 ````
 

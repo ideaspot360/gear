@@ -91,7 +91,7 @@ $$
 Geometrisch beschreibt $\tan\alpha$ die auf den Grundkreisradius bezogene dimensionslose Fadenlänge $L / r_b$, während $\alpha$ die Winkeldifferenz zwischen $OT$ und $OK$ darstellt. $\mathrm{inv}\,\alpha$ ist somit die reine winkelmäßige Auslenkung der Evolvente.
 
 > ⚠️ **[Verbindliche Sicherheitsanforderung: Strikte Einhaltung der Rad-Einheit]**  
-> Bei der Berechnung von $\mathrm{inv}\,\alpha = \tan\alpha - \alpha$ ist der Term $\tan\alpha$ zwar dimensionslos, der subtrahierte Winkel $\alpha$ **MUSS jedoch zwingend im Bogenmaß bzw. Radiant ($\text{rad}$)** angegeben werden ($\alpha [\text{rad}] = \alpha [^\circ] \times \frac{\pi}{180}$). Das Einsetzen von Grad-Werten ist eine fatale Fehlerquelle in CAE-Zahnradsolvern. Für den Normaleingriffswinkel $\alpha = 20^\circ$ beträgt der exakte Evolventenwert $\mathrm{inv}\,20^\circ = \tan(20\pi/180) - 20\pi/180 \approx 0.01490438\text{ rad}$.
+> Bei der Berechnung von $\mathrm{inv}\,\alpha = \tan\alpha - \alpha$ ist der Term $\tan\alpha$ zwar dimensionslos, der subtrahierte Winkel $\alpha$ **MUSS jedoch zwingend im Bogenmaß bzw. Radiant ($\text{rad}$)** angegeben werden ($\alpha [\text{rad}] = \alpha [^\circ] \times \frac{\pi}{180}$). Das Einsetzen von Grad-Werten ist eine fatale Fehlerquelle in CAE-Zahnradsolvern. Für den Normaleingriffswinkel $\alpha = 20^\circ$ beträgt der exakte Evolventenwert $\mathrm{inv}\,20^\circ = \tan(20\pi/180) - 20\pi/180 \approx 0{,}01490438\text{ rad}$.
 
 ### Strenge Monotonie und Bijektivität
 
@@ -117,11 +117,11 @@ $$
 \alpha(z) = z - \frac{2}{15}z^3 + \frac{3}{175}z^5 - \frac{2}{1575}z^7 + \mathcal{O}(z^9), \quad z = (3\theta_k)^{1/3}
 $$
 
-Diese geschlossene Näherung liefert für praktische Eingriffswinkel ($10^\circ \sim 35^\circ$) ohne Iteration eine Winkelgenauigkeit von besser als $10^{-8}\text{ rad}$.
+Diese geschlossene Näherung liefert ohne Iteration für $\alpha \le 20^\circ$ eine Winkelgenauigkeit besser als $10^{-8}\text{ rad}$ und im gesamten Bereich $10^\circ \sim 35^\circ$ besser als ca. $1{,}3 \times 10^{-6}\text{ rad}$.
 
-### 1-Schritt Newton-Raphson Maschinengenauigkeit
+### Newton-Raphson Maschinengenauigkeit
 
-Im Berechnungskern von H-GEAR STUDIO wird dieser analytische Startwert $\alpha_0$ in einen einzigen Newton-Raphson-Schritt eingespeist, was unmittelbar zu 64-Bit-Maschinengenauigkeit ($< 10^{-15}\text{ rad}$) führt:
+Im Berechnungskern von H-GEAR STUDIO wird dieser analytische Startwert $\alpha_0$ in Newton-Raphson eingespeist und erreicht in 1 Schritt nahe $20^\circ$ (bzw. 2 Schritten bis $35^\circ$) 64-Bit-Maschinengenauigkeit ($< 10^{-15}\text{ rad}$):
 
 $$
 \alpha_{n+1} = \alpha_n - \frac{\tan\alpha_n - \alpha_n - \theta_k}{\tan^2\alpha_n}
@@ -159,12 +159,12 @@ $$
 
 Gemäß ISO 53 (Profil A) und DIN 867 gelten folgende Bezugsprofil-Koeffizienten mit Sternchen (*)-Notation:
 - Modul: $m$
-- Normaleingriffswinkel: $\alpha = 20.0^\circ$
-- Kopfhöhenfaktor: $h_a^* = 1.000 \implies h_a = 1.000 m$
-- Kopfspielfaktor: $c^* = 0.250 \implies c = 0.250 m$
-- Fußhöhenfaktor: $h_f^* = h_a^* + c^* = 1.250 \implies h_f = 1.250 m$
-- Gesamtzahnhöhenfaktor: $h^* = h_a^* + h_f^* = 2.250 \implies h = 2.250 m$
-- Werkzeug-Kantenrundungsfaktor: $\rho_f^* = 0.380 \implies \rho_f = 0.380 m$
+- Normaleingriffswinkel: $\alpha = 20{,}0^\circ$
+- Kopfhöhenfaktor: $h_a^* = 1{,}000 \implies h_a = 1{,}000 m$
+- Kopfspielfaktor: $c^* = 0{,}250 \implies c = 0{,}250 m$
+- Fußhöhenfaktor: $h_f^* = h_a^* + c^* = 1{,}250 \implies h_f = 1{,}250 m$
+- Gesamtzahnhöhenfaktor: $h^* = h_a^* + h_f^* = 2{,}250 \implies h = 2{,}250 m$
+- Werkzeug-Kantenrundungsfaktor: $\rho_f^* = 0{,}380 \implies \rho_f = 0{,}380 m$
 
 ### Teilungen, Bogenzahndicke und Nenn-Flankenspiel-Bedingung
 
@@ -193,10 +193,10 @@ $$
 Am Kopfkreisradius $r_a$ muss die Zahnkopfbreite $s_a$ (Top Land) zur Vermeidung von Sprödbruch und Härtespitzigkeit folgende Bedingung erfüllen:
 
 $$
-s_a = r_a \left[ \frac{s}{r} + 2(\mathrm{inv}\,\alpha - \mathrm{inv}\,\alpha_a) \right] \ge 0.25 m, \quad \alpha_a = \arccos\left(\frac{r_b}{r_a}\right)
+s_a = r_a \left[ \frac{s}{r} + 2(\mathrm{inv}\,\alpha - \mathrm{inv}\,\alpha_a) \right] \ge 0{,}25 m, \quad \alpha_a = \arccos\left(\frac{r_b}{r_a}\right)
 $$
 
-Wird $s_a < 0.25m$ unterschritten, entsteht eine messerscharfe Zahnspitze (Kopfanspitzung), die zu Kantenausbrüchen unter Last neigt.
+Wird $s_a < 0{,}25m$ unterschritten, entsteht eine messerscharfe Zahnspitze (Kopfanspitzung), die zu Kantenausbrüchen unter Last neigt.
 
 ![Abbildung 3: Die vier Grundkreise von Stirnrädern und Bezugsprofil-Abmessungen nach ISO 53](/images/part2/de/fig3_spur_gear_four_circles.png)
 
@@ -235,10 +235,10 @@ $$
 Die Profilüberdeckung $\epsilon_\alpha$ ist das Verhältnis der Eingriffsstrecke $g_\alpha$ zur Eingriffsteilung $p_b$:
 
 $$
-\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \sin\alpha}{\pi m \cos\alpha} \ge 1.20
+\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \sin\alpha}{\pi m \cos\alpha} \ge 1{,}20
 $$
 
-### Mechanische Notwendigkeit von $\epsilon_\alpha \ge 1.20$ und Lastaufteilung
+### Mechanische Notwendigkeit von $\epsilon_\alpha \ge 1{,}20$ und Lastaufteilung
 
 Die Profilüberdeckung bestimmt den kontinuierlichen Kraftfluss der Verzahnung:
 1. **Aufteilung in Einzeleingriff ($g_1$) und Doppeleingriff ($g_2$)**:
@@ -248,8 +248,8 @@ $$
 $$
 g_1 + g_2 = (2 - \epsilon_\alpha)p_b + 2(\epsilon_\alpha - 1)p_b = g_\alpha
 $$
-2. **Kontinuität der Bewegung**: Bei $\epsilon_\alpha < 1.0$ entsteht eine kinematische Lücke, bei der das vorangehende Zahnpaar den Eingriff verlässt, bevor das nachfolgende eingreift. Dies führt zu schweren Stoßbelastungen.
-3. **Schwingungs- und Geräuschminderung (NVH)**: Ein Wert von $\epsilon_\alpha \ge 1.20$ stellt sicher, dass über mindestens 40% der Eingriffsdauer zwei Zahnpaare gleichzeitig im Eingriff sind, was die Flankenpressung und Biegespannungen drastisch reduziert.
+2. **Kontinuität der Bewegung**: Bei $\epsilon_\alpha < 1{,}0$ entsteht eine kinematische Lücke, bei der das vorangehende Zahnpaar den Eingriff verlässt, bevor das nachfolgende eingreift. Dies führt zu schweren Stoßbelastungen.
+3. **Schwingungs- und Geräuschminderung (NVH)**: Ein Wert von $\epsilon_\alpha \ge 1{,}20$ stellt sicher, dass über mindestens $33{,}33\%$ der gesamten Eingriffsstrecke $g_\alpha$ (bzw. $0{,}40 p_b$, entsprechend $20\%$ einer Eingriffsteilung $p_b$) zwei Zahnpaare gleichzeitig im Eingriff sind, was die Flankenpressung und Biegespannungen drastisch reduziert.
 
 ![Abbildung 4: Eingriffslinie, Berührungspfad und geschlossene Herleitung der Profilüberdeckung ε_α](/images/part2/de/fig4_line_of_action_contact_path.png)
 
@@ -262,21 +262,21 @@ In diesem Abschnitt werden alle 38 geometrischen Parameter eines industriellen S
 ### Spezifikation des Benchmark-Radsatzes
 
 $$
-m = 3.000000\text{ mm}, \quad \alpha = 20.000000^\circ, \quad z_1 = 19, \quad z_2 = 47, \quad a = 99.000000\text{ mm}
+m = 3{,}000000\text{ mm}, \quad \alpha = 20{,}000000^\circ, \quad z_1 = 19, \quad z_2 = 47, \quad a = 99{,}000000\text{ mm}
 $$
-- Bezugsprofil: ISO 53 Profil A ($h_a^* = 1.000000, c^* = 0.250000, h_f^* = 1.250000, \rho_f^* = 0.380000$)
-- Profilverschiebungsfaktoren: $x_1 = 0.000000, x_2 = 0.000000$ (Null-Verzahnung)
+- Bezugsprofil: ISO 53 Profil A ($h_a^* = 1{,}000000, c^* = 0{,}250000, h_f^* = 1{,}250000, \rho_f^* = 0{,}380000$)
+- Profilverschiebungsfaktoren: $x_1 = 0{,}000000, x_2 = 0{,}000000$ (Null-Verzahnung)
 
 Die Kopfeingriffswinkel und Kopf-Involutwerte lauten analytisch:
 
 $$
-\alpha_{a1} = \arccos\left(\frac{r_{b1}}{r_{a1}}\right) = 31.766779^\circ, \quad \alpha_{a2} = \arccos\left(\frac{r_{b2}}{r_{a2}}\right) = 25.665521^\circ
+\alpha_{a1} = \arccos\left(\frac{r_{b1}}{r_{a1}}\right) = 31{,}766779^\circ, \quad \alpha_{a2} = \arccos\left(\frac{r_{b2}}{r_{a2}}\right) = 25{,}665521^\circ
 $$
 
 Für die Eingriffsstrecken und die Profilüberdeckung ergeben sich:
 
 $$
-g_\alpha = 14.557670\text{ mm}, \quad p_b = 8.856394\text{ mm}, \quad \epsilon_\alpha = \frac{14.557670}{8.856394} = 1.643747
+g_\alpha = 14{,}557670\text{ mm}, \quad p_b = 8{,}856394\text{ mm}, \quad \epsilon_\alpha = \frac{14{,}557670}{8{,}856394} = 1{,}643747
 $$
 
 ### Exakte 38-Parameter Referenztabelle
@@ -285,43 +285,43 @@ Die nachfolgende Tabelle enthält die exakten geschlossenen Referenzwerte, die d
 
 | Nr. | Geometrischer Parameter | Symbol | Berechnungsformel | Theoretischer Exakter Wert (Closed-form) | Einheit |
 | :---: | :--- | :---: | :--- | :---: | :---: |
-| 1 | Übersetzungsverhältnis | $u$ | $z_2 / z_1$ | 2.473684 | — |
-| 2 | Teilkreisdurchmesser Ritzel | $d_1$ | $m \cdot z_1$ | 57.000000 | mm |
-| 3 | Teilkreisradius Ritzel | $r_1$ | $d_1 / 2$ | 28.500000 | mm |
-| 4 | Teilkreisdurchmesser Rad | $d_2$ | $m \cdot z_2$ | 141.000000 | mm |
-| 5 | Teilkreisradius Rad | $r_2$ | $d_2 / 2$ | 70.500000 | mm |
-| 6 | Standard-Achsabstand | $a$ | $(d_1 + d_2) / 2$ | 99.000000 | mm |
-| 7 | Teilung am Teilkreis | $p$ | $\pi m$ | 9.424778 | mm |
-| 8 | Zahndicke und Zahnlückenweite | $s, e$ | $p / 2$ | 4.712389 | mm |
-| 9 | Eingriffsteilung (Grundkreisteilung) | $p_b$ | $\pi m \cos\alpha$ | 8.856394 | mm |
-| 10 | Grundkreisdurchmesser Ritzel | $d_{b1}$ | $d_1 \cos\alpha$ | 53.562479 | mm |
-| 11 | Grundkreisradius Ritzel | $r_{b1}$ | $d_{b1} / 2$ | 26.781240 | mm |
-| 12 | Grundkreisdurchmesser Rad | $d_{b2}$ | $d_2 \cos\alpha$ | 132.496660 | mm |
-| 13 | Grundkreisradius Rad | $r_{b2}$ | $d_{b2} / 2$ | 66.248330 | mm |
-| 14 | Kopfhöhe | $h_a$ | $h_a^* \cdot m$ | 3.000000 | mm |
-| 15 | Fußhöhe | $h_f$ | $(h_a^* + c^*) m$ | 3.750000 | mm |
-| 16 | Gesamtzahnhöhe | $h$ | $h_a + h_f$ | 6.750000 | mm |
-| 17 | Kopfspiel | $c$ | $c^* \cdot m$ | 0.750000 | mm |
-| 18 | Kopfkreisdurchmesser Ritzel | $d_{a1}$ | $d_1 + 2h_a$ | 63.000000 | mm |
-| 19 | Kopfkreisradius Ritzel | $r_{a1}$ | $d_{a1} / 2$ | 31.500000 | mm |
-| 20 | Kopfkreisdurchmesser Rad | $d_{a2}$ | $d_2 + 2h_a$ | 147.000000 | mm |
-| 21 | Kopfkreisradius Rad | $r_{a2}$ | $d_{a2} / 2$ | 73.500000 | mm |
-| 22 | Fußkreisdurchmesser Ritzel | $d_{f1}$ | $d_1 - 2h_f$ | 49.500000 | mm |
-| 23 | Fußkreisradius Ritzel | $r_{f1}$ | $d_{f1} / 2$ | 24.750000 | mm |
-| 24 | Fußkreisdurchmesser Rad | $d_{f2}$ | $d_2 - 2h_f$ | 133.500000 | mm |
-| 25 | Fußkreisradius Rad | $r_{f2}$ | $d_{f2} / 2$ | 66.750000 | mm |
-| 26 | Evolventenwert des Normaleingriffswinkels | $\mathrm{inv}\,\alpha$ | $\tan 20^\circ - 20^\circ\frac{\pi}{180}$ | 0.014904 | rad |
-| 27 | Kopf-Eingriffswinkel Ritzel | $\alpha_{a1}$ | $\arccos(r_{b1} / r_{a1})$ | 31.766779 | deg |
-| 28 | Kopf-Eingriffswinkel Rad | $\alpha_{a2}$ | $\arccos(r_{b2} / r_{a2})$ | 25.665521 | deg |
-| 29 | Evolventenwert Kopf Ritzel | $\mathrm{inv}\,\alpha_{a1}$ | $\tan\alpha_{a1} - \alpha_{a1}$ | 0.064789 | rad |
-| 30 | Evolventenwert Kopf Rad | $\mathrm{inv}\,\alpha_{a2}$ | $\tan\alpha_{a2} - \alpha_{a2}$ | 0.032579 | rad |
-| 31 | Zahnkopfbreite Ritzel | $s_{a1}$ | $2 r_{a1} \psi_{a1}$ | 2.065702 | mm |
-| 32 | Zahnkopfbreite Rad | $s_{a2}$ | $2 r_{a2} \psi_{a2}$ | 2.314789 | mm |
-| 33 | Nach-Eingriffsstrecke | $g_a$ | $\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\tan\alpha$ | 6.836008 | mm |
-| 34 | Vor-Eingriffsstrecke | $g_f$ | $\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\tan\alpha$ | 7.721662 | mm |
-| 35 | Gesamte Eingriffsstrecke | $g_\alpha$ | $g_a + g_f$ | 14.557670 | mm |
-| 36 | Profilüberdeckung | $\epsilon_\alpha$ | $g_\alpha / p_b$ | 1.643747 | — |
-| 37 | Einzeleingriffsstrecke | $g_1$ | $2 p_b - g_\alpha$ | 3.155118 | mm |
-| 38 | Doppeleingriffsstrecke | $g_2$ | $2(g_\alpha - p_b)$ | 11.402552 | mm |
+| 1 | Übersetzungsverhältnis | $u$ | $z_2 / z_1$ | 2,473684 | — |
+| 2 | Teilkreisdurchmesser Ritzel | $d_1$ | $m \cdot z_1$ | 57,000000 | mm |
+| 3 | Teilkreisradius Ritzel | $r_1$ | $d_1 / 2$ | 28,500000 | mm |
+| 4 | Teilkreisdurchmesser Rad | $d_2$ | $m \cdot z_2$ | 141,000000 | mm |
+| 5 | Teilkreisradius Rad | $r_2$ | $d_2 / 2$ | 70,500000 | mm |
+| 6 | Standard-Achsabstand | $a$ | $(d_1 + d_2) / 2$ | 99,000000 | mm |
+| 7 | Teilung am Teilkreis | $p$ | $\pi m$ | 9,424778 | mm |
+| 8 | Zahndicke und Zahnlückenweite | $s, e$ | $p / 2$ | 4,712389 | mm |
+| 9 | Eingriffsteilung (Grundkreisteilung) | $p_b$ | $\pi m \cos\alpha$ | 8,856394 | mm |
+| 10 | Grundkreisdurchmesser Ritzel | $d_{b1}$ | $d_1 \cos\alpha$ | 53,562479 | mm |
+| 11 | Grundkreisradius Ritzel | $r_{b1}$ | $d_{b1} / 2$ | 26,781240 | mm |
+| 12 | Grundkreisdurchmesser Rad | $d_{b2}$ | $d_2 \cos\alpha$ | 132,496660 | mm |
+| 13 | Grundkreisradius Rad | $r_{b2}$ | $d_{b2} / 2$ | 66,248330 | mm |
+| 14 | Kopfhöhe | $h_a$ | $h_a^* \cdot m$ | 3,000000 | mm |
+| 15 | Fußhöhe | $h_f$ | $(h_a^* + c^*) m$ | 3,750000 | mm |
+| 16 | Gesamtzahnhöhe | $h$ | $h_a + h_f$ | 6,750000 | mm |
+| 17 | Kopfspiel | $c$ | $c^* \cdot m$ | 0,750000 | mm |
+| 18 | Kopfkreisdurchmesser Ritzel | $d_{a1}$ | $d_1 + 2h_a$ | 63,000000 | mm |
+| 19 | Kopfkreisradius Ritzel | $r_{a1}$ | $d_{a1} / 2$ | 31,500000 | mm |
+| 20 | Kopfkreisdurchmesser Rad | $d_{a2}$ | $d_2 + 2h_a$ | 147,000000 | mm |
+| 21 | Kopfkreisradius Rad | $r_{a2}$ | $d_{a2} / 2$ | 73,500000 | mm |
+| 22 | Fußkreisdurchmesser Ritzel | $d_{f1}$ | $d_1 - 2h_f$ | 49,500000 | mm |
+| 23 | Fußkreisradius Ritzel | $r_{f1}$ | $d_{f1} / 2$ | 24,750000 | mm |
+| 24 | Fußkreisdurchmesser Rad | $d_{f2}$ | $d_2 - 2h_f$ | 133,500000 | mm |
+| 25 | Fußkreisradius Rad | $r_{f2}$ | $d_{f2} / 2$ | 66,750000 | mm |
+| 26 | Evolventenwert des Normaleingriffswinkels | $\mathrm{inv}\,\alpha$ | $\tan 20^\circ - 20^\circ\frac{\pi}{180}$ | 0,014904 | rad |
+| 27 | Kopf-Eingriffswinkel Ritzel | $\alpha_{a1}$ | $\arccos(r_{b1} / r_{a1})$ | 31,766779 | deg |
+| 28 | Kopf-Eingriffswinkel Rad | $\alpha_{a2}$ | $\arccos(r_{b2} / r_{a2})$ | 25,665521 | deg |
+| 29 | Evolventenwert Kopf Ritzel | $\mathrm{inv}\,\alpha_{a1}$ | $\tan\alpha_{a1} - \alpha_{a1}$ | 0,064789 | rad |
+| 30 | Evolventenwert Kopf Rad | $\mathrm{inv}\,\alpha_{a2}$ | $\tan\alpha_{a2} - \alpha_{a2}$ | 0,032579 | rad |
+| 31 | Zahnkopfbreite Ritzel | $s_{a1}$ | $2 r_{a1} \psi_{a1}$ | 2,065702 | mm |
+| 32 | Zahnkopfbreite Rad | $s_{a2}$ | $2 r_{a2} \psi_{a2}$ | 2,314789 | mm |
+| 33 | Nach-Eingriffsstrecke | $g_a$ | $\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\tan\alpha$ | 6,836008 | mm |
+| 34 | Vor-Eingriffsstrecke | $g_f$ | $\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\tan\alpha$ | 7,721662 | mm |
+| 35 | Gesamte Eingriffsstrecke | $g_\alpha$ | $g_a + g_f$ | 14,557670 | mm |
+| 36 | Profilüberdeckung | $\epsilon_\alpha$ | $g_\alpha / p_b$ | 1,643747 | — |
+| 37 | Einzeleingriffsstrecke | $g_1$ | $2 p_b - g_\alpha$ | 3,155118 | mm |
+| 38 | Doppeleingriffsstrecke | $g_2$ | $2(g_\alpha - p_b)$ | 11,402552 | mm |
 
-Die Berechnung zeigt, dass die Zahnkopfbreiten von Ritzel und Rad ($s_{a1} = 2.065702\text{ mm}$, $s_{a2} = 2.314789\text{ mm}$) weit über der Sicherheitsgrenze $0.25m = 0.750000\text{ mm}$ liegen. Eine Kopfanspitzung ist somit ausgeschlossen. Die Profilüberdeckung von $\epsilon_\alpha = 1.643747$ übertrifft die Mindestgrenze von $1.200000$ signifikant, womit ein stoßfreier und geräuscharmer Zahneingriff mit $78.33\%$ Doppeleingriffsdauer gewährleistet ist.
+Die Berechnung zeigt, dass die Zahnkopfbreiten von Ritzel und Rad ($s_{a1} = 2{,}065702\text{ mm}$, $s_{a2} = 2{,}314789\text{ mm}$) weit über der Sicherheitsgrenze $0{,}25m = 0{,}750000\text{ mm}$ liegen. Eine Kopfanspitzung ist somit ausgeschlossen. Die Profilüberdeckung von $\epsilon_\alpha = 1{,}643747$ übertrifft die Mindestgrenze von $1{,}200000$ signifikant, womit ein stoßfreier und geräuscharmer Zahneingriff mit $78{,}33\%$ Doppeleingriffsdauer gewährleistet ist.

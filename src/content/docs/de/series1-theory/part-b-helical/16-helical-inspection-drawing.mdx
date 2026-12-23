@@ -29,7 +29,7 @@ Die Verzahnungstabelle auf der Fertigungszeichnung legt daher das exakte geometr
 
 ## 1. Zahnweitenmessung ($W_k$) und Mindestzahnbreite
 
-Auf dem Grundzylinder ($d_b = d\cos\alpha_t$) ergibt sich die Normalzahnweite $W_k$ aus der Stirnzahnweite $W_{kt}$ multipliziert mit $\cos\beta_b$. Wegen der exakten Identität $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ gilt ohne virtuelle Zähnezahlnäherung:
+Auf dem Grundzylinder ($d_b = d\cos\alpha_t$) ergibt sich die Normalzahnweite $W_k$ aus der Stirnzahnweite $W_{kt}$ multipliziert mit $\cos\beta_b$. Wegen der exakten Identität $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ gilt ohne virtuelle Zähnezahlnäherung (Außenverzahnung, Nennzahndicke $A_{sn}=0$):
 
 $$
 W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
@@ -40,8 +40,10 @@ $$
 Damit die Messteller sicher im nutzbaren Evolventenbereich nahe dem Teilkreis anliegen und nicht über die Stirnkanten gleiten, müssen Messzähnezahl $k$ und Mindestzahnbreite $b_{\min}$ eingehalten werden:
 
 $$
-k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+k = \operatorname{round}\!\left( \frac{z\,\alpha_t^\circ}{180^\circ} - \frac{2\,x_n\tan\alpha_n}{\pi} + 0{,}5 \right), \qquad b > b_{\min} = W_k \sin\beta_b
 $$
+
+*(Exakte Teilkreis-Tangentialbedingung; für $k$ sind $d_f < d_c < d_a$ sowie Zugabe für Messtellerbreite und Fasen zu prüfen.)*
 
 Für ein rechtssteigendes Schrägstirnrad mit $m_n = 3{,}0\,\text{mm}$, $z = 23$, $\alpha_n = 20^\circ$, $\beta = 18^\circ$ und $x_n = +0{,}25$ ergeben sich $\alpha_t = 20{,}9419^\circ$, $\beta_b = 16{,}8808^\circ$, $k = 3$, $W_k = 23{,}7690\,\text{mm}$ sowie $b_{\min} = 6{,}9021\,\text{mm}$. Bei $b = 28\,\text{mm}$ ist die Zahnweitenmessung prozesssicher ausführbar.
 
@@ -57,10 +59,10 @@ $$
 
 ![Kugelmaß M_dK am Schrägzahnrad: 3D-Normalenkontakt](/images/series1/part-b/de/ch16_fig2_helical_over_ball_mdk.png)
 
-Nach Newton-Raphson-Iteration für $\alpha_M$ und Berechnung des Kugelmittelpunktkreisdurchmessers $d_M$ unterscheidet das Endmaß $M_{dK}$ zwischen gerader und ungerader Zähnezahl:
+Nach Newton-Raphson-Iteration für $\alpha_M$ und Berechnung des Kugelmittelpunktkreisdurchmessers $d_M$ unterscheidet das Endmaß $M_{dK}$ zwischen gerader und ungerader Zähnezahl (koplanare Kugeln mit Überstand $M_{dK} > d_a$):
 
 $$
-d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ gerade}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ ungerade}) \end{cases}
 $$
 
 Der folgende Python-Verifikationskern berechnet $W_k$, $b_{\min}$ und $M_{dK}$ für $z = 23$:
@@ -74,6 +76,9 @@ alpha_n_deg = 20.0
 beta_deg = 18.0
 xn = 0.25
 dK = 5.5
+b_face = 28.0
+if z <= 0 or mn <= 0 or dK <= 0 or not (0.0 < alpha_n_deg < 90.0) or not (0.0 <= abs(beta_deg) < 90.0):
+    raise ValueError("Invalid helical gear inspection parameters.")
 
 an = math.radians(alpha_n_deg)
 beta = math.radians(beta_deg)
@@ -82,28 +87,40 @@ bb = math.atan(math.tan(beta) * math.cos(at))
 
 inv = lambda a: math.tan(a) - a
 
-z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
-k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+k = round(z * math.degrees(at) / 180.0 - 2.0 * xn * math.tan(an) / math.pi + 0.5)
 Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
 b_min = Wk * math.sin(bb)
 
 d = z * mn / math.cos(beta)
+da = d + 2.0 * mn * (1.0 + xn)
 db = d * math.cos(at)
 inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+if inv_aM <= 0.0:
+    raise ValueError(f"inv_aM={inv_aM:.6f} <= 0: ball does not seat on involute flank.")
 
-aM = at
-for _ in range(25):
-    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+aM = max(at, inv_aM ** (1.0 / 3.0))
+for _ in range(50):
+    f = math.tan(aM) - aM - inv_aM
+    df = math.tan(aM) ** 2
+    if df < 1e-15:
+        raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+    aM -= f / df
+    if aM <= 0.0 or aM >= math.pi / 2.0:
+        aM = max(1e-4, min(aM, math.pi / 2.0 - 1e-4))
+    if abs(f) < 1e-13:
+        break
+else:
+    raise RuntimeError("Alpha_M solver did not converge.")
 
 dM = db / math.cos(aM)
 MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
 
-print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm (ok={b_face > b_min}) | dM={dM:.4f} mm | MdK={MdK:.4f} mm (protrudes={MdK > da})")
 ```
 
 ## 3. ISO 1328-1:2013 Verzahnungsmessung und Verzahnungstabelle
 
-Auch bei korrekter Zahndicke verursachen Profil- ($F_\alpha$) oder Flankenlinienabweichungen ($F_\beta$) unter Last akustisch auffälliges Zahnradheulen. In der Serienfertigung prüft die Zweiflankenwälzprüfung mit einem Lehrzahnrad ($F_i''$) schnell auf Rundlauf und Beschädigungen, während das Koordinatenmessgerät $F_\alpha$, $F_\beta$ und $F_p$ nach ISO 1328-1:2013 bewertet.
+Auch bei korrekter Zahndicke verursachen Profil- ($F_\alpha$) oder Flankenlinienabweichungen ($F_\beta$) unter Last akustisch auffälliges Zahnradheulen. In der Serienfertigung prüft die Zweiflankenwälzprüfung mit einem Lehrzahnrad ($F_i'', f_i''$) schnell auf Rundlauf und Beschädigungen, während das Koordinatenmessgerät $F_\alpha$, $F_\beta$ und $F_p$ nach ISO 1328-1:2013 bewertet.
 
 ![ISO 1328-1 Messschriebe & Verzahnungstabelle auf der Zeichnung](/images/series1/part-b/de/ch16_fig3_helical_inspection_and_drawing.png)
 
@@ -111,8 +128,10 @@ Eine vollständige Verzahnungstabelle auf der Zeichnung muss folgende Pflichtang
 
 | Zeichnungsangabe | Symbol / Norm | Beispiel ($z=23$) | Prüftechnischer Hinweis |
 | :--- | :--- | :--- | :--- |
-| **Grundgeometrie** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | Normalbezug (Werkzeugsystem) |
-| **Schrägungswinkel & Steigung** | $\beta$ / Richtung | $18^\circ$ (Rechts) | Falsche Steigung verhindert Montage |
-| **Zahnweitenmaß** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | Bedingung $b > W_k\sin\beta_b$ prüfen |
-| **Kugelmaß** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | Nur Messkugeln, keine Stifte |
-| **Verzahnungsqualität** | ISO 1328-1:2013 | Qualität 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | Profil-, Flankenlinien-, Teilungsgrenze |
+| **Grundgeometrie** | $m_n, z, \alpha_n, x_n$ | $3{,}0\,\text{mm},\; 23,\; 20^\circ,\; +0{,}25$ | Normalbezug (Werkzeugsystem) |
+| **Schrägungswinkel & Steigungsrichtung** | $\beta$ / Richtung | $18^\circ$ (Rechts) | Falsche Steigungsrichtung verhindert Montage |
+| **Zahnweitenmaß** | $k,\; W_k$ | $k = 3$, $W_k = 23{,}769_{-0{,}055}^{-0{,}025}$ | Bedingung $b > b_{\min} = W_k\sin\beta_b$ prüfen |
+| **Kugelmaß** | $d_K,\; M_{dK}$ | $d_K = 5{,}5\,\text{mm}$, $M_{dK} = 81{,}863_{-0{,}124}^{-0{,}056}$ | Nur Messkugeln, keine Stifte |
+| **Verzahnungsqualität** | ISO 1328-1:2013 | Beispiel: Qualität 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | Mit Normtabelle ($\approx 8{,}1 / 8{,}4\,\mu\text{m}$) abgleichen |
+
+*(Hinweis: Die $M_{dK}$-Abmaße entsprechen demselben Zahndickenfeld wie $W_k$ über $\Delta M_{dK} \approx \frac{\cos(\pi/2z)}{\sin\alpha_M\cos\beta_b}\Delta W_k$.)*

@@ -117,11 +117,11 @@ $$
 \alpha(z) = z - \frac{2}{15}z^3 + \frac{3}{175}z^5 - \frac{2}{1575}z^7 + \mathcal{O}(z^9), \quad z = (3\theta_k)^{1/3}
 $$
 
-This analytical closed-form reversion achieves an absolute angular accuracy of better than $10^{-8}\text{ rad}$ across practical gearing pressure angles ($10^\circ \sim 35^\circ$).
+This analytical closed-form reversion achieves an absolute angular accuracy better than $10^{-8}\text{ rad}$ for $\alpha \le 20^\circ$, and better than approximately $1.3 \times 10^{-6}\text{ rad}$ across practical gearing pressure angles ($10^\circ \sim 35^\circ$) without iteration.
 
-### 1-Step Newton-Raphson Machine-Epsilon Precision
+### Newton-Raphson Machine-Epsilon Precision
 
-In commercial engineering software kernels such as H-GEAR STUDIO, seeding the Newton-Raphson scheme with the reversion formula achieves 64-bit machine-epsilon precision ($< 10^{-15}\text{ rad}$) in a single update step:
+In commercial engineering software kernels such as H-GEAR STUDIO, seeding the Newton-Raphson scheme with the reversion formula achieves 64-bit machine-epsilon precision ($< 10^{-15}\text{ rad}$) in 1 iteration near $20^\circ$ (and 2 iterations up to $35^\circ$):
 
 $$
 \alpha_{n+1} = \alpha_n - \frac{\tan\alpha_n - \alpha_n - \theta_k}{\tan^2\alpha_n}
@@ -249,7 +249,7 @@ $$
 g_1 + g_2 = (2 - \epsilon_\alpha)p_b + 2(\epsilon_\alpha - 1)p_b = g_\alpha
 $$
 2. **Kinematic Continuity**: When $\epsilon_\alpha < 1.0$, a discontinuity occurs where the leading tooth disengages before the trailing tooth engages, producing severe shock loading and tooth breakage.
-3. **NVH and Fatigue Attenuation**: Maintaining $\epsilon_\alpha \ge 1.20$ guarantees that dual pairs share transmission loads over at least 40% of the mesh cycle, significantly lowering tooth bending stresses and operational vibration.
+3. **NVH and Fatigue Attenuation**: Maintaining $\epsilon_\alpha \ge 1.20$ guarantees that dual pairs share transmission loads over at least 33.33% of the total path of contact $g_\alpha$ (i.e., $0.40 p_b$, corresponding to 20% of one mesh cycle $p_b$), significantly lowering tooth bending stresses and operational vibration.
 
 ![Figure 4: Line of Action Contact Path and Closed-Form Transverse Contact Ratio ε_α Derivation](/images/part2/en/fig4_line_of_action_contact_path.png)
 

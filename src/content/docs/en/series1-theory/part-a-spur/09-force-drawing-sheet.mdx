@@ -48,7 +48,7 @@ Because spur gears have zero helix angle ($\beta = 0^\circ$), axial thrust loads
 
 Given input drive torque $T_1$ [$\text{N}\cdot\text{m}$], reference pitch diameter $d_1 = z_1 \cdot m$ [$\text{mm}$], and working pitch diameter $d_{w1}$ [$\text{mm}$], the circumferential tangential force ($F_t$) driving the mating gear at the pitch point is expressed as:
 
-$$F_t = \frac{2 T_1}{d_{w1}} = \frac{2 T_2}{d_{w2}} = \frac{2000 \cdot T_1}{d_{w1}} \quad [\text{N}]$$
+$$F_t = \frac{2 T_1}{d_{w1}\,\text{[m]}} = \frac{2 T_2}{d_{w2}\,\text{[m]}} = \frac{2000 \cdot T_1}{d_{w1}\,\text{[mm]}} \quad [\text{N}]$$
 
 For standard center distance meshes ($\Sigma x = 0$), the working pitch circle coincides exactly with the reference pitch circle ($d_{w1} = d_1 = z_1 \cdot m$):
 
@@ -203,7 +203,7 @@ All gear tooth geometry and metrology requirements are consolidated in the **Gea
 | 04 | Number of Teeth | $z$ | 19 | Integer tooth count (Pinion, odd) |
 | 05 | Profile Shift Coefficient | $x$ | +0.350 | Sign mandatory (+: positive, -: negative) |
 | 06 | Reference Diameter | $d$ | 57.000 | $d = z \cdot m$ (3 decimal places) |
-| 07 | Tip Diameter | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, h7 tolerance |
+| 07 | Tip Diameter | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, h7 tolerance (omits crest shortening $k = \Sigma x - y = 0.0062$; with shortening: $65.063\,\text{mm}$) |
 | 08 | Root Diameter | $d_f$ | 51.600 (Ref) | $d_f = d - 2m(h_a^* + c^* - x)$, reference value |
 | 09 | Metrology Method 1: Base Tangent | $W_k$ ($k=3$) | $23.658_{-0.064}^{-0.030}$ | Linked to DIN 3967 e25 backlash allowance |
 | 10 | Metrology Method 2: Over-Pin Dimension | $M_d$ ($d_p=5.250$) | $65.779_{-0.144}^{-0.068}$ | Gauge pin diameter specified ($d_p=5.250\,\text{mm}$) |

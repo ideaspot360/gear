@@ -53,7 +53,7 @@ $$
 Y_\beta = 1 - \min(\varepsilon_\beta,\,1.0)\,\frac{\min(\beta^\circ,\,30^\circ)}{120^\circ}, \qquad \sigma_{F0} = \frac{F_t}{b\,m_n}\,Y_F\,Y_S\,Y_\beta\,Y_B\,Y_{DT}
 $$
 
-한편 ISO 6336-2:2019의 치면 접촉 응력($\sigma_{H0}$)에서는 법선 방향 하중 투영을 반영하는 $Z_\beta = (\cos\beta)^{-0.5}$ (각도 $\beta$ 라디안 기준)와, 헬리컬 겹침 물림률($\varepsilon_\beta \ge 1.0$)에 의한 실질 접촉선 길이 확장 이득을 반영하는 $Z_\varepsilon$ 가 결합되어 평치차 대비 면압 응력을 유의미하게 낮춥니다:
+한편 ISO 6336-2:2019의 치면 접촉 응력($\sigma_{H0}$, 외접기어 기준 $(u+1)/u$)에서는 법선 방향 하중 투영을 반영하는 $Z_\beta = (\cos\beta)^{-0.5}$ (각도 $\beta$ 라디안 기준)와, 헬리컬 겹침 물림률($\varepsilon_\beta \ge 1.0$)에 의한 실질 접촉선 길이 확장 이득을 반영하는 $Z_\varepsilon$ 가 결합되어 평치차 대비 면압 응력을 유의미하게 낮춥니다. (실제 응력은 $\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha}$, $\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_\gamma K_v K_{H\beta} K_{H\alpha}}$로 산출합니다.)
 
 $$
 Z_\beta = \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \qquad \sigma_{H0} = Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
@@ -66,13 +66,15 @@ $$
 AGMA 2001-D04는 치형 형상·Dolan-Broghamer 노치 응력집중·나선각 효과를 하나의 굽힘 형상 계수 $J$ 에, 물림점 곡률·하중 분담·나선각 효과를 하나의 면압 형상 계수 $I$ 에 통합(탄성계수 $C_p$ 만 분리)하여 평가합니다:
 
 $$
-\sigma_{F,\text{AGMA}} = W_t\,K_o\,K_v\,K_s\,\frac{P_d}{F}\,\frac{K_m\,K_B}{J}, \qquad \sigma_{c,\text{AGMA}} = C_p\sqrt{W_t\,C_o\,C_v\,C_s\,\frac{C_m}{F\,d\,I}}
+\sigma_{F,\text{AGMA}} = W_t\,K_o\,K_v\,K_s\,\frac{P_d}{F}\,\frac{K_m\,K_B}{J}, \qquad \sigma_{c,\text{AGMA}} = C_p\sqrt{W_t\,C_o\,C_v\,C_s\,\frac{C_m}{F\,d\,I}\,C_f}
 $$
 
-또한 양 규격 모두 치폭 방향 편하중을 반영하는 치폭 하중 분포 계수($K_{H\beta}$ / $C_m$)를 핵심 안전율 지배 인자로 다루며, ISO 6336-1에서는 $K_{H\beta}$ 로부터 굽힘 치폭 계수 $K_{F\beta}$ 를 지수 $N_F$ 로 환산합니다:
+*(참고: 위 식은 관용 US customary 기호 표기이며, 최신 ANSI/AGMA 2001-D04 및 미터법 대응 규격 ANSI/AGMA 2101-D04 통합 기호로는 각각 $J \leftrightarrow Y_J$, $I \leftrightarrow Z_I$, $C_p \leftrightarrow Z_E$, $K_m/C_m \leftrightarrow K_H$, $C_f \leftrightarrow Z_R$에 대응합니다.)*
+
+또한 양 규격 모두 치폭 방향 편하중을 반영하는 치폭 하중 분포 계수($K_{H\beta}$ / $C_m$)를 핵심 안전율 지배 인자로 다루며, ISO 6336-1:2019 Method C에서는 <strong>전 치폭 접촉</strong> ($K_{H\beta} < 2$) 조건에서 유효 등가 오정렬량 $F_{\beta y}$와 $F_m = F_t K_A K_\gamma K_v$로부터 $K_{H\beta}$를 구하고(부분 접촉 $K_{H\beta} \ge 2$는 별도 제곱근 식 적용), $b/h = \min((b/h)_1, (b/h)_2)$ 지수 $N_F$로 굽힘 치폭 계수 $K_{F\beta}$를 환산합니다:
 
 $$
-K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,f_{m\beta}}{2\,F_{m}}, \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
 $$
 
 ## 15.3 핵심 공식 요약표 및 단계별 수치 계산 예제
@@ -81,7 +83,7 @@ $$
 
 | 평가 항목 | ISO 6336-2/3:2019 | AGMA 2001-D04 대응 | $\beta=20^\circ, \varepsilon_\beta=1.2$ 산출치 |
 | :--- | :--- | :--- | :--- |
-| 굽힘 나선각 효과 | $Y_\beta = 1 - \min(\varepsilon_\beta,1)\frac{\beta^\circ}{120^\circ}$ | 통합 굽힘 계수 $J$ 내재 | $Y_\beta = 0.8333$ ($-16.7\%$ 굽힘응력) |
+| 굽힘 나선각 효과 | $Y_\beta = 1 - \min(\varepsilon_\beta,1)\frac{\min(\beta^\circ,30^\circ)}{120^\circ}$ | 통합 굽힘 계수 $J$ ($Y_J$) 내재 | $Y_\beta = 0.8333$ ($-16.7\%$ 굽힘응력) |
 | 면압 나선각/물림률 | $Z_\beta = (\cos\beta)^{-0.5},\; Z_\varepsilon = \varepsilon_\alpha^{-0.5}$ | 통합 면압 계수 $I$ 내재 | $Z_\beta = 1.0316,\; Z_\varepsilon Z_\beta = 0.8311$ |
 | 평치차 대비 면압 저감 | $1 - (Z_\varepsilon Z_\beta / Z_{\varepsilon,\text{spur}})$ | $I_{\text{hel}} / I_{\text{spur}}$ 비교 | 면압 응력 $8.21\%$ 추가 저감 |
 | 치폭 하중 분포 계수 | $K_{H\beta} = 1.14,\; K_{F\beta} = K_{H\beta}^{N_F}$ | 하중분포 계수 $K_m / C_m$ | $N_F = 0.8428,\; K_{F\beta} = 1.1168$ |
@@ -93,25 +95,28 @@ import math
 
 # ISO 6336-2/3:2019 baseline verification (angles in radians)
 beta_deg = 20.0
-beta = math.radians(beta_deg)
 eps_alpha = 1.5406
 eps_beta = 1.2000
+b, h = 35.0, 5.625
+K_Hbeta = 1.14
+if not (0.0 < eps_alpha <= 2.0) or abs(beta_deg) >= 90.0 or b <= 0 or h <= 0 or K_Hbeta < 1.0:
+    raise ValueError("Invalid ISO 6336 input parameters.")
+beta = math.radians(beta_deg)
 
 # 1. Bending helix angle factor Y_beta (ISO 6336-3)
 y_beta = 1.0 - min(eps_beta, 1.0) * (min(beta_deg, 30.0) / 120.0)
 
-# 2. Pitting factors Z_beta and Z_epsilon (ISO 6336-2:2019)
+# 2. Pitting factors Z_beta and Z_epsilon (ISO 6336-2:2019, with eps_beta < 1 interpolation)
 z_beta = 1.0 / math.sqrt(math.cos(beta))
 z_eps_spur = math.sqrt((4.0 - eps_alpha) / 3.0)
-z_eps_hel = math.sqrt(1.0 / eps_alpha)
+z_eps_full = math.sqrt(1.0 / eps_alpha)
+z_eps_hel = z_eps_full if eps_beta >= 1.0 else (1.0 - eps_beta) * z_eps_spur + eps_beta * z_eps_full
 z_comb_hel = z_eps_hel * z_beta
 pitting_reduction_pct = (1.0 - z_comb_hel / z_eps_spur) * 100.0
 
 # 3. Face load distribution exponent N_F (b=35 mm, tooth height h=5.625 mm)
-b, h = 35.0, 5.625
 bh = b / h
 N_F = (bh ** 2) / (1.0 + bh + bh ** 2)
-K_Hbeta = 1.14
 K_Fbeta = K_Hbeta ** N_F
 
 print(f"Y_beta={y_beta:.4f} | Z_beta={z_beta:.4f} | Z_eps_hel={z_eps_hel:.4f} | Z_comb={z_comb_hel:.4f}")
@@ -126,7 +131,7 @@ print(f"Pitting_Reduction_vs_Spur={pitting_reduction_pct:.2f}% | N_F={N_F:.4f} |
 
 ## 15.5 KS B 0002 / KS B 1405 도면 요목표 작성 실무
 
-도면 요목표에는 적용 규격(`ISO 6336:2019 Method B` 또는 `AGMA 2001-D04`), 산출된 굽힘 안전율($S_F \ge 1.4$) 및 면압 안전율($S_H \ge 1.2$), 그리고 목표 $K_{H\beta}$ 달성을 위한 리드 크라우닝 공차($C_\beta = 12 \pm 3\,\mu\text{m}$)를 함께 명기해야 합니다.
+도면 요목표에는 적용 규격(`ISO 6336:2019 Method B` 또는 `ANSI/AGMA 2001/2101-D04`), 산출된 굽힘 안전율($S_F \ge 1.4$) 및 면압 안전율($S_H \ge 1.2$), 그리고 목표 $K_{H\beta}$ 달성을 위한 리드 크라우닝 공차($C_\beta = 12 \pm 3\,\mu\text{m}$)를 함께 명기해야 합니다. (두 규격은 허용응력·신뢰도·수명계수 체계가 다르며, $S_H$는 응력 기준 선형·토크 기준 제곱 관계이므로 안전율 수치를 직접 등치 비교해서는 안 됩니다.)
 
 ## 15.6 베어링 및 축의 탄성 휨 변형이 치폭 하중 분포에 미치는 영향
 
@@ -135,5 +140,5 @@ print(f"Pitting_Reduction_vs_Spur={pitting_reduction_pct:.2f}% | N_F={N_F:.4f} |
 ## 15.7 국제 표준 규격 비교 및 참고 문헌
 
 - **ISO 6336-1, 2, 3:2019**: *Calculation of load capacity of spur and helical gears* (기본 계수, 면압 강도, 치근 굽힘 강도).
-- **ANSI/AGMA 2001-D04**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **ANSI/AGMA 2001-D04 / 2101-D04**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth* (US customary / SI 통합 기호).
 - **DIN 3990 / KS B 1421**: 원통 치차 강도 계산 표준.

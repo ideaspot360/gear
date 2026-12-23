@@ -53,7 +53,7 @@ $$
 Y_\beta = 1 - \min(\varepsilon_\beta,\,1.0)\,\frac{\min(\beta^\circ,\,30^\circ)}{120^\circ}, \qquad \sigma_{F0} = \frac{F_t}{b\,m_n}\,Y_F\,Y_S\,Y_\beta\,Y_B\,Y_{DT}
 $$
 
-Under ISO 6336-2:2019, nominal contact stress $\sigma_{H0}$ combines $Z_\beta = (\cos\beta)^{-0.5}$ (angle $\beta$ in radians, accounting for normal-plane projection) with the overlap-enabled contact ratio factor $Z_\varepsilon$:
+Under ISO 6336-2:2019, nominal contact stress $\sigma_{H0}$ (external gears: $(u+1)/u$) combines $Z_\beta = (\cos\beta)^{-0.5}$ (angle $\beta$ in radians, accounting for normal-plane projection) with the overlap-enabled contact ratio factor $Z_\varepsilon$ (actual stresses follow $\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha}$ and $\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_\gamma K_v K_{H\beta} K_{H\alpha}}$):
 
 $$
 Z_\beta = \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \qquad \sigma_{H0} = Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
@@ -66,13 +66,15 @@ $$
 ANSI/AGMA 2001-D04 bundles tooth form, Dolan–Broghamer fillet concentration, and helix skew into $J$ (bending), and pitch curvature, load sharing, and helix angle into $I$ (pitting, with elastic coefficient $C_p$ kept separate):
 
 $$
-\sigma_{F,\text{AGMA}} = W_t\,K_o\,K_v\,K_s\,\frac{P_d}{F}\,\frac{K_m\,K_B}{J}, \qquad \sigma_{c,\text{AGMA}} = C_p\sqrt{W_t\,C_o\,C_v\,C_s\,\frac{C_m}{F\,d\,I}}
+\sigma_{F,\text{AGMA}} = W_t\,K_o\,K_v\,K_s\,\frac{P_d}{F}\,\frac{K_m\,K_B}{J}, \qquad \sigma_{c,\text{AGMA}} = C_p\sqrt{W_t\,C_o\,C_v\,C_s\,\frac{C_m}{F\,d\,I}\,C_f}
 $$
 
-Both standards rely critically on face load distribution ($K_{H\beta}$ / $C_m$), where ISO 6336-1 derives bending distribution $K_{F\beta}$ from $K_{H\beta}$ via exponent $N_F$:
+*(Note: Using conventional US customary notation; in ANSI/AGMA 2001-D04 and metric equivalent ANSI/AGMA 2101-D04 unified symbols, $J \leftrightarrow Y_J$, $I \leftrightarrow Z_I$, $C_p \leftrightarrow Z_E$, $K_m/C_m \leftrightarrow K_H$, and $C_f \leftrightarrow Z_R$.)*
+
+Both standards rely critically on face load distribution ($K_{H\beta}$ / $C_m$). Under ISO 6336-1:2019 Method C, the linear formula applies for **full-width contact ($K_{H\beta} < 2$)** using effective misalignment $F_{\beta y}$ and $F_m = F_t K_A K_\gamma K_v$ (partial contact $K_{H\beta} \ge 2$ uses a separate square-root expression), and bending distribution $K_{F\beta}$ follows via $b/h = \min((b/h)_1, (b/h)_2)$ and exponent $N_F$:
 
 $$
-K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,f_{m\beta}}{2\,F_{m}}, \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
 $$
 
 ## 15.3 Summary Table and Step-by-Step Numerical Example
@@ -81,7 +83,7 @@ Comparison for baseline parameters ($\beta = 20^\circ, \varepsilon_\alpha = 1.54
 
 | Rating Metric | ISO 6336-2/3:2019 | AGMA 2001-D04 Equivalent | Value at $\beta=20^\circ, \varepsilon_\beta=1.2$ |
 | :--- | :--- | :--- | :--- |
-| Bending Helix Effect | $Y_\beta = 1 - \min(\varepsilon_\beta,1)\frac{\beta^\circ}{120^\circ}$ | Embedded in $J$ | $Y_\beta = 0.8333$ ($-16.7\%$ bending stress) |
+| Bending Helix Effect | $Y_\beta = 1 - \min(\varepsilon_\beta,1)\frac{\min(\beta^\circ,30^\circ)}{120^\circ}$ | Embedded in $J$ ($Y_J$) | $Y_\beta = 0.8333$ ($-16.7\%$ bending stress) |
 | Pitting Helix / Overlap | $Z_\beta = (\cos\beta)^{-0.5},\; Z_\varepsilon = \varepsilon_\alpha^{-0.5}$ | Embedded in $I$ | $Z_\beta = 1.0316,\; Z_\varepsilon Z_\beta = 0.8311$ |
 | Pitting Reduction vs Spur | $1 - (Z_\varepsilon Z_\beta / Z_{\varepsilon,\text{spur}})$ | $I_{\text{hel}} / I_{\text{spur}}$ comparison | $8.21\%$ contact stress reduction |
 | Face Load Distribution | $K_{H\beta} = 1.14,\; K_{F\beta} = K_{H\beta}^{N_F}$ | Load distribution $K_m / C_m$ | $N_F = 0.8428,\; K_{F\beta} = 1.1168$ |
@@ -93,25 +95,28 @@ import math
 
 # ISO 6336-2/3:2019 baseline verification (angles in radians)
 beta_deg = 20.0
-beta = math.radians(beta_deg)
 eps_alpha = 1.5406
 eps_beta = 1.2000
+b, h = 35.0, 5.625
+K_Hbeta = 1.14
+if not (0.0 < eps_alpha <= 2.0) or abs(beta_deg) >= 90.0 or b <= 0 or h <= 0 or K_Hbeta < 1.0:
+    raise ValueError("Invalid ISO 6336 input parameters.")
+beta = math.radians(beta_deg)
 
 # 1. Bending helix angle factor Y_beta (ISO 6336-3)
 y_beta = 1.0 - min(eps_beta, 1.0) * (min(beta_deg, 30.0) / 120.0)
 
-# 2. Pitting factors Z_beta and Z_epsilon (ISO 6336-2:2019)
+# 2. Pitting factors Z_beta and Z_epsilon (ISO 6336-2:2019, with eps_beta < 1 interpolation)
 z_beta = 1.0 / math.sqrt(math.cos(beta))
 z_eps_spur = math.sqrt((4.0 - eps_alpha) / 3.0)
-z_eps_hel = math.sqrt(1.0 / eps_alpha)
+z_eps_full = math.sqrt(1.0 / eps_alpha)
+z_eps_hel = z_eps_full if eps_beta >= 1.0 else (1.0 - eps_beta) * z_eps_spur + eps_beta * z_eps_full
 z_comb_hel = z_eps_hel * z_beta
 pitting_reduction_pct = (1.0 - z_comb_hel / z_eps_spur) * 100.0
 
 # 3. Face load distribution exponent N_F (b=35 mm, tooth height h=5.625 mm)
-b, h = 35.0, 5.625
 bh = b / h
 N_F = (bh ** 2) / (1.0 + bh + bh ** 2)
-K_Hbeta = 1.14
 K_Fbeta = K_Hbeta ** N_F
 
 print(f"Y_beta={y_beta:.4f} | Z_beta={z_beta:.4f} | Z_eps_hel={z_eps_hel:.4f} | Z_comb={z_comb_hel:.4f}")
@@ -126,7 +131,7 @@ As shown in Figure 3, shaft deflection ($f_{sh}$) without flank modification con
 
 ## 15.5 KS B 0002 / KS B 1405 Engineering Drawing Specifications
 
-Production gear data blocks should record the governing rating method (`ISO 6336:2019 Method B` or `AGMA 2001-D04`), minimum bending/pitting safety factors ($S_F \ge 1.4$, $S_H \ge 1.2$), and lead crowning tolerance ($C_\beta = 12 \pm 3\,\mu\text{m}$).
+Production gear data blocks should record the governing rating method (`ISO 6336:2019 Method B` or `ANSI/AGMA 2001/2101-D04`), minimum bending/pitting safety factors ($S_F \ge 1.4$, $S_H \ge 1.2$), and lead crowning tolerance ($C_\beta = 12 \pm 3\,\mu\text{m}$). (Because the two standards differ in allowable stress, reliability, and life-factor definitions—and $S_H$ scales linearly with stress but quadratically with torque—safety factors must not be equated directly.)
 
 ## 15.6 Impact of Shaft Bending and Bearing Compliance on Face Load Distribution
 
@@ -134,6 +139,6 @@ Overhung pinions or compliant bearings increase mesh misalignment $f_{sh}$, caus
 
 ## 15.7 International Standards and References
 
-- **ISO 6336-1, 2, 3:2019**: *Calculation of load capacity of spur and helical gears*.
-- **ANSI/AGMA 2001-D04**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth*.
+- **ISO 6336-1, 2, 3:2019**: *Calculation of load capacity of spur and helical gears* (basic principles, surface durability, tooth-root bending).
+- **ANSI/AGMA 2001-D04 / 2101-D04**: *Fundamental Rating Factors and Calculation Methods for Involute Spur and Helical Gear Teeth* (US customary / SI unified symbols).
 - **DIN 3990 / KS B 1421**: Cylindrical gear load capacity standards.

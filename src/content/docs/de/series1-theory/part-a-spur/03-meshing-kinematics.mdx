@@ -27,15 +27,15 @@ Das primäre Ziel jeder Zahnradstufe besteht darin, eine Drehbewegung zwischen z
 
 ### Kinematische Notwendigkeit der kontinuierlichen Überdeckung
 
-Bevor ein im Eingriff befindliches Zahnpaar am Eingriffsende den Kontakt verliert, muss das nachfolgende Zahnpaar bereits an der Eingriffslinie in Kontakt getreten sein, um die Last kontinuierlich zu übernehmen. Unterschreitet die Profilüberdeckung den Grenzwert Eins ($\epsilon_\alpha < 1.0$), entsteht eine kinematische Totzone: Für einen kurzen Drehwinkel findet überhaupt kein Zahneingriff statt. Die Phasenbeziehung zwischen treibender und getriebener Welle driftet auseinander. Beim erneuten Zusammentreffen der Zahnflanken tritt ein extrem hoher dynamischer Stoß (Drehmoment $T_{\mathrm{dyn}} = I \frac{d\omega}{dt}$, Normalkraft $F_{\mathrm{dyn}} = \frac{T_{\mathrm{dyn}}}{r_2} = \frac{I}{r_2}\frac{d\omega}{dt}$) auf, der zu starker Geräuschentwicklung, Gehäusevibrationen und katastrophalem Zahnfußbruch führt.
+Bevor ein im Eingriff befindliches Zahnpaar am Eingriffsende den Kontakt verliert, muss das nachfolgende Zahnpaar bereits an der Eingriffslinie in Kontakt getreten sein, um die Last kontinuierlich zu übernehmen. Unterschreitet die Profilüberdeckung den Grenzwert Eins ($\epsilon_\alpha < 1{,}0$), entsteht eine kinematische Totzone: Für einen kurzen Drehwinkel findet überhaupt kein Zahneingriff statt. Die Phasenbeziehung zwischen treibender und getriebener Welle driftet auseinander. Beim erneuten Zusammentreffen der Zahnflanken tritt ein extrem hoher dynamischer Stoß (Drehmoment $T_{\mathrm{dyn}} = I \frac{d\omega}{dt}$, Umfangskraft $F_{t,\mathrm{dyn}} = \frac{T_{\mathrm{dyn}}}{r_2}$, Normalkraft $F_{n,\mathrm{dyn}} = \frac{F_{t,\mathrm{dyn}}}{\cos\alpha_0} = \frac{I}{r_{b2}}\frac{d\omega}{dt}$) auf, der zu starker Geräuschentwicklung, Gehäusevibrationen und katastrophalem Zahnfußbruch führt.
 
 Aus diesem Grund muss die wirksame Eingriffsstrecke ($g_\alpha$) stets größer sein als die Grundteilung ($p_b$). Dieser Quotient definiert die Profilüberdeckung ($\epsilon_\alpha$):
 
 $$
-\epsilon_\alpha = \frac{g_\alpha}{p_b} \ge 1.20 > 1.0
+\epsilon_\alpha = \frac{g_\alpha}{p_b} \ge 1{,}20 > 1{,}0
 $$
 
-Im industriellen Getriebebau wird unter Berücksichtigung von Fertigungstoleranzen, Wellendurchbiegungen und thermoelastischen Zahnverformungen ein Mindestwert von $\epsilon_\alpha \ge 1.20$ zwingend gefordert.
+Im industriellen Getriebebau wird unter Berücksichtigung von Fertigungstoleranzen, Wellendurchbiegungen und thermoelastischen Zahnverformungen ein Mindestwert von $\epsilon_\alpha \ge 1{,}20$ zwingend gefordert.
 
 ### Flankenkontakt: Wälzen und Gleiten
 
@@ -62,7 +62,7 @@ $$
 
 ### Geschlossene Koordinaten der fünf Hauptpunkte der Eingriffslinie
 
-Die Eingriffskinematik wird durch fünf signifikante Hauptpunkte bestimmt, deren Positionen als Abstand $s$ vom Ritzelgrundkreispunkt $T_1$ ($s = 0.0\text{ mm}$) definiert werden:
+Die Eingriffskinematik wird durch fünf signifikante Hauptpunkte bestimmt, deren Positionen als Abstand $s$ vom Ritzelgrundkreispunkt $T_1$ ($s = 0{,}0\text{ mm}$) definiert werden:
 
 1. **Punkt A (Eingriffsbeginn, SAP)**: Schnittpunkt des Kopfkreises von Rad 2 (Radius $r_{a2}$) mit der Eingriffslinie. Der Abstand von $T_2$ beträgt $\sqrt{r_{a2}^2 - r_{b2}^2}$. Die Koordinate $s_A$ von $T_1$ lautet:
 
@@ -78,10 +78,14 @@ $$
 
 3. **Punkt B (Innerer Einzeleingriffspunkt, LPSTC)**: Kontaktpunkt auf Ritzel 1 beim Austritt des vorangehenden Zahnes bei Punkt E. Er liegt genau eine Grundteilung $p_b$ einwärts von Punkt E:
 
+$$
+s_B = s_E - p_b
+$$
+
 4. **Punkt D (Äußerer Einzeleingriffspunkt, HPSTC)**: Kontaktpunkt auf Ritzel 1 beim Eintritt des nachfolgenden Zahnes bei Punkt A. Er liegt genau eine Grundteilung $p_b$ auswärts von Punkt A:
 
 $$
-s_B = s_E - p_b, \quad s_D = s_A + p_b
+s_D = s_A + p_b
 $$
 
 5. **Punkt C / P (Wälzpunkt, Pitch Point)**: Berührpunkt der Wälzkreise mit reiner Rollbewegung:
@@ -126,7 +130,7 @@ $$
 
 ### Einzeleingriffs- und Doppeleingriffsbereiche
 
-Bei Standardstirnrädern mit $1.0 < \epsilon_\alpha < 2.0$ teilt sich die Eingriffsstrecke in drei Abschnitte:
+Bei Standardstirnrädern mit $1{,}0 < \epsilon_\alpha < 2{,}0$ teilt sich die Eingriffsstrecke in drei Abschnitte:
 
 1. **Doppeleingriffsbereiche ($\overline{AB}$ und $\overline{DE}$)**:
    - Zwei Zahnpaare sind gleichzeitig im Eingriff und teilen sich die Umfangskraft zu je ca. 50%.
@@ -167,7 +171,7 @@ Mit dem gerichteten Abstand $x = s - s_C$ vom Wälzpunkt ist die Gleitgeschwindi
 
 ### Spezifisches Gleiten und algebraische Invariante
 
-Das spezifische Gleiten ($\sigma_1, \sigma_2$ bzw. $k_1, k_2$; DIN-Kurzzeichen $g_1, g_2$) setzt die Gleitgeschwindigkeit ins Verhältnis zur jeweiligen Flankenumfangsgeschwindigkeit ($\sigma_1 \equiv k_1, \sigma_2 \equiv k_2$):
+Das spezifische Gleiten ($\sigma_1, \sigma_2$ bzw. $k_1, k_2$; DIN-Kurzzeichen $\zeta_1, \zeta_2$) setzt die Gleitgeschwindigkeit ins Verhältnis zur jeweiligen Flankenumfangsgeschwindigkeit ($\sigma_1 \equiv k_1, \sigma_2 \equiv k_2$):
 
 Für das Ritzel $k_1(s)$:
 
@@ -184,10 +188,10 @@ $$
 Zwischen $k_1$ und $k_2$ gilt die fundamentale algebraische Identität:
 
 $$
-(1 - k_1)(1 - k_2) \equiv 1.0
+(1 - k_1)(1 - k_2) \equiv 1{,}0
 $$
 
-Am Wälzpunkt $P$ ($s = s_C$) ist wegen $v_g(P) = 0$ auch das spezifische Gleiten exakt null: $\sigma_1(P) = k_1(P) = 0.000000$ und $\sigma_2(P) = k_2(P) = 0.000000$. Dagegen divergiert das spezifische Gleiten in der Nähe der Grundkreistangenten ($s \to 0$ oder $s \to \overline{T_1 T_2}$ mit $\rho_1 \to 0$ bzw. $\rho_2 \to 0$) gegen negativ unendlich ($-\infty$). Bei Ritzeln mit kleiner Zähnezahl liegt Punkt A gefährlich nahe am Grundkreis, was zu extremem Fußverschleiß ($k_1(A) = -7.420059$) führt. Dies begründet die ingenieurmäßige Notwendigkeit einer positiven Profilverschiebung ($x_1 > 0$).
+Am Wälzpunkt $P$ ($s = s_C$) ist wegen $v_g(P) = 0$ auch das spezifische Gleiten exakt null: $\sigma_1(P) = k_1(P) = 0{,}000000$ und $\sigma_2(P) = k_2(P) = 0{,}000000$. Dagegen divergiert das spezifische Gleiten in der Nähe der Grundkreistangenten ($s \to 0$ oder $s \to \overline{T_1 T_2}$ mit $\rho_1 \to 0$ bzw. $\rho_2 \to 0$) gegen negativ unendlich ($-\infty$). Bei Ritzeln mit kleiner Zähnezahl liegt Punkt A gefährlich nahe am Grundkreis, was zu extremem Fußverschleiß ($k_1(A) = -7{,}420059$) führt. Dies begründet die ingenieurmäßige Notwendigkeit einer positiven Profilverschiebung ($x_1 > 0$).
 
 ![Spezifische Gleitkurven von Ritzel und Rad entlang der Eingriffslinie](/images/part3/de/fig4_specific_sliding_curves.png)
 
@@ -198,83 +202,83 @@ Am Wälzpunkt $P$ ($s = s_C$) ist wegen $v_g(P) = 0$ auch das spezifische Gleite
 Die Spezifikation des Referenzgetriebes lautet:
 
 $$
-m = 3.000000\text{ mm}, \quad \alpha_0 = 20.000000^\circ, \quad z_1 = 18, \quad z_2 = 54, \quad a = 108.000000\text{ mm}
+m = 3{,}000000\text{ mm}, \quad \alpha_0 = 20{,}000000^\circ, \quad z_1 = 18, \quad z_2 = 54, \quad a = 108{,}000000\text{ mm}
 $$
 
-- Bezugsprofil (ISO 53 Profil A / DIN 867): $h_a^* = 1.000000, c^* = 0.250000, h_f^* = 1.250000, \rho_f^* = 0.380000$
-- Zähnezahlverhältnis (ISO 6336): $u = z_2 / z_1 = 54 / 18 = 3.000000 \ge 1.0$ (kinematisches Übersetzungsverhältnis $i = \omega_1 / \omega_2 = u = 3.000000$)
-- Profilverschiebungsfaktoren: $x_1 = 0.000000, x_2 = 0.000000$ (Standard-Nullverzahnung, Bezugsteilkreis $d = mz$ vs Betriebswälzkreis $d_w = d_b / \cos\alpha_w$ ergibt $d_{w1} \equiv d_1, d_{w2} \equiv d_2$, Betriebseingriffswinkel $\alpha_w \equiv \alpha_0$)
+- Bezugsprofil (ISO 53 Profil A / DIN 867): $h_a^* = 1{,}000000, c^* = 0{,}250000, h_f^* = 1{,}250000, \rho_f^* = 0{,}380000$
+- Zähnezahlverhältnis (ISO 6336): $u = z_2 / z_1 = 54 / 18 = 3{,}000000 \ge 1{,}0$ (kinematisches Übersetzungsverhältnis $i = \omega_1 / \omega_2 = u = 3{,}000000$)
+- Profilverschiebungsfaktoren: $x_1 = 0{,}000000, x_2 = 0{,}000000$ (Standard-Nullverzahnung, Bezugsteilkreis $d = mz$ vs Betriebswälzkreis $d_w = d_b / \cos\alpha_w$ ergibt $d_{w1} \equiv d_1, d_{w2} \equiv d_2$, Betriebseingriffswinkel $\alpha_w \equiv \alpha_0$)
 
 Teilkreis- und Grundkreisradien:
 
 $$
-r_1 = 27.000000\text{ mm}, \quad r_2 = 81.000000\text{ mm}, \quad r_{b1} = 25.371701\text{ mm}, \quad r_{b2} = 76.115102\text{ mm}
+r_1 = 27{,}000000\text{ mm}, \quad r_2 = 81{,}000000\text{ mm}, \quad r_{b1} = 25{,}371701\text{ mm}, \quad r_{b2} = 76{,}115102\text{ mm}
 $$
 
 Eingriffslängen und Überdeckung:
 
 $$
-g_\alpha = 14.602024\text{ mm}, \quad p_b = 8.856394\text{ mm}, \quad \epsilon_\alpha = \frac{14.602024}{8.856394} = 1.648755
+g_\alpha = 14{,}602024\text{ mm}, \quad p_b = 8{,}856394\text{ mm}, \quad \epsilon_\alpha = \frac{14{,}602024}{8{,}856394} = 1{,}648755
 $$
 
 Aufteilung der Eingriffszonen:
 
 $$
-g_1 = 3.110764\text{ mm}\; (21.3037\%), \quad g_2 = 11.491260\text{ mm}\; (78.6963\%)
+g_1 = 3{,}110764\text{ mm}\; (21{,}3036\%), \quad g_2 = 11{,}491260\text{ mm}\; (78{,}6964\%)
 $$
 
 Spezifisches Gleiten an den Hauptpunkten:
 
 $$
-\begin{cases} k_1(A) = -7.420059, & k_2(A) = +0.881236 \\ k_1(P) = 0.000000, & k_2(P) = 0.000000 \\ k_1(E) = +0.564204, & k_2(E) = -1.294650 \end{cases}
+\begin{cases} k_1(A) = -7{,}420059, & k_2(A) = +0{,}881236 \\ k_1(P) = 0{,}000000, & k_2(P) = 0{,}000000 \\ k_1(E) = +0{,}564204, & k_2(E) = -1{,}294650 \end{cases}
 $$
 
 ### Geschlossene 38-Parameter-Referenztabelle
 
-Die folgende Tabelle enthält alle 38 analytisch exakten Parameterwerte für die Standardverzahnung ($m = 3.0\text{ mm}, z_1 = 18, z_2 = 54, \alpha_0 = 20.0^\circ, a = 108.0\text{ mm}$):
+Die folgende Tabelle enthält alle 38 analytisch exakten Parameterwerte für die Standardverzahnung ($m = 3{,}0\text{ mm}, z_1 = 18, z_2 = 54, \alpha_0 = 20{,}0^\circ, a = 108{,}0\text{ mm}$):
 
 | Nr. | Geometrischer Parameter | Symbol | Formel | Exakter Wert | Einheit |
 |:---:|:---|:---:|:---|:---:|:---:|
-| 1 | Zähnezahlverhältnis (Übersetzung) | $u$ | $z_2 / z_1$ | 3.000000 | — |
-| 2 | Ritzelteilkreisdurchmesser | $d_1$ | $m \cdot z_1$ | 54.000000 | mm |
-| 3 | Ritzelteilkreisradius | $r_1$ | $d_1 / 2$ | 27.000000 | mm |
-| 4 | Radteilkreisdurchmesser | $d_2$ | $m \cdot z_2$ | 162.000000 | mm |
-| 5 | Radteilkreisradius | $r_2$ | $d_2 / 2$ | 81.000000 | mm |
-| 6 | Standardachsabstand | $a$ | $(d_1 + d_2) / 2$ | 108.000000 | mm |
-| 7 | Teilung | $p$ | $\pi m$ | 9.424778 | mm |
-| 8 | Zahndicke und Zahnlücke | $s, e$ | $p / 2$ | 4.712389 | mm |
-| 9 | Grundteilung | $p_b$ | $\pi m \cos\alpha_0$ | 8.856394 | mm |
-| 10 | Ritzelgrundkreisdurchmesser | $d_{b1}$ | $d_1 \cos\alpha_0$ | 50.743402 | mm |
-| 11 | Ritzelgrundkreisradius | $r_{b1}$ | $d_{b1} / 2$ | 25.371701 | mm |
-| 12 | Radgrundkreisdurchmesser | $d_{b2}$ | $d_2 \cos\alpha_0$ | 152.230205 | mm |
-| 13 | Radgrundkreisradius | $r_{b2}$ | $d_{b2} / 2$ | 76.115102 | mm |
-| 14 | Kopfhöhe | $h_a$ | $h_a^* \cdot m$ | 3.000000 | mm |
-| 15 | Fußhöhe | $h_f$ | $(h_a^* + c^*) m$ | 3.750000 | mm |
-| 16 | Zahnhöhe | $h$ | $h_a + h_f$ | 6.750000 | mm |
-| 17 | Kopfspiel | $c$ | $c^* \cdot m$ | 0.750000 | mm |
-| 18 | Ritzelkopfkreisdurchmesser | $d_{a1}$ | $d_1 + 2h_a$ | 60.000000 | mm |
-| 19 | Ritzelkopfkreisradius | $r_{a1}$ | $d_{a1} / 2$ | 30.000000 | mm |
-| 20 | Radkopfkreisdurchmesser | $d_{a2}$ | $d_2 + 2h_a$ | 168.000000 | mm |
-| 21 | Radkopfkreisradius | $r_{a2}$ | $d_{a2} / 2$ | 84.000000 | mm |
-| 22 | Ritzelfußkreisdurchmesser | $d_{f1}$ | $d_1 - 2h_f$ | 46.500000 | mm |
-| 23 | Ritzelfußkreisradius | $r_{f1}$ | $d_{f1} / 2$ | 23.250000 | mm |
-| 24 | Radfußkreisdurchmesser | $d_{f2}$ | $d_2 - 2h_f$ | 154.500000 | mm |
-| 25 | Radfußkreisradius | $r_{f2}$ | $d_{f2} / 2$ | 77.250000 | mm |
-| 26 | Evolventenfunktion Normaleingriffswinkel | $\mathrm{inv}\,\alpha_0$ | $\tan 20^\circ - 20^\circ \frac{\pi}{180}$ | 0.014904 | rad |
-| 27 | Ritzelkopf-Eingriffswinkel | $\alpha_{a1}$ | $\arccos(r_{b1} / r_{a1})$ | 32.250479 | deg |
-| 28 | Radkopf-Eingriffswinkel | $\alpha_{a2}$ | $\arccos(r_{b2} / r_{a2})$ | 25.023798 | deg |
-| 29 | Ritzelkopf-Evolvente | $\mathrm{inv}\,\alpha_{a1}$ | $\tan\alpha_{a1} - \alpha_{a1}$ | 0.068088 | rad |
-| 30 | Radkopf-Evolvente | $\mathrm{inv}\,\alpha_{a2}$ | $\tan\alpha_{a2} - \alpha_{a2}$ | 0.030066 | rad |
-| 31 | Ritzelkopfdicke | $s_{a1}$ | $2 r_{a1} \psi_{a1}$ | 2.044991 | mm |
-| 32 | Radkopfdicke | $s_{a2}$ | $2 r_{a2} \psi_{a2}$ | 2.339811 | mm |
-| 33 | Nachgrifflänge | $g_a$ | $\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\tan\alpha_0$ | 6.774104 | mm |
-| 34 | Vorgrifflänge | $g_f$ | $\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\tan\alpha_0$ | 7.827921 | mm |
-| 35 | Gesamte Eingriffslänge | $g_\alpha$ | $g_a + g_f$ | 14.602024 | mm |
-| 36 | Profilüberdeckung | $\epsilon_\alpha$ | $g_\alpha / p_b$ | 1.648755 | — |
-| 37 | Einzeleingriffslänge | $g_1$ | $2 p_b - g_\alpha$ | 3.110764 | mm |
-| 38 | Doppeleingriffslänge | $g_2$ | $2(g_\alpha - p_b)$ | 11.491260 | mm |
+| 1 | Zähnezahlverhältnis (Übersetzung) | $u$ | $z_2 / z_1$ | 3,000000 | — |
+| 2 | Ritzelteilkreisdurchmesser | $d_1$ | $m \cdot z_1$ | 54,000000 | mm |
+| 3 | Ritzelteilkreisradius | $r_1$ | $d_1 / 2$ | 27,000000 | mm |
+| 4 | Radteilkreisdurchmesser | $d_2$ | $m \cdot z_2$ | 162,000000 | mm |
+| 5 | Radteilkreisradius | $r_2$ | $d_2 / 2$ | 81,000000 | mm |
+| 6 | Standardachsabstand | $a$ | $(d_1 + d_2) / 2$ | 108,000000 | mm |
+| 7 | Teilung | $p$ | $\pi m$ | 9,424778 | mm |
+| 8 | Zahndicke und Zahnlücke | $s, e$ | $p / 2$ | 4,712389 | mm |
+| 9 | Grundteilung | $p_b$ | $\pi m \cos\alpha_0$ | 8,856394 | mm |
+| 10 | Ritzelgrundkreisdurchmesser | $d_{b1}$ | $d_1 \cos\alpha_0$ | 50,743402 | mm |
+| 11 | Ritzelgrundkreisradius | $r_{b1}$ | $d_{b1} / 2$ | 25,371701 | mm |
+| 12 | Radgrundkreisdurchmesser | $d_{b2}$ | $d_2 \cos\alpha_0$ | 152,230205 | mm |
+| 13 | Radgrundkreisradius | $r_{b2}$ | $d_{b2} / 2$ | 76,115102 | mm |
+| 14 | Kopfhöhe | $h_a$ | $h_a^* \cdot m$ | 3,000000 | mm |
+| 15 | Fußhöhe | $h_f$ | $(h_a^* + c^*) m$ | 3,750000 | mm |
+| 16 | Zahnhöhe | $h$ | $h_a + h_f$ | 6,750000 | mm |
+| 17 | Kopfspiel | $c$ | $c^* \cdot m$ | 0,750000 | mm |
+| 18 | Ritzelkopfkreisdurchmesser | $d_{a1}$ | $d_1 + 2h_a$ | 60,000000 | mm |
+| 19 | Ritzelkopfkreisradius | $r_{a1}$ | $d_{a1} / 2$ | 30,000000 | mm |
+| 20 | Radkopfkreisdurchmesser | $d_{a2}$ | $d_2 + 2h_a$ | 168,000000 | mm |
+| 21 | Radkopfkreisradius | $r_{a2}$ | $d_{a2} / 2$ | 84,000000 | mm |
+| 22 | Ritzelfußkreisdurchmesser | $d_{f1}$ | $d_1 - 2h_f$ | 46,500000 | mm |
+| 23 | Ritzelfußkreisradius | $r_{f1}$ | $d_{f1} / 2$ | 23,250000 | mm |
+| 24 | Radfußkreisdurchmesser | $d_{f2}$ | $d_2 - 2h_f$ | 154,500000 | mm |
+| 25 | Radfußkreisradius | $r_{f2}$ | $d_{f2} / 2$ | 77,250000 | mm |
+| 26 | Evolventenfunktion Normaleingriffswinkel | $\mathrm{inv}\,\alpha_0$ | $\tan 20^\circ - 20^\circ \frac{\pi}{180}$ | 0,014904 | rad |
+| 27 | Ritzelkopf-Eingriffswinkel | $\alpha_{a1}$ | $\arccos(r_{b1} / r_{a1})$ | 32,250479 | deg |
+| 28 | Radkopf-Eingriffswinkel | $\alpha_{a2}$ | $\arccos(r_{b2} / r_{a2})$ | 25,023798 | deg |
+| 29 | Ritzelkopf-Evolvente | $\mathrm{inv}\,\alpha_{a1}$ | $\tan\alpha_{a1} - \alpha_{a1}$ | 0,068088 | rad |
+| 30 | Radkopf-Evolvente | $\mathrm{inv}\,\alpha_{a2}$ | $\tan\alpha_{a2} - \alpha_{a2}$ | 0,030066 | rad |
+| 31 | Ritzelkopfdicke | $s_{a1}$ | $2 r_{a1} \psi_{a1}$ | 2,044991 | mm |
+| 32 | Radkopfdicke | $s_{a2}$ | $2 r_{a2} \psi_{a2}$ | 2,339811 | mm |
+| 33 | Nachgrifflänge | $g_a$ | $\sqrt{r_{a1}^2 - r_{b1}^2} - r_{b1}\tan\alpha_0$ | 6,774104 | mm |
+| 34 | Vorgrifflänge | $g_f$ | $\sqrt{r_{a2}^2 - r_{b2}^2} - r_{b2}\tan\alpha_0$ | 7,827921 | mm |
+| 35 | Gesamte Eingriffslänge | $g_\alpha$ | $g_a + g_f$ | 14,602024 | mm |
+| 36 | Profilüberdeckung | $\epsilon_\alpha$ | $g_\alpha / p_b$ | 1,648755 | — |
+| 37 | Einzeleingriffslänge | $g_1$ | $2 p_b - g_\alpha$ | 3,110764 | mm |
+| 38 | Doppeleingriffslänge | $g_2$ | $2(g_\alpha - p_b)$ | 11,491260 | mm |
 
-Beide Kopfdicken ($s_{a1} = 2.045\text{ mm}, s_{a2} = 2.340\text{ mm}$) übertreffen den Grenzwert gegen Zuspitzung ($0.25m = 0.75\text{ mm}$) deutlich. Die Überdeckung $\epsilon_\alpha = 1.648755$ liegt weit über dem Grenzwert von 1.20, wobei 78.70% der Eingriffslinie im stabilen Doppeleingriff verbleiben.
+Beide Kopfdicken ($s_{a1} = 2{,}045\text{ mm}, s_{a2} = 2{,}340\text{ mm}$, mit dem halben Kopfdickenwinkel $\psi_{ai} = \frac{s_i}{d_i} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_{ai}$) übertreffen den Grenzwert gegen Zuspitzung ($0{,}25m = 0{,}75\text{ mm}$) deutlich. Die Überdeckung $\epsilon_\alpha = 1{,}648755$ liegt weit über dem Grenzwert von 1,20, wobei 78,70% der Eingriffslinie im stabilen Doppeleingriff verbleiben.
 
 ---
 
@@ -294,7 +298,7 @@ Im Einzeleingriffsbereich ($\overline{BD}$) verdoppelt sich die Belastung des ei
 
 Pitting ist eine Ermüdungserscheinung infolge zyklischer Hertzscher Pressung:
 - Ort: Tritt bevorzugt im Ritzelfußbereich knapp unterhalb des Wälzpunktes ($\overline{BC}$) auf.
-- Mechanismus: Hier überlagern sich 100% Volllast und negatives spezifisches Gleiten. Die maximale Werkstoffscherspannung ($\tau_{\max} \approx 0.30 p_0$) in der Tiefe $z \approx 0.78 b_H$ induziert Mikrorisse. Bei Rissöffnung dringt Schmieröl ein; beim Überrollen schließt sich der Rissmund und der hydraulische Spaltkeildruck sprengt mikroskopische Werkstoffpartikel ab.
+- Mechanismus: Hier überlagern sich 100% Volllast und negatives spezifisches Gleiten. Die maximale Werkstoffscherspannung ($\tau_{\max} \approx 0{,}30 p_0$) in der Tiefe $z \approx 0{,}78 b_H$ induziert Mikrorisse. Bei Rissöffnung dringt Schmieröl ein; beim Überrollen schließt sich der Rissmund und der hydraulische Spaltkeildruck sprengt mikroskopische Werkstoffpartikel ab.
 
 ### Entstehung von Fressschäden (Scuffing)
 
@@ -306,28 +310,28 @@ Fressen ist ein thermo-adhäsives Schadensbild bei Schmierfilmzusammenbruch:
 
 ## 3.5 Fertigungszeichnungstabellen nach DIN 3960 und ISO-Normen
 
-Die Konstruktionsergebnisse werden in der Zeichnungstabelle zusammengefasst. Die folgende Tabelle entspricht der formalen 17-Punkte-Normtabelle nach DIN 3960 und ISO 21771:
+Die Konstruktionsergebnisse werden in der Zeichnungstabelle zusammengefasst. Die folgende Tabelle entspricht der formalen 18-Punkte-Normtabelle nach DIN 3960 und ISO 21771:
 
 | Merkmal | Ritzelspezifikation | Radspezifikation | Normen und Prüfvorschriften |
 |:---|:---:|:---:|:---|
 | **Zahnform** | Standard-Evolvente | Standard-Evolvente | DIN 3960 / ISO 21771 |
 | **Bezugsprofil** | Norm-Bezugsprofil | Norm-Bezugsprofil | DIN 867 / ISO 53 Profil A |
-| **Modul ($m$)** | 3.000 mm | 3.000 mm | Normreihe 1 |
-| **Eingriffswinkel ($\alpha_0$)** | 20.0° | 20.0° | Bezugswinkel |
-| **Zähnezahl ($z$)** | 18 | 54 | Zähnezahlverhältnis $u = 3.000$ (ISO 6336) |
-| **Profilverschiebungsfaktor ($x$)** | 0.0000 | 0.0000 | Nullverzahnung |
-| **Teilkreisdurchmesser ($d$)** | 54.000 mm | 162.000 mm | $d = m \cdot z$ |
-| **Grundkreisdurchmesser ($d_b$)** | 50.743 mm | 152.230 mm | $d_b = d \cos\alpha_0$ |
-| **Kopfkreisdurchmesser ($d_a$)** | 60.000 mm | 168.000 mm | Toleranz 0 / -0.040 mm |
-| **Fußkreisdurchmesser ($d_f$)** | 46.500 mm | 154.500 mm | $h_f = 1.25 m$ |
-| **Zahnhöhe ($h$)** | 6.750 mm | 6.750 mm | $h = 2.25 m$ |
+| **Modul ($m$)** | 3,000 mm | 3,000 mm | Normreihe 1 |
+| **Eingriffswinkel ($\alpha_0$)** | 20,0° | 20,0° | Bezugswinkel |
+| **Zähnezahl ($z$)** | 18 | 54 | Zähnezahlverhältnis $u = 3{,}000$ (ISO 6336) |
+| **Profilverschiebungsfaktor ($x$)** | 0,0000 | 0,0000 | Nullverzahnung |
+| **Teilkreisdurchmesser ($d$)** | 54,000 mm | 162,000 mm | $d = m \cdot z$ |
+| **Grundkreisdurchmesser ($d_b$)** | 50,743 mm | 152,230 mm | $d_b = d \cos\alpha_0$ |
+| **Kopfkreisdurchmesser ($d_a$)** | 60,000 mm | 168,000 mm | Toleranz 0 / -0,040 mm |
+| **Fußkreisdurchmesser ($d_f$)** | 46,500 mm | 154,500 mm | $h_f = 1{,}25 m$ |
+| **Zahnhöhe ($h$)** | 6,750 mm | 6,750 mm | $h = 2{,}25 m$ |
 | **Gepaarungszähnezahl** | 54 | 18 | Gegenrad |
-| **Achsabstand ($a$)** | 108.000 mm | 108.000 mm | Toleranz ±0.020 mm |
-| **Profilüberdeckung ($\epsilon_\alpha$)** | 1.65 (1.648755) | 1.65 (1.648755) | Mindestwert $\ge 1.20$ erfüllt |
-| **Eingriffslänge ($g_\alpha$)** | 14.602 mm | 14.602 mm | Wirksamer Eingriffsweg |
-| **Grundteilung ($p_b$)** | 8.856 mm | 8.856 mm | $p_b = \pi m \cos\alpha_0$ |
+| **Achsabstand ($a$)** | 108,000 mm | 108,000 mm | Toleranz ±0,020 mm |
+| **Profilüberdeckung ($\epsilon_\alpha$)** | 1,65 (1,648755) | 1,65 (1,648755) | Mindestwert $\ge 1{,}20$ erfüllt |
+| **Eingriffslänge ($g_\alpha$)** | 14,602 mm | 14,602 mm | Wirksamer Eingriffsweg |
+| **Grundteilung ($p_b$)** | 8,856 mm | 8,856 mm | $p_b = \pi m \cos\alpha_0$ |
 | **Verzahnungsqualität** | DIN Qualität 5 (Präzisionsstufe) | DIN Qualität 5 (Präzisionsstufe) | DIN 3962 / ISO 1328-1 |
-| **Normalflankenspiel ($j_n$)** | 0.080 ~ 0.130 mm | 0.080 ~ 0.130 mm | Betriebsflankenspiel |
+| **Normalflankenspiel ($j_n$)** | 0,080 ~ 0,130 mm | 0,080 ~ 0,130 mm | Betriebsflankenspiel |
 
 ---
 
@@ -341,35 +345,35 @@ $$
 F_t = \frac{2000 T_1}{d_1}, \quad F_r = F_t \tan\alpha_0, \quad F_n = \frac{F_t}{\cos\alpha_0} = \sqrt{F_t^2 + F_r^2}
 $$
 
-Für das Referenzritzel bei $T_1 = 100.0\text{ N}\cdot\text{m}$:
+Für das Referenzritzel bei $T_1 = 100{,}0\text{ N}\cdot\text{m}$:
 
 $$
-F_t = 3703.703704\text{ N}, \quad F_r = 1348.037905\text{ N}, \quad F_n = 3941.399157\text{ N}
+F_t = 3703{,}703704\text{ N}, \quad F_r = 1348{,}037905\text{ N}, \quad F_n = 3941{,}399157\text{ N}
 $$
 
 ### Mechanische Begründung der ISO 6336 Methode B (Biegebruch am HPSTC)
 
 Ein verbreiteter Trugschluss besteht in der Annahme, die maximale Zahnfußbiegespannung trete bei Lastangriff am Zahnkopf (Punkt E) auf. Tatsächlich wird der Dauerfestigkeitsnachweis nach ISO 6336 Methode B am **äußeren Einzeleingriffspunkt (Punkt D, HPSTC)** geführt:
 
-1. **Zahnkopfberührung (Punkt E)**: Befindet sich das Zahnpaar bei Punkt E, steht das nachfolgende Paar bereits bei Punkt B im Eingriff ($s_E - s_B = p_b$). Die Last verteilt sich auf zwei Zähne ($F_{n,E} \approx 0.5 F_n$).
-2. **HPSTC (Punkt D)**: Punkt D ist der äußerste Punkt des Einzeleingriffs. Hier greift die volle Zahnkraft zu 100% an einem einzelnen Zahn an ($F_{n,D} = 1.0 F_n$).
+1. **Zahnkopfberührung (Punkt E)**: Befindet sich das Zahnpaar bei Punkt E, steht das nachfolgende Paar bereits bei Punkt B im Eingriff ($s_E - s_B = p_b$). Die Last verteilt sich auf zwei Zähne ($F_{n,E} \approx 0{,}5 F_n$).
+2. **HPSTC (Punkt D)**: Punkt D ist der äußerste Punkt des Einzeleingriffs. Hier greift die volle Zahnkraft zu 100% an einem einzelnen Zahn an ($F_{n,D} = 1{,}0 F_n$).
 3. **Vergleich der Biegemomente**: Mit dem Hebelarm $h_D$ bei Punkt D und $h_E$ bei Punkt E:
 
 $$
-M_{b,D} = 1.0 F_n \cdot h_D, \quad M_{b,E} \approx 0.5 F_n \cdot h_E \approx 0.5 F_n (1.20 h_D) = 0.60 F_n h_D
+M_{b,D} = 1{,}0 F_n \cdot h_D, \quad M_{b,E} \approx 0{,}5 F_n \cdot h_E \approx 0{,}5 F_n (1{,}20 h_D) = 0{,}60 F_n h_D
 $$
 
-Wegen $h_E \approx 1.20 h_D$ ergibt sich das Verhältnis:
+Wegen $h_E \approx 1{,}20 h_D$ ergibt sich das Verhältnis:
 
 $$
-\frac{M_{b,D}}{M_{b,E}} \approx \frac{1.0 F_n h_D}{0.60 F_n h_D} \approx 1.666667 > 1.0
+\frac{M_{b,D}}{M_{b,E}} \approx \frac{1{,}0 F_n h_D}{0{,}60 F_n h_D} \approx 1{,}67 > 1{,}0
 $$
 
-Das Biegemoment bei Punkt D ist rund 1.67-mal größer als bei Punkt E. Zahnfußbrüche entstehen ausnahmslos durch diese maximale Zugspannung bei Punkt D.
+Das Biegemoment bei Punkt D ist rund 1,67-mal größer als bei Punkt E. Zahnfußbrüche entstehen ausnahmslos durch diese maximale Zugspannung bei Punkt D.
 
 ### Lagerreaktionen bei beidseitig gelagerter Welle
 
-Für eine Welle mit Lagerabstand $L = 100.0\text{ mm}$ und Ritzelabstand $L_1 = 40.0\text{ mm}$ von Lager A:
+Für eine Welle mit Lagerabstand $L = 100{,}0\text{ mm}$ und Ritzelabstand $L_1 = 40{,}0\text{ mm}$ von Lager A:
 
 $$
 R_{Ax} = F_t \frac{L - L_1}{L}, \quad R_{Bx} = F_t \frac{L_1}{L}, \quad R_{Ay} = F_r \frac{L - L_1}{L}, \quad R_{By} = F_r \frac{L_1}{L}
@@ -381,7 +385,7 @@ $$
 F_{rA} = \sqrt{R_{Ax}^2 + R_{Ay}^2} = F_n \frac{L - L_1}{L}, \quad F_{rB} = \sqrt{R_{Bx}^2 + R_{By}^2} = F_n \frac{L_1}{L}
 $$
 
-Die Auswertung liefert $F_{rA} = 2364.839494\text{ N}$ und $F_{rB} = 1576.559663\text{ N}$, die als Eingangsgrößen für die Lagerlebensdauerrechnung ($L_{10h}$) dienen.
+Die Auswertung liefert $F_{rA} = 2364{,}839494\text{ N}$ und $F_{rB} = 1576{,}559663\text{ N}$, die als Eingangsgrößen für die Lagerlebensdauerrechnung ($L_{10h}$) dienen.
 
 ---
 
@@ -391,7 +395,7 @@ Die Auswertung liefert $F_{rA} = 2364.839494\text{ N}$ und $F_{rB} = 1576.559663
 
 | Begriff | Koreanischer Standard (KS B 0102) | ISO 21771:2007 | DIN 3960 | AGMA 9005-F16 / 2001 | Earle Buckingham (1949) |
 |:---|:---:|:---:|:---:|:---:|:---:|
-| **Eingriffslinie** | Eingriffslinie | Line of action | Eingriffslinie | Line of action | Line of action |
+| **Eingriffslinie** | Action line | Line of action | Eingriffslinie | Line of action | Line of action |
 | **Überdeckung** | Profilüberdeckung $\epsilon_\alpha$ | Transverse contact ratio $\epsilon_\alpha$ | Profilüberdeckung $\epsilon_\alpha$ | Contact ratio $m_p$ | Contact ratio CR |
 | **Grundteilung** | Grundteilung $p_b$ | Base pitch $p_b$ | Grundteilung $p_b$ | Base pitch $p_b$ | Normal pitch $p_N$ |
 | **Eingriffsbeginn** | Punkt A (SAP) | Point A ($E_A$) | Punkt A | SAP | Point A |
@@ -399,7 +403,7 @@ Die Auswertung liefert $F_{rA} = 2364.839494\text{ N}$ und $F_{rB} = 1576.559663
 | **Wälzpunkt** | Wälzpunkt $C$ / $P$ | Pitch point $C$ / $P$ | Wälzpunkt $C$ | Pitch point | Pitch point |
 | **Äußerer Einzeleingriff** | Punkt D (HPSTC) | Point D ($D$) | Punkt D | HPSTC | Point D |
 | **Eingriffsende** | Punkt E (EAP) | Point E ($E_E$) | Punkt E | EAP | Point E |
-| **Spezifisches Gleiten** | Spezifisches Gleiten $\sigma$ / $k$ | Specific sliding $\sigma$ / $k$ | Spezifisches Gleiten $g$ | Specific sliding $\sigma$ | Specific sliding |
+| **Spezifisches Gleiten** | Spezifisches Gleiten $\sigma$ / $k$ | Specific sliding $\sigma$ / $k$ | Spezifisches Gleiten $\zeta$ | Specific sliding $\sigma$ | Specific sliding |
 | **Biegebruch-Referenz** | Punkt D (HPSTC) | Point D (ISO 6336-3 Method B) | Punkt D (DIN 3990) | HPSTC (AGMA 2001) | Point D |
 
 ### Literaturverzeichnis

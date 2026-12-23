@@ -48,11 +48,11 @@ $$v = r_1 \omega_1 = r_2 \omega_2 \quad \Longrightarrow \quad i = \frac{\omega_1
 In realen mechanischen Systemen weisen Reibräder jedoch gravierende physikalische Grenzen auf:
 
 1. **Schlupf und Verlust der Phasensynchronisation**: Übersteigt das geforderte Drehmoment $T_1$ das Grenzdrehmoment $\mu_s r_1 F_N$ oder sinkt der Reibbeiwert durch Schmieröleintrag, Feuchtigkeit oder Verschleiß, tritt sofortiger Schlupf auf. Infolgedessen schwankt das Geschwindigkeitsverhältnis $i(t)$, was Reibräder für phasensynchrone Antriebe unbrauchbar macht.
-2. **Übermäßige Lager- und Wellenbelastung**: Um eine Nutzumfangskraft $F_t$ schlupffrei zu übertragen, verlangt das Reibungsgesetz eine permanente Mindest-Anpresskraft von $F_N \ge F_t / \mu_s$. Für typische Stahl-Stahl-Gleitkontakte unter Grenzschmierung ($\mu_s \approx 0.15$) ergibt sich quantitativ:
-$$F_N \ge \frac{F_t}{\mu_s} = \frac{F_t}{0.15} \approx 6.67 F_t \approx 6.7 F_t$$
-Das bedeutet, dass permanent eine gewaltige Anpresskraft vom **rund 6.7-fachen der eigentlichen Nutzkraft** auf Wellen und Lager wirken muss. Vergleicht man dies mit der radialen Wellenabdrängkraft einer standardmäßigen Evolventenverzahnung ($\alpha = 20^\circ$) von $F_r = F_t \tan 20^\circ \approx 0.364 F_t$, offenbart sich eine extreme Diskrepanz:
-$$\frac{F_{N,\mathrm{friction}}}{F_{r,\mathrm{gear}}} = \frac{6.67 F_t}{0.364 F_t} \approx 18.3$$
-Die Lagerbelastung eines Reibradgetriebes ist mehr als 18-mal so hoch wie bei einem entsprechenden Zahnradgetriebe, was zu vorzeitiger Lagerermüdung und massiven Gehäusestrukturen führt.
+2. **Übermäßige Lager- und Wellenbelastung**: Um eine Nutzumfangskraft $F_t$ schlupffrei zu übertragen, verlangt das Reibungsgesetz eine permanente Mindest-Anpresskraft von $F_N \ge F_t / \mu_s$. Für typische trockene oder leicht geschmierte Stahl-Stahl-Kontakte ($\mu_s \approx 0{,}15$; Grenzschmierung liegt typischerweise bei $0{,}08\text{–}0{,}12$) ergibt sich quantitativ:
+$$F_N \ge \frac{F_t}{\mu_s} = \frac{F_t}{0{,}15} \approx 6{,}67 F_t \approx 6{,}7 F_t$$
+Das bedeutet, dass permanent eine gewaltige Anpresskraft vom **rund 6,7-fachen der eigentlichen Nutzkraft** auf Wellen und Lager wirken muss. Vergleicht man dies mit der radialen Wellenabdrängkraft einer standardmäßigen Evolventenverzahnung ($\alpha = 20^\circ$) von $F_r = F_t \tan 20^\circ \approx 0{,}364 F_t$, offenbart sich eine extreme Radialkomponenten-Diskrepanz:
+$$\frac{F_{N,\mathrm{friction}}}{F_{r,\mathrm{gear}}} = \frac{6{,}67 F_t}{0{,}364 F_t} \approx 18{,}3$$
+Bezogen auf die Radialkomponente ist sie über 18-mal größer; selbst die **gesamte resultierende Lagerlast** inklusive Umfangskraft $F_t$ ist beim Reibrad ($\sqrt{6{,}67^2 + 1^2}\,F_t \approx 6{,}74 F_t$) **rund 6,3-mal** so hoch wie beim Zahnrad ($F_n = F_t / \cos 20^\circ \approx 1{,}064 F_t$).
 3. **Reibungswärme und Verschleiß**: Sobald Schlupf auftritt, entsteht an der Kontaktlinie intensive Reibungswärme, die zu ungleichmäßigem Abrieb und drastischem Wirkungsgradabfall führt.
 
 ### Vergleich: Reibrad vs Evolventen-Zahnradgetriebe
@@ -63,8 +63,8 @@ Die Lagerbelastung eines Reibradgetriebes ist mehr als 18-mal so hoch wie bei ei
 | :--- | :--- | :--- |
 | **Kraft- und Leistungsübertragung** | Kontakt-Reibschluss ($F_t \le \mu_s F_N$) | Formschlüssiger Verzahnungseingriff |
 | **Drehzahlverhältnis und Synchronisation** | Schlupf möglich ($\Delta v \ne 0$, $i$ schwankt) | Theoretisch exakte Drehzahltreue ($i = u = z_2/z_1 = \mathrm{const}$) |
-| **Lager- und Wellenbelastung** | Hohe Normalkraft $F_N \approx 6.7 F_t$ erforderlich | Reine drehmomentproportionale Betriebslast ($F_r \approx 0.364 F_t$) |
-| **Hochlast-Zuverlässigkeit** | Durchrutschen bei Überlast (starker Verschleiß) | Formschlüssiger Verzahnungseingriff (Wirkungsgrad 98~99.5%) |
+| **Lager- und Wellenbelastung** | Hohe Normalkraft $F_N \approx 6{,}7 F_t$ erforderlich | Reine drehmomentproportionale Betriebslast ($F_r \approx 0{,}364 F_t$) |
+| **Hochlast-Zuverlässigkeit** | Durchrutschen bei Überlast (starker Verschleiß) | Formschlüssiger Verzahnungseingriff (Wirkungsgrad 98–99,5%) |
 
 ---
 
@@ -82,11 +82,11 @@ Rotiert der Antriebsmotor mit konstanter Winkelgeschwindigkeit $\omega_1$, und b
 
 $$\alpha_2(t) = \frac{d\omega_2}{dt} = \frac{d\omega_2}{d\theta_1} \frac{d\theta_1}{dt} = \frac{d}{d\theta_1}\left(\frac{\omega_1}{i(\theta_1)}\right) \cdot \omega_1 = -\frac{\omega_1^2}{[i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1} \ne 0$$
 
-Gilt $di/d\theta_1 \ne 0$, entsteht an der Abtriebswelle zwangsläufig eine Winkelbeschleunigung $\alpha_2(t)$. Entscheidend ist, dass diese Beschleunigung quadratisch mit der Antriebsdrehzahl wächst ($\omega_1^2$). Nach Newtons zweitem Gesetz erzeugen Massenträgheitsmoment $I$ und Wälzkreisradius $r_2$ ein dynamisches Stoßmoment $T_{dyn}(t)$ und Zahnnormalkräfte $F_{dyn}(t)$:
+Gilt $di/d\theta_1 \ne 0$, entsteht an der Abtriebswelle zwangsläufig eine Winkelbeschleunigung $\alpha_2(t)$. Entscheidend ist, dass diese Beschleunigung quadratisch mit der Antriebsdrehzahl wächst ($\omega_1^2$). Nach Newtons zweitem Gesetz erzeugen Massenträgheitsmoment $I$ und Wälzkreisradius $r_2$ ein dynamisches Stoßmoment $T_{dyn}(t)$ und dynamische Umfangskräfte $F_{t,dyn}(t)$:
 
 $$T_{dyn}(t) = I \cdot \alpha_2(t) = -I \frac{\omega_1^2}{[i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
 
-$$F_{dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
+$$F_{t,dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
 
 Diese Stoßkräfte treffen die Zähne mit Frequenzen von Dutzenden bis Hunderten Hertz, was zu Lärm, Schwingungen und vorzeitigem Zahnbruch führt. Zahnradtechnik bedeutet daher, **eine Kurvengeometrie zu finden, die über den gesamten Eingriff eine streng konstante Winkelgeschwindigkeit ($d\omega_2/dt \equiv 0$) garantiert**.
 
@@ -157,7 +157,7 @@ Die Geschwindigkeitsdifferenz in Tangentialrichtung $t$-$t$ ist die Relativgleit
 
 $$v_g = v_{t1} - v_{t2}$$
 
-Die Gleitgeschwindigkeit $v_g$ verschwindet **nur im Wälzpunkt $P$ ($K = P$)**, an dem $v_{t1} = v_{t2}$ gilt ($v_g = 0$, reines Wälzen). An allen anderen Berührpunkten entlang der Eingriffslinie ($K \ne P$) weichen die Tangentialgeschwindigkeiten voneinander ab, sodass zwangsläufig ein Flankengleiten ($v_g \ne 0$) auftritt. Konkret ist die Flankentangentialgeschwindigkeit proportional zum jeweiligen Krümmungsradius: $v_{t1} = \omega_1 \cdot N_1 K = \omega_1 (N_1 P + PK)$ und $v_{t2} = \omega_2 \cdot N_2 K = \omega_2 (N_2 P - PK)$. Da sich im Wälzpunkt $P$ die Terme $\omega_1 \cdot N_1 P = \omega_2 \cdot N_2 P$ aufheben, wächst die Gleitgeschwindigkeit exakt proportional zum Abstand $PK$:
+Die Gleitgeschwindigkeit $v_g$ verschwindet **nur im Wälzpunkt $P$ ($K = P$)**, an dem $v_{t1} = v_{t2}$ gilt ($v_g = 0$, reines Wälzen). An allen anderen Berührpunkten entlang der Eingriffslinie ($K \ne P$) weichen die Tangentialgeschwindigkeiten voneinander ab, sodass zwangsläufig ein Flankengleiten ($v_g \ne 0$) auftritt. Für Außenverzahnungen ist die Flankentangentialgeschwindigkeit proportional zum jeweiligen Krümmungsradius: $v_{t1} = \omega_1 \cdot N_1 K = \omega_1 (N_1 P + PK)$ und $v_{t2} = \omega_2 \cdot N_2 K = \omega_2 (N_2 P - PK)$. Da sich im Wälzpunkt $P$ die Terme $\omega_1 \cdot N_1 P = \omega_2 \cdot N_2 P$ aufheben, wächst die Gleitgeschwindigkeit exakt proportional zum Abstand $PK$ (für Innenverzahnungen gilt $|\omega_1 - \omega_2| \cdot PK$):
 
 $$v_g(K) = (\omega_1 + \omega_2) \cdot PK$$
 
@@ -196,14 +196,14 @@ Evolventenverzahnungen besitzen die Eigenschaft der **Achsabstandsinvarianz**:
 3. Der Wälzpunkt $P$ teilt den Achsabstand stets im Verhältnis der Wälzkreisradien $r_{w2}/r_{w1}$:
    $$\frac{O_2 P}{O_1 P} = \frac{r_{w2}}{r_{w1}} = \frac{r_{b2}}{r_{b1}} = \mathrm{Constant}$$
 
-Die durch den Betriebswälzpunkt $P$ verlaufenden Kreise heißen **Betriebswälzkreise ($d_{w1}, d_{w2}$)** und stehen mit den Bezugsdurchmessern ($d_1 = mz_1, d_2 = mz_2$) im Zusammenhang:
+Die durch den Betriebswälzpunkt $P$ verlaufenden Kreise heißen **Betriebswälzkreise ($d_{w1}, d_{w2}$)**. Für Außenverzahnungen (Ritzel $z_1 \le z_2$, $u = z_2/z_1$) beim geänderten Achsabstand $a'$ stehen sie mit den Bezugsdurchmessern ($d_1 = mz_1, d_2 = mz_2$) im Zusammenhang (wobei $a'$ durch die Profilüberdeckung $\epsilon_\alpha > 1{,}0$ und Kopfeingriffsgrenzen nach oben beschränkt ist):
 
 $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2} = u \cdot d_{w1} = d_2 \frac{\cos\alpha}{\cos\alpha_w}$$
 
 Nur beim Standardachsabstand ($a' = a$) stimmen Wälzkreise und Teilkreise überein ($d_{w1} = d_1, d_{w2} = d_2, \alpha_w = \alpha$). Bei vergrößertem Achsabstand $a'$:
 1. Bleibt die Eingriffslinie eine gerade Linie auf der gemeinsamen inneren Grundkreistangente.
 2. Vergrößert sich lediglich der Betriebseingriffswinkel von $\alpha$ auf $\alpha_w$ ($\cos\alpha_w = a \cos\alpha / a'$).
-3. Bleibt das Übersetzungsverhältnis mit $\omega_1/\omega_2 = r_{b2}/r_{b1} = z_2/z_1$ und $0.000000$ Abweichung exakt konstant.
+3. Bleibt das Übersetzungsverhältnis mit $\omega_1/\omega_2 = r_{b2}/r_{b1} = z_2/z_1$ und $0{,}000000$ Abweichung exakt konstant.
 
 ---
 
@@ -211,14 +211,14 @@ Nur beim Standardachsabstand ($a' = a$) stimmen Wälzkreise und Teilkreise über
 
 ### 5.1 Zähnezahl (z)
 
-In der Getriebetechnik bezeichnet das Drehzahlverhältnis die **Übersetzung ($i = \omega_1 / \omega_2 = n_1 / n_2$)**, während das Zähnezahlverhältnis als **Zähnezahlverhältnis ($u = z_2 / z_1 \ge 1.0$)** definiert ist:
+In der Getriebetechnik bezeichnet das Drehzahlverhältnis die **Übersetzung ($i = \omega_1 / \omega_2 = n_1 / n_2$)**, während das Zähnezahlverhältnis als **Zähnezahlverhältnis ($u = z_2 / z_1 \ge 1{,}0$)** definiert ist:
 
 $$i = \frac{\omega_1}{\omega_2} = \frac{n_1}{n_2}$$
 
-$$u = \frac{z_2}{z_1} \ge 1.0$$
+$$u = \frac{z_2}{z_1} \ge 1{,}0$$
 
-Nach DIN 3960 und ISO 6336 wird in den Tragfähigkeitsberechnungen für Zahnflanken- und Fußfestigkeit stets $u \ge 1.0$ gefordert. Für ritzelgetriebene Untersetzungsgetriebe gilt $i = u$. Bei ins Schnelle übersetzenden Getrieben (Großrad treibt Ritzel) beträgt die Übersetzung $i = 1/u < 1.0$, während das Zähnezahlverhältnis $u$ nach Norm stets als $u = z_2 / z_1 \ge 1.0$ definiert bleibt.
-Grenzzähnezahl zur Vermeidung von Unterschnitt: $z \ge 17$ (bei Standard-Eingriffswinkel $\alpha = 20^\circ$).
+Nach DIN 3960 und ISO 6336 wird in den Tragfähigkeitsberechnungen für Zahnflanken- und Fußfestigkeit stets $u \ge 1{,}0$ gefordert. Für ritzelgetriebene Untersetzungsgetriebe gilt $i = u$. Bei ins Schnelle übersetzenden Getrieben (Großrad treibt Ritzel) beträgt die Übersetzung $i = 1/u < 1{,}0$, während das Zähnezahlverhältnis $u$ nach Norm stets als $u = z_2 / z_1 \ge 1{,}0$ definiert bleibt.
+Bei Standard-Eingriffswinkel $\alpha = 20^\circ$ beträgt die theoretische Grenzzähnezahl ohne Unterschnitt $z_{\min} = 2 / \sin^2 20^\circ \approx 17{,}1$ (streng genommen 18 Zähne); in der Praxis gilt $z \ge 17$, da der Unterschnitt bei $z = 17$ vernachlässigbar gering ist.
 
 ### 5.2 Normaleingriffswinkel (α)
 
@@ -229,7 +229,7 @@ $$F_t = F_n \cos\alpha$$
 $$F_r = F_n \sin\alpha = F_t \tan\alpha$$
 
 - **Größerer Eingriffswinkel ($\alpha = 25^\circ$)**: Breiterer Zahnfuß, höhere Zahnfußtragfähigkeit, jedoch höhere radiale Lagerbelastung $F_r$.
-- **Kleinerer Eingriffswinkel ($\alpha = 14.5^\circ$)**: Geringere Lagerbelastung, aber schmalerer Zahnfuß und frühere Unterschnittgefahr.
+- **Kleinerer Eingriffswinkel ($\alpha = 14{,}5^\circ$)**: Geringere Lagerbelastung, aber schmalerer Zahnfuß und frühere Unterschnittgefahr.
 
 ### 5.3 Modul (m) und Teilung (p)
 
@@ -245,12 +245,12 @@ Normmodulreihen nach ISO 54 und DIN 780:
 
 | Reihe | Standardmodul $m$ [mm] |
 | :--- | :--- |
-| **Reihe 1 (Vorzugsreihe)** | 0.5, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0 |
-| **Reihe 2 (Zusatzreihe)** | 0.7, 0.9, 1.75, 2.25, 2.75, 3.5, 4.5, 5.5, 7.0, 9.0, 11.0, 14.0, 18.0 |
+| **Reihe 1 (Vorzugsreihe)** | 0,5; 0,6; 0,8; 1,0; 1,25; 1,5; 2,0; 2,5; 3,0; 4,0; 5,0; 6,0; 8,0; 10,0; 12,0; 16,0; 20,0 |
+| **Reihe 2 (Zusatzreihe)** | 0,7; 0,9; 1,75; 2,25; 2,75; 3,5; 4,5; 5,5; 7,0; 9,0; 11,0; 14,0; 18,0 |
 
 ### 5.4 Geometriegleichungen für Stirnräder
 
-Für eine standardmäßige Null-Stirnradverzahnung (Standard Full-Depth Spur Gear nach ISO 53 / DIN 867: Kopfhöhenbeiwert $h_a^* = 1.0$, Kopfspielbeiwert $c^* = 0.25$):
+Für eine standardmäßige Null-Stirnradverzahnung (Standard Full-Depth Spur Gear nach ISO 53 / DIN 867: Kopfhöhenbeiwert $h_a^* = 1{,}0$, Kopfspielbeiwert $c^* = 0{,}25$):
 
 1. **Teilkreisdurchmesser (Reference Pitch Diameter)**:
    $$d = m \cdot z$$
@@ -259,7 +259,7 @@ Für eine standardmäßige Null-Stirnradverzahnung (Standard Full-Depth Spur Gea
 3. **Kopfkreisdurchmesser (Tip Diameter)**:
    $$d_a = d + 2h_a = d + 2m = m(z + 2)$$
 4. **Fußkreisdurchmesser (Root Diameter)**:
-   $$d_f = d - 2h_f = d - 2(1 + c^*)m = m(z - 2.5)$$
+   $$d_f = d - 2h_f = d - 2(1 + c^*)m = m(z - 2{,}5)$$
 5. **Standard-Achsabstand (Standard Center Distance)**:
    $$a = \frac{d_1 + d_2}{2} = \frac{m(z_1 + z_2)}{2}$$
 6. **Zahndicke und Zahnlücke (Tooth Thickness & Space Width)**:
@@ -276,15 +276,15 @@ Im realen Getriebebetrieb ist ein ausreichendes **Flankenspiel ($j_t > 0$)** zwi
 | Parameter | Symbol | Formel | Norm-Standard |
 | :--- | :---: | :--- | :--- |
 | Modul | $m$ | $m = d / z$ | Normreihe |
-| Eingriffswinkel | $\alpha$ | Bezugswinkel | $20.0^\circ$ |
+| Eingriffswinkel | $\alpha$ | Bezugswinkel | $20{,}0^\circ$ |
 | Zähnezahl | $z$ | $z = d / m$ | Ganzzahl ($z \ge 17$) |
 | Teilung | $p$ | $p = \pi m$ | — |
 | Teilkreisdurchmesser (Reference Diameter) | $d$ | $d = m z$ | — |
 | Grundkreisdurchmesser | $d_b$ | $d_b = m z \cos\alpha$ | — |
-| Kopfhöhe | $h_a$ | $h_a = h_a^* \cdot m$ | $h_a^* = 1.000$ |
-| Fußhöhe | $h_f$ | $h_f = (h_a^* + c^*) \cdot m$ | $c^* = 0.250$ |
+| Kopfhöhe | $h_a$ | $h_a = h_a^* \cdot m$ | $h_a^* = 1{,}000$ |
+| Fußhöhe | $h_f$ | $h_f = (h_a^* + c^*) \cdot m$ | $c^* = 0{,}250$ |
 | Kopfkreisdurchmesser | $d_a$ | $d_a = d + 2m$ | — |
-| Fußkreisdurchmesser | $d_f$ | $d_f = d - 2.5m$ | — |
+| Fußkreisdurchmesser | $d_f$ | $d_f = d - 2{,}5m$ | — |
 | Achsabstand | $a$ | $a = m(z_1 + z_2) / 2$ | — |
 | Zahndicke | $s$ | $s = \pi m / 2$ | Nennwert vor Flankenspielabzug ($j_t > 0$) |
 
@@ -293,51 +293,51 @@ Im realen Getriebebetrieb ist ein ausreichendes **Flankenspiel ($j_t > 0$)** zwi
 ### 6.2 Numerisches Nachrechenbeispiel
 
 **[Konstruktionsdaten]**
-- Modul: $m = 4.0\text{ mm}$
-- Eingriffswinkel: $\alpha = 20.0^\circ$ ($\cos 20^\circ \approx 0.9396926$)
+- Modul: $m = 4{,}0\text{ mm}$
+- Eingriffswinkel: $\alpha = 20{,}0^\circ$ ($\cos 20^\circ \approx 0{,}9396926$)
 - Ritzelzähnezahl: $z_1 = 19$
 - Radzähnezahl: $z_2 = 57$
-- Profilverschiebungsfaktor: $x_1 = x_2 = 0.000$ (Null-Verzahnung)
+- Profilverschiebungsfaktor: $x_1 = x_2 = 0{,}000$ (Null-Verzahnung)
 
 ---
 
 #### Schritt 1: Zähnezahlverhältnis und Teilung
 - Zähnezahlverhältnis (Gear Ratio $u$):
-  $$u = \frac{z_2}{z_1} = \frac{57}{19} = 3.000000$$
-  (Bei Ritzelantrieb zur Untersetzung entspricht die Übersetzung $i = u = 3.000000$)
+  $$u = \frac{z_2}{z_1} = \frac{57}{19} = 3{,}000000$$
+  (Bei Ritzelantrieb zur Untersetzung entspricht die Übersetzung $i = u = 3{,}000000$)
 - Teilung:
-  $$p = \pi \cdot m = 3.14159265 \times 4.0 = 12.566371\text{ mm}$$
+  $$p = \pi \cdot m = 3{,}14159265 \times 4{,}0 = 12{,}566371\text{ mm}$$
 - Zahndicke und Zahnlückenweite:
-  $$s = e = \frac{p}{2} = \frac{12.566371}{2} = 6.283185\text{ mm}$$
+  $$s = e = \frac{p}{2} = \frac{12{,}566371}{2} = 6{,}283185\text{ mm}$$
 
 #### Schritt 2: Teilkreis- und Grundkreisdurchmesser
 - Ritzel-Teilkreisdurchmesser:
-  $$d_1 = m \cdot z_1 = 4.0 \times 19 = 76.000000\text{ mm}$$
+  $$d_1 = m \cdot z_1 = 4{,}0 \times 19 = 76{,}000000\text{ mm}$$
 - Rad-Teilkreisdurchmesser:
-  $$d_2 = m \cdot z_2 = 4.0 \times 57 = 228.000000\text{ mm}$$
+  $$d_2 = m \cdot z_2 = 4{,}0 \times 57 = 228{,}000000\text{ mm}$$
 - Ritzel-Grundkreisdurchmesser:
-  $$d_{b1} = d_1 \cos 20^\circ = 76.0 \times 0.93969262 = 71.416639\text{ mm}$$
+  $$d_{b1} = d_1 \cos 20^\circ = 76{,}0 \times 0{,}93969262 = 71{,}416639\text{ mm}$$
 - Rad-Grundkreisdurchmesser:
-  $$d_{b2} = d_2 \cos 20^\circ = 228.0 \times 0.93969262 = 214.249918\text{ mm}$$
+  $$d_{b2} = d_2 \cos 20^\circ = 228{,}0 \times 0{,}93969262 = 214{,}249918\text{ mm}$$
 
 #### Schritt 3: Zahnhöhen- und Grenzkreisdurchmesser
-- Kopfhöhe: $h_a = 1.0 \times m = 4.000000\text{ mm}$
-- Fußhöhe: $h_f = 1.25 \times m = 5.000000\text{ mm}$
-- Gesamtzahnhöhe: $h = h_a + h_f = 9.000000\text{ mm}$
+- Kopfhöhe: $h_a = 1{,}0 \times m = 4{,}000000\text{ mm}$
+- Fußhöhe: $h_f = 1{,}25 \times m = 5{,}000000\text{ mm}$
+- Gesamtzahnhöhe: $h = h_a + h_f = 9{,}000000\text{ mm}$
 - Ritzel-Kopfkreisdurchmesser:
-  $$d_{a1} = d_1 + 2h_a = 76.0 + 2(4.0) = 84.000000\text{ mm}$$
+  $$d_{a1} = d_1 + 2h_a = 76{,}0 + 2(4{,}0) = 84{,}000000\text{ mm}$$
 - Rad-Kopfkreisdurchmesser:
-  $$d_{a2} = d_2 + 2h_a = 228.0 + 2(4.0) = 236.000000\text{ mm}$$
+  $$d_{a2} = d_2 + 2h_a = 228{,}0 + 2(4{,}0) = 236{,}000000\text{ mm}$$
 - Ritzel-Fußkreisdurchmesser:
-  $$d_{f1} = d_1 - 2h_f = 76.0 - 2(5.0) = 66.000000\text{ mm}$$
+  $$d_{f1} = d_1 - 2h_f = 76{,}0 - 2(5{,}0) = 66{,}000000\text{ mm}$$
 - Rad-Fußkreisdurchmesser:
-  $$d_{f2} = d_2 - 2h_f = 228.0 - 2(5.0) = 218.000000\text{ mm}$$
+  $$d_{f2} = d_2 - 2h_f = 228{,}0 - 2(5{,}0) = 218{,}000000\text{ mm}$$
 
 #### Schritt 4: Standard-Achsabstand und Radienverhältnis-Prüfung
 - Standard-Achsabstand:
-  $$a = \frac{d_1 + d_2}{2} = \frac{76.000000 + 228.000000}{2} = 152.000000\text{ mm}$$
+  $$a = \frac{d_1 + d_2}{2} = \frac{76{,}000000 + 228{,}000000}{2} = 152{,}000000\text{ mm}$$
 - Abgleich Grundkreisradien- zu Teilkreisradien-Verhältnis:
-  $$\frac{r_{b2}}{r_{b1}} = \frac{214.249918 / 2}{71.416639 / 2} = \frac{107.124959}{35.708320} = 3.000000$$
-  $$\frac{r_2}{r_1} = \frac{114.000000}{38.000000} = 3.000000$$
+  $$\frac{r_{b2}}{r_{b1}} = \frac{214{,}249918 / 2}{71{,}416639 / 2} = \frac{107{,}124959}{35{,}708320} = 3{,}000000$$
+  $$\frac{r_2}{r_1} = \frac{114{,}000000}{38{,}000000} = 3{,}000000$$
 
-Die Abweichung zwischen Grundkreisradienverhältnis ($r_{b2}/r_{b1}$) und Teilkreisradienverhältnis ($r_2/r_1$) beträgt exakt **$0.000000$** (dimensionslos), stimmt beim Standardachsabstand exakt mit dem Betriebswälzkreisradienverhältnis ($r_{w2}/r_{w1}$) überein und beweist das streng konstante Übersetzungs- und Zähnezahlverhältnis $i = u = 3.000000$ evolventengeometrisch.
+Die Abweichung zwischen Grundkreisradienverhältnis ($r_{b2}/r_{b1}$) und Teilkreisradienverhältnis ($r_2/r_1$) beträgt exakt **$0{,}000000$** (dimensionslos), stimmt beim Standardachsabstand exakt mit dem Betriebswälzkreisradienverhältnis ($r_{w2}/r_{w1}$) überein und beweist das streng konstante Übersetzungs- und Zähnezahlverhältnis $i = u = 3{,}000000$ evolventengeometrisch.

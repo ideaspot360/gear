@@ -31,8 +31,8 @@ Driven by demands for elevated transmission efficiency and compact gearbox envel
 
 As the cutting tool rolls past the pitch line toward the root, the tool tip sweeps across the active involute profile, mercilessly cutting away the very working tooth surface required to transmit torque. This destructive phenomenon is known as root undercutting. An undercut gear suffers two catastrophic engineering consequences:
 
-1. **Catastrophic Collapse of Bending Strength**: The root cross-sectional area is drastically hollowed out. Because root bending stress is inversely proportional to the square of tooth thickness (\sigma_F \propto 1/s_F^2), an undercut tooth initiates bending fatigue cracking at less than 30% of rated operating torque, leading to complete tooth shear within hours.
-2. **Contact Ratio Degradation and Impact Noise**: With the start of active profile (SAP) mutilated, the usable contact path along the line of action is severed. The transverse contact ratio (\epsilon_\alpha) drops well below the safe threshold of 1.20, causing severe mesh impact and loud gear whine noise throughout the drivetrain.
+1. **Catastrophic Collapse of Bending Strength**: The root cross-sectional area is drastically hollowed out. Because root bending stress is inversely proportional to the square of tooth thickness ($\sigma_F \propto 1/s_F^2$), an undercut tooth initiates bending fatigue cracking at less than 30% of rated operating torque, leading to complete tooth shear within hours.
+2. **Contact Ratio Degradation and Impact Noise**: With the start of active profile (SAP) mutilated, the usable contact path along the line of action is severed. The transverse contact ratio ($\epsilon_\alpha$) drops well below the safe threshold of 1.20, causing severe mesh impact and loud gear whine noise throughout the drivetrain.
 
 The singular rigorous mathematical antidote to this structural failure is the **radial translation of the tool datum line, formally designated as Profile Shift ($x$)**. Profile shift does not distort or re-cut the standard rack profile itself; rather, it shifts the generating rack pitch line radially outward (+) or inward (-) relative to the gear reference cylinder ($d = mz$) by a distance of $x \cdot m$.
 
@@ -86,7 +86,7 @@ For our benchmark 14-tooth pinion ($z_1 = 14, \alpha_0 = 20.0^\circ, h_a^* = 1.0
 
 $x_{\min 1} = 1.00 - \frac{14 \times \sin^2(20.0^\circ)}{2} = 1.00 - 0.818844 = 0.181156$
 
-While an outward shift of $x_1 \ge 0.181156$ prevents mathematical undercutting, conservative engineering practice recommends $x_1 \ge 0.28206$ to accommodate tool edge radius ($r_f^* = 0.38$) and manufacturing backlash allowances. In our benchmark design, **$x_1 = +0.350000$** is applied to ensure robust root strength and optimized specific sliding.
+While an outward shift of $x_1 \ge 0.181156$ prevents mathematical undercutting, conservative engineering practice applies additional positive shift margin to accommodate tool edge radius ($r_f^* = 0.38$) and manufacturing backlash allowances. In our benchmark design, **$x_1 = +0.350000$** is applied to ensure robust root strength and optimized specific sliding.
 
 ### Tooth Thickening and Dedendum Reinforcement
 
@@ -96,7 +96,7 @@ $$
 s = m \left( \frac{\pi}{2} + 2 x \tan\alpha_0 \right), \quad s_r = d_r \left( \frac{s}{d} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_r \right)
 $$
 
-where $\alpha_r = \arccos(d_b / d_r)$. Compared to the standard thickness $s_0 = \pi m / 2 \approx 4.712389\text{ mm}$, the shifted pinion thickness expands to $s_1 = 5.476726\text{ mm}$, an increase of $0.764337\text{ mm}$ (+16.2%). This substantially enlarges the root section modulus ($Z_F = b s_F^2 / 6$), elevating allowable root fatigue capacity by over 35%.
+where $\alpha_r = \arccos(d_b / d_r)$. Compared to the standard thickness $s_0 = \pi m / 2 \approx 4.712389\text{ mm}$, the shifted pinion thickness expands to $s_1 = 5.476726\text{ mm}$, an increase of $0.764337\text{ mm}$ (+16.2%). Using the simplified section-modulus ratio $(s_1/s_0)^2 \approx (1.162)^2 \approx 1.35$, allowable root fatigue capacity improves by roughly 35% (rigorous rating requires ISO 6336-3 form factor $Y_F$ and stress correction factor $Y_S$).
 
 ![Figure 1: Rack Cutter Generating Geometry and Undercut Elimination via Profile Shift](/images/part4/en/fig1_rack_cutter_shift_undercut.png)
 
@@ -122,13 +122,13 @@ $$
 
 where $\mathrm{inv}\,\alpha = \tan\alpha - \alpha$ must strictly be evaluated in **radians (rad)**. For standard pressure angle $\alpha_0 = 20.0^\circ$, $\mathrm{inv}\,(20^\circ) = 0.0149043839\text{ rad}$. Substituting benchmark parameters ($z_1 = 14, z_2 = 42, \Sigma x = 0.50$):
 
-$\mathrm{inv}\,\alpha_w = 0.0149043839 + 2 \times \frac{0.50}{56} \times \tan(20^\circ) = 0.0214038115\text{ rad}$
+$\mathrm{inv}\,\alpha_w = 0.0149043839 + 2 \times \frac{0.50}{56} \times \tan(20^\circ) = 0.0149043839 + 0.0064994685 = 0.0214038523\text{ rad}$
 
 Because the involute function is transcendental, its inverse is obtained numerically via Newton-Raphson iteration:
 
 $\alpha_{k+1} = \alpha_k - \frac{\tan\alpha_k - \alpha_k - \mathrm{inv}\,\alpha_w}{\tan^2 \alpha_k}$
 
-Starting from $\alpha^{(0)} = 20.0^\circ$, the solver converges in 4 iterations to **$\alpha_w = 22.462989^\circ$ ($0.392053\text{ rad}$)**. The working pitch circle diameters expand to $d_{w1} = d_{b1} / \cos\alpha_w = 42.707452\text{ mm}$ and $d_{w2} = d_{b2} / \cos\alpha_w = 128.122357\text{ mm}$, strictly distinct from standard reference pitch diameters ($d_1 = 42.000000\text{ mm}, d_2 = 126.000000\text{ mm}$).
+Starting from $\alpha^{(0)} = 20.0^\circ$, the solver converges in 4 iterations by residual (3rd-step residual $\approx 5.09 \times 10^{-9}$, 4th-step $\approx 4.34 \times 10^{-16} < 10^{-14}$; 5th step for $|\Delta\alpha| < 10^{-14}$ with $2.55 \times 10^{-15}$) to **$\alpha_w = 22.462989^\circ$ ($0.392053\text{ rad}$)**. The working pitch circle diameters expand to $d_{w1} = d_{b1} / \cos\alpha_w = 42.707452\text{ mm}$ and $d_{w2} = d_{b2} / \cos\alpha_w = 128.122357\text{ mm}$, strictly distinct from standard reference pitch diameters ($d_1 = 42.000000\text{ mm}, d_2 = 126.000000\text{ mm}$).
 
 ### Operating Center Distance $a'$, Modification Coefficient $y$, and Crest Shortening $\Delta y \equiv k$
 
@@ -140,7 +140,7 @@ $$
 
 For standard center distance $a = 3.0 \times (14 + 42) / 2 = 84.000000\text{ mm}$:
 
-$a' = 84.000000 \times \frac{\cos(20.0^\circ)}{\cos(22.462989^\circ)} = 85.414904\text{ mm}$
+$a' = 84.000000 \times \frac{\cos(20.0^\circ)}{\cos(22.462989^\circ)} = 84.000000 \times \frac{0.93969262}{0.92412654} = 85.414904\text{ mm}$
 
 The center distance expands by $\Delta a = a' - a = 1.414904\text{ mm}$, corresponding to a center distance modification coefficient $y$:
 
@@ -172,7 +172,7 @@ $$
 s_a = d_a \left( \frac{s}{d} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_a \right) \ge 0.25 m
 $$
 
-where pinion tip pressure angle is $\alpha_{a1} = \arccos(d_{b1} / d_{a1}) = 37.771239^\circ$, yielding **$s_{a1} = 1.480339\text{ mm}$**.
+where pinion tip pressure angle is $\alpha_{a1} = \arccos(d_{b1} / d_{a1}) = 37.772279^\circ$, yielding **$s_{a1} = 1.480339\text{ mm}$**.
 
 International standards (ISO 21771 and DIN 3960) mandate $s_a \ge 0.25 m$ ($0.750000\text{ mm}$ for $m=3.0$) to avoid through-carburizing brittleness and tip chipping. Our benchmark design secures $s_{a1} = 1.480339\text{ mm}$ ($0.493 m$), offering a $0.730339\text{ mm}$ safety margin against edge chipping.
 
@@ -184,10 +184,10 @@ International standards (ISO 21771 and DIN 3960) mandate $s_a \ge 0.25 m$ ($0.75
 
 ### Definition of Sliding Velocity and Specific Sliding
 
-Along the contact path, the contact point sweeps across both tooth profiles. At pitch point $P$, pure rolling occurs ($v_s = 0$). Away from $P$, unequal profile radii of curvature produce relative sliding velocity $v_s = v_{t1} - v_{t2}$. Specific sliding ($k_1, k_2$) normalizes this velocity by the tangential velocity of each respective flank. Relating angular velocity ratio $i = \omega_1 / \omega_2$ to tooth ratio $u = z_2 / z_1 \ge 1.0$ ($i = u$):
+Along the contact path, the contact point sweeps across both tooth profiles. At pitch point $P$, pure rolling occurs ($v_s = 0$). Away from $P$, unequal profile radii of curvature produce relative sliding velocity $v_s = v_{t1} - v_{t2}$. Specific sliding ($k_1, k_2$; distinct from crest shortening factor $k \equiv \Delta y$ in Section 4.3) normalizes this velocity by the tangential velocity of each respective flank. Relating angular velocity ratio $i = \omega_1 / \omega_2$ to tooth ratio $u = z_2 / z_1 \ge 1.0$ ($i = u$):
 
 $$
-k_1(s) = \frac{v_{s1} - v_{s2}}{v_{s1}} = 1 - \frac{\rho_2(s)}{\rho_1(s)} \frac{\omega_2}{\omega_1}, \quad k_2(s) = \frac{v_{s2} - v_{s1}}{v_{s2}} = 1 - \frac{\rho_1(s)}{\rho_2(s)} \frac{\omega_1}{\omega_2}
+k_1(s) = \frac{v_{t1} - v_{t2}}{v_{t1}} = 1 - \frac{\rho_2(s)}{\rho_1(s)} \frac{\omega_2}{\omega_1}, \quad k_2(s) = \frac{v_{t2} - v_{t1}}{v_{t2}} = 1 - \frac{\rho_1(s)}{\rho_2(s)} \frac{\omega_1}{\omega_2}
 $$
 
 where curvature radii along the line of action are $\rho_1(s) = s$ and $\rho_2(s) = a' \sin\alpha_w - s$.
@@ -196,10 +196,10 @@ where curvature radii along the line of action are $\rho_1(s) = s$ and $\rho_2(s
 
 In unshifted standard gears with high reduction ratios ($u = 3.0$), the pinion dedendum suffers severe negative sliding ($k_1 < -3.5$). Combined with a 3-fold higher contact frequency than the wheel, this induces rapid surface fatigue micropitting and abrasive wear.
 
-Allocating positive shift asymmetrically ($x_1 = +0.35, x_2 = +0.15$) harmonizes specific sliding:
-- **Mesh Entry $A$ (Pinion Root)**: $k_1 = -1.2468$ (over 60% reduction relative to unshifted standard).
-- **Mesh Exit $E$ (Gear Root)**: $k_2 = -1.3125$.
-- Both dedenda achieve near-symmetric sliding ($1.25 \sim 1.31$), more than doubling pitting fatigue life and maintaining continuous elastohydrodynamic (EHL) oil films.
+Allocating positive shift asymmetrically ($x_1 = +0.35, x_2 = +0.15$; total line of action $a'\sin\alpha_w = 32.635887\text{ mm}$, $s_A = 2.642798\text{ mm}$, $s_E = 15.291620\text{ mm}$) harmonizes specific sliding:
+- **Mesh Entry $A$ (Pinion Root)**: $k_1(A) = -2.7830$ (without shift, $s_A = -0.447093\text{ mm} < 0$, meaning base-circle interference occurs and normal meshing is impossible).
+- **Mesh Exit $E$ (Gear Root)**: $k_2(E) = -1.6450$.
+- Both dedenda are brought into a controlled range ($1.65 \sim 2.78$), avoiding asymptotic divergence near the base circle and stabilizing elastohydrodynamic (EHL) oil films.
 
 ![Figure 3: Specific Sliding Distribution Along Line of Action and Profile Shift Balancing](/images/part4/en/fig3_specific_sliding_balancing.png)
 
@@ -265,7 +265,7 @@ This ratio of $\epsilon_\alpha = 1.428213$ exceeds the 1.20 minimum threshold by
 Key manufacturing and simulation takeaways from field practice:
 
 ### 1. Center Distance Tolerance and Backlash Budgeting
-Angular shifted designs ($a' = 85.415\text{ mm}$) require precision housing bore tolerances (**JS7/H7**). A $+30\,\mu\text{m}$ center distance dilation introduces approximately $22\,\mu\text{m}$ of additional normal backlash, increasing torsional impact during torque reversals. Center distance must be verified via coordinate measuring machine (CMM) before gearbox assembly.
+Angular shifted designs ($a' = 85.415\text{ mm}$) require precision housing bore tolerances (**JS7/H7**). A $+30\,\mu\text{m}$ center distance dilation introduces approximately $22.93\,\mu\text{m}$ ($\approx 23\,\mu\text{m}$) of additional normal backlash, increasing torsional impact during torque reversals. Center distance must be verified via coordinate measuring machine (CMM) before gearbox assembly.
 
 ### 2. Carburizing Over-Enrichment Prevention
 Excessive positive shifts pushing $s_a$ below $0.25m$ cause carbon concentration at sharp corners during carburizing, producing brittle martensite and edge chipping. The $s_a \ge 0.25m$ margin must be treated as an inviolable constraint.

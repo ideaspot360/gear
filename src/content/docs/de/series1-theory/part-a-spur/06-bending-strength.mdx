@@ -34,8 +34,8 @@ Bei der Drehmomentübertragung wirken an den Zahnflanken enorme Normalkräfte ($
 Im Jahr 1892 formulierte Wilfred Lewis das erste klassische Berechnungsverfahren der Zahnradfestigkeit, indem er den Zahn als einen einbeschriebenen Parabelträger gleicher Biegefestigkeit modellierte. Durch das Einbeschreiben einer Parabel gleichförmiger Randbiegespannung in den Zahnkörper identifizierte Lewis den theoretisch schwächsten Querschnitt (kritischer Querschnitt).
 
 Für moderne, hochbelastete einsatzgehärtete Stirnräder weist die klassische Lewis-Formel jedoch drei gravierende Schwachstellen auf:
-1. **Unzutreffender Lastangriffspunkt**: Sie unterstellt konservativ, dass die gesamte Umfangskraft an der Zahnkopfkante (Kopflast) angreift, und ignoriert dabei die reale Lastteilung im Zweipaareingriff ($\epsilon_\alpha > 1.0$, industrielle Empfehlung $\epsilon_\alpha \ge 1.2$).
-2. **Vollständige Vernachlässigung der Kerbwirkung**: Die abrupte Querschnittsänderung in der Zahnfußausrundung infolge des Werkzeugkopfradius ($\rho_{a0}^* = 0.38$) erzeugt eine elastische Formzahl ($K_t \approx 1.5 \sim 2.5$), die bei Lewis vollständig fehlt.
+1. **Unzutreffender Lastangriffspunkt**: Sie unterstellt konservativ, dass die gesamte Umfangskraft an der Zahnkopfkante (Kopflast) angreift, und ignoriert dabei die reale Lastteilung im Zweipaareingriff ($\epsilon_\alpha > 1{,}0$, industrielle Empfehlung $\epsilon_\alpha \ge 1{,}2$).
+2. **Vollständige Vernachlässigung der Kerbwirkung**: Die abrupte Querschnittsänderung in der Zahnfußausrundung infolge des Werkzeugkopfradius ($\rho_{a0}^* = 0{,}38$) erzeugt eine elastische Formzahl ($K_t \approx 1{,}5 \sim 2{,}5$), die bei Lewis vollständig fehlt.
 3. **Vernachlässigung der radialen Druckkomponente**: Die Radialkraftkomponente ($F_r$) bewirkt eine axiale Längsdruckspannung, die die Biegezugspannung auf der belasteten Flanke günstig mindert, auf der Rückflanke jedoch die Druckspannung verstärkt.
 
 Um diese Mängel werkstoff- und fertigungsgerecht zu überwinden, schufen die internationalen Normungsgremien die Norm **ISO 6336-3 (Methode B)**. Durch die mikrometergenaue Bestimmung des kritischen Querschnitts mittels des $30^\circ$-Tangenten-Verfahrens an der Trochoide und die Auswertung der vollen Normalkraft am äußeren Einzeleingriffspunkt (HPSTC / Punkt D) bildet ISO 6336-3 den weltweiten Industriestandard der Zahnfußtragfähigkeit.
@@ -89,7 +89,7 @@ Spannungsoptische Untersuchungen (Frocht, Dolan & Broghamer) und FEM-Analysen be
 Für die durch den Wälzparameter $t$ beschriebene Trochoide der Fußausrundung lautet die mathematische Tangentenbedingung bezüglich der vertikalen Zahnmittellinie (Y-Achse):
 
 $$
-\left| \frac{dx(t)}{dy(t)} \right| = \tan 30^\circ = \frac{1}{\sqrt{3}} \approx 0.57735
+\left| \frac{dx(t)}{dy(t)} \right| = \tan 30^\circ = \frac{1}{\sqrt{3}} \approx 0{,}57735
 $$
 
 Die Verbindungssehne der beiden Berührungspunkte $F_1(-x_{30}, y_{30})$ und $F_2(x_{30}, y_{30})$ definiert die **kritische Zahnfußdicke $s_{Fn}$**:
@@ -101,7 +101,7 @@ Die Verbindungssehne der beiden Berührungspunkte $F_1(-x_{30}, y_{30})$ und $F_
 
 ### 6.2.3 Äußerer Einzeleingriffspunkt (HPSTC / Punkt D) und Lastangriffswinkel $\alpha_{Fen}$
 
-Bei Geradstirnrädern mit Profilüberdeckung $1.0 < \epsilon_\alpha < 2.0$ teilt sich die Zahnkraft an den Grenzen der Eingriffslinie $[A, E]$ auf zwei Zahnpaare auf (Doppeleingriff), sodass jeder Zahn nur etwa 50% der Maximallast trägt.
+Bei Geradstirnrädern mit Profilüberdeckung $1{,}0 < \epsilon_\alpha < 2{,}0$ teilt sich die Zahnkraft an den Grenzen der Eingriffslinie $[A, E]$ auf zwei Zahnpaare auf (Doppeleingriff), sodass jeder Zahn nur etwa 50% der Maximallast trägt.
 
 Die maßgebende Maximalbelastung tritt folglich auf, wenn ein einzelner Zahn 100% der gesamten Zahnnormalenbelastung $F_{bn}$ am größtmöglichen Hebelarm übernimmt: am **äußeren Einzeleingriffspunkt (HPSTC / Punkt D)**, in dem das vorangehende Zahnpaar gerade außer Eingriff kommt.
 
@@ -111,7 +111,7 @@ $$
 s_D = s_A + p_b = s_A + \pi m \cos\alpha_0
 $$
 
-Der Halbmesser $r_D$ und der Eingriffswinkel $\alpha_D$ in Punkt D lauten:
+Der Halbmesser $r_D$ und der Eingriffswinkel $\alpha_D$ in Punkt D lauten (mit Grundkreis-Tangentenkoordinate $s_{T1} = -r_{b1}\tan\alpha_w$):
 
 $$
 r_D = \sqrt{r_{b1}^2 + (s_D - s_{T1})^2},\quad \alpha_D = \arccos\left(\frac{r_{b1}}{r_D}\right)
@@ -145,38 +145,38 @@ $$
 Y_F = \frac{6 \frac{h_{Fe}}{m_n} \cos\alpha_{Fen}}{\left(\frac{s_{Fn}}{m_n}\right)^2 \cos\alpha_n}
 $$
 
-Zur Berücksichtigung der elastischen Spannungskonzentration infolge der Kerbwirkung der Fußtrochoide dient der von Dolan & Broghamer experimentell ermittelte und in ISO normierte **Spannungskorrekturfaktor $Y_S$**. Der Kerbparameter $q_s$ beträgt:
+Zur Berücksichtigung der elastischen Spannungskonzentration infolge der Kerbwirkung der Fußtrochoide dient der von Dolan & Broghamer experimentell ermittelte und in ISO normierte **Spannungskorrekturfaktor $Y_S$** (Gültigkeitsbereich: $1 \le q_s < 8$). Der Kerbparameter $q_s$ beträgt:
 
 $$
 q_s = \frac{s_{Fn}}{2 \rho_F}
 $$
 
 $$
-Y_S = (1.2 + 0.13 L) q_s^{\frac{1}{1.21 + 2.3 / L}},\quad L = \frac{s_{Fn}}{h_{Fe}}
+Y_S = (1{,}2 + 0{,}13 L) q_s^{\frac{1}{1{,}21 + 2{,}3 / L}},\quad L = \frac{s_{Fn}}{h_{Fe}}
 $$
 
-Die Nenn-Zahnfußspannung $\sigma_{F0}$ bei Belastung im Punkt D (HPSTC) wird unter Einbeziehung des Schrägungswinkelfaktors $Y_\beta$ (für Geradstirnräder $Y_\beta = 1.0$) berechnet:
+Die Nenn-Zahnfußspannung $\sigma_{F0}$ bei Belastung im Punkt D (HPSTC) wird unter Einbeziehung von Schrägungswinkelfaktor $Y_\beta$, Kranzdickenfaktor $Y_B$ und Tiefzahnfaktor $Y_{DT}$ berechnet (für Vollrad-Geradstirnräder mit $\epsilon_\alpha < 2{,}05$ gilt $Y_\beta = Y_B = Y_{DT} = 1{,}0$):
 
 $$
-\sigma_{F0} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta
+\sigma_{F0} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta Y_B Y_{DT}
 $$
 
-Die maßgebende Zahnfußspannung $\sigma_F$ berücksichtigt den Anwendungsfaktor ($K_A$), den Dynamikfaktor ($K_v$), den Breitenlastfaktor ($K_{F\beta}$) sowie den Stirnlastfaktor ($K_{F\alpha}$) und darf die zulässige Zahnfußspannung $\sigma_{FP}$ nicht überschreiten:
+Die maßgebende Zahnfußspannung $\sigma_F$ berücksichtigt Anwendungsfaktor ($K_A$), Lastaufteilungsfaktor ($K_\gamma = 1{,}0$ bei einfachem Kraftpfad), Dynamikfaktor ($K_v$), Breitenlastfaktor ($K_{F\beta}$) sowie Stirnlastfaktor ($K_{F\alpha}$) und darf die zulässige Zahnfußspannung $\sigma_{FP}$ nicht überschreiten:
 
 $$
-\sigma_F = \sigma_{F0} K_A K_v K_{F\beta} K_{F\alpha} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha} = \frac{F_t}{b m_n} Y_F Y_S Y_\beta Y_B Y_{DT} K_A K_\gamma K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
 $$
 
-Die zulässige Zahnfußspannung $\sigma_{FP}$ errechnet sich aus der Dauerfestigkeit des Werkstoffs $\sigma_{F\lim}$, dem Prüfrad-Spannungskorrekturfaktor ($Y_{ST}$), dem Lebensdauerfaktor ($Y_{NT}$), dem relativen Kerbempfindlichkeitsfaktor ($Y_{\delta\mathrm{rel}T}$), dem Oberflächenfaktor ($Y_{R\mathrm{rel}T}$), dem Größenfaktor ($Y_X$) und der Mindestsicherheit ($S_{F\min}$):
+Die zulässige Zahnfußspannung $\sigma_{FP}$ errechnet sich aus der Dauerfestigkeit des Werkstoffs $\sigma_{F\lim}$, dem Norm-Prüfrad-Spannungskorrekturfaktor (ISO 6336-3 Festkonstante $Y_{ST} = 2{,}0$), dem Lebensdauerfaktor ($Y_{NT}$), dem relativen Kerbempfindlichkeitsfaktor ($Y_{\delta\mathrm{rel}T}$), dem Oberflächenfaktor ($Y_{R\mathrm{rel}T}$), dem Größenfaktor ($Y_X$) und der Mindestsicherheit ($S_{F\min}$):
 
 $$
 \sigma_{FP} = \frac{\sigma_{F\lim} Y_{ST} Y_{NT}}{S_{F\min}} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X
 $$
 
-Der Sicherheitsbeiwert gegen Zahnfußdauerbruch $S_F$ ist das Verhältnis der Zahnfuß-Grenzspannung $\sigma_{FG} = \sigma_{F\lim} Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X$ zur maßgebenden Betriebsspannung $\sigma_F$ und muss die geforderte Mindestsicherheit ($S_{F\min} = 1.25 \sim 1.50$) erfüllen:
+Der Sicherheitsbeiwert gegen Zahnfußdauerbruch $S_F$ ist das Verhältnis der Zahnfuß-Grenzspannung $\sigma_{FG} = \sigma_{F\lim} Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X$ zur maßgebenden Betriebsspannung $\sigma_F$ und muss die geforderte Mindestsicherheit ($S_{F\min} = 1{,}25 \sim 1{,}50$) erfüllen:
 
 $$
-S_F = \frac{\sigma_{FG}}{\sigma_F} = \frac{\sigma_{F\lim} Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X}{\sigma_F} \ge S_{F\min} = 1.25 \sim 1.50
+S_F = \frac{\sigma_{FG}}{\sigma_F} = \frac{\sigma_{F\lim} Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X}{\sigma_F} \ge S_{F\min} = 1{,}25 \sim 1{,}50
 $$
 
 ---
@@ -190,9 +190,9 @@ $$
 | Symbol | Parameter-Bezeichnung | Einheit | Physikalische Bedeutung & Berechnungsgrundlage |
 | :--- | :--- | :---: | :--- |
 | **$m_n, m$** | Normal- und Stirnmodul | $\text{mm}$ | Maßstabsfaktor der Verzahnungsgeometrie ($d = z \cdot m$, Geradverzahnung $m_n = m$) |
-| **$u$** | Zähnezahlverhältnis | $-$ | Verhältnis der Zähnezahlen ($u = z_2 / z_1 \ge 1.0$) |
+| **$u$** | Zähnezahlverhältnis | $-$ | Verhältnis der Zähnezahlen ($u = z_2 / z_1 \ge 1{,}0$) |
 | **$i$** | Übersetzungsverhältnis | $-$ | Drehzahl- und Winkelgeschwindigkeitsverhältnis ($i = \omega_1 / \omega_2 = n_1 / n_2$) |
-| **$h_a^*, c^*$** | Bezugsprofil-Beiwerte | $-$ | ISO 53 Kopfhöhenbeiwert ($h_a^*=1.0$) und Kopfspielbeiwert ($c^*=0.25$) |
+| **$h_a^*, c^*$** | Bezugsprofil-Beiwerte | $-$ | ISO 53 Kopfhöhenbeiwert ($h_a^*=1{,}0$) und Kopfspielbeiwert ($c^*=0{,}25$) |
 | **$s_{Fn}$** | Kritische Fußdicke | $\text{mm}$ | Sehnenlänge zwischen den $30^\circ$-Tangentenpunkten der Trochoide ($s_{Fn} = 2 x_{30}$) |
 | **$h_{Fe}$** | HPSTC-Biegemomentarm | $\text{mm}$ | Vertikaler Abstand von der kritischen Sehne ($y_{Fn}$) zum Schnittpunkt ($y_{Fen}$) |
 | **$\rho_F$** | Fußausrundungsradius | $\text{mm}$ | Lokaler Krümmungsradius am $30^\circ$-Berührungspunkt (bestimmt Kerbwirkung) |
@@ -200,7 +200,7 @@ $$
 | **$q_s$** | Kerbparameter | $-$ | Verhältnis der halben Fußdicke zum Krümmungsradius ($s_{Fn} / (2\rho_F)$) |
 | **$Y_F$** | Zahnformfaktor | $-$ | Geometrischer Kragträger-Formbeiwert nach ISO 6336 Methode B |
 | **$Y_S$** | Spannungskorrekturfaktor | $-$ | Elastisch-plastischer Kerbspannungsbeiwert der Fußausrundung |
-| **$Y_\beta$** | Schrägungswinkelfaktor | $-$ | Spannungsanpassung an Schrägungswinkel (bei Geradverzahnung $\beta=0^\circ$ gleich $1.0$) |
+| **$Y_\beta$** | Schrägungswinkelfaktor | $-$ | Spannungsanpassung an Schrägungswinkel (bei Geradverzahnung $\beta=0^\circ$ gleich $1{,}0$) |
 | **$K_A, K_v$** | Anwendungs- & Dynamikfaktor | $-$ | Äußerer Überlastbeiwert ($K_A$) und innere Zahnkraftdynamik ($K_v$) |
 | **$K_{F\beta}, K_{F\alpha}$** | Breiten- & Stirnlastfaktor | $-$ | Ungleichmäßige Lastverteilung über Zahnbreite ($K_{F\beta}$) und Profil ($K_{F\alpha}$) |
 | **$\sigma_{F0}$** | Nenn-Zahnfußspannung | $\text{MPa}$ | Grundbiegespannung unter idealer Nennlast |
@@ -211,60 +211,59 @@ $$
 
 ---
 
-### 6.3.2 Industrielles Berechnungsbeispiel: Ritzel ($z_1=17, x_1=+0.3$) vs Rad ($z_2=50, x_2=0.0$)
+### 6.3.2 Industrielles Berechnungsbeispiel: Ritzel ($z_1=17, x_1=+0{,}3$) vs Rad ($z_2=50, x_2=0{,}0$)
 
 Tragfähigkeitsnachweis der ersten Getriebestufe eines Industriegetriebes nach ISO 6336-3 Methode B:
-- Modul: $m_n = m = 3.0\,\text{mm}$, Bezugsprofil-Eingriffswinkel: $\alpha_0 = 20.0^\circ$
-- ISO 53 Bezugsprofil-Werkzeug: Kopfhöhenbeiwert $h_{aP}^* = 1.0$, Kopfspielbeiwert $c_P^* = 0.25$, Werkzeugkopfradius $\rho_{a0}^* = 0.38$ ($\rho_{a0} = \rho_{a0}^* m = 1.14\,\text{mm}$)
-- Ritzelzähnezahl: $z_1 = 17$ (positive Profilverschiebung zur Vermeidung der Grenzzähnezahl $z_{\min} \approx 17.1$), Profilverschiebungsfaktor: $x_1 = +0.30$
-- Radzähnezahl: $z_2 = 50$, Profilverschiebungsfaktor: $x_2 = 0.00$
-- Zähnezahlverhältnis: $u = z_2 / z_1 = 50 / 17 \approx 2.941176 \ge 1.0$
-- Übersetzungsverhältnis: $i = \omega_1 / \omega_2 = n_1 / n_2 = u = 2.941176$
-- Zahnbreite: $b = 30.0\,\text{mm}$, Ritzelantriebsmoment: $T_1 = 150.0\,\text{N}\cdot\text{m}$
-- Ritzelwerkstoff: Einsatzstahl SCM415 ($\sigma_{F\lim} = 430\,\text{MPa}$, $S_{F\min} = 1.30$, $Y_{ST} = 1.0, Y_{NT} = 1.0, Y_X = 1.0$)
+- Modul: $m_n = m = 3{,}0\,\text{mm}$, Bezugsprofil-Eingriffswinkel: $\alpha_0 = 20{,}0^\circ$
+- ISO 53 Bezugsprofil-Werkzeug: Kopfhöhenbeiwert $h_{aP}^* = 1{,}0$, Kopfspielbeiwert $c_P^* = 0{,}25$, Werkzeugkopfradius $\rho_{a0}^* = 0{,}38$ ($\rho_{a0} = \rho_{a0}^* m = 1{,}14\,\text{mm}$)
+- Ritzelzähnezahl: $z_1 = 17$ (positive Profilverschiebung zur Vermeidung der Grenzzähnezahl $z_{\min} \approx 17{,}1$), Profilverschiebungsfaktor: $x_1 = +0{,}30$
+- Radzähnezahl: $z_2 = 50$, Profilverschiebungsfaktor: $x_2 = 0{,}00$
+- Zähnezahlverhältnis: $u = z_2 / z_1 = 50 / 17 \approx 2{,}941176 \ge 1{,}0$
+- Übersetzungsverhältnis: $i = \omega_1 / \omega_2 = n_1 / n_2 = u = 2{,}941176$
+- Zahnbreite: $b = 30{,}0\,\text{mm}$, Ritzelantriebsmoment: $T_1 = 150{,}0\,\text{N}\cdot\text{m}$
+- Ritzelwerkstoff: Einsatzstahl SCM415 ($\sigma_{F\lim} = 430\,\text{MPa}$, $S_{F\min} = 1{,}30$, ISO 6336-3 Prüfradkonstante $Y_{ST} = 2{,}0$, $Y_{NT} = 1{,}0, Y_X = 1{,}0$, Vollrad-Einpfad $K_\gamma = Y_B = Y_{DT} = 1{,}0$)
 
 #### Schritt 1: Eingriffsgeometrie & Ritzel HPSTC (Punkt D)
-- Teilkreisdurchmesser: $d_1 = 51.0\,\text{mm}$, $d_2 = 150.0\,\text{mm}$
-- Grundkreisradien: $r_{b1} = 23.9622\,\text{mm}$, $r_{b2} = 70.4769\,\text{mm}$
-- Kopfkreisradien: $r_{a1} = 29.4\,\text{mm}$, $r_{a2} = 78.0\,\text{mm}$ (Kopfzahndicke $s_{a1} \ge 0.25 m = 0.75\,\text{mm}$ gewahrt)
-- Betriebseingriffswinkel: $\alpha_w = 21.3133^\circ$, Eingriffsbeginn $s_A = -5.9249\,\text{mm}$, Grundteilung $p_b = 8.8564\,\text{mm}$
-- Lage von Punkt D: $s_D = s_A + p_b = -5.9249 + 8.8564 = 2.9315\,\text{mm}$
-- Radius in Punkt D: $r_D = \sqrt{23.9622^2 + (2.9315 - (-9.3489))^2} = 26.9257\,\text{mm}$ ($d_D = 53.8513\,\text{mm}$)
-- Lastangriffswinkel: $\alpha_{Fen} = 22.4793^\circ$
-- Schnittpunkthöhe: $y_{Fen} = 27.7411\,\text{mm}$
+- Teilkreisdurchmesser: $d_1 = 17 \times 3{,}0 = 51{,}0\,\text{mm}$, $d_2 = 50 \times 3{,}0 = 150{,}0\,\text{mm}$
+- Grundkreisradien: $r_{b1} = 25{,}5 \cos 20^\circ = 23{,}9622\,\text{mm}$, $r_{b2} = 75{,}0 \cos 20^\circ = 70{,}4769\,\text{mm}$
+- Kopfkreisradien: $r_{a1} = 25{,}5 + (1 + 0{,}3) \times 3{,}0 = 29{,}4\,\text{mm}$, $r_{a2} = 75{,}0 + 3{,}0 = 78{,}0\,\text{mm}$ (Kopfzahndicke $s_{a1} = 1{,}6027\,\text{mm} \ge 0{,}25 m = 0{,}75\,\text{mm}$; Hinweis: ohne Kopfkürzung $k = y - (x_1+x_2) = -0{,}009248$ beträgt das reale Kopfspiel $0{,}7223\,\text{mm} = 0{,}2408 m$)
+- Betriebseingriffswinkel: $\alpha_w = 21{,}3133^\circ$, Eingriffsbeginn $s_A = -5{,}9249\,\text{mm}$, Grundteilung $p_b = 8{,}8564\,\text{mm}$
+- Lage von Punkt D: $s_D = s_A + p_b = -5{,}9249 + 8{,}8564 = 2{,}9315\,\text{mm}$
+- Radius in Punkt D: $r_D = \sqrt{23{,}9622^2 + (2{,}9315 - (-9{,}3489))^2} = 26{,}9257\,\text{mm}$ ($d_D = 53{,}8513\,\text{mm}$)
+- Lastangriffswinkel: $\alpha_{Fen} = 22{,}4793^\circ$
+- Schnittpunkthöhe: $y_{Fen} = 27{,}7411\,\text{mm}$
 
 #### Schritt 2: Geometrie des kritischen Querschnitts ($30^\circ$-Tangente)
-- Koordinaten des $30^\circ$-Punkts: $x_{30} = 3.1050\,\text{mm}$, $y_{Fn} = 22.9315\,\text{mm}$
-- Kritische Fußdicke: $s_{Fn} = 2 \times 3.1050 = 6.2099\,\text{mm}$ ($s_{Fn}/m = 2.0700$)
-- Biegemomentarm: $h_{Fe} = y_{Fen} - y_{Fn} = 27.7411 - 22.9315 = 4.8096\,\text{mm}$ ($h_{Fe}/m = 1.6032$)
-- Fußausrundungsradius: $\rho_F = 1.4307\,\text{mm}$
+- Koordinaten des $30^\circ$-Punkts: $x_{30} = 3{,}1050\,\text{mm}$, $y_{Fn} = 22{,}9315\,\text{mm}$
+- Kritische Fußdicke: $s_{Fn} = 2 \times 3{,}1050 = 6{,}2099\,\text{mm}$ ($s_{Fn}/m = 2{,}0700$)
+- Biegemomentarm: $h_{Fe} = y_{Fen} - y_{Fn} = 27{,}7411 - 22{,}9315 = 4{,}8096\,\text{mm}$ ($h_{Fe}/m = 1{,}6032$)
+- Fußausrundungsradius: $\rho_F = 1{,}4307\,\text{mm}$
 
 #### Schritt 3: Berechnung von $Y_F$ und $Y_S$
 - Zahnformfaktor:
-  $$Y_F = \frac{6 \times 1.6032 \times \cos 22.4793^\circ}{2.0700^2 \times \cos 20.0^\circ} = \frac{9.6192 \times 0.9240}{4.2849 \times 0.9397} = \frac{8.8881}{4.0265} = 2.2074$$
+  $$Y_F = \frac{6 \times 1{,}6032 \times \cos 22{,}4793^\circ}{2{,}0700^2 \times \cos 20{,}0^\circ} = 2{,}2075$$
 - Kerbparameter:
-  $$q_s = \frac{6.2099}{2 \times 1.4307} = 2.1702$$
+  $$q_s = \frac{6{,}2099}{2 \times 1{,}4307} = 2{,}1702$$
 - Spannungskorrekturfaktor:
-  $$Y_S = \left(1.2 + 0.13 \times \frac{6.2099}{4.8096}\right) 2.1702^{\frac{1}{1.21 + 2.3 / (6.2099 / 4.8096)}} = 1.3679 \times 2.1702^{0.3343} = 1.7723$$
-- Gesamtbeiwert: $Y_F \cdot Y_S = 2.2074 \times 1.7723 = 3.9122$
+  $$Y_S = \left(1{,}2 + 0{,}13 \times \frac{6{,}2099}{4{,}8096}\right) 2{,}1702^{\frac{1}{1{,}21 + 2{,}3 / (6{,}2099 / 4{,}8096)}} = 1{,}3679 \times 2{,}1702^{0{,}3343} = 1{,}7723$$
+- Gesamtbeiwert: $Y_F \cdot Y_S = 2{,}2075 \times 1{,}7723 = 3{,}9123$
 
 #### Schritt 4: Zahnfußspannung & rechnerischer Sicherheitsnachweis
-- Nennumfangskraft: $F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}$
-- Nenn-Zahnfußspannung ($m_n = 3.0\,\text{mm}, Y_\beta = 1.0$):
-  $$\sigma_{F0} = \frac{5882.35}{30.0 \times 3.0} \times 3.9122 = 65.359 \times 3.9122 = 255.69\,\text{MPa}$$
-- Maßgebende Betriebsspannung ($K_A=1.25, K_v=1.08, K_{F\beta}=1.12, K_{F\alpha}=1.0$):
-  $$\sigma_F = 255.69 \times (1.25 \times 1.08 \times 1.12 \times 1.0) = 255.69 \times 1.512 = 386.60\,\text{MPa}$$
-- Zahnfuß-Grenzspannung und zulässige Spannung ($\sigma_{F\lim}=430\,\text{MPa}$, $Y_{ST}=1.0$, $Y_{NT}=1.0$, $Y_{\delta\mathrm{rel}T}=1.10$, $Y_{R\mathrm{rel}T}=1.05$, $Y_X=1.0$):
-  $$\sigma_{FG} = 430 \times 1.10 \times 1.05 = 496.65\,\text{MPa},\quad \sigma_{FP} = \frac{\sigma_{FG}}{S_{F\min}} = \frac{496.65}{1.30} = 382.04\,\text{MPa}$$
+- Nennumfangskraft: $F_t = \frac{2000 \times 150{,}0}{51{,}0} = 5882{,}35\,\text{N}$
+- Nenn-Zahnfußspannung ($m_n = 3{,}0\,\text{mm}, Y_\beta = 1{,}0$):
+  $$\sigma_{F0} = \frac{5882{,}35}{30{,}0 \times 3{,}0} \times 3{,}9123 = 65{,}359 \times 3{,}9123 = 255{,}71\,\text{MPa}$$
+- Maßgebende Betriebsspannung ($K_A=1{,}25, K_\gamma=1{,}0, K_v=1{,}08, K_{F\beta}=1{,}12, K_{F\alpha}=1{,}0$):
+  $$\sigma_F = 255{,}71 \times (1{,}25 \times 1{,}08 \times 1{,}12 \times 1{,}0) = 255{,}71 \times 1{,}512 = 386{,}63\,\text{MPa}$$
+- Zahnfuß-Grenzspannung und zulässige Spannung (ISO 6336-3 Festkonstante $Y_{ST}=2{,}0$, $\sigma_{F\lim}=430\,\text{MPa}$, $Y_{NT}=1{,}0$, $Y_{\delta\mathrm{rel}T}=1{,}10$, $Y_{R\mathrm{rel}T}=1{,}05$, $Y_X=1{,}0$):
+  $$\sigma_{FG} = 430 \times 2{,}0 \times 1{,}10 \times 1{,}05 = 993{,}30\,\text{MPa},\quad \sigma_{FP} = \frac{\sigma_{FG}}{S_{F\min}} = \frac{993{,}30}{1{,}30} = 764{,}08\,\text{MPa}$$
 - Rechnerischer Sicherheitsbeiwert:
-  $$S_F = \frac{496.65}{386.60} = 1.285 < S_{F\min} = 1.30$$
+  $$S_F = \frac{993{,}30}{386{,}63} = 2{,}569 \ge S_{F\min} = 1{,}30 \quad (\text{PASS})$$
 
-**Konstruktive Optimierungsmaßnahmen**:
-In der vorliegenden Rechnung übersteigt die maßgebende Betriebsspannung $\sigma_F = 386.60\,\text{MPa}$ den zulässigen Grenzwert $\sigma_{FP} = 382.04\,\text{MPa}$ um $1.2\%$, und der Sicherheitsbeiwert $S_F = 1.285$ unterschreitet die geforderte Mindestsicherheit von $1.30$ geringfügig. 
-Zur Behebung dieses Mangels stehen dem Konstrukteur drei bewährte Maßnahmen zur Verfügung:
-1. Verbreiterung der Zahnbreite $b$ von $30\,\text{mm}$ auf $35\,\text{mm}$ ($+16.7\%$).
-2. Anhebung des Moduls von $m = 3.0\,\text{mm}$ auf $3.5\,\text{mm}$.
-3. Vergrößerung der Ritzelprofilverschiebung von $x_1 = +0.30$ auf $+0.40$, was die kritische Fußdicke $s_{Fn}$ vergrößert, den Zahnformfaktor $Y_F$ absenkt und $S_F \ge 1.30$ sicherstellt.
+**Konstruktive Sicherheitsreserve und Optimierungsmaßnahmen**:
+Bei korrekter Anwendung der ISO 6336-3 Prüfradkonstanten ($Y_{ST} = 2{,}0$) liegt die maßgebende Betriebsspannung $\sigma_F = 386{,}63\,\text{MPa}$ sicher unterhalb der zulässigen Spannung $\sigma_{FP} = 764{,}08\,\text{MPa}$, sodass ein komfortabler Sicherheitsbeiwert von **$S_F = 2{,}569 \ge 1{,}30$** erzielt wird. Bei höheren Drehmoment- oder Stoßlastanforderungen stehen drei bewährte Maßnahmen zur Verfügung:
+1. Verbreiterung der Zahnbreite $b$ (z. B. $30\,\text{mm} \to 35\,\text{mm}$, $+16{,}7\%$).
+2. Anhebung des Moduls $m$ (z. B. $3{,}0\,\text{mm} \to 3{,}5\,\text{mm}$).
+3. Vergrößerung der Ritzelprofilverschiebung $x_1$ (z. B. $+0{,}30 \to +0{,}40$) zur Erhöhung von $s_{Fn}$ und Absenkung von $Y_F$.
 
 ---
 
@@ -277,22 +276,22 @@ Bei der Freigabe von Fertigungszeichnungen nach DIN 3960 / ISO 1328 müssen die 
 ========================================================================
 Parameter                       Ritzel (Pinion)         Rad (Gear)
 ------------------------------------------------------------------------
-Modul (m)                       3.0 mm                  3.0 mm
+Modul (m)                       3,0 mm                  3,0 mm
 Zähnezahl (z)                   17                      50
-Eingriffswinkel (alpha_n)       20.0°                   20.0°
-Profilverschiebungsfaktor (x)   +0.3000                 0.0000
-Werkzeugkopfradius (rho_a0)     1.14 mm (0.38 m)        1.14 mm (0.38 m)
-Kritische Fußdicke (sFn)        6.21 mm                 6.52 mm
-Zahnformfaktor (YF, ISO 6336)   2.21                    2.12
-Spannungsfaktor (YS, ISO 6336)  1.77                    1.77
-Rauheit Fußausrundung (Ra)      Ra <= 0.8 um (Geschl.)  Ra <= 1.6 um
+Eingriffswinkel (alpha_n)       20,0°                   20,0°
+Profilverschiebungsfaktor (x)   +0,3000                 0,0000
+Werkzeugkopfradius (rho_a0)     1,14 mm (0,38 m)        1,14 mm (0,38 m)
+Kritische Fußdicke (sFn)        6,21 mm                 6,52 mm
+Zahnformfaktor (YF, ISO 6336)   2,21                    2,12
+Spannungsfaktor (YS, ISO 6336)  1,77                    1,77
+Rauheit Fußausrundung (Ra)      Ra <= 0,8 um (Geschl.)  Ra <= 1,6 um
 Wärmebehandlung & Härte         Einsatzgehärtet         Einsatzgehärtet
                                 (58 ~ 62 HRC)           (58 ~ 62 HRC)
-Einhärtungstiefe (CHD 550)      0.8 ~ 1.2 mm            0.8 ~ 1.2 mm
+Einhärtungstiefe (CHD 550)      0,8 ~ 1,2 mm            0,8 ~ 1,2 mm
 Kugelstrahlen (Shot Peening)    Zwingend vorgeschrieben (-600 MPa Druck)
 ========================================================================
 ```
 
 Zwingende Regeln für die Fertigungspraxis:
-1. **Vermeidung von Schleifkerben (Grinding Notches)**: Beim Zahnflankenschleifen darf die Schleifscheibe die durch das Wälzfräsen erzeugte trochoidale Fußausrundung keinesfalls anschneiden. Ein Schleifabsatz führt zu einer Formzahl $K_t > 3.0$ und vorzeitigem Ermüdungsbruch. Vor dem Härten müssen Protuberanz-Wälzfräser eingesetzt werden, um einen ungeschliffenen, glatten Übergang im Zahnfuß zu gewährleisten.
+1. **Vermeidung von Schleifkerben (Grinding Notches)**: Beim Zahnflankenschleifen darf die Schleifscheibe die durch das Wälzfräsen erzeugte trochoidale Fußausrundung keinesfalls anschneiden. Ein Schleifabsatz führt zu einer Formzahl $K_t > 3{,}0$ und vorzeitigem Ermüdungsbruch. Vor dem Härten müssen Protuberanz-Wälzfräser eingesetzt werden, um einen ungeschliffenen, glatten Übergang im Zahnfuß zu gewährleisten.
 2. **Druckeigenspannungen durch Kugelstrahlen**: Das gezielte Kugelstrahlen (Shot Peening) des Zahnfußes mit runden Stahlpartikeln erzeugt tiefe Druckeigenspannungen ($-600 \sim -800\,\text{MPa}$) in den Randschichten. Diese kompensieren die betrieblichen Biegezugspannungen direkt und heben die Dauerfestigkeit des Zahnfußes um $20 \sim 30\%$ an.

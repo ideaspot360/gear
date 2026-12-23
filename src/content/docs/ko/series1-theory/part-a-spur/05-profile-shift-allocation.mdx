@@ -37,7 +37,7 @@ category: "기어 공학 이론 (Series 1: Theory)"
 2. **단순 기계적 균등 배분 ($x_1 = +0.15, x_2 = +0.15$)**: 피니언의 언더컷 한계 필요 전위($x_{1,\min} = +0.357$)에 한참 못 미치는 미온적 전위입니다. 피니언 치근에 여전히 언더컷이 잔류할 뿐만 아니라, 소잇수 피니언과 대잇수 기어의 형상 차이로 인해 굽힘 응력 불균형($\sigma_{F1} / \sigma_{F2} > 1.35$)이 전혀 해소되지 않습니다.
 3. **과도한 피니언 편중 전위 ($x_1 = +0.65, x_2 = -0.35$)**: 언더컷을 피하겠다는 일념으로 피니언에 과도한 양의 전위를 부여하면, 치선 이끝 치두께($s_{a1}$)가 급격히 얇아져 칼날화(Cresting / Pointing, $s_{a1} < 0.20m$)가 발생합니다. 열처리 침탄 담금질 시 모서리에 탄소가 집중 침투하는 과도 침탄 코너 효과(Corner Effect)로 인해 열응력이 집중되어 미세 균열이 발생하고, 조립 후 초기 물림 충격에 이끝이 떨어져 나가는 치핑(Chipping) 파손으로 이어집니다.
 
-따라서 전위 배분은 단순한 산술 분할이 아니라, <strong>치근 굽힘 피로 한도(Bending Fatigue), 표면 접촉 피팅 수명(Surface Pitting), 플래시 온도에 의한 스코링 방지(Scuffing Prevention), 이끝 칼날화 한계(Top Land Cresting), 그리고 맞물림 연속성 및 정숙성(Transverse Contact Ratio </strong>$\epsilon_\alpha$<strong> for NVH)</strong>을 동시에 최적화해야 하는 고도의 다목적 비선형 공학 최적화 문제입니다.
+따라서 전위 배분은 단순한 산술 분할이 아니라, <strong>치근 굽힘 피로 한도(Bending Fatigue, </strong>$S_F \ge 1.4$<strong>), 표면 접촉 피팅 수명(Surface Pitting, </strong>$S_H \ge 1.2$<strong>), 플래시 온도에 의한 스코링 방지(Scuffing Prevention), 이끝 칼날화 한계(Top Land Cresting, </strong>$s_a \ge 0.25m$<strong>, 침탄 </strong>$\ge 0.40m$<strong>), 그리고 맞물림 연속성 및 정숙성(Transverse Contact Ratio </strong>$\epsilon_\alpha \ge 1.20 \sim 1.40$<strong> for NVH)</strong>을 동시에 최적화해야 하는 고도의 다목적 비선형 공학 최적화 문제입니다.
 
 ---
 
@@ -81,7 +81,7 @@ $$\sigma_1 = 1 - \frac{\rho_2}{u \rho_1}, \quad \sigma_2 = 1 - \frac{u \rho_1}{\
 
 $$\sigma_{1A} = \sigma_{1\max} = 1 - \frac{\rho_{a2}}{u \rho_{f1}}, \quad \sigma_{2E} = \sigma_{2\max} = 1 - \frac{u \rho_{a1}}{\rho_{f2}}$$
 
-치면 마모율을 두 기어 간에 대등하게 균등화하기 위한 특정 미끄럼률 평형화 조건(Balanced Specific Sliding)은 다음과 같습니다:
+치면 마모율을 두 기어 간에 대등하게 균등화하기 위한 특정 미끄럼률 평형화 조건(Balanced Specific Sliding)은 다음과 같습니다 (외접 기어의 A점과 E점에서 $\sigma_{1A} < 0$, $\sigma_{2E} < 0$이므로 $|\sigma_{1A}| = -\sigma_{1A}$, $|\sigma_{2E}| = -\sigma_{2E}$):
 
 $$|\sigma_{1\max}| = |\sigma_{2\max}| \iff \frac{\rho_{a2}}{u \rho_{f1}} - 1 = \frac{u \rho_{a1}}{\rho_{f2}} - 1 \iff \frac{\rho_{a2}}{\rho_{f1}} \cdot \frac{\rho_{f2}}{\rho_{a1}} = u^2$$
 
@@ -89,9 +89,9 @@ $$|\sigma_{1\max}| = |\sigma_{2\max}| \iff \frac{\rho_{a2}}{u \rho_{f1}} - 1 = \
 
 ### 제2기준. 치근 굽힘 강도 균형화 조건 (Equal Tooth Bending Strength Balancing)
 
-ISO 6336-3(Method B) 규격에 따른 치근 굽힘 응력 $\sigma_F$는 공칭 접선력 $F_t$와 치형계수 $Y_F$, 응력보정계수 $Y_S$에 비례합니다:
+ISO 6336-3(Method B) 규격에 따른 치근 굽힘 응력 $\sigma_F$는 공칭 접선력 $F_t$와 치형계수 $Y_F$, 응력보정계수 $Y_S$ 및 각종 하중계수($K_A, K_V, K_{F\beta}, K_{F\alpha}$)에 비례합니다(본 절의 순수 기하학 비교에서는 하중계수 및 수명·치수 보정계수를 기준치 $1.0$으로 가정함):
 
-$$\sigma_F = \frac{F_t}{b m} Y_F Y_S Y_\beta Y_B Y_T \le \sigma_{FP} = \frac{\sigma_{F\lim} Y_{ST}}{S_{F\min}}$$
+$$\sigma_F = \frac{F_t}{b m} Y_F Y_S Y_\beta Y_B Y_{DT} \cdot K_A K_V K_{F\beta} K_{F\alpha} \le \sigma_{FP} = \frac{\sigma_{F\lim} Y_{ST} Y_{NT} Y_{\delta\mathrm{rel}T} Y_{R\mathrm{rel}T} Y_X}{S_{F\min}}$$
 
 소잇수 피니언($z_1 = 11$)은 대기어($z_2 = 41$)보다 치근 곡률반경이 작고 치형이 가늘어 위험단면 치근 두께($s_{Fn}$) 대비 모멘트 암($h_{Fe}$)이 길기 때문에 치형계수 $Y_F$가 훨씬 큽니다. 동일 재질을 적용할 경우 두 기어의 굽힘 피로 안전율을 $1:1$ 동등 수준($S_{F1} / S_{F2} \approx 1.00$)으로 밸런싱하기 위한 등굽힘 강도 조건은 다음과 같습니다:
 
@@ -101,9 +101,9 @@ $$\frac{\sigma_{F1}}{\sigma_{F2}} = \frac{Y_{F1} Y_{S1}}{Y_{F2} Y_{S2}} \approx 
 
 ### 제3기준. 치면 면압 강도 극대화 및 피팅 방지 조건 (Contact Stress & Pitting Minimization)
 
-ISO 6336-2 규격에 따른 치면 헤르츠 접촉 면압(Hertzian Contact Stress) $\sigma_H$와 접촉 피로 안전율 $S_H$는 접촉선 상의 합성 곡률반경(Reduced Radius of Curvature) $\rho_{\text{red}}$에 반비례합니다:
+ISO 6336-2 규격에 따른 치면 헤르츠 접촉 면압(Hertzian Contact Stress) $\sigma_H$와 접촉 피로 안전율 $S_H$는 접촉선 상의 합성 곡률반경(Reduced Radius of Curvature) $\rho_{\text{red}}$에 반비례합니다(실무 정격 평가 시 하중계수 $K_A K_V K_{H\beta} K_{H\alpha}$ 및 $Z_B, Z_D, Z_L, Z_V, Z_R, Z_W, Z_X$ 적용):
 
-$$\sigma_H = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{b d_1} \frac{u + 1}{u}} \le \sigma_{HP} = \frac{\sigma_{H\lim}}{S_{H\min}}$$
+$$\sigma_H = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{b d_1} \frac{u + 1}{u} \cdot K_A K_V K_{H\beta} K_{H\alpha}} \le \sigma_{HP} = \frac{\sigma_{H\lim} Z_{NT} Z_L Z_V Z_R Z_W Z_X}{S_{H\min}}$$
 
 피치점 $P$에서의 두 기어 치면 곡률반경 $\rho_{1P} = (d_{w1} \sin\alpha_w)/2$, $\rho_{2P} = (d_{w2} \sin\alpha_w)/2$로부터 합성 곡률반경은 다음과 같이 유도됩니다:
 
@@ -150,7 +150,7 @@ $$x_{1,\min} = 1.0 - \frac{11 \times 0.116978}{2} = 1.0 - 0.643378 = +0.356622 \
 그림 1은 $z_1 = 11, z_2 = 41$ 기어 쌍에 대한 DIN 3992 표준 기반 2차원 전위계수 허용 설계 영역($x_1$ vs $x_2$)을 보여줍니다:
 
 - **피니언 언더컷 한계선 (적색 점선, $x_1 = +0.357$)**: $x_1 < 0.357$ 영역은 치근 절손이 발생하는 절대 금지 구역입니다.
-- **피니언 이끝두께 한계선 (청색 쇄선, $s_{a1} = 0.25 m$)**: $x_1 > 0.533$으로 갈수록 치선이 칼날화되는 한계선입니다.
+- **피니언 이끝두께 한계선 (청색 쇄선, $s_{a1} = 0.25 m$)**: 고정 $k = 0.011629$ 기준 $x_1 > 0.519$로 갈수록 치선이 칼날화되는 한계선입니다.
 - **최소 물림률 한계선 (보라색 1점 쇄선, $\epsilon_\alpha = 1.200$)**: 허용 영역의 상단 한계를 규정합니다.
 - **녹색 음영 영역 (Feasible Domain)**: 모든 기하학적·강도학적 기준을 동시에 만족하는 건전 설계 영역입니다.
 - **최적 설계점 $P_{\text{opt}}(+0.45, -0.15)$**: 운전 중심거리 고정선($x_1 + x_2 = +0.30$)과 등굽힘 강도선($\sigma_{F1} = \sigma_{F2}$)이 교차하는 최적의 건전 지점에 위치합니다. 반면 무전위 기준점 $P_{\text{std}}(0.00, +0.30)$은 언더컷 위험 구역에 깊숙이 빠져 있음을 극명하게 확인할 수 있습니다.
@@ -179,7 +179,7 @@ $$x_{1,\min} = 1.0 - \frac{11 \times 0.116978}{2} = 1.0 - 0.643378 = +0.356622 \
 - **피니언 치근 비후화 실증**: 잇수가 11개에 불과함에도 언더컷이 완전히 배제되었으며, $30^\circ$ 접선 위험단면 치근 두께($s_{F1} = 1.93\,\text{mm}$)가 무전위($1.55\,\text{mm}$) 대비 $24.6\%$ 증가하여 굽힘 저항 단면계수가 $55\%$ 향상되었습니다.
 - **대기어 치근 슬렌더화의 안전성**: 대기어는 $x_2 = -0.15$로 치근이 다소 얇아졌으나, 기본 잇수가 41개로 충분하여 치근 두께($s_{F2} = 1.90\,\text{mm}$)가 피니언과 대등한 수준을 유지하며 완벽히 안전합니다.
 - **작용선 접촉 세그먼트**: 접촉 개시점 A($s_A = -1.527\,\text{mm}$)에서 피치점 P($0.000\,\text{mm}$)를 거쳐 접촉 종료점 E($s_E = +2.577\,\text{mm}$)까지 총 $4.104\,\text{mm}$의 유효 접촉 궤적이 오렌지색 하이라이트 밴드로 명확히 표기되며, 정면 물림률 $\epsilon_\alpha = 1.390$을 실증합니다.
-- **이끝틈새 $c \equiv 0.250\,\text{mm}$ 불변성**: 이끝높이 단축량 $k = 0.0116\,\text{mm}$가 정밀 적용되어 두 기어 간의 바닥 틈새가 표준 규격치인 $0.25 m$를 정확히 유지합니다.
+- **이끝틈새 $c \equiv 0.250\,\text{mm}$ 불변성**: 무차원 이끝높이 단축계수 $k = 0.0116$(단축량 $k \cdot m = 0.0116\,\text{mm}$)가 정밀 적용되어 두 기어 간의 바닥 틈새가 표준 규격치인 $0.25 m$를 정확히 유지합니다.
 
 ---
 
@@ -255,9 +255,9 @@ KS B 0002(기어 제도) 및 KS B 1405(평치차 요목표) 규격에 따른 실
 정면 물림률 (Contact Ratio, ea): 1.390                    | 1.390
 치수 검사 방식                 : 걸치기 이두께 (W_k)      | 걸치기 이두께 (W_k)
 걸치기 잇수 (k)                : 2 치                     | 4 치
-걸치기 측정값 (W_k)            : 4.498 ± 0.015 mm         | 10.428 ± 0.020 mm
+걸치기 측정값 (W_k)            : 4.890 ± 0.015 mm         | 10.804 ± 0.020 mm
 오버핀 지름 (Pin Dia, dp)      : 1.700 mm                 | 1.700 mm
-오버핀 치수 (M_k)              : 14.182 ± 0.020 mm        | 42.915 ± 0.020 mm
+오버핀 치수 (M_k)              : 13.764 ± 0.020 mm        | 43.014 ± 0.020 mm
 백래시 (Normal Backlash, jn)   : 0.030 ~ 0.060 mm         | 0.030 ~ 0.060 mm
 정밀도 등급 (Accuracy Grade)   : ISO 1328-1 Grade 6       | ISO 1328-1 Grade 6
 재질 및 열처리                 : SCM415 침탄열처리 (HRC 58~62)| SCM415 침탄열처리 (HRC 58~62)
@@ -268,7 +268,7 @@ KS B 0002(기어 제도) 및 KS B 1405(평치차 요목표) 규격에 따른 실
 
 ## 5.6 2축 분력 및 베어링 반력 동역학 해석
 
-전위계수 총합($x_\Sigma = +0.30$)의 적용으로 운전 압력각이 기준 압력각($20.00^\circ$)에서 운전 압력각($\alpha_w = 21.66^\circ$)으로 증가함에 따라, 치면에 작용하는 접선력 $F_t$와 축간을 밀어내는 반경방향 분력 $F_r$이 변화합니다:
+전위계수 총합($x_\Sigma = +0.30$)의 적용으로 운전 압력각이 기준 압력각($20.00^\circ$)에서 운전 압력각($\alpha_w = 21.66^\circ$)으로 증가함에 따라, 입력 토크 $T = 1.0\,\text{N}\cdot\text{m}$ 기준(5.4절 표의 단위 비교 하중 $F_t = 100\,\text{N}$과 구분) 치면에 작용하는 접선력 $F_t$와 축간을 밀어내는 반경방향 분력 $F_r$이 변화합니다:
 
 $$F_t = \frac{2000 T}{d_{w1}} = \frac{2000 \times 1.0\,\text{N}\cdot\text{m}}{11.122\,\text{mm}} = 179.82\,\text{N}$$
 

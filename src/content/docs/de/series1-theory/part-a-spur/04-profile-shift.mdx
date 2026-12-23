@@ -31,8 +31,8 @@ Um hohe Übersetzungen auf engstem Bauraum zu realisieren, verlangen Konstruktio
 
 Die Kopfkante des Werkzeugs wandert beim Abwälzen über den Teilkreis hinaus tief in den Zahnfußbereich und schneidet die für die Kraftübertragung unverzichtbare evolventische Flanke heraus. Dieser Vorgang wird als Zahnfußunterschnitt (Undercutting) bezeichnet und führt zu zwei gravierenden Schadensmechanismen:
 
-1. **Dramatischer Verlust der Zahnfußtragfähigkeit**: Durch das Einschneiden der Flanke verringert sich der kritische Fußquerschnitt drastisch. Da die Zahnfußbiegespannung quadratisch von der Zahndicke abhängt (\sigma_F \propto 1/s_F^2), versagt ein unterschnittenes Ritzel oft schon bei einem Bruchteil des Nenndrehmoments durch Dauerbruch.
-2. **Abfall der Profilüberdeckung und Geräuschentwicklung**: Durch das Wegschneiden des Profilbeginns (SAP) verkürzt sich die aktive Eingriffsstrecke. Die Profilüberdeckung (\epsilon_\alpha) unterschreitet den Sicherheitswert von 1,20, was zu harten Stoßbelastungen beim Zahneingriff und lautem Getriebeheulen (Gear Whine) führt.
+1. **Dramatischer Verlust der Zahnfußtragfähigkeit**: Durch das Einschneiden der Flanke verringert sich der kritische Fußquerschnitt drastisch. Da die Zahnfußbiegespannung quadratisch von der Zahndicke abhängt ($\sigma_F \propto 1/s_F^2$), versagt ein unterschnittenes Ritzel oft schon bei einem Bruchteil des Nenndrehmoments durch Dauerbruch.
+2. **Abfall der Profilüberdeckung und Geräuschentwicklung**: Durch das Wegschneiden des Profilbeginns (SAP) verkürzt sich die aktive Eingriffsstrecke. Die Profilüberdeckung ($\epsilon_\alpha$) unterschreitet den Sicherheitswert von 1,20, was zu harten Stoßbelastungen beim Zahneingriff und lautem Getriebeheulen (Gear Whine) führt.
 
 Die klassische, mathematisch exakte Lösung dieses Problems ist die **radiale Verschiebung der Werkzeugbezugslinie, bekannt als Profilverschiebung ($x$)**. Hierbei wird das Bezugsprofil des Werkzeugs nicht verändert, sondern seine Bezugslinie um den Betrag $x \cdot m$ radial nach außen (+) oder innen (-) relativ zum Teilkreis ($d = mz$) verschoben.
 
@@ -63,10 +63,10 @@ $h_a^* m = \frac{m z_{\min}}{2} \sin^2 \alpha_0$
 Durch Kürzen des Moduls $m$ folgt die bekannte Bestimmungsgleichung:
 
 $$
-z_{\min} = \frac{2 h_a^*}{\sin^2 \alpha_0} = \frac{2 \times 1.00}{\sin^2 20.0^\circ} \approx 17.097264 \implies z \ge 18
+z_{\min} = \frac{2 h_a^*}{\sin^2 \alpha_0} = \frac{2 \times 1{,}00}{\sin^2 20{,}0^\circ} \approx 17{,}097264 \implies z \ge 18
 $$
 
-Für das DIN- und ISO-Bezugsprofil ($h_a^* = 1.00, \alpha_0 = 20.0^\circ$) ergibt sich $z_{\min} = 17.097264$. Die kleinste ganzzahlige Zähnezahl ohne Unterschnitt bei Standard-Evolventenverzahnungen beträgt somit **$z = 18$**.
+Für das DIN- und ISO-Bezugsprofil ($h_a^* = 1{,}00, \alpha_0 = 20{,}0^\circ$) ergibt sich $z_{\min} = 17{,}097264$. Die kleinste ganzzahlige Zähnezahl ohne Unterschnitt bei Standard-Evolventenverzahnungen beträgt somit **$z = 18$**.
 
 ### Herleitung des Mindest-Profilverschiebungsfaktors $x_{\min}$
 
@@ -77,14 +77,14 @@ $(h_a^* - x) m \le \frac{m z}{2} \sin^2 \alpha_0$
 Daraus resultiert die geschlossene analytische Lösung:
 
 $$
-x_{\min} = h_a^* - \frac{z \sin^2 \alpha_0}{2} = 1.00 - \frac{14 \times \sin^2 20.0^\circ}{2} \approx 0.181156
+x_{\min} = h_a^* - \frac{z \sin^2 \alpha_0}{2} = 1{,}00 - \frac{14 \times \sin^2 20{,}0^\circ}{2} \approx 0{,}181156
 $$
 
-Für das 14-zahnige Ritzel unseres Benchmarks ($z_1 = 14, \alpha_0 = 20.0^\circ, h_a^* = 1.00$):
+Für das 14-zahnige Ritzel unseres Benchmarks ($z_1 = 14, \alpha_0 = 20{,}0^\circ, h_a^* = 1{,}00$):
 
-$x_{\min 1} = 1.00 - \frac{14 \times \sin^2(20.0^\circ)}{2} = 0.181156$
+$x_{\min 1} = 1{,}00 - \frac{14 \times \sin^2(20{,}0^\circ)}{2} = 0{,}181156$
 
-Unter Berücksichtigung von Fertigungstoleranzen und Werkzeug-Kopfausrundungen ($r_f^* = 0.38$) empfiehlt die industrielle Praxis $x_1 \ge 0.28206$. In unserer Benchmark-Auslegung wählen wir **$x_1 = +0.350000$**.
+Unter Berücksichtigung von Fertigungstoleranzen und Werkzeug-Kopfausrundungen ($r_f^* = 0{,}38$) empfiehlt die industrielle Praxis eine zusätzliche Sicherheitsreserve über dem theoretischen Mindestwert. In unserer Benchmark-Auslegung wählen wir **$x_1 = +0{,}350000$**.
 
 ### Zunahme der Zahndicke und Fußverstärkung
 
@@ -94,7 +94,7 @@ $$
 s = m \left( \frac{\pi}{2} + 2 x \tan\alpha_0 \right), \quad s_r = d_r \left( \frac{s}{d} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_r \right)
 $$
 
-wobei $\alpha_r = \arccos(d_b / d_r)$. Für $x_1 = +0.35$ steigt die Zahndicke von $4.712389\text{ mm}$ auf $5.476726\text{ mm}$ (+16.2%). Dies vergrößert das Widerstandsmoment des Zahnfußes ($Z_F = b s_F^2 / 6$) erheblich und steigert die Dauerbiegefestigkeit um über 35%.
+wobei $\alpha_r = \arccos(d_b / d_r)$. Für $x_1 = +0{,}35$ steigt die Zahndicke von $4{,}712389\text{ mm}$ auf $5{,}476726\text{ mm}$ (+16,2%). Über das vereinfachte Widerstandsmoment-Verhältnis $(s_1/s_0)^2 \approx (1{,}162)^2 \approx 1{,}35$ steigt die Zahnfußtragfähigkeit um rund 35% (der genaue Nachweis erfolgt nach ISO 6336-3 mit $Y_F$ und $Y_S$).
 
 ![Abbildung 1: Zahnstangenwerkzeug-Erzeugung und Beseitigung von Unterschnitt durch Profilverschiebung](/images/part4/de/fig1_rack_cutter_shift_undercut.png)
 
@@ -108,7 +108,7 @@ Im Getriebeverband bestimmt die Summe $\Sigma x = x_1 + x_2$ die Betriebsgeometr
 
 1. **Null-Getriebe ($\Sigma x = 0, x_1 = x_2 = 0$)**: Standard-Achsabstand $a = m(z_1 + z_2)/2$, Betriebseingriffswinkel $\alpha_w = \alpha_0 = 20^\circ$, Wälzkreisdurchmesser $d_{wi} = d_i$.
 2. **V-Null-Getriebe ($\Sigma x = 0, x_1 = -x_2 \ne 0$)**: Achsabstand bleibt $a' = a$, Unterschnitt am Ritzel wird behoben.
-3. **V-Getriebe ($\Sigma x = x_1 + x_2 \ne 0$)**: Verändertes Eingriffsverhalten. Unser Benchmark ($x_1 = +0.35, x_2 = +0.15 \implies \Sigma x = 0.50$) stellt ein V-Getriebe dar.
+3. **V-Getriebe ($\Sigma x = x_1 + x_2 \ne 0$)**: Verändertes Eingriffsverhalten. Unser Benchmark ($x_1 = +0{,}35, x_2 = +0{,}15 \implies \Sigma x = 0{,}50$) stellt ein V-Getriebe dar.
 
 ### Betriebseingriffswinkel $\alpha_w$ und Involut-Umkehrfunktion
 
@@ -118,13 +118,13 @@ $$
 \mathrm{inv}\,\alpha_w = \mathrm{inv}\,\alpha_0 + 2 \frac{x_1 + x_2}{z_1 + z_2} \tan\alpha_0
 $$
 
-Hierbei muss $\mathrm{inv}\,\alpha$ zwingend im **Bogenmaß (rad)** ausgewertet werden. Mit $\mathrm{inv}\,(20^\circ) = 0.0149043839\text{ rad}$ und unseren Daten ergibt sich $\mathrm{inv}\,\alpha_w = 0.0214038115\text{ rad}$.
+Hierbei muss $\mathrm{inv}\,\alpha$ zwingend im **Bogenmaß (rad)** ausgewertet werden. Mit $\mathrm{inv}\,(20^\circ) = 0{,}0149043839\text{ rad}$ und $\Delta = 0{,}0064994685$ ergibt sich $\mathrm{inv}\,\alpha_w = 0{,}0214038523\text{ rad}$.
 
-Das Newton-Raphson-Verfahren konvergiert in 4 Schritten auf die exakte Lösung:
+Das Newton-Raphson-Verfahren konvergiert in 4 Schritten bezüglich des Residuums (3. Schritt Residuum $\approx 5{,}09 \times 10^{-9}$, 4. Schritt $\approx 4{,}34 \times 10^{-16} < 10^{-14}$; 5. Schritt für $|\Delta\alpha| < 10^{-14}$ mit $2{,}55 \times 10^{-15}$) auf die exakte Lösung:
 
 $\alpha_{k+1} = \alpha_k - \frac{\tan\alpha_k - \alpha_k - \mathrm{inv}\,\alpha_w}{\tan^2 \alpha_k}$
 
-Hieraus resultiert **$\alpha_w = 22.462989^\circ$ ($0.392053\text{ rad}$)**. Die Betriebswälzkreisdurchmesser betragen $d_{w1} = 42.707452\text{ mm}$ und $d_{w2} = 128.122357\text{ mm}$ und unterscheiden sich strikt von den Teilkreisdurchmessern ($d_1 = 42.000000\text{ mm}, d_2 = 126.000000\text{ mm}$).
+Hieraus resultiert **$\alpha_w = 22{,}462989^\circ$ ($0{,}392053\text{ rad}$)**. Die Betriebswälzkreisdurchmesser betragen $d_{w1} = 42{,}707452\text{ mm}$ und $d_{w2} = 128{,}122357\text{ mm}$ und unterscheiden sich strikt von den Teilkreisdurchmessern ($d_1 = 42{,}000000\text{ mm}, d_2 = 126{,}000000\text{ mm}$).
 
 ### Betriebsabstand $a'$, Korrekturfaktor $y$ und Kopfhöhenänderung $\Delta y \equiv k$
 
@@ -134,17 +134,17 @@ $$
 a' = a \frac{\cos\alpha_0}{\cos\alpha_w} = \frac{m(z_1 + z_2)}{2} \frac{\cos\alpha_0}{\cos\alpha_w}
 $$
 
-Bei $a = 84.000000\text{ mm}$ ergibt sich:
+Bei $a = 84{,}000000\text{ mm}$ ergibt sich:
 
-$a' = 85.414904\text{ mm}$
+$a' = 85{,}414904\text{ mm}$
 
-Der Achsabstand wächst um $1.414904\text{ mm}$, woraus der Achsabstandsänderungsfaktor $y = 0.471635$ folgt. Da $y < \Sigma x = 0.500000$, muss der Kopfhöhenänderungsfaktor $\Delta y \equiv k$ angewendet werden, um das geforderte Kopfspiel $c = c^* m = 0.750000\text{ mm}$ exakt einzuhalten:
+Der Achsabstand wächst um $1{,}414904\text{ mm}$, woraus der Achsabstandsänderungsfaktor $y = 0{,}471635$ folgt. Da $y < \Sigma x = 0{,}500000$, muss der Kopfhöhenänderungsfaktor $\Delta y \equiv k$ angewendet werden, um das geforderte Kopfspiel $c = c^* m = 0{,}750000\text{ mm}$ exakt einzuhalten:
 
 $$
 a' = a + y m, \quad y = \frac{z_1 + z_2}{2} \left( \frac{\cos\alpha_0}{\cos\alpha_w} - 1 \right), \quad \Delta y \equiv k = (x_1 + x_2) - y
 $$
 
-$k = 0.500000 - 0.471635 = 0.028365$
+$k = 0{,}500000 - 0{,}471635 = 0{,}028365$
 
 Die Durchmesser berechnen sich unter strikter Einhaltung des Kopfspiels:
 
@@ -161,10 +161,10 @@ $$
 Die Kopfdicke $s_a$ am Kopfkreis $d_a$ lautet:
 
 $$
-s_a = d_a \left( \frac{s}{d} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_a \right) \ge 0.25 m
+s_a = d_a \left( \frac{s}{d} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_a \right) \ge 0{,}25 m
 $$
 
-Mit $\alpha_{a1} = 37.771239^\circ$ ergibt sich die Ritzelkopfdicke zu **$s_{a1} = 1.480339\text{ mm}$**. Nach DIN 3960 muss $s_a \ge 0.25 m = 0.750000\text{ mm}$ betragen. Mit $1.480339\text{ mm}$ ($0.493 m$) ist die Bruchsicherheit bei Einsatzhärtung vollumfänglich gewährleistet.
+Mit $\alpha_{a1} = 37{,}772279^\circ$ ergibt sich die Ritzelkopfdicke zu **$s_{a1} = 1{,}480339\text{ mm}$**. Nach DIN 3960 muss $s_a \ge 0{,}25 m = 0{,}750000\text{ mm}$ betragen. Mit $1{,}480339\text{ mm}$ ($0{,}493 m$) ist die Bruchsicherheit bei Einsatzhärtung vollumfänglich gewährleistet.
 
 ![Abbildung 2: Betriebsabstand und Eingriffsgeometrie eines profilverschobenen Stirnradpaares](/images/part4/de/fig2_operating_mesh_geometry.png)
 
@@ -174,22 +174,22 @@ Mit $\alpha_{a1} = 37.771239^\circ$ ergibt sich die Ritzelkopfdicke zu **$s_{a1}
 
 ### Definition des spezifischen Gleitens
 
-Das spezifische Gleiten $k_1, k_2$ beschreibt das Verhältnis der Gleitgeschwindigkeit $v_s = v_{t1} - v_{t2}$ zur Abwälzgeschwindigkeit. Unter Berücksichtigung des Zähnezahlverhältnisses $u = z_2 / z_1 \ge 1.0$ und der Übersetzung $i = \omega_1 / \omega_2 = u$ folgt:
+Das spezifische Gleiten $k_1, k_2$ (zu unterscheiden vom Kopfhöhenänderungsfaktor $k \equiv \Delta y$ in Abschnitt 4.3) beschreibt das Verhältnis der Gleitgeschwindigkeit $v_s = v_{t1} - v_{t2}$ zur jeweiligen Flankentangentialgeschwindigkeit. Unter Berücksichtigung des Zähnezahlverhältnisses $u = z_2 / z_1 \ge 1{,}0$ und der Übersetzung $i = \omega_1 / \omega_2 = u$ folgt:
 
 $$
-k_1(s) = \frac{v_{s1} - v_{s2}}{v_{s1}} = 1 - \frac{\rho_2(s)}{\rho_1(s)} \frac{\omega_2}{\omega_1}, \quad k_2(s) = \frac{v_{s2} - v_{s1}}{v_{s2}} = 1 - \frac{\rho_1(s)}{\rho_2(s)} \frac{\omega_1}{\omega_2}
+k_1(s) = \frac{v_{t1} - v_{t2}}{v_{t1}} = 1 - \frac{\rho_2(s)}{\rho_1(s)} \frac{\omega_2}{\omega_1}, \quad k_2(s) = \frac{v_{t2} - v_{t1}}{v_{t2}} = 1 - \frac{\rho_1(s)}{\rho_2(s)} \frac{\omega_1}{\omega_2}
 $$
 
 wobei die Krümmungsradien entlang der Eingriffsstrecke $\rho_1(s) = s$ und $\rho_2(s) = a' \sin\alpha_w - s$ lauten.
 
 ### Gezielter Ausgleich des spezifischen Gleitens
 
-Bei unkorrigierten Zahnrädern mit großem Übersetzungsverhältnis ($u = 3.0$) treten am Ritzelfuß extreme Gleitzahlen ($k_1 < -3.5$) auf, die zu rascher Grübchenbildung (Pitting) führen.
+Bei unkorrigierten Zahnrädern mit großem Übersetzungsverhältnis ($u = 3{,}0$) treten am Ritzelfuß extreme Gleitzahlen ($k_1 < -3{,}5$) auf, die zu rascher Grübchenbildung (Pitting) führen.
 
-Durch die asymmetrische Verschiebung ($x_1 = +0.35, x_2 = +0.15$) wird das spezifische Gleiten harmonisiert:
-- **Eingriffspunkt $A$ (Ritzelfuß)**: $k_1 = -1.2468$ (über 60% Reduktion).
-- **Austrittspunkt $E$ (Radfuß)**: $k_2 = -1.3125$.
-- Beide Fußbereiche weisen nun nahezu identische Gleitbeanspruchungen ($1.25 \sim 1.31$) auf, was die Lebensdauer gegen Flankenermüdung mehr als verdoppelt und den hydrodynamischen Schmierfilm (EHL) stabilisiert.
+Durch die asymmetrische Verschiebung ($x_1 = +0{,}35, x_2 = +0{,}15$; gesamte Eingriffslinie $a'\sin\alpha_w = 32{,}635887\text{ mm}$, $s_A = 2{,}642798\text{ mm}$, $s_E = 15{,}291620\text{ mm}$) wird das spezifische Gleiten harmonisiert:
+- **Eingriffspunkt $A$ (Ritzelfuß)**: $k_1(A) = -2{,}7830$ (ohne Profilverschiebung ergibt sich $s_A = -0{,}447093\text{ mm} < 0$, sodass Grundkreisinterferenz auftritt).
+- **Austrittspunkt $E$ (Radfuß)**: $k_2(E) = -1{,}6450$.
+- Beide Fußbereiche liegen damit in einem kontrollierten Bereich ($1{,}65 \sim 2{,}78$), was eine Divergenz nahe dem Grundkreis verhindert und den elasto-hydrodynamischen Schmierfilm (EHL) stabilisiert.
 
 ![Abbildung 3: Verteilung des spezifischen Gleitens entlang der Eingriffsstrecke und Verschiebungsausgleich](/images/part4/de/fig3_specific_sliding_balancing.png)
 
@@ -201,52 +201,52 @@ Die vollständige 38-Parameter-Tabelle nach ISO 21771 in geschlossener Form:
 
 | Nr. | Entwurfsparameter | Berechneter Wert | Einheit |
 | :---: | :--- | :---: | :---: |
-| 1 | Modul m | 3.000000 | mm |
-| 2 | Normaleingriffswinkel alpha_0 | 20.000000 | deg |
-| 3 | Ritzelzähnezahl z1 | 14.000000 | - |
-| 4 | Radzähnezahl z2 | 42.000000 | - |
-| 5 | Zähnezahlverhältnis (Übersetzung) u | 3.000000 | - |
-| 6 | Werkzeug-Kopfhöhenfaktor ha* | 1.000000 | - |
-| 7 | Werkzeug-Kopfspielfaktor c* | 0.250000 | - |
-| 8 | Werkzeug-Fußausrundungsfaktor rf* | 0.380000 | - |
-| 9 | Ritzel-Profilverschiebungsfaktor x1 | 0.350000 | - |
-| 10 | Rad-Profilverschiebungsfaktor x2 | 0.150000 | - |
-| 11 | Profilverschiebungssumme Sigma x | 0.500000 | - |
-| 12 | Grenzzähnezahl z_min | 17.097264 | - |
-| 13 | Ritzel-Mindestprofilverschiebung x_min1 | 0.181156 | - |
-| 14 | Null-Achsabstand a | 84.000000 | mm |
-| 15 | Null-Evolvente inv(alpha_0) | 0.014904 | rad |
-| 16 | Betriebs-Evolvente inv(alpha_w) | 0.021404 | rad |
-| 17 | Betriebseingriffswinkel alpha_w (rad) | 0.392053 | rad |
-| 18 | Betriebseingriffswinkel alpha_w (deg) | 22.462989 | deg |
-| 19 | Betriebs-Achsabstand a' | 85.414904 | mm |
-| 20 | Achsabstandsänderungsfaktor y | 0.471635 | - |
-| 21 | Kopfhöhenänderungsfaktor k | 0.028365 | - |
-| 22 | Ritzel-Teilkreisdurchmesser d1 | 42.000000 | mm |
-| 23 | Rad-Teilkreisdurchmesser d2 | 126.000000 | mm |
-| 24 | Ritzel-Grundkreisdurchmesser db1 | 39.467090 | mm |
-| 25 | Rad-Grundkreisdurchmesser db2 | 118.401270 | mm |
-| 26 | Ritzel-Wälzkreisdurchmesser dw1 | 42.707452 | mm |
-| 27 | Rad-Wälzkreisdurchmesser dw2 | 128.122357 | mm |
-| 28 | Ritzel-Fußkreisdurchmesser df1 | 36.600000 | mm |
-| 29 | Rad-Fußkreisdurchmesser df2 | 119.400000 | mm |
-| 30 | Ritzel-Kopfkreisdurchmesser da1 | 49.929809 | mm |
-| 31 | Rad-Kopfkreisdurchmesser da2 | 132.729809 | mm |
-| 32 | Betriebs-Kopfspiel c | 0.750000 | mm |
-| 33 | Ritzel-Zahndicke am Teilkreis s1 | 5.476726 | mm |
-| 34 | Rad-Zahndicke am Teilkreis s2 | 5.039962 | mm |
-| 35 | Ritzel-Kopfdicke sa1 | 1.480339 | mm |
-| 36 | Rad-Kopfdicke sa2 | 2.284370 | mm |
-| 37 | Aktive Eingriffsstrecke g_alpha | 12.648822 | mm |
-| 38 | Profilüberdeckung epsilon_alpha | 1.428213 | - |
+| 1 | Modul m | 3,000000 | mm |
+| 2 | Normaleingriffswinkel alpha_0 | 20,000000 | deg |
+| 3 | Ritzelzähnezahl z1 | 14,000000 | - |
+| 4 | Radzähnezahl z2 | 42,000000 | - |
+| 5 | Zähnezahlverhältnis (Übersetzung) u | 3,000000 | - |
+| 6 | Werkzeug-Kopfhöhenfaktor ha* | 1,000000 | - |
+| 7 | Werkzeug-Kopfspielfaktor c* | 0,250000 | - |
+| 8 | Werkzeug-Fußausrundungsfaktor rf* | 0,380000 | - |
+| 9 | Ritzel-Profilverschiebungsfaktor x1 | 0,350000 | - |
+| 10 | Rad-Profilverschiebungsfaktor x2 | 0,150000 | - |
+| 11 | Profilverschiebungssumme Sigma x | 0,500000 | - |
+| 12 | Grenzzähnezahl z_min | 17,097264 | - |
+| 13 | Ritzel-Mindestprofilverschiebung x_min1 | 0,181156 | - |
+| 14 | Null-Achsabstand a | 84,000000 | mm |
+| 15 | Null-Evolvente inv(alpha_0) | 0,014904 | rad |
+| 16 | Betriebs-Evolvente inv(alpha_w) | 0,021404 | rad |
+| 17 | Betriebseingriffswinkel alpha_w (rad) | 0,392053 | rad |
+| 18 | Betriebseingriffswinkel alpha_w (deg) | 22,462989 | deg |
+| 19 | Betriebs-Achsabstand a' | 85,414904 | mm |
+| 20 | Achsabstandsänderungsfaktor y | 0,471635 | - |
+| 21 | Kopfhöhenänderungsfaktor k | 0,028365 | - |
+| 22 | Ritzel-Teilkreisdurchmesser d1 | 42,000000 | mm |
+| 23 | Rad-Teilkreisdurchmesser d2 | 126,000000 | mm |
+| 24 | Ritzel-Grundkreisdurchmesser db1 | 39,467090 | mm |
+| 25 | Rad-Grundkreisdurchmesser db2 | 118,401270 | mm |
+| 26 | Ritzel-Wälzkreisdurchmesser dw1 | 42,707452 | mm |
+| 27 | Rad-Wälzkreisdurchmesser dw2 | 128,122357 | mm |
+| 28 | Ritzel-Fußkreisdurchmesser df1 | 36,600000 | mm |
+| 29 | Rad-Fußkreisdurchmesser df2 | 119,400000 | mm |
+| 30 | Ritzel-Kopfkreisdurchmesser da1 | 49,929809 | mm |
+| 31 | Rad-Kopfkreisdurchmesser da2 | 132,729809 | mm |
+| 32 | Betriebs-Kopfspiel c | 0,750000 | mm |
+| 33 | Ritzel-Zahndicke am Teilkreis s1 | 5,476726 | mm |
+| 34 | Rad-Zahndicke am Teilkreis s2 | 5,039962 | mm |
+| 35 | Ritzel-Kopfdicke sa1 | 1,480339 | mm |
+| 36 | Rad-Kopfdicke sa2 | 2,284370 | mm |
+| 37 | Aktive Eingriffsstrecke g_alpha | 12,648822 | mm |
+| 38 | Profilüberdeckung epsilon_alpha | 1,428213 | - |
 
-Aus der aktiven Eingriffsstrecke $g_\alpha = 12.648822\text{ mm}$ und der Grundkreisteilung $p_b = 8.856394\text{ mm}$ folgt die Profilüberdeckung:
+Aus der aktiven Eingriffsstrecke $g_\alpha = 12{,}648822\text{ mm}$ und der Grundkreisteilung $p_b = 8{,}856394\text{ mm}$ folgt die Profilüberdeckung:
 
 $$
-g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a' \sin\alpha_w, \quad \epsilon_\alpha = \frac{g_\alpha}{\pi m \cos\alpha_0} \ge 1.20
+g_\alpha = \sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a' \sin\alpha_w, \quad \epsilon_\alpha = \frac{g_\alpha}{\pi m \cos\alpha_0} \ge 1{,}20
 $$
 
-Mit $\epsilon_\alpha = 1.428213$ ist ein kontinuierlicher, geräuscharmer Zahneingriff sichergestellt.
+Mit $\epsilon_\alpha = 1{,}428213$ ist ein kontinuierlicher, geräuscharmer Zahneingriff sichergestellt.
 
 ---
 
@@ -255,10 +255,10 @@ Mit $\epsilon_\alpha = 1.428213$ ist ein kontinuierlicher, geräuscharmer Zahnei
 Wichtige Erkenntnisse für die Konstruktions- und Fertigungspraxis:
 
 ### 1. Achsabstandstoleranzen und Flankenspiel-Budgetierung
-V-Getriebe ($a' = 85.415\text{ mm}$) erfordern genaue Gehäusetoleranzen (**JS7/H7**). Eine Aufweitung um $+30\,\mu\text{m}$ erzeugt rund $22\,\mu\text{m}$ zusätzliches Normalflankenspiel, was bei Lastwechseln Stoßbelastungen verstärkt. Die Überprüfung mittels Koordinatenmessgerät (KMG) ist vor der Montage unverzichtbar.
+V-Getriebe ($a' = 85{,}415\text{ mm}$) erfordern genaue Gehäusetoleranzen (**JS7/H7**). Eine Aufweitung um $+30\,\mu\text{m}$ erzeugt rund $22{,}93\,\mu\text{m}$ ($\approx 23\,\mu\text{m}$) zusätzliches Normalflankenspiel, was bei Lastwechseln Stoßbelastungen verstärkt. Die Überprüfung mittels Koordinatenmessgerät (KMG) ist vor der Montage unverzichtbar.
 
 ### 2. Vermeidung von Überkohlung beim Einsatzhärten
-Bei übermäßiger Profilverschiebung und Unterschreitung von $s_a < 0.25m$ führt der Eckeneffekt beim Einsatzhärten zu starker Aufkohlung und sprödem Restaustenit/Martensit, was Kantenausbrüche hervorruft. Der Grenzwert $s_a \ge 0.25m$ muss strikt eingehalten werden.
+Bei übermäßiger Profilverschiebung und Unterschreitung von $s_a < 0{,}25m$ führt der Eckeneffekt beim Einsatzhärten zu starker Aufkohlung und sprödem Restaustenit/Martensit, was Kantenausbrüche hervorruft. Der Grenzwert $s_a \ge 0{,}25m$ muss strikt eingehalten werden.
 
 ### 3. Schwindungsanisotropie bei Kunststoff- und Sinterzahnrädern
 Bei Kunststoff- (POM/PA66) und Sinterrädern führen Zahndickenunterschiede zwischen Zahnkopf und Zahnfuß zu differentieller Abkühlung. Werkzeuge müssen auf Basis nichtlinearer FEM-Schwindungssimulationen korrigiert werden.

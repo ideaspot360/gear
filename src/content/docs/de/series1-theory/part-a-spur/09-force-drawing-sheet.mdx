@@ -48,7 +48,7 @@ Geradverzahnte Stirnräder besitzen keinen Schrägungswinkel ($\beta = 0^\circ$)
 
 Bei gegebenem Antriebsmoment $T_1$ [$\text{N}\cdot\text{m}$], Teilkreisdurchmesser $d_1 = z_1 \cdot m$ [$\text{mm}$] und Betriebswälzkreisdurchmesser $d_{w1}$ [$\text{mm}$] ergibt sich die am Wälzpunkt wirkende tangentiale Umfangskraft ($F_t$) zu:
 
-$$F_t = \frac{2 T_1}{d_{w1}} = \frac{2 T_2}{d_{w2}} = \frac{2000 \cdot T_1}{d_{w1}} \quad [\text{N}]$$
+$$F_t = \frac{2 T_1}{d_{w1}\,\text{[m]}} = \frac{2 T_2}{d_{w2}\,\text{[m]}} = \frac{2000 \cdot T_1}{d_{w1}\,\text{[mm]}} \quad [\text{N}]$$
 
 Bei Null-Achsabstand ($\Sigma x = 0$) fällt der Betriebswälzkreis mit dem Teilkreis zusammen ($d_{w1} = d_1 = z_1 \cdot m$):
 
@@ -76,7 +76,7 @@ Beim Norm-Eingriffswinkel $\alpha_w = 20^\circ$ gilt $\tan 20^\circ \approx 0{,}
 
 ### 9.2.3 Achsabstandstoleranzen und Betriebseingriffswinkel
 
-Fertigungstoleranzen des Gehäuses, Lagerspiele und thermische Ausdehnungen verändern den Achsabstand um $\Delta a$. Aufgrund der Evolventeneigenschaft bleibt die Zähnezahlübersetzung $u = z_2 / z_1 \ge 1.0$ (in den Normen ISO 6336 und DIN 3960 wird die kinematische Übersetzung $i = n_1 / n_2 = \omega_1 / \omega_2$ streng von der geometrischen Zähnezahlübersetzung $u = z_2 / z_1 \ge 1.0$ getrennt, wobei für Außenradpaare stets $u \ge 1.0$ gilt) exakt konstant, jedoch ändert sich der Betriebseingriffswinkel $\alpha_w$:
+Fertigungstoleranzen des Gehäuses, Lagerspiele und thermische Ausdehnungen verändern den Achsabstand um $\Delta a$. Aufgrund der Evolventeneigenschaft bleibt die Zähnezahlübersetzung $u = z_2 / z_1 \ge 1{,}0$ (in den Normen ISO 6336 und DIN 3960 wird die kinematische Übersetzung $i = n_1 / n_2 = \omega_1 / \omega_2$ streng von der geometrischen Zähnezahlübersetzung $u = z_2 / z_1 \ge 1{,}0$ getrennt, wobei für Außenradpaare stets $u \ge 1{,}0$ gilt) exakt konstant, jedoch ändert sich der Betriebseingriffswinkel $\alpha_w$:
 
 $$\cos \alpha_w = \frac{a \cdot \cos \alpha}{a + \Delta a}$$
 
@@ -106,7 +106,7 @@ Die **Profilüberdeckung ($\epsilon_\alpha$)** ergibt sich durch Division durch 
 
 $$\epsilon_\alpha = \frac{g_\alpha}{p_b} = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a \cdot \sin \alpha_w}{\pi \cdot m \cdot \cos \alpha}$$
 
-Für kontinuierliche Drehmomentübertragung ist $\epsilon_\alpha \ge 1.0$ zwingend erforderlich; übliche Industriegetriebe liegen bei $\epsilon_\alpha \approx 1{,}4 \sim 1{,}8$.
+Für kontinuierliche Drehmomentübertragung ist $\epsilon_\alpha > 1{,}0$ zwingend erforderlich; übliche Industriegetriebe liegen bei $\epsilon_\alpha \approx 1{,}4 \sim 1{,}8$.
 
 ### 9.3.2 Bestimmung der Eingriffsgrenzen LPSTC und HPSTC
 
@@ -161,7 +161,7 @@ Lager A erfährt eine Lastüberhöhung $\frac{L + L_c}{L} > 1{,}0$. Die elastisc
 
 $$\theta \approx \frac{F_n \cdot L_c}{6 E I} \cdot (3 L_c + 2 L)$$
 
-Bereits ein Neigungswinkel von $1 \sim 2\,\text{mrad}$ führt bei Zahnbreite $b = 40\,\text{mm}$ zu einer Schiefstellung von $\Delta f_\Sigma = 40 \sim 80\,\mu\text{m}$. Dies übersteigt die Schmierfilmdicke ($0{,}5 \sim 2\,\mu\text{m}$) um ein Vielfaches und lässt die Breitenbeiwerte nach ISO 6336-1 für Flanken- ($K_{H\beta}$) und Zahnfußbeanspruchung ($K_{F\beta}$) auf über $2{,}0 \sim 3{,}0$ ansteigen, was zu Kantenträgern und Zahnbruch führt.
+Dabei ist $E$ der Elastizitätsmodul ($206\,\text{GPa}$ für Stahl) und $I = \frac{\pi d_{shaft}^4}{64}$ das Flächenträgheitsmoment der Welle. Bereits ein Neigungswinkel von $1 \sim 2\,\text{mrad}$ führt bei Zahnbreite $b = 40\,\text{mm}$ zu einer Schiefstellung von $\Delta f_\Sigma = 40 \sim 80\,\mu\text{m}$. Dies übersteigt die Schmierfilmdicke ($0{,}5 \sim 2\,\mu\text{m}$) um ein Vielfaches und lässt die Breitenbeiwerte nach ISO 6336-1 für Flanken- ($K_{H\beta}$) und Zahnfußbeanspruchung ($K_{F\beta}$) auf über $2{,}0 \sim 3{,}0$ ansteigen, was zu Kantenträgern und Zahnbruch führt.
 
 ![Abbildung 3. Zeichnungsangaben und Tabellenarchitektur für Stirnräder](/images/part9/de/fig3_gear_drawing_datasheet_standards.png)
 
@@ -187,17 +187,17 @@ Alle Funktions- und Prüfmaße werden in der Zeichnungstabelle zusammengefasst:
 | Nr | Merkmal | Symbol | Beispielangabe | Bemerkungen |
 |:---:|:---|:---:|:---|:---|
 | 01 | Zahnform | — | Norm-Evolvente | Bezugsprofil DIN 867 / ISO 53 |
-| 02 | Normalmodul | $m$ | 3.00 | mm (Normreihe 1) |
+| 02 | Normalmodul | $m$ | 3,00 | mm (Normreihe 1) |
 | 03 | Eingriffswinkel | $\alpha$ | $20^\circ$ | Werkzeugeingriffswinkel |
 | 04 | Zähnezahl | $z$ | 19 | Ganzzahlige Zähnezahl (Ritzel, ungerade) |
-| 05 | Profilverschiebungsfaktor | $x$ | +0.350 | Vorzeichen zwingend (+ / -) |
-| 06 | Teilkreisdurchmesser | $d$ | 57.000 | $d = z \cdot m$ (3 Nachkommastellen) |
-| 07 | Kopfkreisdurchmesser | $d_a$ | 65.100 (0 / -0.030) | $d_a = d + 2m(h_a^* + x)$, Toleranzklasse h7 |
-| 08 | Fußkreisdurchmesser | $d_f$ | 51.600 (Ref) | $d_f = d - 2m(h_a^* + c^* - x)$, Richtwert |
-| 09 | Prüfmaß 1: Zahnweite | $W_k$ ($k=3$) | $23.658_{-0.064}^{-0.030}$ | Mit DIN 3967 e25 Flankenspielabmaß |
-| 10 | Prüfmaß 2: Rollenmaß | $M_d$ ($d_p=5.250$) | $65.779_{-0.144}^{-0.068}$ | Messrollendurchmesser angegeben ($d_p=5{,}250\,\text{mm}$) |
+| 05 | Profilverschiebungsfaktor | $x$ | +0,350 | Vorzeichen zwingend (+ / -) |
+| 06 | Teilkreisdurchmesser | $d$ | 57,000 | $d = z \cdot m$ (3 Nachkommastellen) |
+| 07 | Kopfkreisdurchmesser | $d_a$ | 65,100 (0 / -0,030) | $d_a = d + 2m(h_a^* + x)$, Toleranzklasse h7 (ohne Kopfkürzung $k = \Sigma x - y = 0{,}0062$; mit Kopfkürzung: $65{,}063\,\text{mm}$) |
+| 08 | Fußkreisdurchmesser | $d_f$ | 51,600 (Ref) | $d_f = d - 2m(h_a^* + c^* - x)$, Richtwert |
+| 09 | Prüfmaß 1: Zahnweite | $W_k$ ($k=3$) | $23{,}658_{-0{,}064}^{-0{,}030}$ | Mit DIN 3967 e25 Flankenspielabmaß |
+| 10 | Prüfmaß 2: Rollenmaß | $M_d$ ($d_p=5{,}250$) | $65{,}779_{-0{,}144}^{-0{,}068}$ | Messrollendurchmesser angegeben ($d_p=5{,}250\,\text{mm}$) |
 | 11 | Verzahnungsqualität | — | ISO 1328-1 Qualität 6 | Teilungs- und Flankenformtoleranzen (DIN 3962 / ISO 1328-1 / JIS B 1702-1) |
-| 12 | Gegenradangaben | $z_2, a$ | $z_2 = 52$, $a = 107.232\,\text{mm}$ | Zähnezahl, Achsabstand, Flankenspiel $j_t$ ($u = 2{,}737$) |
+| 12 | Gegenradangaben | $z_2, a$ | $z_2 = 52$, $a = 107{,}232\,\text{mm}$ | Zähnezahl, Achsabstand, Flankenspiel $j_t$ ($u = 2{,}737$) |
 
 ### 9.5.3 Prüfmaße ($W_k, M_d$) und DIN 3967 Flankenspiele
 
@@ -213,8 +213,8 @@ Praxisfälle verdeutlichen die gravierenden Folgen von Zeichnungsfehlern.
 
 ### 9.6.1 Fall 1: Heißfressen durch fehlendes Zeichnungsflankenspiel
 
-Bei einem Hochgeschwindigkeitsverdichtergetriebe (12.000 min⁻¹) trat nach 35 Minuten Volllast thermisches Fressen über die gesamte Zahnbreite auf.
-- **Ursache**: Der Konstrukteur trug das theoretische spielfreie Nennmaß $W_k = 38{,}450\,\text{mm}$ mit Allgemeintoleranz $\pm 0{,}020$ ein. Bei Erwärmung auf $95^\circ\text{C}$ dehnte sich das Ritzel um $52\,\mu\text{m}$ aus. Das Kaltspiel von nur $15\,\mu\text{m}$ war nach 10 Minuten vollständig aufgezehrt, der Schmierfilm riss ab.
+Bei einem Hochgeschwindigkeitsverdichtergetriebe (Antrieb 3.000 min⁻¹, Ritzel 12.000 min⁻¹) trat nach 35 Minuten Volllast thermisches Fressen über die gesamte Zahnbreite auf.
+- **Ursache**: Der Konstrukteur trug das theoretische spielfreie Nennmaß $W_k = 38{,}450\,\text{mm}$ mit Allgemeintoleranz $\pm 0{,}020$ ein. Bei Erwärmung auf $95^\circ\text{C}$ ($\Delta T = 75^\circ\text{C}$) dehnte sich das Ritzel ($d = 120\,\text{mm}$, $\alpha_L = 11{,}5 \times 10^{-6}/\text{K}$) radial um etwa $52\,\mu\text{m}$ aus. Das Kaltspiel von nur $15\,\mu\text{m}$ war nach 10 Minuten vollständig aufgezehrt, der Schmierfilm riss ab.
 - **Abhilfe**: Vorgabe eines Mindestspiels $j_{t,min} = 110\,\mu\text{m}$ nach DIN 3967 `8d25` mit $W_k = 38{,}320_{-0{,}045}^{-0{,}020}\,\text{mm}$ behob das Problem dauerhaft.
 
 ### 9.6.2 Fall 2: Gehäuseriss durch Vernachlässigung der Radialkraftrichtung

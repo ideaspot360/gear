@@ -48,11 +48,11 @@ $$v = r_1 \omega_1 = r_2 \omega_2 \quad \Longrightarrow \quad i = \frac{\omega_1
 However, in practical mechanical systems, friction wheels suffer from critical mechanical limitations:
 
 1. **Slip and Loss of Phase Synchronization**: When transmitted torque $T_1$ exceeds friction limit torque $\mu_s r_1 F_N$, or when oil contamination, moisture, or surface wear reduces the friction coefficient, immediate slipping occurs. Consequently, the speed ratio $i(t)$ fluctuates unpredictably, making friction drives completely unsuitable for phase-synchronized machinery.
-2. **Excessive Bearing Loads and Shaft Bending**: To transmit tangential force $F_t$ reliably without slip, Coulomb friction requires a minimum continuous normal clamping force $F_N \ge F_t / \mu_s$. Quantifying this for typical steel-on-steel boundary lubricated contacts ($\mu_s \approx 0.15$):
+2. **Excessive Bearing Loads and Shaft Bending**: To transmit tangential force $F_t$ reliably without slip, Coulomb friction requires a minimum continuous normal clamping force $F_N \ge F_t / \mu_s$. Quantifying this for typical dry or lightly lubricated steel-on-steel contacts ($\mu_s \approx 0.15$; boundary-lubricated contacts are typically $0.08\text{–}0.12$):
 $$F_N \ge \frac{F_t}{\mu_s} = \frac{F_t}{0.15} \approx 6.67 F_t \approx 6.7 F_t$$
-This means an enormous clamping force of **approximately 6.7 times the useful tangential force** must be continuously exerted on the shafts and bearings. By comparison, in a standard involute gear with reference pressure angle $\alpha = 20^\circ$, the shaft separating radial force is $F_r = F_t \tan 20^\circ \approx 0.364 F_t$, resulting in a drastic bearing load disparity:
+This means an enormous clamping force of **approximately 6.7 times the useful tangential force** must be continuously exerted on the shafts and bearings. By comparison, in a standard involute gear with reference pressure angle $\alpha = 20^\circ$, the shaft separating radial force is $F_r = F_t \tan 20^\circ \approx 0.364 F_t$, resulting in a drastic radial-component disparity:
 $$\frac{F_{N,\mathrm{friction}}}{F_{r,\mathrm{gear}}} = \frac{6.67 F_t}{0.364 F_t} \approx 18.3$$
-The bearing load in friction drives is over 18 times higher than that of equivalent involute gears, causing premature bearing fatigue failure and requiring massive housing structures.
+The radial separating component is over 18 times larger; even comparing the **total resultant bearing load** including tangential force $F_t$, friction wheels ($\sqrt{6.67^2 + 1^2}\,F_t \approx 6.74 F_t$) impose **approximately 6.3 times** the load of equivalent gears ($F_n = F_t / \cos 20^\circ \approx 1.064 F_t$), causing premature bearing fatigue failure.
 3. **Frictional Wear and Thermal Damage**: As soon as slip occurs, severe frictional heating develops at the contact line, leading to uneven surface wear and a catastrophic drop in transmission efficiency.
 
 ### Friction Wheels vs Involute Gear Drive Comparison
@@ -82,11 +82,11 @@ When the driving motor rotates at constant angular velocity $\omega_1$, letting 
 
 $$\alpha_2(t) = \frac{d\omega_2}{dt} = \frac{d\omega_2}{d\theta_1} \frac{d\theta_1}{dt} = \frac{d}{d\theta_1}\left(\frac{\omega_1}{i(\theta_1)}\right) \cdot \omega_1 = -\frac{\omega_1^2}{[i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1} \ne 0$$
 
-Whenever $di/d\theta_1 \ne 0$, a non-zero angular acceleration $\alpha_2(t)$ is inevitably generated on the driven shaft. Crucially, this angular acceleration scales with the **square of the operating speed ($\omega_1^2$)**. By Newton's second law, with load inertia $I$ and pitch radius $r_2$, dynamic torque $T_{dyn}(t)$ and normal contact force $F_{dyn}(t)$ are generated:
+Whenever $di/d\theta_1 \ne 0$, a non-zero angular acceleration $\alpha_2(t)$ is inevitably generated on the driven shaft. Crucially, this angular acceleration scales with the **square of the operating speed ($\omega_1^2$)**. By Newton's second law, with load inertia $I$ and pitch radius $r_2$, dynamic torque $T_{dyn}(t)$ and dynamic tangential force $F_{t,dyn}(t)$ are generated:
 
 $$T_{dyn}(t) = I \cdot \alpha_2(t) = -I \frac{\omega_1^2}{[i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
 
-$$F_{dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
+$$F_{t,dyn}(t) = \frac{T_{dyn}(t)}{r_2} = -I \frac{\omega_1^2}{r_2 [i(\theta_1)]^2} \frac{di(\theta_1)}{d\theta_1}$$
 
 This dynamic shock force repeatedly impacts tooth flanks at frequencies from tens to hundreds of hertz, causing severe NVH and tooth root fracture. Therefore, gear engineering is fundamentally about finding **a special mathematical curve that guarantees strictly zero angular acceleration ($d\omega_2/dt \equiv 0$) throughout mesh engagement**.
 
@@ -157,7 +157,7 @@ The velocity difference in the tangential $t$-$t$ direction defines the relative
 
 $$v_g = v_{t1} - v_{t2}$$
 
-Sliding velocity $v_g = v_{t1} - v_{t2}$ equals zero (Pure Rolling) **only at pitch point $P$ ($K = P$)**, where $v_{t1} = v_{t2}$. At all other contact positions along the line of action ($K \ne P$), tangential velocities differ, inevitably creating relative sliding ($v_g \ne 0$). Specifically, the tangential velocity of each flank is proportional to its radius of curvature, given by $v_{t1} = \omega_1 \cdot N_1 K = \omega_1 (N_1 P + PK)$ and $v_{t2} = \omega_2 \cdot N_2 K = \omega_2 (N_2 P - PK)$. Since $\omega_1 \cdot N_1 P = \omega_2 \cdot N_2 P$ cancels at pitch point $P$, the sliding velocity scales strictly with distance $PK$:
+Sliding velocity $v_g = v_{t1} - v_{t2}$ equals zero (Pure Rolling) **only at pitch point $P$ ($K = P$)**, where $v_{t1} = v_{t2}$. At all other contact positions along the line of action ($K \ne P$), tangential velocities differ, inevitably creating relative sliding ($v_g \ne 0$). For external gears, the tangential velocity of each flank is proportional to its radius of curvature, given by $v_{t1} = \omega_1 \cdot N_1 K = \omega_1 (N_1 P + PK)$ and $v_{t2} = \omega_2 \cdot N_2 K = \omega_2 (N_2 P - PK)$. Since $\omega_1 \cdot N_1 P = \omega_2 \cdot N_2 P$ cancels at pitch point $P$, the sliding velocity scales strictly with distance $PK$ (for internal gears, it becomes $|\omega_1 - \omega_2| \cdot PK$):
 
 $$v_g(K) = (\omega_1 + \omega_2) \cdot PK$$
 
@@ -196,7 +196,7 @@ Unlike cycloidal gears, involute gears possess **center distance invariance**:
 3. Pitch point $P$ divides center distance strictly in the ratio $r_{w2}/r_{w1}$:
    $$\frac{O_2 P}{O_1 P} = \frac{r_{w2}}{r_{w1}} = \frac{r_{b2}}{r_{b1}} = \mathrm{Constant}$$
 
-Circles passing through operating pitch point $P$ are **Working Pitch Circles ($d_{w1}, d_{w2}$)**, related to standard reference pitch diameters ($d_1 = mz_1, d_2 = mz_2$) by:
+Circles passing through operating pitch point $P$ are **Working Pitch Circles ($d_{w1}, d_{w2}$)**. For external gears (pinion $z_1 \le z_2$, $u = z_2/z_1$) at modified center distance $a'$, they relate to standard reference pitch diameters ($d_1 = mz_1, d_2 = mz_2$) by (subject to an upper limit on $a'$ from contact ratio $\epsilon_\alpha > 1.0$ and tip clearance/interference):
 
 $$d_{w1} = \frac{2 a'}{u + 1} = d_1 \frac{\cos\alpha}{\cos\alpha_w}, \quad d_{w2} = u \cdot d_{w1} = d_2 \frac{\cos\alpha}{\cos\alpha_w}$$
 
@@ -218,7 +218,7 @@ $$i = \frac{\omega_1}{\omega_2} = \frac{n_1}{n_2}$$
 $$u = \frac{z_2}{z_1} \ge 1.0$$
 
 Under ISO 6336 and DIN 3960, tooth contact stress and bending strength standards strictly require $u \ge 1.0$. For pinion-driven reduction gearboxes, $i = u$. In speed-increasing drives where the large gear drives the pinion, transmission ratio is $i = 1/u < 1.0$, whereas gear ratio $u$ under ISO 6336 is always defined by standard as $u = z_2 / z_1 \ge 1.0$.
-Standard full-depth gears require $z \ge 17$ at $\alpha = 20^\circ$ to prevent **undercutting**.
+At $\alpha = 20^\circ$, the theoretical minimum tooth count for zero undercut is $z_{\min} = 2 / \sin^2 20^\circ \approx 17.1$ (strictly 18 teeth), while standard full-depth gears commonly adopt $z \ge 17$ in practice because the undercut at $z = 17$ is negligible.
 
 ### 5.2 Standard Pressure Angle (α)
 
@@ -245,7 +245,7 @@ Standard Module Series (ISO 54 / KS B 0102):
 
 | Series | Standard Module $m$ [mm] |
 | :--- | :--- |
-| **Series 1 (Preferred)** | 0.5, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0 |
+| **Series 1 (Preferred)** | 0.5, 0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0 |
 | **Series 2 (Secondary)** | 0.7, 0.9, 1.75, 2.25, 2.75, 3.5, 4.5, 5.5, 7.0, 9.0, 11.0, 14.0, 18.0 |
 
 ### 5.4 Standard Spur Geometry Equations

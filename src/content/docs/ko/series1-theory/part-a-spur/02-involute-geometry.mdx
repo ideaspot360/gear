@@ -50,7 +50,7 @@ $$
 \mathbf{v}_K(\theta) = \frac{d\mathbf{r}_K}{d\theta} = r_b \theta \begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix}, \quad \mathbf{n}(\theta) = \begin{bmatrix} -\sin\theta \\ \cos\theta \end{bmatrix}
 $$
 
-단위 법선 벡터 $\mathbf{n}(\theta)$는 기초원 접점 $T$에서 점 $K$를 향하는 접선 선분 $TK$와 동일 선상에 놓이며 항상 기초원 둘레에 접합니다. 미분기하학의 곡률 공식 $\kappa = |d\mathbf{t}/ds|$에 의해 곡률반경 $\rho_K(\theta)$는 정확히 풀려나온 실의 길이 $L(\theta)$와 일치합니다.
+단위 법선 벡터 $\mathbf{n}(\theta)$는 점 $K$에서 기초원 접점 $T$를 향하는 선분 $KT$($\vec{TK}$의 반대 방향)와 동일 선상에 놓이며 항상 기초원 둘레에 접합니다. 미분기하학의 곡률 공식 $\kappa = |d\mathbf{t}/ds|$에 의해 곡률반경 $\rho_K(\theta)$는 정확히 풀려나온 실의 길이 $L(\theta)$와 일치합니다.
 
 $$
 \rho_K(\theta) = \frac{1}{\kappa(\theta)} = r_b \theta = r_b \tan\alpha_K
@@ -117,11 +117,11 @@ $$
 \alpha(z) = z - \frac{2}{15}z^3 + \frac{3}{175}z^5 - \frac{2}{1575}z^7 + \mathcal{O}(z^9), \quad z = (3\theta_k)^{1/3}
 $$
 
-이 해석적 역전개식은 상용 기어 압력각 범위($10^\circ \sim 35^\circ$)에서 반복 연산 없이도 오차 $10^{-8}\text{ rad}$ 이하의 정밀도를 보장합니다.
+이 해석적 역전개식은 $20^\circ$ 이하에서 오차 $10^{-8}\text{ rad}$ 이하, 상용 기어 압력각 범위($10^\circ \sim 35^\circ$) 전체에서 반복 연산 없이도 오차 약 $1.3 \times 10^{-6}\text{ rad}$ 이하의 정밀도를 보장합니다.
 
-### 1회 반복 초정밀 Newton-Raphson 수렴법
+### 초정밀 Newton-Raphson 수렴법
 
-컴퓨터 공학 커널 및 상용 CAE 솔버(H-GEAR STUDIO)에서는 위 급수 역전개값을 초기값 $\alpha_0$로 취한 후 단 1회의 Newton-Raphson 반복을 수행하여 64비트 배정밀도 머신 엡실론($< 10^{-15}\text{ rad}$)에 수렴시킵니다.
+컴퓨터 공학 커널 및 상용 CAE 솔버(H-GEAR STUDIO)에서는 위 급수 역전개값을 초기값 $\alpha_0$로 취한 후 1회($20^\circ$ 부근) 또는 2회($35^\circ$까지)의 Newton-Raphson 반복을 수행하여 64비트 배정밀도 머신 엡실론($< 10^{-15}\text{ rad}$)에 수렴시킵니다.
 
 $$
 \alpha_{n+1} = \alpha_n - \frac{\tan\alpha_n - \alpha_n - \theta_k}{\tan^2\alpha_n}
@@ -141,7 +141,7 @@ $$
 $$
 d = m \cdot z, \quad r = \frac{d}{2} = \frac{m z}{2}
 $$
-(ISO 21771 / DIN 3960 규격 체계에서 **기준 피치원($d$)** 및 <strong>기준 압력각(</strong>$\alpha = 20^\circ$<strong>)</strong>은 기어 단품 고유의 가공 기준 규격입니다. 이는 임의 반경 $r_K$에서의 **치형 압력각($\alpha_K$, $\cos\alpha_K = r_b / r_K$)**, 그리고 중심거리 변동($a_w \ne a$) 또는 전위 적용 시 실제 맞물림 궤적이 되는 **작동 피치원(Working Pitch Circle, $d_w = d_b / \cos\alpha_w$)** 및 <strong>물림 압력각(Working Pressure Angle, </strong>$\alpha_w = \arccos(a\cos\alpha / a_w)$<strong>)</strong>과 엄밀히 구분되어야 합니다. 표준 중심거리 $a$에서 무전위로 맞물릴 때 비로소 $d_w = d$ 및 $\alpha_w = \alpha$가 성립합니다.)
+(ISO 21771 / DIN 3960 규격 체계에서 <strong>기준 피치원</strong> ($d$) 및 <strong>기준 압력각</strong> ($\alpha = 20^\circ$)은 기어 단품 고유의 가공 기준 규격입니다. 이는 임의 반경 $r_K$에서의 <strong>치형 압력각</strong> ($\alpha_K$, $\cos\alpha_K = r_b / r_K$), 그리고 중심거리 변동($a_w \ne a$) 또는 전위 적용 시 실제 맞물림 궤적이 되는 <strong>작동 피치원</strong> (Working Pitch Circle, $d_w = d_b / \cos\alpha_w$) 및 <strong>물림 압력각</strong> (Working Pressure Angle, $\alpha_w = \arccos(a\cos\alpha / a_w)$)과 엄밀히 구분되어야 합니다. 표준 중심거리 $a$에서 무전위로 맞물릴 때 비로소 $d_w = d$ 및 $\alpha_w = \alpha$가 성립합니다.)
 2. **기초원(Base Circle)**: 인벌류트 곡선이 수학적으로 출발하는 직경 $d_b$의 기하학적 기준 원.
 $$
 d_b = d \cos\alpha = m z \cos\alpha, \quad r_b = \frac{d_b}{2} = \frac{m z \cos\alpha}{2}
@@ -249,7 +249,7 @@ $$
 g_1 + g_2 = (2 - \epsilon_\alpha)p_b + 2(\epsilon_\alpha - 1)p_b = g_\alpha
 $$
 2. **동력 전달의 연속성**: $\epsilon_\alpha < 1.0$이면 선행 이가 물림을 종료한 후 후속 이가 진입할 때까지 접촉 공백이 발생하여 심각한 충격 타격과 치 파단이 발생합니다.
-3. **진동 및 소음(NVH) 저감**: $\epsilon_\alpha \ge 1.20$을 확보하면 전체 접촉 구간의 최소 40% 이상에서 두 쌍의 이가 하중을 안정적으로 분담(Load Sharing)하여 단일 치에 걸리는 최대 굽힘 응력과 접촉 압력을 획기적으로 낮춥니다.
+3. **진동 및 소음(NVH) 저감**: $\epsilon_\alpha \ge 1.20$을 확보하면 전체 접촉 구간($g_\alpha$)의 최소 33.33% 이상(기초원 피치 $p_b$ 대비 40% 길이, 한 주기 중 20% 이상)에서 두 쌍의 이가 하중을 안정적으로 분담(Load Sharing)하여 단일 치에 걸리는 최대 굽힘 응력과 접촉 압력을 획기적으로 낮춥니다.
 
 ![그림 4: 물림선 작용선 접촉 궤적과 정면 물림률 ε_α 닫힌 해 유도](/images/part2/ko/fig4_line_of_action_contact_path.png)
 

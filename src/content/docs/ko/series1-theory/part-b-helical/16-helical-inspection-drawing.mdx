@@ -29,7 +29,7 @@ series: theory
 
 ## 1. 법선 걸치기 이두께($W_k$)와 최소 치폭 구속 조건
 
-헬리컬 기어의 기초원통($d_b = d \cos\alpha_t$) 위에서 치면 법선 방향을 따라 재는 법선 걸치기 이두께 $W_k$는 단면 걸치기 길이 $W_{kt}$에 기초원 나선각의 코사인($\cos\beta_b$)을 곱해 얻는다. 이때 $\cos\alpha_t \cos\beta_b = \cos\alpha_n \cos\beta$ 항등식이 정확히 성립하므로, 가상 잇수 근사 없이 실제 잇수 $z$와 단면 인벌류트 함수 $\operatorname{inv}\alpha_t$로 닫힌 해가 도출된다:
+헬리컬 기어의 기초원통($d_b = d \cos\alpha_t$) 위에서 치면 법선 방향을 따라 재는 법선 걸치기 이두께 $W_k$는 단면 걸치기 길이 $W_{kt}$에 기초원 나선각의 코사인($\cos\beta_b$)을 곱해 얻는다. 이때 $\cos\alpha_t \cos\beta_b = \cos\alpha_n \cos\beta$ 항등식이 정확히 성립하므로(외치차·기준 이두께 $A_{sn}=0$ 전제), 가상 잇수 근사 없이 실제 잇수 $z$와 단면 인벌류트 함수 $\operatorname{inv}\alpha_t$로 닫힌 해가 도출된다:
 
 $$
 W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
@@ -40,8 +40,10 @@ $$
 마이크로미터 앤빌이 이뿌리 필렛이나 이끝 라운딩을 피하고 유효 피치원 근처의 인벌류트 면에 접촉하려면 걸치기 잇수 $k$를 신중히 잡아야 한다. 또한 앤빌 사이의 축방향 간격이 실제 치폭 $b$를 넘지 않아야 하므로 아래 두 조건을 동시에 만족해야 한다:
 
 $$
-k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+k = \operatorname{round}\!\left( \frac{z\,\alpha_t^\circ}{180^\circ} - \frac{2\,x_n\tan\alpha_n}{\pi} + 0.5 \right), \qquad b > b_{\min} = W_k \sin\beta_b
 $$
+
+*(피치원 접선 접촉 기준 정확식이며, 선택된 $k$에 대해 접촉직경 $d_f < d_c < d_a$ 및 앤빌 폭·단면 모따기를 고려한 치폭 여유를 확인해야 한다.)*
 
 여기서 $m_n = 3.0\,\text{mm}$, $z = 23$, $\alpha_n = 20^\circ$, $\beta = 18^\circ$, $x_n = +0.25$인 우향 헬리컬 기어라면 $\alpha_t = 20.9419^\circ$, $\beta_b = 16.8808^\circ$, $k = 3$일 때 $W_k = 23.7690\,\text{mm}$, 최소 치폭 $b_{\min} = 6.9021\,\text{mm}$가 산출된다. 실무 도면 치폭 $b = 28\,\text{mm}$는 $b_{\min}$보다 충분히 크므로 $W_k$ 측정이 가능하다.
 
@@ -57,10 +59,10 @@ $$
 
 ![헬리컬 오버볼 측정(M_dK) 3D 법선 접촉 기하](/images/series1/part-b/ko/ch16_fig2_helical_over_ball_mdk.png)
 
-뉴턴-랩슨 법으로 $\alpha_M$을 푼 뒤 볼 중심원 직경 $d_M$을 구하면, 짝수 잇수와 홀수 잇수의 대칭성에 따라 최종 오버볼 치수 $M_{dK}$가 확정된다:
+뉴턴-랩슨 법으로 $\alpha_M$을 푼 뒤 볼 중심원 직경 $d_M$을 구하면, 두 볼이 동일 단면 평면에 놓이고 이끝원 밖으로 돌출($M_{dK} > d_a$)할 때 짝수 잇수와 홀수 잇수의 대칭성에 따라 최종 오버볼 치수 $M_{dK}$가 확정된다:
 
 $$
-d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
+d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ 짝수}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ 홀수}) \end{cases}
 $$
 
 다음 파이썬 검증 커널은 위 $z = 23$ 헬리컬 기어의 $W_k$, $b_{\min}$, $M_{dK}$를 일괄 검산한다:
@@ -74,6 +76,9 @@ alpha_n_deg = 20.0
 beta_deg = 18.0
 xn = 0.25
 dK = 5.5
+b_face = 28.0
+if z <= 0 or mn <= 0 or dK <= 0 or not (0.0 < alpha_n_deg < 90.0) or not (0.0 <= abs(beta_deg) < 90.0):
+    raise ValueError("Invalid helical gear inspection parameters.")
 
 an = math.radians(alpha_n_deg)
 beta = math.radians(beta_deg)
@@ -82,23 +87,35 @@ bb = math.atan(math.tan(beta) * math.cos(at))
 
 inv = lambda a: math.tan(a) - a
 
-z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
-k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+k = round(z * math.degrees(at) / 180.0 - 2.0 * xn * math.tan(an) / math.pi + 0.5)
 Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
 b_min = Wk * math.sin(bb)
 
 d = z * mn / math.cos(beta)
+da = d + 2.0 * mn * (1.0 + xn)
 db = d * math.cos(at)
 inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+if inv_aM <= 0.0:
+    raise ValueError(f"inv_aM={inv_aM:.6f} <= 0: ball does not seat on involute flank.")
 
-aM = at
-for _ in range(25):
-    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+aM = max(at, inv_aM ** (1.0 / 3.0))
+for _ in range(50):
+    f = math.tan(aM) - aM - inv_aM
+    df = math.tan(aM) ** 2
+    if df < 1e-15:
+        raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+    aM -= f / df
+    if aM <= 0.0 or aM >= math.pi / 2.0:
+        aM = max(1e-4, min(aM, math.pi / 2.0 - 1e-4))
+    if abs(f) < 1e-13:
+        break
+else:
+    raise RuntimeError("Alpha_M solver did not converge.")
 
 dM = db / math.cos(aM)
 MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
 
-print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm (ok={b_face > b_min}) | dM={dM:.4f} mm | MdK={MdK:.4f} mm (protrudes={MdK > da})")
 ```
 
 ## 3. ISO 1328-1:2013 정밀 검사 및 도면 요목표 실무
@@ -113,6 +130,8 @@ print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={Md
 | :--- | :--- | :--- | :--- |
 | **기본 치형 제원** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | 법선 기준(호브 커터 기준) 명시 |
 | **나선각 및 비틀림 방향** | $\beta$ / Hand | $18^\circ$ (Right Hand, 우향) | 좌향/우향 오기 시 조립 불가 |
-| **법선 걸치기 치수** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > W_k\sin\beta_b$ 충족 확인 |
-| **오버볼 치수** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | 원통 핀 금지, 구형 볼 지름 고정 |
-| **정밀도 등급** | ISO 1328-1:2013 | Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 치형·치줄·피치 허용치 연동 |
+| **법선 걸치기 치수** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | $b > b_{\min} = W_k\sin\beta_b$ 충족 확인 |
+| **오버볼 치수** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.124}^{-0.056}$ | 원통 핀 금지, 구형 볼 지름 고정 |
+| **정밀도 등급** | ISO 1328-1:2013 | 예시: Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | 규격 참고치($\approx 8.1 / 8.4\,\mu\text{m}$) 대조 필수 |
+
+*(참고: $M_{dK}$ 공차는 $W_k$와 동일한 이두께 공차 대역에 대해 $\Delta M_{dK} \approx \frac{\cos(\pi/2z)}{\sin\alpha_M\cos\beta_b}\Delta W_k$로 연동 산출한 값이다.)*

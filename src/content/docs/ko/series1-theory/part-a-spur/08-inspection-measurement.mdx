@@ -1,6 +1,6 @@
 ---
 title: "제8장. 평치차 정밀 치수 검사 공학: 걸치기 이두께(Wk) 및 오버핀 치수(Md)의 수학적 유도와 ISO/DIN 공차 실무"
-description: "기어 피치원 치두께의 비접촉 측정 한계, 인벌류트 기초원 전개 평면 불변성에 기반한 걸치기 이두께(Wk) 유도, 최적 걸치기 잇수(k) 선정 윈도우, 오버핀 치수(Md)의 초월방정식 뉴턴-라프슨 수치해석, 우수/기수 잇수 기하학 보정, 치두께 공차(Δs) 대비 측정 감도(1/sin α) 역학, DIN 3967 백래시 환산 및 도면 요목표 실무 제8편"
+description: "기어 피치원 치두께의 비접촉 측정 한계, 인벌류트 기초원 전개 평면 불변성에 기반한 걸치기 이두께(Wk) 유도, 최적 걸치기 잇수(k) 선정 윈도우, 오버핀 치수(Md)의 초월방정식 뉴턴-라프슨 수치해석, 우수/기수 잇수 기하학 보정, 치두께 공차(Δs) 대비 측정 감도(cot α) 역학, DIN 3967 백래시 환산 및 도면 요목표 실무 제8편"
 series: theory
 part: 1
 chapter: 8
@@ -52,7 +52,7 @@ tags:
 
 인벌류트 곡선의 본질은 기초원(Base Circle, 직경 $d_b = d \cos \alpha$) 위에 감긴 실을 팽팽하게 유지하며 풀 때 실의 끝단이 그리는 궤적입니다. 따라서 기초원에 접하는 임의의 직선(접선)은 인벌류트 곡선과 만나는 모든 점에서 <strong>항상 치면의 법선(Normal)</strong>과 일치합니다.
 
-서로 반대 방향을 향하는 두 인벌류트 치면을 평행한 두 평판 측정면(Disk Micrometer Anvils)으로 협지할 때, 두 측정면이 기초원에 접하는 한 **마이크로미터가 치형 안쪽으로 얼마나 깊게 들어가는가(측정 깊이) 또는 손으로 잡은 각도가 미세하게 기울어지는가에 무관하게 두 평행면 사이의 최단 거리는 완벽하게 동일**합니다. 이것이 바로 걸치기 이두께 계측법이 가진 '평행 접면 거리 불변성의 원리(Wildhaber Principle)'입니다.
+서로 반대 방향을 향하는 두 인벌류트 치면을 평행한 두 평판 측정면(Disk Micrometer Anvils)으로 협지할 때, 두 접촉점을 잇는 공통 법선(작용선)이 기초원에 접하고 양 평판 측정면이 이 접선에 직교하는 한 **마이크로미터가 치형 안쪽으로 얼마나 깊게 들어가는가(측정 깊이) 또는 손으로 잡은 각도가 미세하게 기울어지는가에 무관하게 두 평행면 사이의 최단 거리는 완벽하게 동일**합니다. 이것이 바로 걸치기 이두께 계측법이 가진 '평행 접면 거리 불변성의 원리(Wildhaber Principle)'입니다.
 
 ### 8.2.2 걸치기 이두께($W_k$) 정통 수식 유도
 
@@ -105,7 +105,7 @@ $$
 걸치기 이두께 측정이 유효하기 위해서는 마이크로미터 평판 조의 접촉점 $C_1, C_2$가 반드시 **기초원 하부 언더컷이나 이뿌리 필렛 곡선($d_{Ff}$)을 벗어나 순수 인벌류트 영역에 놓여야 하며**, 동시에 **이끝 모따기나 이끝원($d_a$)을 벗어나 치아 바깥으로 떨어지지 않아야** 합니다. 접촉점의 유효 직경 $d_c$는 반드시 다음 한계 조건을 만족해야 합니다.
 
 $$
-d_{Ff} < d_c < d_a
+d_{Ff} < d_c < d_a, \quad d_c = \sqrt{d_b^2 + W_k^2}
 $$
 
 이끝원($d_a$)에서의 압력각 $\alpha_a$는 기본 랙 이끝높이 계수 $h_a^* = 1.0$에 대해 다음과 같이 계산됩니다.
@@ -114,7 +114,7 @@ $$
 \cos \alpha_a = \frac{d_b}{d_a} \implies \alpha_a = \arccos\left(\frac{z \cos \alpha}{z + 2 h_a^* + 2x}\right)
 $$
 
-ISO 21771 및 DIN 3960에 따른 이론적 추천 걸치기 잇수 근사 계산식은 다음과 같습니다.
+따라서 유효 걸치기 잇수 범위 $[k_{\min}, k_{\max}]$는 $d_{Ff} < \sqrt{d_b^2 + W_k^2} < d_a$를 만족하는 정수 집합으로 결정됩니다. ISO 21771 및 DIN 3960에 따른 이론적 추천 걸치기 잇수 근사 계산식은 다음과 같습니다.
 
 $$
 k_{\text{approx}} = \frac{z \cdot \alpha}{180^\circ} + \frac{1}{2} + \frac{2 x \tan \alpha}{\pi}
@@ -203,7 +203,7 @@ $$
    $$
 
 3. **내치차 오버핀(볼) 치수 ($M_i$, Between Pins)**:
-   내치차의 경우 핀 사이의 최단 내측 거리를 측정하므로 핀 직경 $d_p$를 감산합니다.
+   내치차의 경우 양의 잇수 크기 $|z| > 0$와 ISO 21771/DIN 3960 전위 부호 규약($x < 0$일 때 내치차 치홈이 넓어져 핀이 외측으로 이동)을 적용하면 $\operatorname{inv}\alpha_M = \operatorname{inv}\alpha - \frac{2x\tan\alpha}{|z|} - \frac{d_p}{m|z|\cos\alpha} + \frac{\pi}{2|z|}$가 되며, 핀 사이의 최단 내측 거리를 측정하므로 핀 직경 $d_p$를 감산합니다.
    $$
    M_i = \begin{cases} d_M - d_p = \frac{d_b}{\cos \alpha_M} - d_p & (z \text{ Even}) \\ d_M \cos\left(\frac{90^\circ}{z}\right) - d_p = \frac{d_b}{\cos \alpha_M} \cos\left(\frac{\pi}{2 z}\right) - d_p & (z \text{ Odd}) \end{cases}
    $$
@@ -241,12 +241,12 @@ $$
    표준 압력각 $\alpha = 20^\circ$에서 $\cos 20^\circ = 0.9397$입니다. 즉, 치두께가 $10\,\mu\text{m}$ 얇아지면 걸치기 이두께는 약 $9.4\,\mu\text{m}$ 감소합니다. 감도 비율이 거의 1:1에 가깝습니다.
 
 2. **오버핀 치수 변위 감도**:
-   핀 중심 반경 $r_M$의 미분 거동을 해석하면 다음과 같은 놀라운 증폭 관계가 성립합니다.
+   $\operatorname{inv}\alpha_M$ 식과 $M_d = \frac{d_b}{\cos\alpha_M}\cos\theta + d_p$를 피치원 원주 치두께 $s$에 대해 미분하면 다음과 같은 증폭 관계가 성립합니다(여기서 $\theta = 0$ (우수), $\theta = \pi/(2z)$ (기수)):
    $$
-   \frac{\partial M_d}{\partial s} \approx \frac{1}{\sin \alpha_M}
+   \frac{\partial M_d}{\partial s} = \frac{\cos \alpha}{\sin \alpha_M} \cos \theta
    $$
-   우수 잇수 및 $\alpha \approx 20^\circ$ 조건에서 $\frac{1}{\sin 20^\circ} \approx 2.924$입니다.
-   **원주 치두께가 $10\,\mu\text{m}$ 변화할 때 오버핀 치수는 약 $29.2\,\mu\text{m}$나 변화**합니다. 이는 측정 계측기 상에서 치두께 오차 신호가 3배 가까이 기하학적으로 증폭됨을 의미합니다.
+   우수 잇수($\cos\theta = 1$) 및 $\alpha_M \approx \alpha = 20^\circ$ 조건에서 $\cot 20^\circ = \frac{\cos 20^\circ}{\sin 20^\circ} \approx 2.7475$입니다.
+   **원주 치두께가 $10\,\mu\text{m}$ 변화할 때 오버핀 치수는 약 $27.5\,\mu\text{m}$나 변화**합니다. 이는 측정 계측기 상에서 치두께 오차 신호가 약 2.75배 기하학적으로 증폭됨을 의미합니다.
 
 이러한 특성으로 인해 오버핀 측정법은 CNC 치절삭 가공 시 기상 측정(In-process Metrology)에서 미세 절입량을 제어하는 데 있어 전 세계 기어 가공 공장의 표준으로 확고히 자리 잡았습니다.
 
@@ -267,8 +267,10 @@ A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk}
 $$
 
 $$
-A_{Mne} \approx \frac{A_{sne}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx \frac{A_{sni}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx \frac{T_{sn}}{\sin \alpha_M} \cdot \cos\left(\frac{90^\circ}{z}\right)
+A_{Mne} \approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
 $$
+
+(단, 우수 잇수는 $\cos(90^\circ/z)$ 대신 $1$을 사용합니다.) 참고로 치두께 감소량($\Delta s < 0$)에 따른 법선 백래시 $j_n$, 원주 백래시 $j_t$, 반경 백래시 $j_r$의 근사 환산 관계는 $j_n \approx -\Delta s \cos\alpha$, $j_t = j_n / \cos\alpha$, $j_r = j_n / (2\sin\alpha)$입니다.
 
 ---
 
@@ -301,7 +303,7 @@ $$
    - $k_{\text{approx1}} = \frac{19 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(0.35)\tan(20^\circ)}{\pi} = 2.1111 + 0.5 + 0.0811 = 2.692$
    - 따라서 $k_1 = \operatorname{round}(2.692) = 3$ (선정 잇수: $k_1 = 3$)
    - $W_{k1} = 3.0 \cos(20^\circ) [ \pi(3 - 0.5) + 19 \times 0.01490438 ] + 2(0.35)(3.0)\sin(20^\circ)$
-   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$
+   - $W_{k1} = 2.819078 \times [7.853982 + 0.283183] + 2.10 \times 0.342020 = 22.9393 + 0.7182 = 23.658\,\text{mm}$ (접촉 직경 $d_{c1} = \sqrt{53.5625^2 + 23.6575^2} = 58.554\,\text{mm} \in (51.600, 65.100)$)
    - 공차: $A_{Wne1} = -0.032 \times 0.93969 = -0.030\,\text{mm}$, $A_{Wni1} = -0.068 \times 0.93969 = -0.064\,\text{mm}$
    - **피니언 걸치기 이두께: $W_{3} = 23.658_{-0.064}^{-0.030}\,\text{mm}$**
 3. **오버핀 치수 $M_{d1}$ 산정**:
@@ -312,9 +314,9 @@ $$
    - 핀 중심 반경: $r_{M1} = 53.5625 / (2 \times 0.881889) = 30.3680\,\text{mm}$ ($d_{M1} = 60.7360\,\text{mm}$)
    - 기수 잇수 보정 ($z_1 = 19$): $\theta_1 = 90^\circ / 19 = 4.7368^\circ$, $\cos(4.7368^\circ) = 0.996584$
    - $M_{d1} = 2 \times 30.3680 \times 0.996584 + 5.250 = 60.5286 + 5.250 = 65.779\,\text{mm}$
-   - 감도: $\frac{\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.996584}{0.471465} = 2.1138$
-   - $A_{Mne1} = -0.032 \times 2.1138 = -0.068\,\text{mm}$, $A_{Mni1} = -0.068 \times 2.1138 = -0.144\,\text{mm}$
-   - **피니언 오버핀 치수: $M_{d1}(\phi 5.250) = 65.779_{-0.144}^{-0.068}\,\text{mm}$**
+   - 감도: $\frac{\cos(20^\circ)\cos(4.7368^\circ)}{\sin(28.1289^\circ)} = \frac{0.939693 \times 0.996584}{0.471457} = 1.9864$
+   - $A_{Mne1} = -0.032 \times 1.9864 = -0.064\,\text{mm}$, $A_{Mni1} = -0.068 \times 1.9864 = -0.135\,\text{mm}$
+   - **피니언 오버핀 치수: $M_{d1}(\phi 5.250) = 65.779_{-0.135}^{-0.064}\,\text{mm}$**
 
 ---
 
@@ -328,7 +330,7 @@ $$
    - $k_{\text{approx2}} = \frac{52 \times 20^\circ}{180^\circ} + 0.5 + \frac{2(-0.10)\tan(20^\circ)}{\pi} = 5.7778 + 0.5 - 0.0232 = 6.255$
    - 따라서 $k_2 = \operatorname{round}(6.255) = 6$ (추천 걸치기 잇수: $k_2 = 6$)
    - $W_{k2} = 3.0 \cos(20^\circ) [ \pi(6 - 0.5) + 52 \times 0.01490438 ] + 2(-0.10)(3.0)\sin(20^\circ)$
-   - $W_{k2} = 2.819078 \times [17.278760 + 0.775028] - 0.60 \times 0.342020 = 50.8950 - 0.2052 = 50.690\,\text{mm}$
+   - $W_{k2} = 2.819078 \times [17.278760 + 0.775028] - 0.60 \times 0.342020 = 50.8950 - 0.2052 = 50.690\,\text{mm}$ (접촉 직경 $d_{c2} = \sqrt{146.5921^2 + 50.6898^2} = 155.109\,\text{mm} \in (147.900, 161.400)$)
    - 공차: $A_{Wne2} = -0.040 \times 0.93969 = -0.038\,\text{mm}$, $A_{Wni2} = -0.085 \times 0.93969 = -0.080\,\text{mm}$
    - **대기어 걸치기 이두께: $W_{6} = 50.690_{-0.080}^{-0.038}\,\text{mm}$**
 3. **오버핀 치수 $M_{d2}$ 산정**:
@@ -339,9 +341,9 @@ $$
    - 핀 중심 반경: $r_{M2} = 146.5921 / (2 \times 0.929369) = 78.8664\,\text{mm}$ ($d_{M2} = 157.7328\,\text{mm}$)
    - 우수 잇수 정렬 ($z_2 = 52$): 직경선 정렬 ($\theta_2 = 0^\circ$)
    - $M_{d2} = 2 \times 78.8664 + 5.250 = 157.7328 + 5.250 = 162.983\,\text{mm}$
-   - 감도: $1 / \sin(21.6633^\circ) = 2.7089$
-   - $A_{Mne2} = -0.040 \times 2.7089 = -0.108\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.7089 = -0.230\,\text{mm}$
-   - **대기어 오버핀 치수: $M_{d2}(\phi 5.250) = 162.983_{-0.230}^{-0.108}\,\text{mm}$**
+   - 감도: $\frac{\cos(20^\circ)}{\sin(21.6633^\circ)} = \frac{0.939693}{0.369151} = 2.5456$
+   - $A_{Mne2} = -0.040 \times 2.5456 = -0.102\,\text{mm}$, $A_{Mni2} = -0.085 \times 2.5456 = -0.216\,\text{mm}$
+   - **대기어 오버핀 치수: $M_{d2}(\phi 5.250) = 162.983_{-0.216}^{-0.102}\,\text{mm}$**
 
 ---
 
@@ -379,9 +381,9 @@ H-GEAR STUDIO 정밀 기어 도면 요목표 — 치수 검사 및 공차 사양
 핀 중심 압력각 (Angle, alpha_M)      28.1289°                    21.6633°                    Newton-Raphson 수치해
 기수 잇수 보정각 (Offset Angle, th)  4.7368° (cos = 0.996584)    0.0000° (Collinear)         Odd tooth correction
 공칭 오버핀 치수 (Nominal Md)        65.779 mm                   162.983 mm                  Md = d_M*cos(th) + dp
-오버핀 치수 상한 (Md_max)            65.711 mm                   162.875 mm                  Md + Asne / sin(alpha_M)
-오버핀 치수 하한 (Md_min)            65.635 mm                   162.753 mm                  Md + Asni / sin(alpha_M)
-도면 기재 치수 (Drawing Dimension)   65.779 (-0.068 / -0.144)    162.983 (-0.108 / -0.230)   기상 측정 표준
+오버핀 치수 상한 (Md_max)            65.715 mm                   162.881 mm                  Md + Asne*cos(a)/sin(aM)*cos(th)
+오버핀 치수 하한 (Md_min)            65.644 mm                   162.766 mm                  Md + Asni*cos(a)/sin(aM)*cos(th)
+도면 기재 치수 (Drawing Dimension)   65.779 (-0.064 / -0.135)    162.983 (-0.102 / -0.216)   기상 측정 표준
 ====================================================================================================
 ````
 

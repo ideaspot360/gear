@@ -80,10 +80,10 @@ $$
 L(\phi) = \frac{1}{\cos\beta_b} \sum_{k \in \mathbb{Z}} \int_0^b \mathbf{1}_{[0, g_\alpha]}\!\left(r_{b1}\phi + k p_{bt} - z \tan\beta_b\right)\,dz, \qquad L_{\text{mean}} = \frac{b\,\varepsilon_\alpha}{\cos\beta_b}
 $$
 
-Eine Fourier-Entwicklung von $L(\phi)$ zeigt, dass die Integration über die Zahnbreite als $\operatorname{sinc}(n\pi \varepsilon_\beta)$-Filter wirkt. Sobald $\varepsilon_\beta$ eine positive ganze Zahl annimmt, verschwinden sämtliche Harmonischen exakt und die Schwankungsamplitude $\Delta L$ wird null:
+Eine Fourier-Entwicklung von $L(\phi)$ zeigt, dass die beiden rechteckigen Eingriffsbreiten als $\operatorname{sinc}(n\pi \varepsilon_\alpha)\operatorname{sinc}(n\pi \varepsilon_\beta)$-Filter wirken. Sobald $\varepsilon_\alpha$ oder $\varepsilon_\beta$ eine positive ganze Zahl annimmt, verschwinden sämtliche Harmonischen exakt und die Schwankungsamplitude $\Delta L$ wird null:
 
 $$
-\Delta L = 0 \iff \varepsilon_\beta \in \mathbb{Z}_{>0} \quad (\varepsilon_\beta = 1.0, 2.0, \dots)
+\Delta L = 0 \iff \varepsilon_\alpha \in \mathbb{Z}_{>0} \;\lor\; \varepsilon_\beta \in \mathbb{Z}_{>0} \quad (\text{z. B. } \varepsilon_\beta = 1{,}0, 2{,}0, \dots)
 $$
 
 ![Abb. 2: Schwankung der Gesamtberührungslinie über εβ und Ganzzahl-Auslöschung](/images/part13/de/fig2_contact_line_ripple_cancellation.png)
@@ -95,11 +95,13 @@ Wir berechnen das Referenzbeispiel nach ISO 21771-1:2024 ($m_n = 2{,}5\,\text{mm
 | Formelzeichen | Physikalische Bedeutung | Gleichung & Einsetzung | Ergebnis |
 | :--- | :--- | :--- | :--- |
 | $m_t, \alpha_t$ | Stirnmodul & Stirneingriffswinkel | $2{,}5/\cos 20^\circ$, $\arctan(\tan 20^\circ/\cos 20^\circ)$ | $2{,}6604\,\text{mm},\; 21{,}1728^\circ$ |
-| $g_\alpha, p_{bt}$ | Eingriffsstrecke, Stirngrundteilung | $\text{Gl. (2)}$ Zähler & $\pi m_t \cos\alpha_t$ | $12{,}0070\,\text{mm},\; 7{,}7938\,\text{mm}$ |
+| $g_\alpha, p_{bt}$ | Eingriffsstrecke, Stirngrundteilung | $\varepsilon_\alpha$-Zähler & $\pi m_t \cos\alpha_t$ | $12{,}0070\,\text{mm},\; 7{,}7938\,\text{mm}$ |
 | $\varepsilon_\alpha$ | Profilüberdeckung | $12{,}0070 / 7{,}7938$ | $1{,}5406$ |
 | $p_x, \varepsilon_\beta$ | Axialteilung & Sprungüberdeckung | $\pi \cdot 2{,}5 / \sin 20^\circ$, $35{,}0 / 22{,}9635$ | $22{,}9635\,\text{mm},\; 1{,}5242$ |
 | $\varepsilon_\gamma$ | Gesamtüberdeckung | $1{,}5406 + 1{,}5242$ | $3{,}0647$ |
 | $L_{\text{mean}}, w$ | Mittlere Linienlänge, Linienlast ($F_n=4500\,\text{N}$) | $35 \cdot 1{,}5406 / \cos 18{,}7472^\circ$, $4500/56{,}9412$ | $56{,}9412\,\text{mm},\; 79{,}03\,\text{N/mm}$ |
+
+*Hinweis: Alle Tabellenwerte (z. B. $\varepsilon_\gamma = 3{,}0647$) beruhen auf ungerundeter Rechengenauigkeit und können in der letzten Stelle von der Summe gerundeter Werte ($3{,}0648$) abweichen.*
 
 Der nachfolgende ausführbare Python-Verifikationskern bestätigt alle Kennwerte sowie die exakte Welligkeitsamplitude ($\Delta L / L_{\text{mean}}$) innerhalb eines Eingriffszyklus:
 
@@ -114,6 +116,8 @@ alpha_n = math.radians(20.0)
 beta = math.radians(20.0)
 b = 35.0          # face width [mm]
 Fn = 4500.0       # normal tooth load [N]
+if beta <= 0.0 or beta >= math.pi / 2.0:
+    raise ValueError("Helix angle beta must satisfy 0 < beta < 90 deg.")
 
 mt = mn / math.cos(beta)
 alpha_t = math.atan(math.tan(alpha_n) / math.cos(beta))
@@ -124,11 +128,11 @@ db1, db2 = d1 * math.cos(alpha_t), d2 * math.cos(alpha_t)
 da1, da2 = d1 + 2.0 * mn, d2 + 2.0 * mn
 aw = 0.5 * (d1 + d2)
 
-g_alpha = (
-    math.sqrt((0.5 * da1) ** 2 - (0.5 * db1) ** 2)
-    + math.sqrt((0.5 * da2) ** 2 - (0.5 * db2) ** 2)
-    - aw * math.sin(alpha_t)
-)
+rad1 = (0.5 * da1) ** 2 - (0.5 * db1) ** 2
+rad2 = (0.5 * da2) ** 2 - (0.5 * db2) ** 2
+if rad1 < 0.0 or rad2 < 0.0:
+    raise ValueError("Tip diameter must be >= base diameter.")
+g_alpha = math.sqrt(rad1) + math.sqrt(rad2) - aw * math.sin(alpha_t)
 p_bt = math.pi * mt * math.cos(alpha_t)
 eps_alpha = g_alpha / p_bt
 
@@ -143,7 +147,8 @@ w_helical = Fn / L_mean
 # Compute peak-to-peak contact line ripple over one base pitch cycle
 phi = np.linspace(0.0, 1.0, 2000, endpoint=False)
 L_rel = np.zeros_like(phi)
-for k in range(-4, 6):
+k_span = math.ceil(eps_alpha + eps_beta) + 1
+for k in range(-k_span, k_span + 1):
     v_low = np.maximum(0.0, phi + k - eps_alpha)
     v_high = np.minimum(eps_beta, phi + k)
     L_rel += np.maximum(0.0, v_high - v_low)
@@ -159,7 +164,7 @@ print(f"L_mean={L_mean:.4f} mm | b_min={b_min:.4f} mm | w={w_helical:.2f} N/mm |
 In der Serienfertigung birgt ein punktgenaues Ziel von $\varepsilon_\beta = 1{,}0$ das Risiko, durch Endfasen oder Achsversatz unter $1{,}0$ abzufallen. Deshalb fordert die Industriepraxis $\varepsilon_\beta \ge 1{,}15$, woraus sich die Mindestzahnbreite $b_{\min}$ und die effektive Linienlast $w$ ergeben:
 
 $$
-b_{\min} \ge \frac{1.15\,\pi\,m_n}{\sin\beta}, \qquad w = \frac{F_n}{L_{\text{mean}}} = \frac{F_n \cos\beta_b}{b\,\varepsilon_\alpha}
+b_{\min} \ge \frac{1{,}15\,\pi\,m_n}{\sin\beta}, \qquad w = \frac{F_n}{L_{\text{mean}}} = \frac{F_n \cos\beta_b}{b\,\varepsilon_\alpha}
 $$
 
 Für das Beispiel gilt $b_{\min} = 1{,}15 \times 22{,}9635 = 26{,}4080\,\text{mm}$; die gewählte Breite $b = 35\,\text{mm}$ bietet somit ausreichende Reserve.
@@ -168,11 +173,11 @@ Für das Beispiel gilt $b_{\min} = 1{,}15 \times 22{,}9635 = 26{,}4080\,\text{mm
 
 Im Verzahnungsschriftfeld sind `Profilüberdeckung (εα = 1,541)`, `Sprungüberdeckung (εβ = 1,524)` und `Gesamtüberdeckung (εγ = 3,065)` auszuweisen; zudem muss die tragende Zahnbreite abzüglich Endfasen sicher oberhalb von $b_{\min} = 26{,}41\,\text{mm}$ verbleiben. Für geräuschkritische E-Antriebe empfiehlt sich ergänzend mindestens Verzahnungsqualität 5 nach ISO 1328-1.
 
-## 13.6 Dreiachsige Lastverteilung und Dämpfung der STE-Harmonischen
+## 13.6 Dämpfung der STE-Harmonischen und Linienlastverteilung
 
 ![Abb. 3: Dämpfung der Drehwegabweichung (STE) und Reduktion der Linienlast (w)](/images/part13/de/fig3_nvh_te_waterfall_and_load_sharing.png)
 
-Abbildung 3 belegt, dass die Schrägverzahnung ($\varepsilon_\gamma = 3{,}0647$) die 1. Eingriffsordnung ($1f_{\text{mesh}}$) der statischen Drehwegabweichung gegenüber der Geradverzahnung ($\varepsilon_\gamma = 1{,}5406$) von $5{,}84\,\mu\text{m}$ auf $1{,}03\,\mu\text{m}$ ($-82{,}4\%$) senkt und die 2. sowie 3. Harmonische auf $0{,}04\,\mu\text{m}$ bzw. $0{,}11\,\mu\text{m}$ dämpft. Bei $F_n = 4.500\,\text{N}$ sinkt die Linienlast durch $L_{\text{mean}} = 56{,}94\,\text{mm}$ auf $79{,}0\,\text{N/mm}$ ($-38{,}6\%$ gegenüber Gerad-Einzeleingriff mit $128{,}6\,\text{N/mm}$), was Flankenpressung und Grübchenrisiko deutlich reduziert.
+Abbildung 3 belegt, dass die Schrägverzahnung ($\varepsilon_\gamma = 3{,}0647$) die 1. Eingriffsordnung ($1f_{\text{mesh}}$) der statischen Drehwegabweichung gegenüber der virtuellen Geradverzahnung gleicher Stirndaten ($\varepsilon_\beta = 0$, $\varepsilon_\gamma = 1{,}5406$; bei identischem Normalmodul $\beta = 0^\circ$ beträgt $\varepsilon_\alpha = 1{,}6807$) von $5{,}84\,\mu\text{m}$ auf $1{,}03\,\mu\text{m}$ ($-82{,}4\%$) senkt und die 2. sowie 3. Harmonische auf $0{,}04\,\mu\text{m}$ bzw. $0{,}11\,\mu\text{m}$ dämpft. Bei $F_n = 4.500\,\text{N}$ sinkt die Linienlast durch $L_{\text{mean}} = 56{,}94\,\text{mm}$ auf $79{,}0\,\text{N/mm}$ ($-38{,}5\%$ gegenüber Gerad-Einzeleingriff mit $128{,}6\,\text{N/mm}$), was Flankenpressung und Grübchenrisiko deutlich reduziert.
 
 ## 13.7 Internationale Normen und Literatur
 

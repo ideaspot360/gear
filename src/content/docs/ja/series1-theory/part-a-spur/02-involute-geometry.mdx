@@ -117,11 +117,11 @@ $$
 \alpha(z) = z - \frac{2}{15}z^3 + \frac{3}{175}z^5 - \frac{2}{1575}z^7 + \mathcal{O}(z^9), \quad z = (3\theta_k)^{1/3}
 $$
 
-この解析的逆展開式は、実用歯車の圧力角範囲（$10^\circ \sim 35^\circ$）において反復計算なしで誤差 $10^{-8}\text{ rad}$ 以下の精度を保証します。
+この解析的逆展開式は、$\alpha \le 20^\circ$ では誤差 $10^{-8}\text{ rad}$ 以下、実用歯車の圧力角範囲（$10^\circ \sim 35^\circ$）全域でも反復計算なしで約 $1.3 \times 10^{-6}\text{ rad}$ 以下の精度を保証します。
 
-### 1回反復ニュートン・ラフソン法によるマシンイプシロン収束
+### ニュートン・ラフソン法によるマシンイプシロン収束
 
-商用CAEエンジニアリングカーネル（H-GEAR STUDIO）では、この級数逆展開値を初期値 $\alpha_0$ として採用し、わずか1回のニュートン・ラフソン反復を行うことで64ビット倍精度マシンイプシロン（$< 10^{-15}\text{ rad}$）へと収束させます。
+商用CAEエンジニアリングカーネル（H-GEAR STUDIO）では、この級数逆展開値を初期値 $\alpha_0$ として採用し、$20^\circ$ 付近で1回（$35^\circ$ まで2回）のニュートン・ラフソン反復を行うことで64ビット倍精度マシンイプシロン（$< 10^{-15}\text{ rad}$）へと収束させます。
 
 $$
 \alpha_{n+1} = \alpha_n - \frac{\tan\alpha_n - \alpha_n - \theta_k}{\tan^2\alpha_n}
@@ -141,7 +141,7 @@ $$
 $$
 d = m \cdot z, \quad r = \frac{d}{2} = \frac{m z}{2}
 $$
-（ISO 21771 / DIN 3960 規格体系において、<strong>基準ピッチ円（</strong>$d$<strong>）</strong>および<strong>基準圧力角（</strong>$\alpha = 20^\circ$<strong>）</strong>は歯車単体固有の製作基準諸元です。これは任意半径 $r_K$ における局所的な**歯形圧力角（$\alpha_K$、$\cos\alpha_K = r_b / r_K$）**、ならびに中心距離の変更（$a_w \ne a$）や転位適用時に実際の接触運動軌跡となる<strong>噛み合いピッチ円（Working Pitch Circle, </strong>$d_w = d_b / \cos\alpha_w$<strong>）</strong>および<strong>噛み合い圧力角（Working Pressure Angle, </strong>$\alpha_w = \arccos(a\cos\alpha / a_w)$<strong>）</strong>と厳密に区別されなければなりません。標準中心距離 $a$ で無転位の歯車が噛み合う場合にのみ、$d_w = d$ および $\alpha_w = \alpha$ が完全に成立します。）
+（ISO 21771 / DIN 3960 規格体系において、<strong>基準ピッチ円</strong>（$d$）および<strong>基準圧力角</strong>（$\alpha = 20^\circ$）は歯車単体固有の製作基準諸元です。これは任意半径 $r_K$ における局所的な<strong>歯形圧力角</strong>（$\alpha_K$、$\cos\alpha_K = r_b / r_K$）、ならびに中心距離の変更（$a_w \ne a$）や転位適用時に実際の接触運動軌跡となる<strong>噛み合いピッチ円</strong>（Working Pitch Circle, $d_w = d_b / \cos\alpha_w$）および<strong>噛み合い圧力角</strong>（Working Pressure Angle, $\alpha_w = \arccos(a\cos\alpha / a_w)$）と厳密に区別されなければなりません。標準中心距離 $a$ で無転位の歯車が噛み合う場合にのみ、$d_w = d$ および $\alpha_w = \alpha$ が完全に成立します。）
 2. **基礎円（Base Circle）**: インボリュート曲線が発生する直径 $d_b$ の幾何学的基準円。
 $$
 d_b = d \cos\alpha = m z \cos\alpha, \quad r_b = \frac{d_b}{2} = \frac{m z \cos\alpha}{2}
@@ -249,7 +249,7 @@ $$
 g_1 + g_2 = (2 - \epsilon_\alpha)p_b + 2(\epsilon_\alpha - 1)p_b = g_\alpha
 $$
 2. **動力伝達の連続性**: $\epsilon_\alpha < 1.0$ の場合、先行する歯がかみ合いを離脱してから後続の歯がかみ合うまでに接触の途切れが生じ、致命的な衝撃衝突と歯の折損が発生します。
-3. **振動・騒音（NVH）の抑制**: $\epsilon_\alpha \ge 1.20$ を確保することにより、全かみ合い区間の40%以上において2対の歯が荷重を均等に分担（Load Sharing）し、歯元曲げ応力と接触面圧を大幅に低減できます。
+3. **振動・騒音（NVH）の抑制**: $\epsilon_\alpha \ge 1.20$ を確保することにより、全かみ合い区間（$g_\alpha$）の最小33.33%以上（基礎円ピッチ $p_b$ 基準で40%、1かみ合い周期 $p_b$ の20%以上）において2対の歯が荷重を安定分担（Load Sharing）し、歯元曲げ応力と接触面圧を大幅に低減できます。
 
 ![図 4: かみ合い作用線上の接触軌跡と正面かみ合い率 ε_α 閉形式導出](/images/part2/ja/fig4_line_of_action_contact_path.png)
 

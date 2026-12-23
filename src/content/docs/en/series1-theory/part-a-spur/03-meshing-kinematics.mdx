@@ -30,7 +30,7 @@ The fundamental objective of gear transmission is to transfer rotary motion betw
 
 Before a preceding pair of mating teeth disengages at the recess boundary, the subsequent pair must already enter into contact along the line of action to share the transmitted torque. What transpires if a gear pair operates with a contact ratio below unity ($\epsilon_\alpha < 1.0$)?
 
-A kinematic dead zone is created where no teeth are in contact. The angular phase relationship between the driving and driven shafts drifts instantaneously. When the subsequent tooth pair crashes into mesh, an immense dynamic impact torque and normal force ($T_{\mathrm{dyn}} = I \frac{d\omega}{dt}$, $F_{\mathrm{dyn}} = \frac{T_{\mathrm{dyn}}}{r_2} = \frac{I}{r_2}\frac{d\omega}{dt}$) are unleashed. This results in severe audible clatter, high-amplitude vibrations, and catastrophic tooth root fatigue fractures.
+A kinematic dead zone is created where no teeth are in contact. The angular phase relationship between the driving and driven shafts drifts instantaneously. When the subsequent tooth pair crashes into mesh, an immense dynamic impact torque, tangential force, and normal force ($T_{\mathrm{dyn}} = I \frac{d\omega}{dt}$, $F_{t,\mathrm{dyn}} = \frac{T_{\mathrm{dyn}}}{r_2}$, $F_{n,\mathrm{dyn}} = \frac{F_{t,\mathrm{dyn}}}{\cos\alpha_0} = \frac{I}{r_{b2}}\frac{d\omega}{dt}$) are unleashed. This results in severe audible clatter, high-amplitude vibrations, and catastrophic tooth root fatigue fractures.
 
 To guarantee uninterrupted conjugate action, the total active path length along the line of action ($g_\alpha$) must exceed the spatial pitch between adjacent teeth, known as the base pitch ($p_b$). This ratio defines the transverse contact ratio ($\epsilon_\alpha$):
 
@@ -81,10 +81,14 @@ $$
 
 3. **Point B (LPSTC, Lowest Point of Single Tooth Contact)**: The contact position on the driving pinion when the preceding tooth pair disengages at Point E. Located exactly one base pitch $p_b$ inward from Point E:
 
+$$
+s_B = s_E - p_b
+$$
+
 4. **Point D (HPSTC, Highest Point of Single Tooth Contact)**: The contact position on the driving pinion when the subsequent tooth pair engages at Point A. Located exactly one base pitch $p_b$ outward from Point A:
 
 $$
-s_B = s_E - p_b, \quad s_D = s_A + p_b
+s_D = s_A + p_b
 $$
 
 5. **Point C / P (Pitch Point)**: The tangency point of the reference pitch circles, where relative sliding velocity vanishes:
@@ -170,7 +174,7 @@ With directed distance from the pitch point $x = s - s_C$, sliding velocity is a
 
 ### Specific Sliding and Invariant Algebraic Identity
 
-Specific sliding ($\sigma_1, \sigma_2$, or $k_1, k_2$; DIN $g_1, g_2$) normalizes the relative sliding velocity by the tangential velocity of the respective tooth flank ($\sigma_1 \equiv k_1, \sigma_2 \equiv k_2$):
+Specific sliding ($\sigma_1, \sigma_2$, or $k_1, k_2$; DIN $\zeta_1, \zeta_2$) normalizes the relative sliding velocity by the tangential velocity of the respective tooth flank ($\sigma_1 \equiv k_1, \sigma_2 \equiv k_2$):
 
 For the driving pinion $k_1(s)$:
 
@@ -223,7 +227,7 @@ $$
 Load sharing zone partitioning:
 
 $$
-g_1 = 3.110764\text{ mm}\; (21.3037\%), \quad g_2 = 11.491260\text{ mm}\; (78.6963\%)
+g_1 = 3.110764\text{ mm}\; (21.3036\%), \quad g_2 = 11.491260\text{ mm}\; (78.6964\%)
 $$
 
 Specific sliding values at the five cardinal points:
@@ -277,7 +281,7 @@ The following table presents the exact closed-form benchmark values for the stan
 | 37 | Single-tooth contact length | $g_1$ | $2 p_b - g_\alpha$ | 3.110764 | mm |
 | 38 | Double-tooth contact length | $g_2$ | $2(g_\alpha - p_b)$ | 11.491260 | mm |
 
-Both top land thicknesses ($s_{a1} = 2.045\text{ mm}, s_{a2} = 2.340\text{ mm}$) comfortably exceed the anti-pointing criterion of $0.25m = 0.75\text{ mm}$. The contact ratio $\epsilon_\alpha = 1.648755$ exceeds the industrial guideline of 1.20, with 78.70% of the active contact path operating in stable double-tooth load sharing.
+Both top land thicknesses ($s_{a1} = 2.045\text{ mm}, s_{a2} = 2.340\text{ mm}$, where the half tooth-thickness angle at the tip is $\psi_{ai} = \frac{s_i}{d_i} + \mathrm{inv}\,\alpha_0 - \mathrm{inv}\,\alpha_{ai}$) comfortably exceed the anti-pointing criterion of $0.25m = 0.75\text{ mm}$. The contact ratio $\epsilon_\alpha = 1.648755$ exceeds the industrial guideline of 1.20, with 78.70% of the active contact path operating in stable double-tooth load sharing.
 
 ---
 
@@ -309,7 +313,7 @@ Scuffing is an adhesive failure characterized by the localized breakdown of the 
 
 ## 3.5 Production Drawing Tables: Standards and Industrial Practice
 
-The final engineering deliverable of gear kinematic design is the production drawing data table. The following table represents the formal 17-item manufacturing specification conforming to ISO 21771 and DIN standards:
+The final engineering deliverable of gear kinematic design is the production drawing data table. The following table represents the formal 18-item manufacturing specification conforming to ISO 21771 and DIN standards:
 
 | Item | Pinion Specification | Gear Specification | Reference Standards / Notes |
 |:---|:---:|:---:|:---|
@@ -365,7 +369,7 @@ $$
 For standard spur gears, $h_E \approx 1.20 h_D$, yielding the bending moment ratio:
 
 $$
-\frac{M_{b,D}}{M_{b,E}} \approx \frac{1.0 F_n h_D}{0.60 F_n h_D} \approx 1.666667 > 1.0
+\frac{M_{b,D}}{M_{b,E}} \approx \frac{1.0 F_n h_D}{0.60 F_n h_D} \approx 1.67 > 1.0
 $$
 
 The root bending moment at HPSTC is approximately 1.67 times greater than at the tooth tip. This constitutes the mechanical basis for ISO 6336 Method B, which mandates evaluating tooth root stress at HPSTC.
@@ -402,7 +406,7 @@ Evaluating these expressions yields $F_{rA} = 2364.839494\text{ N}$ and $F_{rB} 
 | **Pitch Point** | Pitch point $C$ / $P$ | Pitch point $C$ / $P$ | Wälzpunkt $C$ | Pitch point | Pitch point |
 | **Highest Single Contact** | Point D (HPSTC) | Point D ($D$) | Punkt D | HPSTC | Point D |
 | **End of Active Profile** | Point E (EAP) | Point E ($E_E$) | Punkt E | EAP | Point E |
-| **Specific Sliding** | Specific sliding $\sigma$ / $k$ | Specific sliding $\sigma$ / $k$ | Spezifisches Gleiten $g$ | Specific sliding $\sigma$ | Specific sliding |
+| **Specific Sliding** | Specific sliding $\sigma$ / $k$ | Specific sliding $\sigma$ / $k$ | Spezifisches Gleiten $\zeta$ | Specific sliding $\sigma$ | Specific sliding |
 | **Bending Reference Point** | Point D (HPSTC) | Point D (ISO 6336-3 Method B) | Punkt D (DIN 3990) | HPSTC (AGMA 2001) | Point D |
 
 ### References

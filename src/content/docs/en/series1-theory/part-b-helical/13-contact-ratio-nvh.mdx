@@ -80,10 +80,10 @@ $$
 L(\phi) = \frac{1}{\cos\beta_b} \sum_{k \in \mathbb{Z}} \int_0^b \mathbf{1}_{[0, g_\alpha]}\!\left(r_{b1}\phi + k p_{bt} - z \tan\beta_b\right)\,dz, \qquad L_{\text{mean}} = \frac{b\,\varepsilon_\alpha}{\cos\beta_b}
 $$
 
-Expanding $L(\phi)$ as a Fourier series in $\phi$ reveals that axial integration acts as a $\operatorname{sinc}(n\pi \varepsilon_\beta)$ spectral filter. Consequently, whenever $\varepsilon_\beta$ equals a positive integer, every harmonic coefficient vanishes identically and the contact-line ripple $\Delta L$ disappears:
+Expanding $L(\phi)$ as a Fourier series in $\phi$ reveals that the two rectangular engagement widths act as a $\operatorname{sinc}(n\pi \varepsilon_\alpha)\operatorname{sinc}(n\pi \varepsilon_\beta)$ spectral filter. Consequently, whenever either $\varepsilon_\alpha$ or $\varepsilon_\beta$ equals a positive integer, every harmonic coefficient vanishes identically and the contact-line ripple $\Delta L$ disappears:
 
 $$
-\Delta L = 0 \iff \varepsilon_\beta \in \mathbb{Z}_{>0} \quad (\varepsilon_\beta = 1.0, 2.0, \dots)
+\Delta L = 0 \iff \varepsilon_\alpha \in \mathbb{Z}_{>0} \;\lor\; \varepsilon_\beta \in \mathbb{Z}_{>0} \quad (\text{e.g., } \varepsilon_\beta = 1.0, 2.0, \dots)
 $$
 
 ![Fig 2: Total Contact Length Variation vs Overlap Ratio (εβ) and Integer Ripple Cancellation](/images/part13/en/fig2_contact_line_ripple_cancellation.png)
@@ -95,11 +95,13 @@ We evaluate the ISO 21771-1:2024 baseline example ($m_n = 2.5\,\text{mm}$, $z_1 
 | Parameter | Physical Meaning | Formula & Substitution | Computed Value |
 | :--- | :--- | :--- | :--- |
 | $m_t, \alpha_t$ | Transverse module & pressure angle | $2.5/\cos 20^\circ$, $\arctan(\tan 20^\circ/\cos 20^\circ)$ | $2.6604\,\text{mm},\; 21.1728^\circ$ |
-| $g_\alpha, p_{bt}$ | Path of contact, transverse base pitch | $\text{Eq. (2)}$ numerator & $\pi m_t \cos\alpha_t$ | $12.0070\,\text{mm},\; 7.7938\,\text{mm}$ |
+| $g_\alpha, p_{bt}$ | Path of contact, transverse base pitch | $\varepsilon_\alpha$ numerator & $\pi m_t \cos\alpha_t$ | $12.0070\,\text{mm},\; 7.7938\,\text{mm}$ |
 | $\varepsilon_\alpha$ | Transverse contact ratio | $12.0070 / 7.7938$ | $1.5406$ |
 | $p_x, \varepsilon_\beta$ | Axial pitch & overlap ratio | $\pi \cdot 2.5 / \sin 20^\circ$, $35.0 / 22.9635$ | $22.9635\,\text{mm},\; 1.5242$ |
 | $\varepsilon_\gamma$ | Total contact ratio | $1.5406 + 1.5242$ | $3.0647$ |
 | $L_{\text{mean}}, w$ | Mean contact length, line load ($F_n=4500\,\text{N}$) | $35 \cdot 1.5406 / \cos 18.7472^\circ$, $4500/56.9412$ | $56.9412\,\text{mm},\; 79.03\,\text{N/mm}$ |
+
+*Note: All tabulated outputs (such as $\varepsilon_\gamma = 3.0647$) are computed at full unrounded precision and may differ in the last digit from summing rounded entries ($3.0648$).*
 
 The following executable Python verification kernel computes all parameters and confirms the exact peak-to-peak contact-line ripple ($\Delta L / L_{\text{mean}}$) over one mesh cycle:
 
@@ -114,6 +116,8 @@ alpha_n = math.radians(20.0)
 beta = math.radians(20.0)
 b = 35.0          # face width [mm]
 Fn = 4500.0       # normal tooth load [N]
+if beta <= 0.0 or beta >= math.pi / 2.0:
+    raise ValueError("Helix angle beta must satisfy 0 < beta < 90 deg.")
 
 mt = mn / math.cos(beta)
 alpha_t = math.atan(math.tan(alpha_n) / math.cos(beta))
@@ -124,11 +128,11 @@ db1, db2 = d1 * math.cos(alpha_t), d2 * math.cos(alpha_t)
 da1, da2 = d1 + 2.0 * mn, d2 + 2.0 * mn
 aw = 0.5 * (d1 + d2)
 
-g_alpha = (
-    math.sqrt((0.5 * da1) ** 2 - (0.5 * db1) ** 2)
-    + math.sqrt((0.5 * da2) ** 2 - (0.5 * db2) ** 2)
-    - aw * math.sin(alpha_t)
-)
+rad1 = (0.5 * da1) ** 2 - (0.5 * db1) ** 2
+rad2 = (0.5 * da2) ** 2 - (0.5 * db2) ** 2
+if rad1 < 0.0 or rad2 < 0.0:
+    raise ValueError("Tip diameter must be >= base diameter.")
+g_alpha = math.sqrt(rad1) + math.sqrt(rad2) - aw * math.sin(alpha_t)
 p_bt = math.pi * mt * math.cos(alpha_t)
 eps_alpha = g_alpha / p_bt
 
@@ -143,7 +147,8 @@ w_helical = Fn / L_mean
 # Compute peak-to-peak contact line ripple over one base pitch cycle
 phi = np.linspace(0.0, 1.0, 2000, endpoint=False)
 L_rel = np.zeros_like(phi)
-for k in range(-4, 6):
+k_span = math.ceil(eps_alpha + eps_beta) + 1
+for k in range(-k_span, k_span + 1):
     v_low = np.maximum(0.0, phi + k - eps_alpha)
     v_high = np.minimum(eps_beta, phi + k)
     L_rel += np.maximum(0.0, v_high - v_low)
@@ -168,11 +173,11 @@ For our baseline parameters, $b_{\min} = 1.15 \times 22.9635 = 26.4080\,\text{mm
 
 On production gear data blocks, specify `Transverse Contact Ratio (εα = 1.541)`, `Overlap Ratio (εβ = 1.524)`, and `Total Contact Ratio (εγ = 3.065)`, and ensure the effective active face width after end chamfers remains above $b_{\min} = 26.41\,\text{mm}$. For NVH-critical EV drivetrains, pair this total contact ratio floor with ISO 1328-1 profile and helix accuracy tolerances (Grade 5 or tighter).
 
-## 13.6 Three-Axis Load Sharing and STE Harmonic Suppression
+## 13.6 Static Transmission Error (STE) Harmonic Suppression and Line-Load Distribution
 
 ![Fig 3: Static Transmission Error (STE) Harmonic Suppression and Unit Line Load (w) Distribution](/images/part13/en/fig3_nvh_te_waterfall_and_load_sharing.png)
 
-As demonstrated in Figure 3, the baseline helical pair ($\varepsilon_\gamma = 3.0647$) suppresses the 1st mesh-order ($1f_{\text{mesh}}$) STE amplitude from $5.84\,\mu\text{m}$ (equivalent spur gear, $\varepsilon_\gamma = 1.5406$) down to $1.03\,\mu\text{m}$—an $82.4\%$ reduction—while attenuating the 2nd and 3rd harmonics to $0.04\,\mu\text{m}$ and $0.11\,\mu\text{m}$. Under $F_n = 4,500\,\text{N}$, extending the mean contact length to $56.94\,\text{mm}$ lowers the unit line load to $79.0\,\text{N/mm}$, a $38.6\%$ reduction compared with spur single-pair loading ($128.6\,\text{N/mm}$), directly reducing Hertzian contact stress and pitting risk.
+As demonstrated in Figure 3, the baseline helical pair ($\varepsilon_\gamma = 3.0647$) suppresses the 1st mesh-order ($1f_{\text{mesh}}$) STE amplitude from $5.84\,\mu\text{m}$ (same-transverse-geometry virtual spur baseline with $\varepsilon_\beta = 0$, $\varepsilon_\gamma = 1.5406$; note an actual $\beta = 0^\circ$ spur gear of identical normal module has $\varepsilon_\alpha = 1.6807$) down to $1.03\,\mu\text{m}$—an $82.4\%$ reduction—while attenuating the 2nd and 3rd harmonics to $0.04\,\mu\text{m}$ and $0.11\,\mu\text{m}$. Under $F_n = 4,500\,\text{N}$, extending the mean contact length to $56.94\,\text{mm}$ lowers the unit line load to $79.0\,\text{N/mm}$, a $38.5\%$ reduction compared with spur single-pair loading ($128.6\,\text{N/mm}$), directly reducing Hertzian contact stress and pitting risk.
 
 ## 13.7 International Standards and References
 

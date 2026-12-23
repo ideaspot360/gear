@@ -1,6 +1,6 @@
 ---
 title: "제7장. 평치차의 강도 평가 (II): 치면 면압 강도 - Hertz 접촉 응력 및 ISO 6336-2 치면 피팅(Pitting) 방지 강도 평가"
-description: "기어 치면 피팅 및 표면하 전단 파괴 메커니즘, Heinrich Hertz 탄성 접촉 역학 유도, 표면하 최대 전단응력(0.300 p0) 깊이(0.786 bH) 해석, ISO 6336-2 Method B 구역계수(ZH), 재료탄성계수(ZE), 물림률계수(Zeps), 나선각계수(Zbeta), 단일치접촉계수(ZB, ZD)의 수학적 유도, 허용 접촉응력(sigma_HP) 산정 및 피팅 피로 안전율(SH) 수치 평가 제7편"
+description: "기어 치면 피팅 및 표면하 전단 파괴 메커니즘, Heinrich Hertz 탄성 접촉 역학 유도, 표면하 최대 전단응력(0.300 p_max) 깊이(0.786 bH) 해석, ISO 6336-2 Method B 구역계수(ZH), 재료탄성계수(ZE), 물림률계수(Zeps), 나선각계수(Zbeta), 단일치접촉계수(ZB, ZD)의 수학적 유도, 허용 접촉응력(sigma_HP) 산정 및 피팅 피로 안전율(SH) 수치 평가 제7편"
 series: theory
 part: 1
 chapter: 7
@@ -156,9 +156,9 @@ $$
 
 국제 표준 ISO 6336-2(*Calculation of load capacity of spur and helical gears — Part 2: Calculation of surface durability (pitting)*, Method B)는 Heinrich Hertz의 2차원 탄성 접촉 이론을 바탕으로 기하학적 형상 계수, 재료 합성 탄성 계수, 물림률 하중 분담 계수, 동적 하중 계수를 독립적인 무차원 인자로 분리하여 공칭 접촉 면압 응력(Nominal Contact Stress, $\sigma_{H0}$)을 표준화합니다.
 
-앞선 7.2.1절의 피크 Hertz 면압 공식 $p_{\max} = \sqrt{\frac{F_n}{\pi b \rho_{\text{red}}} \frac{1}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}$에서 출발하여 ISO 6336 기본 접촉 응력으로 전환되는 물리적 징검다리를 규명합니다. 피치점($P$)에서 작용선 법선 하중은 $F_n = F_t / \cos\alpha_w$이며, 피치점 곡률반경은 피니언 $\rho_1 = r_{w1} \sin\alpha_w = \frac{d_1 \cos\alpha_0 \sin\alpha_w}{2 \cos\alpha_w}$, 대기어 $\rho_2 = u \rho_1$로 주어집니다. 여기서 $u$는 대기어와 소기어의 기하학적 <strong>잇수비(Gear Ratio, </strong>$u = z_2 / z_1 \ge 1.0$<strong>)</strong>입니다. (ISO 6336 규격 체계에서는 운동학적 변속비 $i = n_1 / n_2$와 기하학적 잇수비 $u = z_2 / z_1 \ge 1.0$을 엄격히 분리하여 외접 기어 강도 평가에 항상 $u \ge 1.0$을 적용합니다.)
+앞선 7.2.1절의 피크 Hertz 면압 공식 $p_{\max} = \sqrt{\frac{F_n}{\pi b \rho_{\text{red}}} \frac{1}{\frac{1-\nu_1^2}{E_1} + \frac{1-\nu_2^2}{E_2}}}$에서 출발하여 ISO 6336 기본 접촉 응력으로 전환되는 물리적 징검다리를 규명합니다. 기준 피치원 접선력 $F_t = 2000T_1/d_1$에 대해 작용선 법선 하중은 기초원 불변성에 의해 $F_n = \frac{2000T_1}{d_{b1}} = \frac{F_t}{\cos\alpha_0}$이며(작동 피치원 접선력 $F_{wt} = 2000T_1/d_{w1}$ 기준 시 $F_n = F_{wt}/\cos\alpha_w$), 피치점 곡률반경은 피니언 $\rho_1 = r_{w1} \sin\alpha_w = \frac{d_1 \cos\alpha_0 \sin\alpha_w}{2 \cos\alpha_w}$, 대기어 $\rho_2 = u \rho_1$로 주어집니다. 여기서 $u$는 대기어와 소기어의 기하학적 <strong>잇수비(Gear Ratio,</strong> $u = z_2 / z_1 \ge 1.0$<strong>)</strong>입니다. (ISO 6336 규격 체계에서는 운동학적 변속비 $i = n_1 / n_2$와 기하학적 잇수비 $u = z_2 / z_1 \ge 1.0$을 엄격히 분리하여 외접 기어 강도 평가에 항상 $u \ge 1.0$을 적용합니다.)
 
-상당 곡률반경의 역수 $\frac{1}{\rho_{\text{red}}} = \frac{1}{\rho_1} \frac{u + 1}{u} = \frac{2 \cos\alpha_w}{d_1 \cos\alpha_0 \sin\alpha_w} \frac{u + 1}{u}$를 Hertz 공식에 대입하면, 법선 하중 분모의 $\cos\alpha_w$와 상대 곡률 분자의 $\cos\alpha_w$가 완벽하게 상쇄되며 순수 접선력 $F_t$와 기준 피치원 직경 $d_1$에 기초한 기본 공칭 면압 응력 $\sigma_{H0}$가 도출됩니다:
+이를 Hertz 공식에 대입하면 $\frac{F_n}{\rho_{\text{red}}} = \frac{F_t/\cos\alpha_0}{(d_1 \cos\alpha_0 \sin\alpha_w)/(2 \cos\alpha_w)} \frac{u + 1}{u} = \frac{2 \cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w} \frac{F_t}{d_1} \frac{u + 1}{u} = Z_H^2 \frac{F_t}{d_1} \frac{u + 1}{u}$가 되어 순수 접선력 $F_t$와 기준 피치원 직경 $d_1$에 기초한 기본 공칭 면압 응력 $\sigma_{H0}$가 정확히 도출됩니다:
 
 $$
 \sigma_{H0} = Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b} \frac{u + 1}{u}}
@@ -238,24 +238,24 @@ $$
 | $z_1, z_2$ | 잇수 (Tooth Numbers) | 피니언 / 대기어 | $17 / 50$ | 잇수비 (Gear Ratio) $u = z_2 / z_1 = 50/17 \approx 2.9412 \ge 1.0$ |
 | $x_1, x_2$ | 전위계수 (Profile Shifts) | 피니언 / 대기어 | $+0.3000 / 0.0000$ | 언더컷 방지 및 치근/치면 밸런싱 |
 | $\alpha_w$ | 물림 압력각 (Working Angle) | $\text{inv}\,\alpha_w = \text{inv}\,\alpha_0 + \frac{2 x_\Sigma \tan\alpha_0}{z_1+z_2}$ | $21.3133^\circ$ | 실제 물림 중심거리 $a = 101.372\,\text{mm}$ |
-| $\epsilon_\alpha$ | 정면 물림률 (Contact Ratio) | $g_\alpha / p_b$ | $1.5263$ | $1.0 < \epsilon_\alpha < 2.0$ 정상 물림 |
+| $\epsilon_\alpha$ | 정면 물림률 (Contact Ratio) | $g_\alpha / p_b$ | $1.5241$ | $1.0 < \epsilon_\alpha < 2.0$ 정상 물림 |
 | $F_t$ | 원주 유효 접선력 | $2000 T_1 / d_1$ | $5882.35\,\text{N}$ | 전달 토크 $T_1 = 150\,\text{N}\cdot\text{m}$ 대응 |
-| $F_n$ | 작용선 법선하중 | $F_t / \cos\alpha_w$ | $6314.20\,\text{N}$ | 치면 간 실제 접촉 가압력 |
+| $F_n$ | 작용선 법선하중 | $F_t / \cos\alpha_0$ | $6259.87\,\text{N}$ | 치면 간 실제 접촉 가압력 |
 | $\rho_{\text{red}}$ | 상당 곡률반경 | $\rho_1 \rho_2 / (\rho_1 + \rho_2)$ | $6.9768\,\text{mm}$ | 피치점 등가 탄성 원통 곡률 |
-| $b_H$ | Hertz 접촉 반폭 | $\sqrt{4 F_n \rho_{\text{red}} / (\pi b E^*)}$ | $0.12852\,\text{mm}$ | 전 접촉 폭 $2 b_H = 257.05\,\mu\text{m}$ ($b=30\,\text{mm}$) |
-| $p_{\max}$ | 최대 Hertz 접촉 압력 | $2 F_n / (\pi b_H b)$ | $1042.54\,\text{MPa}$ | 접촉 중심선에서의 피크 면압 |
-| $\tau_{\max}$ | 치면 하부 최대 전단응력 | $0.30028 \cdot p_{\max}$ | $313.05\,\text{MPa}$ | 발생 깊이 $z = 0.101\,\text{mm}$ ($0.786 b_H$) |
+| $b_H$ | Hertz 접촉 반폭 | $\sqrt{4 F_n \rho_{\text{red}} / (\pi b E^*)}$ | $0.12797\,\text{mm}$ | 전 접촉 폭 $2 b_H = 255.94\,\mu\text{m}$ ($b=30\,\text{mm}$) |
+| $p_{\max}$ | 최대 Hertz 접촉 압력 | $2 F_n / (\pi b_H b)$ | $1038.05\,\text{MPa}$ | 접촉 중심선에서의 피크 면압 |
+| $\tau_{\max}$ | 치면 하부 최대 전단응력 | $0.30028 \cdot p_{\max}$ | $311.71\,\text{MPa}$ | 발생 깊이 $z = 0.101\,\text{mm}$ ($0.786 b_H$) |
 | $Z_H$ | 구역 계수 (Zone Factor) | $\sqrt{\frac{2\cos\alpha_w}{\cos^2\alpha_0 \sin\alpha_w}}$ | $2.4094$ | 피치점 치형 곡률 형상 인자 |
 | $Z_E$ | 재료 탄성 계수 | $\sqrt{1 / [\pi(2(1-\nu^2)/E)]}$ | $189.81\,\sqrt{\text{MPa}}$ | 합금강-합금강 탄성 컴플라이언스 |
-| $Z_\epsilon$ | 물림률 계수 | $\sqrt{(4 - \epsilon_\alpha)/3}$ | $0.9081$ | 하중 분담에 의한 응력 완화 |
+| $Z_\epsilon$ | 물림률 계수 | $\sqrt{(4 - \epsilon_\alpha)/3}$ | $0.9085$ | 하중 분담에 의한 응력 완화 |
 | $Z_\beta$ | 나선각 계수 | $\sqrt{\cos\beta}$ | $1.0000$ | 평치차 ($\beta = 0^\circ$) 기본값 |
-| $Z_B$ | 단일치 물림 계수 (Single Pair Tooth Factor) | $\max(1.0, M_1)$ | $1.0493$ | 점 B의 국부 곡률 불리도 반영 |
+| $Z_B, Z_D$ | 단일치 물림 계수 | $\max(1.0, M_1), \max(1.0, M_2)$ | $1.0493 / 1.0000$ | 점 B/D의 국부 곡률 반영 |
 | $K_H$ | 종합 작용 하중 계수 | $K_A K_v K_{H\beta} K_{H\alpha}$ | $1.5525$ | $\sqrt{K_H} = 1.2460$ |
-| $\sigma_{H0}$ | 공칭 접촉 면압 응력 (Nominal Contact Stress) | $Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u}}$ | $942.53\,\text{MPa}$ | 기준설계 치폭 $b = 30.0\,\text{mm}$ |
-| $\sigma_{H,1}$ | 피니언 운전 면압 응력 | $Z_B \sigma_{H0} \sqrt{K_H}$ | $1232.31\,\text{MPa}$ | 피니언 점 B에서의 실제 작동 응력 |
+| $\sigma_{H0}$ | 공칭 접촉 면압 응력 (Nominal Contact Stress) | $Z_H Z_E Z_\epsilon Z_\beta \sqrt{\frac{F_t}{d_1 b}\frac{u+1}{u}}$ | $943.03\,\text{MPa}$ | 기준설계 치폭 $b = 30.0\,\text{mm}$ |
+| $\sigma_{H,1} / \sigma_{H,2}$ | 피니언 / 대기어 운전 면압 응력 | $Z_{B/D} \sigma_{H0} \sqrt{K_H}$ | $1232.97 / 1175.01\,\text{MPa}$ | 점 B/D에서의 실제 작동 응력 |
 | $\sigma_{H\lim}$ | 치면 피팅 내구한도 | ISO 6336-5 재료 등급 | $1500.0\,\text{MPa}$ | 침탄강 18CrNiMo7-6 (Grade MQ) |
-| $S_H$ | 피팅 피로 안전율 ($b=30$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.193$ | 요구 안전율 $1.30$ 미달 (피팅 위험!) |
-| $S_H$ | 피팅 피로 안전율 ($b=38$) | $\sigma_{HP,\text{nominal}} / \sigma_{H,1}$ | $1.342 \sim 1.476$ | 치폭 최적화로 요구 안전율 $\mathbf{PASS}$ |
+| $S_H$ | 피팅 피로 안전율 ($b=30$) | $\sigma_{HG} / \sigma_{H,1}$ | $1.192$ | 요구 안전율 $1.30$ 미달 (피팅 위험!) |
+| $S_H$ | 피팅 피로 안전율 ($b=38$) | $\sigma_{HG} / \sigma_{H,1}$ | $1.342 \sim 1.476$ | 치폭 최적화로 요구 안전율 $\mathbf{PASS}$ |
 
 ![그림 3. 치면 피로 파손 형태(피팅/스폴링/마이크로피팅) 및 ISO 6336 치면 피로한도 S-N 곡선도](/images/part7/ko/fig3_contact_fatigue_pitting_modes.png)
 
@@ -293,15 +293,15 @@ $$
 d_{a1} = 58.7445\,\text{mm}, \quad d_{a2} = 155.9445\,\text{mm}
 $$
 $$
-g_\alpha = \sqrt{29.3723^2 - 23.9622^2} + \sqrt{77.9723^2 - 70.4769^2} - 101.3723 \sin 21.3133^\circ = 13.5179\,\text{mm}
+g_\alpha = \sqrt{29.3723^2 - 23.9622^2} + \sqrt{77.9723^2 - 70.4769^2} - 101.3723 \sin 21.3133^\circ = 13.4979\,\text{mm}
 $$
 $$
-p_b = \pi \times 3.0 \times \cos 20^\circ = 8.8564\,\text{mm} \implies \epsilon_\alpha = \frac{13.5179}{8.8564} = 1.5263
+p_b = \pi \times 3.0 \times \cos 20^\circ = 8.8564\,\text{mm} \implies \epsilon_\alpha = \frac{13.4979}{8.8564} = 1.5241
 $$
 
 #### 2단계: 치면 작용력 및 피치점 곡률반경 산출
 $$
-F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}, \quad F_n = \frac{5882.35}{\cos 21.3133^\circ} = 6314.20\,\text{N}
+F_t = \frac{2000 \times 150.0}{51.0} = 5882.35\,\text{N}, \quad F_n = \frac{5882.35}{\cos 20^\circ} = 6259.87\,\text{N}
 $$
 피치점 국부 곡률반경:
 $$
@@ -314,17 +314,17 @@ $$
 #### 3단계: Hertz 접촉 압력 및 하부 전단응력 산출 ($b = 30.0\,\text{mm}$ 기준)
 등가 탄성계수 $E^* = 113186.8\,\text{MPa}$로부터 접촉 반폭과 피크 압력을 계산합니다.
 $$
-b_H = \sqrt{\frac{4 \times 6314.20 \times 6.9768}{\pi \times 30.0 \times 113186.8}} = 0.12852\,\text{mm} = 128.52\,\mu\text{m}
+b_H = \sqrt{\frac{4 \times 6259.87 \times 6.9768}{\pi \times 30.0 \times 113186.8}} = 0.12797\,\text{mm} = 127.97\,\mu\text{m}
 $$
 $$
-p_{\max} = \frac{2 \times 6314.20}{\pi \times 0.12852 \times 30.0} = 1042.54\,\text{MPa}
+p_{\max} = \frac{2 \times 6259.87}{\pi \times 0.12797 \times 30.0} = 1038.05\,\text{MPa}
 $$
 치면 하부 최대 전단응력 및 발생 위치:
 $$
-z_{\tau,\max} = 0.78615 \times 128.52\,\mu\text{m} = 101.04\,\mu\text{m} \approx 0.101\,\text{mm}
+z_{\tau,\max} = 0.78615 \times 127.97\,\mu\text{m} = 100.60\,\mu\text{m} \approx 0.101\,\text{mm}
 $$
 $$
-\tau_{\max} = 0.30028 \times 1042.54\,\text{MPa} = 313.05\,\text{MPa}
+\tau_{\max} = 0.30028 \times 1038.05\,\text{MPa} = 311.71\,\text{MPa}
 $$
 
 #### 4단계: ISO 6336-2 면압 응력 및 안전율 판정 ($b = 30.0\,\text{mm}$)
@@ -333,22 +333,25 @@ $$
 Z_H = \sqrt{\frac{2 \cos 21.3133^\circ}{\cos^2 20.0^\circ \sin 21.3133^\circ}} = 2.4094, \quad Z_E = 189.81\,\sqrt{\text{MPa}}
 $$
 $$
-Z_\epsilon = \sqrt{\frac{4 - 1.5263}{3}} = 0.9081, \quad Z_\beta = 1.0000, \quad Z_B = 1.0493
+Z_\epsilon = \sqrt{\frac{4 - 1.5241}{3}} = 0.9085, \quad Z_\beta = 1.0000, \quad Z_B = 1.0493, \quad Z_D = 1.0000
 $$
-기본 면압 응력 및 피니언 운전 면압 응력:
+기본 면압 응력 및 피니언/대기어 운전 면압 응력:
 $$
-\sigma_{H0} = 2.4094 \times 189.81 \times 0.9081 \times \sqrt{\frac{5882.35}{51.0 \times 30.0} \frac{2.9412+1}{2.9412}} = 942.53\,\text{MPa}
+\sigma_{H0} = 2.4094 \times 189.81 \times 0.9085 \times \sqrt{\frac{5882.35}{51.0 \times 30.0} \frac{2.9412+1}{2.9412}} = 943.03\,\text{MPa}
 $$
 $$
-\sigma_{H,1} = Z_B \sigma_{H0} \sqrt{K_H} = 1.0493 \times 942.53 \times 1.2460 = 1232.31\,\text{MPa}
+\sigma_{H,1} = Z_B \sigma_{H0} \sqrt{K_H} = 1.0493 \times 943.03 \times 1.2460 = 1232.97\,\text{MPa}
 $$
-허용 응력 (윤활유 VG 220, $v=4.0\,\text{m/s}$, $Ra=0.4\,\mu\text{m}$ 적용 시 $Z_L Z_v Z_R = 0.9799$):
 $$
-\sigma_{HP,\text{nominal}} = 1500.0 \times 0.9799 = 1469.85\,\text{MPa}
+\sigma_{H,2} = Z_D \sigma_{H0} \sqrt{K_H} = 1.0000 \times 943.03 \times 1.2460 = 1175.01\,\text{MPa}
+$$
+접촉 피로 한계 응력 (윤활유 VG 220, $v=4.0\,\text{m/s}$, $Ra=0.4\,\mu\text{m}$ 적용 시 $Z_L Z_v Z_R = 0.9799$):
+$$
+\sigma_{HG} = 1500.0 \times 0.9799 = 1469.85\,\text{MPa}
 $$
 안전율 평가:
 $$
-S_H = \frac{1469.85}{1232.31} = 1.193 < S_{H\min} = 1.30
+S_H = \frac{1469.85}{1232.97} = 1.192 < S_{H\min} = 1.30
 $$
 기준설계 치폭($b=30\,\text{mm}$) 조건에서는 안전율이 요구 한계($1.30$)에 미달하여 피팅 발생 위험이 높은 것으로 판정됩니다.
 
@@ -356,19 +359,19 @@ $$
 **엔지니어링 트러블슈팅 제언**: 제6편의 굽힘 강도 평가에서 치폭을 $b = 30\,\text{mm} \to 38\,\text{mm}$로 증대시켰던 동일한 설계 최적화 안을 면압 강도에 적용합니다. 면압 응력은 치폭의 제곱근($\sqrt{1/b}$)에 반비례하므로, 치폭을 $38.0\,\text{mm}$로 $26.7\%$ 증대할 경우 다음과 같은 응력 완화가 달성됩니다.
 
 $$
-\sigma_{H0} = 415.30 \times \sqrt{\frac{5882.35}{51.0 \times 38.0} \times 1.3400} = 837.56\,\text{MPa}
+\sigma_{H0} = 2.4094 \times 189.81 \times 0.9085 \times \sqrt{\frac{5882.35}{51.0 \times 38.0} \times 1.3400} = 837.90\,\text{MPa}
 $$
 $$
-\sigma_{H,1} = 1.0493 \times 837.56 \times 1.2460 = 1095.05\,\text{MPa}
+\sigma_{H,1} = 1.0493 \times 837.90 \times 1.2460 = 1095.52\,\text{MPa}
 $$
 최종 안전율 판정:
 - Grade MQ ($\sigma_{H\lim} = 1500\,\text{MPa}$):
 $$
-S_H = \frac{1469.85}{1095.05} = 1.342 \ge S_{H\min} = 1.30 \quad (\mathbf{PASS})
+S_H = \frac{1469.85}{1095.52} = 1.342 \ge S_{H\min} = 1.30 \quad (\mathbf{PASS})
 $$
 - Grade ME 고청정 진공탈가스강 ($\sigma_{H\lim} = 1650\,\text{MPa}$):
 $$
-S_H = \frac{1650 \times 0.9799}{1095.05} = \frac{1616.84}{1095.05} = 1.476 \approx 1.50 \quad (\mathbf{PASS})
+S_H = \frac{1650 \times 0.9799}{1095.52} = \frac{1616.84}{1095.52} = 1.476 \approx 1.50 \quad (\mathbf{PASS})
 $$
 
 이로써 치폭 $b = 38\,\text{mm}$ 설계는 제6편의 치근 굽힘 강도($S_F \ge 1.40$)와 제7편의 치면 면압 강도($S_H \ge 1.34 \sim 1.48$)를 모두 완벽하게 충족하는 가장 경제적이고 신뢰성 높은 최적 설계점으로 확정됩니다.
@@ -409,12 +412,12 @@ $$
 기준 압력각 (Pressure Angle, alpha)  20.0000°                    20.0000°                    표준 공구각
 전위계수 (Profile Shift, x)          +0.3000                     0.0000                      x_Sigma = +0.300
 물림 압력각 (Working Angle, alpha_w) 21.3133°                    21.3133°                    중심거리 101.372 mm
-치폭 (Face Width, b)                 38.00 mm                    36.00 mm                    피니언 오버행 +2 mm
+치폭 (Face Width, b)                 38.00 mm                    38.00 mm                    유효 접촉 치폭 일치
 기준 피치원 직경 (Pitch Dia, d)      51.000 mm                   150.000 mm                  d = z * m (dw1=51.443, dw2=151.302)
 기초원 직경 (Base Dia, d_b)          47.924 mm                   140.954 mm                  d_b = d * cos(alpha)
 이끝원 직경 (Tip Dia, d_a)           58.745 mm (-0.03)           155.945 mm (-0.04)          이끝원 절삭 공차
-이뿌리원 직경 (Root Dia, d_f)        45.245 mm                   142.445 mm                  치틈 계수 c* = 0.25 (c = 0.25 m)
-정면 물림률 (Contact Ratio, eps_a)   1.526                       1.526                       eps_a >= 1.30 만족
+이뿌리원 직경 (Root Dia, d_f)        45.300 mm                   142.500 mm                  치틈 계수 c* = 0.25 (c = 0.25 m)
+정면 물림률 (Contact Ratio, eps_a)   1.524                       1.524                       eps_a >= 1.30 만족
 ----------------------------------------------------------------------------------------------------
 [정밀 치수 검사 및 공차 (Inspection & Tolerances - ISO 1328-1:2013 Grade 5)]
 ----------------------------------------------------------------------------------------------------
@@ -428,7 +431,7 @@ $$
 ----------------------------------------------------------------------------------------------------
 [치형/치선 수정 사양 (Flank Modifications)]
 ----------------------------------------------------------------------------------------------------
-치선 크라우닝 (Lead Crowning, C_beta)8.0 μm +/- 2.0 μm           7.0 μm +/- 2.0 μm           중앙 볼록 수정
+치선 크라우닝 (Lead Crowning, C_beta) 8.0 μm +/- 2.0 μm          7.0 μm +/- 2.0 μm           중앙 볼록 수정
 치단부 릴리프 (End Relief)           치단 3 mm 구간 12 μm 릴리프 동일 적용                   치단 응력 집중 배제
 치선 팁 릴리프 (Tip Relief, C_alpha) 10.0 μm                    8.0 μm                      진입 충격/소음 방지
 ----------------------------------------------------------------------------------------------------
@@ -445,7 +448,7 @@ $$
 ````
 
 **현업 공정 관리에서의 필수 준수 규칙**:
-1. **유효 경화층 깊이(CHD / Eht 550 HV1)와 전단응력 매칭**: 계산 결과 최대 전단응력 $\tau_{\max} = 313\,\text{MPa}$의 발생 깊이는 $z = 0.101\,\text{mm}$입니다. 사양화된 $Eht = 0.80 \sim 1.20\,\text{mm}$는 최대 전단응력 지점의 8배 이상을 550 HV1 이상의 고경도 마르텐사이트 조직으로 감싸므로, 경화층 아래 연한 모재가 소성 붕괴되는 층 박리(Case Crushing / Spalling)를 물리적으로 원천 차단합니다.
+1. **유효 경화층 깊이(CHD / Eht 550 HV1)와 전단응력 매칭**: 계산 결과 최대 전단응력 $\tau_{\max} = 312\,\text{MPa}$의 발생 깊이는 $z = 0.101\,\text{mm}$입니다. 사양화된 $Eht = 0.80 \sim 1.20\,\text{mm}$는 최대 전단응력 지점의 8배 이상을 550 HV1 이상의 고경도 마르텐사이트 조직으로 감싸므로, 경화층 아래 연한 모재가 소성 붕괴되는 층 박리(Case Crushing / Spalling)를 물리적으로 원천 차단합니다.
 2. **치선 크라우닝($C_\beta$)에 의한 편하중 계수($K_{H\beta}$) 억제**: 축의 처짐과 베어링 내부 틈새로 인해 치폭 양단에 하중이 편중되면 국부 면압이 200% 이상 폭증합니다. 치폭 중앙부에 $C_\beta = 8\,\mu\text{m}$의 볼록 크라우닝을 가공하여 하중 분포 계수 $K_{H\beta} \le 1.15$를 엄격히 보장합니다.
 
 ---

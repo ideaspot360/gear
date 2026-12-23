@@ -29,7 +29,7 @@ Filling out a drawing gear data table is therefore not clerical paperwork; it lo
 
 ## 1. Base Tangent Length ($W_k$) and Minimum Facewidth Constraint
 
-On the helical base cylinder ($d_b = d\cos\alpha_t$), the normal base tangent length $W_k$ equals the transverse span $W_{kt}$ projected by $\cos\beta_b$. Because the exact trigonometric identity $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ holds identically, $W_k$ takes an exact closed form using the actual tooth count $z$ and transverse involute function $\operatorname{inv}\alpha_t$:
+On the helical base cylinder ($d_b = d\cos\alpha_t$), the normal base tangent length $W_k$ equals the transverse span $W_{kt}$ projected by $\cos\beta_b$. Because the exact trigonometric identity $\cos\alpha_t\cos\beta_b = \cos\alpha_n\cos\beta$ holds identically (for external gears at nominal tooth thickness $A_{sn}=0$), $W_k$ takes an exact closed form using the actual tooth count $z$ and transverse involute function $\operatorname{inv}\alpha_t$:
 
 $$
 W_k = m_n \cos\alpha_n \left[ \pi (k - 0.5) + z\,\operatorname{inv}\alpha_t \right] + 2\,x_n\,m_n \sin\alpha_n
@@ -40,8 +40,10 @@ $$
 To ensure the micrometer discs contact the active involute flanks near the pitch cylinder without hitting root fillets or tip chamfers, and without sliding off the gear end faces, both the span tooth count $k$ and minimum facewidth $b_{\min}$ must be enforced:
 
 $$
-k = \operatorname{round}\!\left( \frac{z\,\alpha_n^\circ}{180^\circ \cos^2\beta \cos\beta_b} + 0.5 \right), \qquad b_{\min} > W_k \sin\beta_b
+k = \operatorname{round}\!\left( \frac{z\,\alpha_t^\circ}{180^\circ} - \frac{2\,x_n\tan\alpha_n}{\pi} + 0.5 \right), \qquad b > b_{\min} = W_k \sin\beta_b
 $$
+
+*(Exact pitch-circle tangent contact formula; verify contact diameter $d_f < d_c < d_a$ and allow extra margin beyond $b_{\min}$ for anvil width and end chamfers.)*
 
 For a right-hand helical pinion with $m_n = 3.0\,\text{mm}$, $z = 23$, $\alpha_n = 20^\circ$, $\beta = 18^\circ$, and $x_n = +0.25$, we obtain $\alpha_t = 20.9419^\circ$, $\beta_b = 16.8808^\circ$, $k = 3$, $W_k = 23.7690\,\text{mm}$, and $b_{\min} = 6.9021\,\text{mm}$. A design facewidth of $b = 28\,\text{mm}$ provides ample margin for span measurement.
 
@@ -57,7 +59,7 @@ $$
 
 ![Helical Over-Ball Measurement (M_dK) 3D Normal Contact](/images/series1/part-b/en/ch16_fig2_helical_over_ball_mdk.png)
 
-Solving $\alpha_M$ via Newton-Raphson determines the ball-center diameter $d_M$, from which $M_{dK}$ follows for even or odd tooth counts:
+Solving $\alpha_M$ via Newton-Raphson determines the ball-center diameter $d_M$, from which $M_{dK}$ follows for even or odd tooth counts (assuming coplanar balls protruding above the tip circle, $M_{dK} > d_a$):
 
 $$
 d_M = \frac{d_b}{\cos\alpha_M}, \qquad M_{dK} = \begin{cases} d_M + d_K & (z\text{ even}) \\ d_M \cos\!\left(\dfrac{\pi}{2\,z}\right) + d_K & (z\text{ odd}) \end{cases}
@@ -74,6 +76,9 @@ alpha_n_deg = 20.0
 beta_deg = 18.0
 xn = 0.25
 dK = 5.5
+b_face = 28.0
+if z <= 0 or mn <= 0 or dK <= 0 or not (0.0 < alpha_n_deg < 90.0) or not (0.0 <= abs(beta_deg) < 90.0):
+    raise ValueError("Invalid helical gear inspection parameters.")
 
 an = math.radians(alpha_n_deg)
 beta = math.radians(beta_deg)
@@ -82,28 +87,40 @@ bb = math.atan(math.tan(beta) * math.cos(at))
 
 inv = lambda a: math.tan(a) - a
 
-z_nw = z / ((math.cos(beta) ** 2) * math.cos(bb))
-k = round(z_nw * alpha_n_deg / 180.0 + 0.5)
+k = round(z * math.degrees(at) / 180.0 - 2.0 * xn * math.tan(an) / math.pi + 0.5)
 Wk = mn * math.cos(an) * (math.pi * (k - 0.5) + z * inv(at)) + 2.0 * xn * mn * math.sin(an)
 b_min = Wk * math.sin(bb)
 
 d = z * mn / math.cos(beta)
+da = d + 2.0 * mn * (1.0 + xn)
 db = d * math.cos(at)
 inv_aM = inv(at) + (2.0 * xn * math.tan(an)) / z + dK / (z * mn * math.cos(an)) - math.pi / (2.0 * z)
+if inv_aM <= 0.0:
+    raise ValueError(f"inv_aM={inv_aM:.6f} <= 0: ball does not seat on involute flank.")
 
-aM = at
-for _ in range(25):
-    aM -= (math.tan(aM) - aM - inv_aM) / (math.tan(aM) ** 2)
+aM = max(at, inv_aM ** (1.0 / 3.0))
+for _ in range(50):
+    f = math.tan(aM) - aM - inv_aM
+    df = math.tan(aM) ** 2
+    if df < 1e-15:
+        raise RuntimeError("Derivative vanished in Newton-Raphson solver.")
+    aM -= f / df
+    if aM <= 0.0 or aM >= math.pi / 2.0:
+        aM = max(1e-4, min(aM, math.pi / 2.0 - 1e-4))
+    if abs(f) < 1e-13:
+        break
+else:
+    raise RuntimeError("Alpha_M solver did not converge.")
 
 dM = db / math.cos(aM)
 MdK = dM * math.cos(math.pi / (2.0 * z)) + dK if z % 2 == 1 else dM + dK
 
-print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm | dM={dM:.4f} mm | MdK={MdK:.4f} mm")
+print(f"k={k} | Wk={Wk:.4f} mm | b_min={b_min:.4f} mm (ok={b_face > b_min}) | dM={dM:.4f} mm | MdK={MdK:.4f} mm (protrudes={MdK > da})")
 ```
 
 ## 3. ISO 1328-1:2013 Inspection and Drawing Gear Data Table
 
-Tooth thickness ($W_k$ or $M_{dK}$) alone cannot catch profile slope errors ($f_{H\alpha}$) or helix twist ($F_\beta$) that trigger gear whine under load. In production, double-flank roll testing against a master gear screens total composite deviation ($F_i''$) and nicks at high speed, while CMM gear inspection audits $F_\alpha$, $F_\beta$, and $F_p$ against ISO 1328-1:2013.
+Tooth thickness ($W_k$ or $M_{dK}$) alone cannot catch total profile deviations ($F_\alpha$) or total helix deviations ($F_\beta$) that trigger gear whine under load. In production, double-flank roll testing against a master gear screens radial composite deviation ($F_i'', f_i''$) and nicks at high speed, while CMM gear inspection audits $F_\alpha$, $F_\beta$, and $F_p$ against ISO 1328-1:2013.
 
 ![ISO 1328-1 Inspection Traces & Helical Drawing Gear Data Table](/images/series1/part-b/en/ch16_fig3_helical_inspection_and_drawing.png)
 
@@ -113,6 +130,8 @@ Every production helical gear drawing must lock down these mandatory gear data t
 | :--- | :--- | :--- | :--- |
 | **Basic Tooth Geometry** | $m_n, z, \alpha_n, x_n$ | $3.0\,\text{mm},\; 23,\; 20^\circ,\; +0.25$ | Normal system (hob reference) |
 | **Helix Angle & Hand** | $\beta$ / Hand | $18^\circ$ (Right Hand) | Wrong hand prevents assembly |
-| **Span Measurement** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | Enforce $b > W_k\sin\beta_b$ |
-| **Over-Ball Measurement** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.095}^{-0.045}$ | Spherical balls only, no pins |
-| **Accuracy Grade** | ISO 1328-1:2013 | Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | Links profile, helix, pitch limits |
+| **Span Measurement** | $k,\; W_k$ | $k = 3$, $W_k = 23.769_{-0.055}^{-0.025}$ | Enforce $b > b_{\min} = W_k\sin\beta_b$ |
+| **Over-Ball Measurement** | $d_K,\; M_{dK}$ | $d_K = 5.5\,\text{mm}$, $M_{dK} = 81.863_{-0.124}^{-0.056}$ | Spherical balls only, no pins |
+| **Accuracy Grade** | ISO 1328-1:2013 | Example: Grade 5 ($F_\alpha \le 10\,\mu\text{m}, F_\beta \le 12\,\mu\text{m}$) | Verify against table ($\approx 8.1 / 8.4\,\mu\text{m}$) |
+
+*(Note: $M_{dK}$ deviations match the same tooth-thickness band as $W_k$ via $\Delta M_{dK} \approx \frac{\cos(\pi/2z)}{\sin\alpha_M\cos\beta_b}\Delta W_k$.)*
