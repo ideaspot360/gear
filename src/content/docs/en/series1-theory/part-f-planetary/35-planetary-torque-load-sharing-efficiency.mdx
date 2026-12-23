@@ -22,7 +22,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-07 15:26:39"
 ---
-If a single cylindrical mesh achieves 98% efficiency, two stages in series drop to $0.98^2 = 96.04\%$. Paradoxically, a planetary gear set—which also contains two meshes (sun–planet and planet–ring)—regularly delivers **higher than 98.5% efficiency** when the ring is held stationary and the sun drives the carrier. This happens because the epicyclic train splits transmitted power into **rolling (meshing) power** crossing the gear teeth and **coupling power** carried directly by carrier rotation without tooth sliding.
+If a single cylindrical mesh achieves 98% efficiency, two stages in series drop to $0.98^2 = 96.04\%$. Remarkably, a planetary gear set—which also contains two meshes (sun–planet and planet–ring)—delivers **significantly higher efficiency (96.8–97.6%+, reaching ~98% with precision ground internal meshes) than both the 2-stage series value (96.04%) and the carrier-fixed standing efficiency ($\eta_0$)** when the ring is held stationary and the sun drives the carrier. This happens because the epicyclic train splits transmitted power into **rolling (meshing) power** crossing the gear teeth and **coupling power** carried directly by carrier rotation without tooth sliding.
 
 As the concluding chapter of Series 1, this article derives the 3-port torque balance, rolling-power efficiency equation, and mesh load-sharing factor $K_\gamma$.
 
@@ -85,7 +85,7 @@ def evaluate_planetary_torque_and_efficiency(
 
 
 if __name__ == "__main__":
-    print(evaluate_planetary_torque_and_efficiency(t_sun_nm=120.0, z_sun=20, z_ring=80, num_planets=4))
+    print(evaluate_planetary_torque_and_efficiency(t_sun_nm=120.0, z_sun=20, z_ring=80, num_planets=4, k_gamma=1.20))
 ```
 
 ## 3. Completing Series 1 (35 Chapters of Gear Engineering Theory)

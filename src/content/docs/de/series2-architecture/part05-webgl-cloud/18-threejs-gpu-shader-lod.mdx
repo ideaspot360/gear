@@ -29,13 +29,13 @@ Dieses Kapitel kombiniert einen GLSL-**Spannungs-Heatmap-Shader** mit **Instance
 
 ## 1. GLSL-Kontaktspannungs-Heatmap-Shader
 
-Die polynomielle **Turbo-Farbskala** erhält hohe Kontraste an Spannungsspitzen. Der Vertex-Shader normiert $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\sigma_{\max} - \sigma_{\min}}, 0, 1\right)$, der Fragment-Shader kombiniert Farbe und Blinn-Phong-Beleuchtung:
+Die polynomielle **Turbo-Farbskala** (5. Grades) erhält hohe Kontraste an Spannungsspitzen. Der Vertex-Shader übergibt den Rohwert `vStress = aStress` sowie die Normale $\mathbf{n}_v$; der Fragment-Shader normiert $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\max(\sigma_{\max} - \sigma_{\min},\, 10^{-6})}, 0, 1\right)$, renormiert `normalize(vNormal)` und kombiniert Farbe und Blinn-Phong-Beleuchtung:
 
 $$
 \mathbf{C}_{\text{final}} = \mathbf{C}_{\text{turbo}}(t) \cdot \left( k_a + k_d \max(\mathbf{n}_v \cdot \mathbf{l}, 0) \right) + k_s \left(\max(\mathbf{n}_v \cdot \mathbf{h}, 0)\right)^p
 $$
 
-Eine Änderung von `uStressMax` aktualisiert die gesamte Ansicht in unter 0.1 ms ohne Puffer-Neuladen.
+Eine Änderung von `uStressMax` aktualisiert die gesamte Ansicht in unter 0,1 ms ohne Puffer-Neuladen.
 
 ## 2. Dynamisches LOD & InstancedMesh-Batching
 
@@ -51,15 +51,15 @@ Identische Planetenräder werden mit `THREE.InstancedMesh` in einem einzigen Dra
 
 ```python
 def compute_turbo_colormap_cpu_ref(t: float) -> tuple[float, float, float]:
-    """Polynomielle Referenzprüfung für den GLSL-Turbo-Shader (t in [0, 1])."""
+    """Referenzprüfung für GLSL-Turbo-Polynom 5. Grades (offizielle Google-Research-Koeffizienten, t in [0, 1])."""
     t = max(0.0, min(1.0, t))
-    r = max(0.0, min(1.0, 0.1357 + t * (4.6153 + t * (-42.6603 + t * (132.1310 + t * (-152.9423 + t * 59.2863))))))
-    g = max(0.0, min(1.0, 0.0914 + t * (2.2641 + t * (14.0201 + t * (-54.8282 + t * (59.3541 - t * 20.9854))))))
-    b = max(0.0, min(1.0, 0.1067 + t * (12.6419 + t * (-60.5820 + t * (110.3627 + t * (-89.9031 + t * 27.3482))))))
+    r = max(0.0, min(1.0, 0.13572138 + t * (4.61539260 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))))))
+    g = max(0.0, min(1.0, 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))))))
+    b = max(0.0, min(1.0, 0.10667330 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))))))
     return (r, g, b)
 ```
 
 Im nächsten Kapitel behandeln wir **parametrische Parameterstudien und Cloud-Worker-Warteschlangen**.
 
-[Quelle: https://registry.khronos.org/webgl/specs/latest/2.0/ / ISO 6336-2:2019]
-[Source: https://registry.khronos.org/webgl/specs/latest/2.0/ / ISO 6336-2:2019]
+[Quelle: https://registry.khronos.org/webgl/specs/latest/2.0/ / Google Research Turbo Colormap]
+[Source: https://registry.khronos.org/webgl/specs/latest/2.0/ / Google Research Turbo Colormap]

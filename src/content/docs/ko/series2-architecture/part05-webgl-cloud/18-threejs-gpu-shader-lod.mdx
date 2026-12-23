@@ -23,15 +23,15 @@ series: architecture
 ---
 백엔드에서 Zero-Parse 바이너리 버퍼(`Float32Array`)를 GPU VBO로 업로드했더라도, CPU에서 매 정점마다 응력 색상을 RGB 배열로 계산해 다시 업로드하면 슬라이더를 움직이거나 하중 스텝을 애니메이션할 때마다 프레임 드롭이 발생한다. **GPU 셰이더 파이프라인**에서는 스칼라 응력 값 `aStress` 1개만 정점 속성으로 넘기고, 정규화와 컬러맵 변환, 그리고 치면 음영 합성을 모두 프래그먼트 셰이더(Fragment Shader)에서 병렬 처리해야 한다.
 
-이 장에서는 접촉 응력 및 치근 굽힘 응력을 시각화하는 커스텀 GLSL **히트맵 셰이더**와, 다단 유성기어박스에서 드로우 콜(Draw Call)을 90% 이상 줄이는 **InstancedMesh + 동적 LOD** 렌더링 파이프라인을 구현한다.
+이 장에서는 접촉 응력 및 치근 굽힘 응력을 시각화하는 커스텀 GLSL **히트맵 셰이더**와, 다단 기어트레인(반복 인스턴스 10개 이상 기준)에서 드로우 콜(Draw Call)을 대폭 줄이는 **InstancedMesh + 동적 LOD** 렌더링 파이프라인을 구현한다.
 
 ![커스텀 GLSL 접촉 응력 히트맵 셰이더 파이프라인](/images/series2/part05/ko/ch18_fig1_glsl_stress_heatmap_shader.png)
 
 ## 1. 커스텀 GLSL 접촉 응력 히트맵 셰이더
 
-일반적인 무지개(Jet/Rainbow) 컬러맵은 녹색 대역의 휘도 대비가 낮아 치면 응력 집중 경계가 뭉개진다. CAE 시각화에서는 지각적 균일성(Perceptual Uniformity)과 명암 대비가 우수한 **Turbo Colormap** 6차 다항식 근사를 프래그먼트 셰이더에 직접 내장하는 것이 정석이다.
+일반적인 무지개(Jet/Rainbow) 컬러맵은 녹색 대역의 휘도 대비가 낮아 치면 응력 집중 경계가 뭉개진다. CAE 시각화에서는 지각적 균일성(Perceptual Uniformity)과 명암 대비가 우수한 **Turbo Colormap** 5차 다항식 근사를 프래그먼트 셰이더에 직접 내장하는 것이 정석이다.
 
-정점 셰이더는 정규화된 응력 비율 $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\sigma_{\max} - \sigma_{\min}}, 0, 1\right)$와 뷰 공간 법선 $\mathbf{n}_v$를 보간하여 넘긴다.
+정점 셰이더는 원시 스칼라 응력 `vStress = aStress`와 뷰 공간 법선 $\mathbf{n}_v$를 보간해 넘기고, 프래그먼트 셰이더가 정규화 $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\max(\sigma_{\max} - \sigma_{\min},\, 10^{-6})}, 0, 1\right)$ 및 법선 재정규화(`normalize(vNormal)`) 후 Blinn-Phong 음영과 합성한다.
 
 $$
 \mathbf{C}_{\text{final}} = \mathbf{C}_{\text{turbo}}(t) \cdot \left( k_a + k_d \max(\mathbf{n}_v \cdot \mathbf{l}, 0) \right) + k_s \left(\max(\mathbf{n}_v \cdot \mathbf{h}, 0)\right)^p
@@ -47,7 +47,7 @@ $$
 
 여기에 카메라 거리 $d_{\text{cam}}$에 따른 3단계 **동적 LOD** (Level of Detail)를 결합하면 모바일 WebGL 환경에서도 60fps가 안정적으로 유지된다.
 
-| LOD 단계 | 카메라 거리 기준 | 치형 분할 해상도 | 드로우 콜 비용 | 용도 |
+| LOD 단계 | 카메라 거리 기준 | 치형 분할 해상도 | 상대 연산 비용 (정점/세그먼트) | 용도 |
 | :--- | :--- | :--- | :---: | :--- |
 | **LOD 0 (근접)** | $d_{\text{cam}} < 150\,\text{mm}$ | 치당 48세그먼트 + 필렛 | 100% | 치근 응력·접촉선 정밀 검사 |
 | **LOD 1 (중거리)** | $150 \le d_{\text{cam}} < 600\,\text{mm}$ | 치당 16세그먼트 | ~33% | 전체 기어트레인 물림 확인 |
@@ -55,11 +55,11 @@ $$
 
 ```python
 def compute_turbo_colormap_cpu_ref(t: float) -> tuple[float, float, float]:
-    """GLSL Turbo Colormap 4차/5차 다항식 참조 검증 (t in [0, 1])."""
+    """GLSL Turbo Colormap 5차 다항식 참조 검증 (t in [0, 1], Google Research 공식 계수)."""
     t = max(0.0, min(1.0, t))
-    r = max(0.0, min(1.0, 0.1357 + t * (4.6153 + t * (-42.6603 + t * (132.1310 + t * (-152.9423 + t * 59.2863))))))
-    g = max(0.0, min(1.0, 0.0914 + t * (2.2641 + t * (14.0201 + t * (-54.8282 + t * (59.3541 - t * 20.9854))))))
-    b = max(0.0, min(1.0, 0.1067 + t * (12.6419 + t * (-60.5820 + t * (110.3627 + t * (-89.9031 + t * 27.3482))))))
+    r = max(0.0, min(1.0, 0.13572138 + t * (4.61539260 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))))))
+    g = max(0.0, min(1.0, 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))))))
+    b = max(0.0, min(1.0, 0.10667330 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))))))
     return (r, g, b)
 ```
 

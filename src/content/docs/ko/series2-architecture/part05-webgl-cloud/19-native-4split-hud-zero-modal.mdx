@@ -1,6 +1,6 @@
 ---
 title: "Ch 2-19. Next.js 14 / React 4분할 네이티브 HUD 레이아웃 및 무모달(Zero-Modal) UI 거버넌스"
-description: "웹 CAE 워크벤치에서 팝업 모달로 인한 작업 단절을 없애는 4분할 네이티브 HUD 레이아웃, Zustand 단방향 상태 동기화, AbortController 기반 비동기 경쟁 조건 차단 및 URL 파라미터 스냅샷 아키텍처"
+description: "웹 CAE 워크벤치에서 팝업 모달로 인한 작업 단절을 없애는 4분할 네이티브 HUD 레이아웃, 단방향 상태 동기화 및 AbortController 기반 비동기 경쟁 조건 차단 아키텍처"
 sidebar:
   order: 19
   label: "2-19. 4분할 HUD & 무모달 UI"
@@ -44,13 +44,13 @@ Next.js 14 App Router 환경에서 3D WebGL 캔버스는 `overflow: hidden` 고�
 
 ![무모달(Zero-Modal) 단방향 상태 동기화 & AbortController](/images/series2/part05/ko/ch19_fig2_zero_modal_state_sync.png)
 
-이를 원천 차단하기 위해 상태 저장소는 매 요청 발행 직전 이전 `AbortController`의 `.abort()`를 호출하여 구형 요청을 물리적으로 취소한다.
+이를 원천 차단하기 위해 상태 저장소는 매 요청 발행 직전 이전 `AbortController`의 `.abort()`를 호출하여 클라이언트 측 `fetch` 요청을 취소하고 구형 응답의 UI 커밋을 차단한다(백엔드 연산 자체의 중단은 디바운싱 및 서버 측 연결 종료·취소 토큰 검사와 병행한다).
 
 $$
 T_{\text{effective}} = \Delta t_{\text{debounce}} + T_{\text{solver}}(\theta_{\text{latest}}) + T_{\text{gpu\_upload}}
 $$
 
-단일 최신 요청만 커밋되므로 네트워크 대역폭과 백엔드 CPU 점유율이 선형으로 폭발하지 않으며, 4개 패널의 수치와 3D 형상이 항상 동일한 파라미터 스냅샷을 가리킨다.
+(네트워크 왕복 지연 $T_{\text{net}}$ 및 역직렬화가 무시할 수 있는 로컬/엣지 실행 기준 연산·업로드 예산이다.) 단일 최신 요청만 커밋되므로 클라이언트 측 구형 상태 덮어쓰기와 과도한 동시 요청 폭주를 막을 수 있으며, 4개 패널의 수치와 3D 형상이 항상 동일한 파라미터 스냅샷을 가리킨다.
 
 ```python
 from dataclasses import dataclass

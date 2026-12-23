@@ -29,9 +29,9 @@ This chapter implements a custom GLSL **stress heatmap shader** and pairs it wit
 
 ## 1. Custom GLSL Contact Stress Heatmap Shader
 
-Rainbow/Jet colormaps wash out green gradients and hide contact-edge peaks. Instead, embedding a polynomial **Turbo Colormap** directly in the fragment shader preserves perceptual contrast.
+Rainbow/Jet colormaps wash out green gradients and hide contact-edge peaks. Instead, embedding a 5th-degree polynomial **Turbo Colormap** directly in the fragment shader preserves perceptual contrast.
 
-The vertex shader passes normalized stress $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\sigma_{\max} - \sigma_{\min}}, 0, 1\right)$ and view-space normal $\mathbf{n}_v$, while the fragment shader blends colormap and lighting:
+The vertex shader passes raw scalar stress `vStress = aStress` and view-space normal $\mathbf{n}_v$, while the fragment shader normalizes $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\max(\sigma_{\max} - \sigma_{\min},\, 10^{-6})}, 0, 1\right)$, re-normalizes `normalize(vNormal)`, and blends colormap and Blinn-Phong lighting:
 
 $$
 \mathbf{C}_{\text{final}} = \mathbf{C}_{\text{turbo}}(t) \cdot \left( k_a + k_d \max(\mathbf{n}_v \cdot \mathbf{l}, 0) \right) + k_s \left(\max(\mathbf{n}_v \cdot \mathbf{h}, 0)\right)^p
@@ -47,17 +47,17 @@ A planetary stage typically mounts 3–6 identical planet gears. Rendering them 
 
 | LOD Tier | Camera Distance | Tooth Tessellation | Relative Cost | Primary Use |
 | :--- | :--- | :--- | :---: | :--- |
-| **LOD 0 (Near)** | $d_{\text{cam}} < 150\,\text{mm}$ | 48 segments/tooth + fillet | 100% | Root stress &amp; contact inspection |
+| **LOD 0 (Near)** | $d_{\text{cam}} < 150\,\text{mm}$ | 48 segments/tooth + fillet | 100% | Root stress & contact inspection |
 | **LOD 1 (Mid)** | $150 \le d_{\text{cam}} < 600\,\text{mm}$ | 16 segments/tooth | ~33% | Full drivetrain meshing check |
 | **LOD 2 (Far)** | $d_{\text{cam}} \ge 600\,\text{mm}$ | 6-segment proxy mesh | ~12% | Multi-stage layout overview |
 
 ```python
 def compute_turbo_colormap_cpu_ref(t: float) -> tuple[float, float, float]:
-    """Polynomial reference check for GLSL Turbo Colormap (t in [0, 1])."""
+    """5th-degree polynomial reference check for GLSL Turbo Colormap (official Google Research coeffs, t in [0, 1])."""
     t = max(0.0, min(1.0, t))
-    r = max(0.0, min(1.0, 0.1357 + t * (4.6153 + t * (-42.6603 + t * (132.1310 + t * (-152.9423 + t * 59.2863))))))
-    g = max(0.0, min(1.0, 0.0914 + t * (2.2641 + t * (14.0201 + t * (-54.8282 + t * (59.3541 - t * 20.9854))))))
-    b = max(0.0, min(1.0, 0.1067 + t * (12.6419 + t * (-60.5820 + t * (110.3627 + t * (-89.9031 + t * 27.3482))))))
+    r = max(0.0, min(1.0, 0.13572138 + t * (4.61539260 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))))))
+    g = max(0.0, min(1.0, 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))))))
+    b = max(0.0, min(1.0, 0.10667330 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))))))
     return (r, g, b)
 ```
 

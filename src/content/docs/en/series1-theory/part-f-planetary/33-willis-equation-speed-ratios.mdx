@@ -54,7 +54,9 @@ Holding any one of the three coaxial ports ($S, R, C$) stationary and assigning 
 | **Mode 1 (Standard Red.)** | Ring ($R$) | Sun ($S$) → Carrier ($C$) | $1 + k$ (typ. $3\text{–}12$) | Same |
 | **Mode 2 (Overdrive)** | Ring ($R$) | Carrier ($C$) → Sun ($S$) | $1 / (1 + k)$ | Same |
 | **Mode 3 (Mild Red.)** | Sun ($S$) | Ring ($R$) → Carrier ($C$) | $1 + 1/k$ ($1 < i < 2$) | Same |
+| **Mode 4 (Mild Overdrive)** | Sun ($S$) | Carrier ($C$) → Ring ($R$) | $k / (1 + k)$ ($0.5 < i < 1$) | Same |
 | **Mode 5 (Star Gear)** | Carrier ($C$) | Sun ($S$) → Ring ($R$) | $-k$ | Reversed |
+| **Mode 6 (Star Overdrive)** | Carrier ($C$) | Ring ($R$) → Sun ($S$) | $-1 / k$ | Reversed |
 
 ```python
 def solve_willis_planetary(
@@ -64,9 +66,11 @@ def solve_willis_planetary(
     omega_ring_rpm: float | None = None,
     omega_carrier_rpm: float | None = None,
 ) -> dict[str, float]:
-    """Solve unknown coaxial port speed and relative planet spin using Willis equation."""
+    """Solve unknown coaxial port speed and relative planet spin using Willis equation (standard coaxial z_r = z_s + 2*z_p)."""
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("Coaxial condition violated (require z_sun > 0, z_ring > z_sun, even z_ring - z_sun).")
     k = z_ring / z_sun
-    z_planet = (z_ring - z_sun) / 2.0
+    z_planet = (z_ring - z_sun) // 2
     known = [omega_sun_rpm is not None, omega_ring_rpm is not None, omega_carrier_rpm is not None]
     if sum(known) != 2:
         raise ValueError("Specify exactly two angular velocities among sun, ring, and carrier.")

@@ -22,7 +22,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-07 15:26:39"
 ---
-Erreicht ein einzelner Stirnradeingriff 98 % Wirkungsgrad, sinkt eine zweistufige Reihenschaltung auf $0{,}98^2 = 96{,}04\ \%$. Überraschenderweise erzielt ein Planetengetriebe trotz zweier Eingriffe (Sonne–Planet und Planet–Hohlrad) bei festem Hohlrad oft **über 98,5 % Wirkungsgrad**. Grund ist die Aufteilung in **Wälzleistung** (über die Zahnflanken) und verlustfreie **Kupplungsleistung** (durch die Stegrotation).
+Erreicht ein einzelner Stirnradeingriff 98 % Wirkungsgrad, sinkt eine zweistufige Reihenschaltung auf $0{,}98^2 = 96{,}04\ \%$. Bemerkenswerterweise erzielt ein Planetengetriebe trotz zweier Eingriffe (Sonne–Planet und Planet–Hohlrad) bei festem Hohlrad **einen deutlich höheren Wirkungsgrad (96,8–97,6 %+, bei geschliffener Innenverzahnung bis ~98 %) als die zweistufige Reihenschaltung (96,04 %) und der Standwirkungsgrad ($\eta_0$)**. Grund ist die Aufteilung in **Wälzleistung** (über die Zahnflanken) und verlustfreie **Kupplungsleistung** (durch die Stegrotation).
 
 Als Abschlusskapitel von Serie 1 werden hier das 3-Wellen-Momentengleichgewicht, der Wälzleistungs-Wirkungsgrad und der Lastaufteilungsfaktor $K_\gamma$ hergeleitet.
 
@@ -44,13 +44,13 @@ $$
 
 | Zentralwelle | Moment ($k = z_r / z_s$) | Vorzeichen zu $T_s$ | Mechanische Funktion |
 | :--- | :--- | :--- | :--- |
-| **Sonne ($T_s$)** | $T_s$ (Bezugsmoment) | $+$ | Summe der $N$ Sonnen-Planeten-Umfangskräfte |
+| **Sonne ($T_s$)** | $T_s$ (Bezugsmoment) | $+$ | Summe der $N$ Sonnen-Planeten-Umfangskräfte $N \cdot F_{t,sp} \cdot r_s$ |
 | **Hohlrad ($T_r$)** | $k \cdot T_s$ | $+$ (gleichsinnig) | Äußeres Stützmoment |
 | **Steg ($T_c$)** | $-(1 + k) \cdot T_s$ | $-$ (gegensinnig) | Summiertes Abtriebsmoment über Bolzen |
 
 ## 2. Wälzleistungs-Wirkungsgrad & Lastaufteilung ($K_\gamma$)
 
-Verzahnungsversluste entstehen ausschließlich an der **Wälzleistung im Stegsystem** $P_r = |T_s (\omega_s - \omega_c)|$. Mit dem Standwirkungsgrad $\eta_0 = \eta_{sp}\eta_{pr}$ ($\approx 0{,}97$) folgt bei festem Hohlrad ($S \to C$):
+Verzahnungsverluste entstehen ausschließlich an der **Wälzleistung im Stegsystem** $P_r = |T_s (\omega_s - \omega_c)|$. Mit dem Standwirkungsgrad $\eta_0 = \eta_{sp}\eta_{pr}$ ($\approx 0{,}97$) folgt bei festem Hohlrad ($S \to C$):
 
 ![Wälzleistungs-Wirkungsgrad & Lastaufteilung (Kγ) im Planetengetriebe](/images/series1/part-f/de/ch35_fig2_planetary_efficiency_and_load_sharing.png)
 
@@ -85,11 +85,11 @@ def evaluate_planetary_torque_and_efficiency(
 
 
 if __name__ == "__main__":
-    print(evaluate_planetary_torque_and_efficiency(t_sun_nm=120.0, z_sun=20, z_ring=80, num_planets=4))
+    print(evaluate_planetary_torque_and_efficiency(t_sun_nm=120.0, z_sun=20, z_ring=80, num_planets=4, k_gamma=1.20))
 ```
 
 ## 3. Abschluss von Serie 1 (35 Kapitel Verzahnungstheorie)
 
 Von den Reibrädern und der Evolventengeometrie in Kapitel 1 bis zu Stirn-, Schräg-, Innen-, Kegel-, Schnecken- und Planetengetrieben in Kapitel 35 schließt Serie 1 das theoretische Fundament von H-GEAR STUDIO vollständig ab.
 
-[Quelle: ISO 21771-1:2025, ISO 6336-1:2019 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]
+[Quelle: ISO 21771-1:2025, ISO 6336-1:2019 und AGMA 6123-C16 (Stand Dezember 2026)]

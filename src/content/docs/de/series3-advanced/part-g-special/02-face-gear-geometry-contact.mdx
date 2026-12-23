@@ -56,7 +56,7 @@ $$
 Daraus folgen unmittelbar zwei harte geometrische Auslegungsgrenzen.
 
 ### 2.1 Innere Unterschnittgrenze ($R_1$)
-Sinkt der Radius $R$ unter $R_0$, nähert sich $\cos\alpha_r(R)$ dem Wert $1$, sodass $\alpha_r(R)$ steil gegen $0^\circ$ fällt. Unterhalb von $R_0 \cos\alpha_0$ existiert keine reelle Evolventenlösung mehr; bereits knapp außerhalb dieses singulären Kreises führt der Schneidradkopf zu ausgeprägtem <strong>Unterschnitt</strong> im Zahnfuß. In der Auslegung bleibt $R_1$ deshalb sicher außerhalb der singulären Grenze (typischerweise $R_1 \ge 0.96\, R_0$).
+Sinkt der Radius $R$ unter $R_0$, nähert sich $\cos\alpha_r(R)$ dem Wert $1$, sodass $\alpha_r(R)$ steil gegen $0^\circ$ fällt. Unterhalb von $R_0 \cos\alpha_0$ existiert keine reelle Evolventenlösung mehr; bereits knapp außerhalb dieses singulären Kreises führt der Schneidradkopf zu ausgeprägtem <strong>Unterschnitt</strong> im Zahnfuß. In der Auslegung bleibt $R_1$ deshalb sicher außerhalb der singulären Grenze (typischerweise $R_1 \ge 0{,}96\, R_0$).
 
 ### 2.2 Äußere Spitzengrenze ($R_2$)
 Mit steigendem Radius $R$ nimmt $\cos\alpha_r(R)$ ab, und der lokale Eingriffswinkel steigt über $30^\circ\text{–}40^\circ$ hinaus. Als erste Näherung nahe dem Nennradius $R_0$ mit Kopfhöhe $h_a \approx m$ verjüngt sich die Zahnkopfdicke $s_a(R)$ rasch:
@@ -67,14 +67,14 @@ $$
 
 *(Hinweis: Eine exakte Auslegung berücksichtigt zusätzlich die veränderliche Zahndicke $s_2(r_{w1})$ bei $r_{w1}(R) = m_{21} R$ sowie die steigende wirksame Kopfhöhe $h_{a,\text{eff}}(R) = m + m_{21}(R - R_0)$ zur festen Kopfkreis-Ebene.)*
 
-Sobald $s_a(R) \to 0$ geht, tritt <strong>Spitzenbildung</strong> auf. Um beim Einsatzhärten eine spröde Durchkohlung und Ausbrüche an der Zahnspitze zu verhindern, wird am Außenradius $R_2$ eine Mindestkopfdicke von $s_a(R_2) \ge 0.25\, m$ (in der Luftfahrt meist $0.30\, m$) vorgeschrieben.
+Sobald $s_a(R) \to 0$ geht, tritt <strong>Spitzenbildung</strong> auf. Um beim Einsatzhärten eine spröde Durchkohlung und Ausbrüche an der Zahnspitze zu verhindern, wird am Außenradius $R_2$ eine Mindestkopfdicke von $s_a(R_2) \ge 0{,}25\, m$ (in der Luftfahrt meist $0{,}30\, m$) vorgeschrieben.
 
 | Auslegungskenngröße | Nennwinkel $\alpha_0 = 20^\circ$ | Nennwinkel $\alpha_0 = 25^\circ$ | Konstruktiver Kompromiss |
 | :--- | :---: | :---: | :--- |
-| Singuläre Unterschnittgrenze ($R_0 \cos\alpha_0$) | $0.9397\, R_0$ | $0.9063\, R_0$ | Größeres $\alpha_0$ erweitert den Innenraum |
-| Spitzenbedingung | Moderat | Außen schneller kritisch | Mindestdicke $s_a \ge 0.25\, m$ bei $R_2$ |
-| Breitenverhältnis gleiche Grenze ($b / m$) | $6.6$ (Basis) | $5.0\text{–}6.5$ (geringer) | Bei festem $R_1$ und $s_a$ sinkt die Nutzbreite |
-| Planrad-Axialschub (bei $R_0$: $F_t \tan\alpha_0$) | $0.364\, F_t$ (Basis) | $0.466\, F_t$ (+28%) | Höhere Axiallagerlast an der Scheibe |
+| Singuläre Unterschnittgrenze ($R_0 \cos\alpha_0$) | $0{,}9397\, R_0$ | $0{,}9063\, R_0$ | Größeres $\alpha_0$ erweitert den Innenraum |
+| Spitzenbedingung | Moderat | Außen schneller kritisch | Mindestdicke $s_a \ge 0{,}25\, m$ bei $R_2$ |
+| Breitenverhältnis gleiche Grenze ($b / m$) | $6{,}6$ (Basis) | $5{,}0\text{–}6{,}5$ (geringer) | Bei festem $R_1$ und $s_a$ sinkt die Nutzbreite |
+| Planrad-Axialschub (bei $R_0$: $F_t \tan\alpha_0$) | $0{,}364\, F_t$ (Basis) | $0{,}466\, F_t$ (+28%) | Höhere Axiallagerlast an der Scheibe |
 
 ## 3. Kontaktanalyse (TCA), asymmetrischer Axialschub & Split-Torque
 
@@ -94,7 +94,7 @@ Schwere gepaarte Kegelrollenlager am schnell laufenden Ritzel entfallen vollstä
 | :--- | :--- | :--- | :--- |
 | Ritzel-Axialschub ($F_{a1}$) | $0$ <strong>(theoretisch null)</strong> | Vorhanden ($F_t \tan\alpha\sin\delta_1$) | Sehr hoch (inkl. Spiralanteil) |
 | Axiale Einbauempfindlichkeit (Ritzel) | Sehr gering ($\Delta q$-tolerant) | Hoch | Sehr hoch (Kegelspitzen-Abstimmung) |
-| Übliche Einstufen-Übersetzung | $3.5\text{:}1\text{–}8\text{:}1$ | $1\text{:}1\text{–}4\text{:}1$ | $1\text{:}1\text{–}6\text{:}1$ |
+| Übliche Einstufen-Übersetzung | $3{,}5\text{:}1\text{–}8\text{:}1$ | $1\text{:}1\text{–}4\text{:}1$ | $1\text{:}1\text{–}6\text{:}1$ |
 | Fertigung / Schleifen | Wälzstoßen / Schneckenschleifen | Fräsen / Planschleifen | Spezielle Kegelrad-Maschinen |
 | Split-Torque-Eignung | Sehr gut (Doppel-Eingriff) | Eingeschränkt | Aufwendig |
 
@@ -108,7 +108,7 @@ Die Auswertung über den Drehwinkel $\phi_1$ liefert die Drehwegabweichung ($\De
 
 ## 4. Berechnung von Eingriffswinkel & Kopfdicke (Python)
 
-Das folgende Skript berechnet aus den Standardparametern eines orthogonalen Planrads die singuläre Unterschnittgrenze $R_{\text{singular}}$, den Innenradius $R_1$, den durch $s_a \ge 0.25\, m$ begrenzten Außenradius $R_2$, die Nutzbreite $b$ und die Lagerkräfte am mittleren Radius.
+Das folgende Skript berechnet aus den Standardparametern eines orthogonalen Planrads die singuläre Unterschnittgrenze $R_{\text{singular}}$, den Innenradius $R_1$, den durch $s_a \ge 0{,}25\, m$ begrenzten Außenradius $R_2$, die Nutzbreite $b$ und die Lagerkräfte am mittleren Radius.
 
 ```python
 import math
@@ -175,4 +175,4 @@ if __name__ == "__main__":
     print(res)
 ```
 
-Für das Referenzbeispiel ($m = 2.5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$) ergeben sich $R_0 = 100.0\text{ mm}$, $R_{\text{singular}} = 93.97\text{ mm}$, $R_1 = 96.00\text{ mm}$ und $R_2 = 112.61\text{ mm}$. Über die nutzbare Zahnbreite $b = 16.61\text{ mm}$ ($b/m = 6.64$, $\alpha_r(R_m) = 25.72^\circ$, $r_{w1}(R_m) = 26.08\text{ mm}$) beträgt die energieerhaltende Umfangskraft $F_t(R_m) = 6,902.8\text{ N}$; das Ritzel trägt null Axialschub ($F_{a1} = 0.0\text{ N}$), während am Planrad $F_{a2}(R_m) = 3,325.5\text{ N}$ wirken ($T_2 = F_t(R_m) R_m = 720.0\text{ N}\cdot\text{m}$).
+Für das Referenzbeispiel ($m = 2{,}5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$) ergeben sich $R_0 = 100{,}0\text{ mm}$, $R_{\text{singular}} = 93{,}97\text{ mm}$, $R_1 = 96{,}00\text{ mm}$ und $R_2 = 112{,}61\text{ mm}$. Über die nutzbare Zahnbreite $b = 16{,}61\text{ mm}$ ($b/m = 6{,}64$, $\alpha_r(R_m) = 25{,}72^\circ$, $r_{w1}(R_m) = 26{,}08\text{ mm}$) beträgt die energieerhaltende Umfangskraft $F_t(R_m) = 6\,902{,}8\text{ N}$; das Ritzel trägt null Axialschub ($F_{a1} = 0{,}0\text{ N}$), während am Planrad $F_{a2}(R_m) = 3\,325{,}5\text{ N}$ wirken ($T_2 = F_t(R_m) R_m = 720{,}0\text{ N}\cdot\text{m}$).

@@ -23,13 +23,13 @@ series: architecture
 ---
 バイナリVBO転送を行っても、応力レンジ変更のたびにCPU側で頂点RGB配列を再計算して再転送するとフレーム落ちが発生する。**GPUシェーダパイプライン**ではスカラー応力値 `aStress` のみを頂点属性に保持し、正規化・カラーマップ変換・陰影合成をフラグメントシェーダ内で並列実行する。
 
-本章ではカスタムGLSL**応力ヒートマップシェーダ**と、多段遊星歯車機構でDraw Callを90%以上削減する**InstancedMesh + 動的LOD**を設計する。
+本章ではカスタムGLSL<strong>応力ヒートマップシェーダ</strong>と、多段ギヤトレイン（10インスタンス以上の反復構成時）でDraw Callを大幅削減する<strong>InstancedMesh + 動的LOD</strong>を設計する。
 
 ![カスタム GLSL 接触応力ヒートマップシェーダ構成](/images/series2/part05/ja/ch18_fig1_glsl_stress_heatmap_shader.png)
 
 ## 1. カスタム GLSL 接触応力ヒートマップシェーダ
 
-知覚的均一性に優れた **Turbo Colormap** 多項式をフラグメントシェーダへ組み込み、頂点シェーダから渡された正規化値 $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\sigma_{\max} - \sigma_{\min}}, 0, 1\right)$ と法線 $\mathbf{n}_v$ を合成する。
+知覚的均一性に優れた **Turbo Colormap** 5次多項式をフラグメントシェーダへ組み込み、頂点シェーダから渡された生の応力値 `vStress = aStress` をフラグメントシェーダで正規化 $t = \operatorname{clamp}\!\left(\frac{\sigma - \sigma_{\min}}{\max(\sigma_{\max} - \sigma_{\min},\, 10^{-6})}, 0, 1\right)$ し、法線再正規化（`normalize(vNormal)`）後に $\mathbf{n}_v$ と陰影合成する。
 
 $$
 \mathbf{C}_{\text{final}} = \mathbf{C}_{\text{turbo}}(t) \cdot \left( k_a + k_d \max(\mathbf{n}_v \cdot \mathbf{l}, 0) \right) + k_s \left(\max(\mathbf{n}_v \cdot \mathbf{h}, 0)\right)^p
@@ -51,15 +51,15 @@ $$
 
 ```python
 def compute_turbo_colormap_cpu_ref(t: float) -> tuple[float, float, float]:
-    """GLSL Turbo Colormap 多項式の参照検証 (t in [0, 1])."""
+    """GLSL Turbo Colormap 5次多項式の参照検証 (Google Research公式係数, t in [0, 1])."""
     t = max(0.0, min(1.0, t))
-    r = max(0.0, min(1.0, 0.1357 + t * (4.6153 + t * (-42.6603 + t * (132.1310 + t * (-152.9423 + t * 59.2863))))))
-    g = max(0.0, min(1.0, 0.0914 + t * (2.2641 + t * (14.0201 + t * (-54.8282 + t * (59.3541 - t * 20.9854))))))
-    b = max(0.0, min(1.0, 0.1067 + t * (12.6419 + t * (-60.5820 + t * (110.3627 + t * (-89.9031 + t * 27.3482))))))
+    r = max(0.0, min(1.0, 0.13572138 + t * (4.61539260 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))))))
+    g = max(0.0, min(1.0, 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))))))
+    b = max(0.0, min(1.0, 0.10667330 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))))))
     return (r, g, b)
 ```
 
 次章では、このフロントエンドを支える**大規模パラメトリックスイープおよびクラウドジョブキュー基盤**を扱う。
 
-[出典: https://registry.khronos.org/webgl/specs/latest/2.0/ / ISO 6336-2:2019]
-[Source: https://registry.khronos.org/webgl/specs/latest/2.0/ / ISO 6336-2:2019]
+[出典: https://registry.khronos.org/webgl/specs/latest/2.0/ / Google Research Turbo Colormap]
+[Source: https://registry.khronos.org/webgl/specs/latest/2.0/ / Google Research Turbo Colormap]

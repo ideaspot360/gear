@@ -1,6 +1,6 @@
 ---
 title: "Ch 2-19. Next.js 14 / React 4-Split Native HUD & Zero-Modal UI"
-description: "Eliminating blocking dialog popups in web CAE workbenches with a 4-split native HUD layout, unidirectional state sync, AbortController race-condition prevention, and URL snapshot sharing"
+description: "Eliminating blocking dialog popups in web CAE workbenches with a 4-split native HUD layout, unidirectional state sync, and AbortController race-condition prevention"
 sidebar:
   order: 19
   label: "2-19. 4-Split HUD & Zero-Modal"
@@ -40,13 +40,15 @@ Inside Next.js 14 App Router, the workbench locks to `100dvh` with `overflow: hi
 
 ## 2. AbortController Race-Condition Prevention
 
-Dragging a slider fires rapid solver requests. Without cancellation, an older slow response can overwrite newer results. Calling `AbortController.abort()` on every superseded request guarantees unidirectional consistency:
+Dragging a slider fires rapid solver requests. Without cancellation, an older slow response can overwrite newer results. Calling `AbortController.abort()` on every superseded request cancels the client-side `fetch` and blocks stale UI commits (stopping in-flight backend CPU work requires pairing with debounce and server-side disconnect/cancellation checks):
 
 ![Zero-Modal Unidirectional State Sync & AbortController](/images/series2/part05/en/ch19_fig2_zero_modal_state_sync.png)
 
 $$
 T_{\text{effective}} = \Delta t_{\text{debounce}} + T_{\text{solver}}(\theta_{\text{latest}}) + T_{\text{gpu\_upload}}
 $$
+
+(Compute/upload latency budget assuming negligible network RTT $T_{\text{net}}$.)
 
 ```python
 from dataclasses import dataclass

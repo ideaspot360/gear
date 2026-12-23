@@ -35,13 +35,13 @@ Unter dem Python-GIL bietet ein `ThreadPoolExecutor` weder echte Multi-Core-Skal
 | :--- | :--- | :--- | :--- |
 | **API-Gateway** | Uvicorn `asyncio`-Event-Loop | Pydantic-Prüfung, JWT-Auth, WS-Relay | Unterbrechungsfrei (keine CPU-Last) |
 | **Task-Queue / Broker** | Async-Semaphor + Prioritäts-Queue | Parallelitätslimit, Backpressure-Schutz | Sofortiges `429` bei Sättigung |
-| **CAE-Solver-Worker** | Isolierter OS-Kindprozess | LTCA-Kontakt, 3D-Netzgenerierung, ISO 6336 | Auf einzelne `job_id` begrenzt + Neustart |
+| **CAE-Solver-Worker** | Isolierter OS-Kindprozess | LTCA-Kontakt, 3D-Netzgenerierung, ISO 6336 | Einzel-`job_id`-Isolation über Supervisor/Subprozess |
 | **Observability-Agent** | Asynchroner Metrik-Exporter | Prometheus-Scrape, OTel-Trace-Export | Unabhängig vom Solver-Pfad |
 
-Bei gegebener maximaler Worker-Parallelität $N_{\text{workers}}$ und Zeitlimit $T_{\max}$ pro Auftrag sind der nachhaltige Durchsatz $\lambda_{\max}$ sowie der Gesamtspeicherbedarf $M_{\text{total}}$ wie folgt begrenzt:
+Bei maximaler Worker-Parallelität $N_{\text{workers}}$, mittlerer Rechenzeit $\mathbb{E}[T_{\text{solve}}]$, Gateway-Speicher $M_{\text{gateway}}$ und per OS/cgroup begrenztem Worker-RSS-Limit $M_{\text{rss\_cap}}$ gelten Stabilitätsgrenze ($\lambda < \lambda_{\max}$) und Speicherbedarf $M_{\text{total}}$:
 
 $$
-\lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
+\lambda < \lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
 $$
 
 ## 2. Echtzeit-WebSocket-Fortschritt und binäres Mesh-Streaming
@@ -53,38 +53,60 @@ Das zyklische Abfragen von REST-Endpunkten für mehrsekündige nichtlineare Last
 Bricht eine Client-Verbindung während der Berechnung ab, rechnet der isolierte Worker weiter und hält Checkpoints vor. Beim Wiederaufbau nutzt der Client ein exponentielles Backoff-Intervall $\Delta t_k$, um sich nahtlos wieder mit demselben `job_id`-Stream zu verbinden.
 
 $$
-\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k\right) + \eta_{\text{jitter}}
+\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k + \eta_{\text{jitter}}\right)
 $$
+
+(Anfangsverzögerung $\Delta t_0$, Obergrenze $\Delta t_{\max}$, Versuch $k$, Jitter $\eta_{\text{jitter}}$.) Das Referenzbeispiel nutzt FastAPI-`lifespan` und `BrokenProcessPool`-Wiederherstellung; das harte Beenden hängender Kindprozesse und binäre Checkpoint-Streams liegen im dedizierten Supervisor.
 
 ```python
 import asyncio
+from contextlib import asynccontextmanager
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-app = FastAPI(title="H-GEAR CAE Streaming Gateway")
-solver_pool = ProcessPoolExecutor(max_workers=4)
+solver_pool: ProcessPoolExecutor | None = None
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global solver_pool
+    solver_pool = ProcessPoolExecutor(max_workers=4)
+    try:
+        yield
+    finally:
+        solver_pool.shutdown(wait=False, cancel_futures=True)
+
+
+app = FastAPI(title="H-GEAR CAE Streaming Gateway", lifespan=lifespan)
 
 
 def run_isolated_ltca(payload: dict) -> dict:
-    # NumPy/C++-Solver-Kerne ausschließlich in einem isolierten OS-Prozess ausführen.
+    # Stub-Beispiel: Produktive LTCA/ISO-Kerne laufen strikt in isolierten OS-Prozessen.
     teeth = int(payload["teeth"])
     torque_nm = float(payload["torque_nm"])
-    root_stress_mpa = round((torque_nm * 1.42) / max(teeth, 8), 3)
-    return {"status": "done", "root_stress_mpa": root_stress_mpa}
+    proxy_score = round((torque_nm * 1.42) / max(teeth, 8), 3)
+    return {"status": "done", "root_stress_proxy": proxy_score}
 
 
 @app.websocket("/ws/solve/{job_id}")
 async def stream_solver(websocket: WebSocket, job_id: str) -> None:
+    global solver_pool
     await websocket.accept()
     loop = asyncio.get_running_loop()
     try:
         payload = await websocket.receive_json()
         await websocket.send_json({"job_id": job_id, "progress": 10, "stage": "queued"})
+        # Hinweis: asyncio.wait_for beendet keinen laufenden Kindprozess (Watchdog erforderlich).
         result = await asyncio.wait_for(
             loop.run_in_executor(solver_pool, run_isolated_ltca, payload),
             timeout=15.0,
         )
         await websocket.send_json({"job_id": job_id, "progress": 100, **result})
+    except BrokenProcessPool:
+        solver_pool = ProcessPoolExecutor(max_workers=4)
+        await websocket.send_json({"job_id": job_id, "error": "WORKER_POOL_RESTARTED"})
+        await websocket.close(code=1011)
     except WebSocketDisconnect:
         return
     except asyncio.TimeoutError:
@@ -98,4 +120,4 @@ Der Produktivbetrieb eines CAE-Backends erfordert präzise Reverse-Proxy-Timeout
 
 Mit diesem zwanzigsten Kapitel schließt die Architektur-Reihe von Series 2 – von numerischer Präzision (Teil 1) über Solver-Engines (Teil 2), CAD-Geometriebrücken (Teil 3) und Datenperformance (Teil 4) bis hin zu WebGL-Cloud-Deployment (Teil 5) – als durchgängige Enterprise-CAE/CAD-Plattform ab.
 
-[Quelle: Offizielle FastAPI-WebSocket-Dokumentation und Python-concurrent.futures-Standardbibliotheksspezifikation (Stand Dezember 2026)] [Source: FastAPI Docs & RFC 6455]
+[Quelle: Offizielle FastAPI-WebSocket-Dokumentation und Python-concurrent.futures-Standardbibliotheksspezifikation (Stand Dezember 2026)]

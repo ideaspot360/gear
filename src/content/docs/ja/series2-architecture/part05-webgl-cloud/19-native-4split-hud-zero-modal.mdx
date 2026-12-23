@@ -40,13 +40,15 @@ Next.js 14 App Router 上で `100dvh` 固定・`overflow: hidden` のワーク�
 
 ## 2. AbortController による競合状態防止
 
-スライダ連続操作時に古い計算結果が最新結果を上書きしないよう、新規リクエスト発行前に必ず `AbortController.abort()` で旧リクエストを破棄する。
+スライダ連続操作時に古い計算結果が最新結果を上書きしないよう、新規リクエスト発行前に必ず `AbortController.abort()` でクライアント側 `fetch` を破棄し旧応答のUIコミットを遮断する（実行中バックエンドCPUの停止にはデバウンスとサーバー側切断検知を併用）。
 
 ![Zero-Modal 単方向状態同期と AbortController 制御](/images/series2/part05/ja/ch19_fig2_zero_modal_state_sync.png)
 
 $$
 T_{\text{effective}} = \Delta t_{\text{debounce}} + T_{\text{solver}}(\theta_{\text{latest}}) + T_{\text{gpu\_upload}}
 $$
+
+（ネットワークRTT $T_{\text{net}}$ を無視した演算・アップロード遅延バジェット。）
 
 ```python
 from dataclasses import dataclass
@@ -67,4 +69,3 @@ class RequestTracker:
 シリーズ2の最終章では、**本番クラウド構成・分散ワーカキュー・無停止デプロイ基盤**を解説する。
 
 [出典: https://nextjs.org/docs / ISO 9241-110]
-[Source: https://nextjs.org/docs / ISO 9241-110]

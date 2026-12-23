@@ -35,7 +35,7 @@ $$
 r_s + 2 r_p = r_r \implies z_r = z_s + 2 z_p
 $$
 
-Applying Grubler's planar mobility equation $F = 3(n - 1) - 2j_1 - j_2$ with $n = 5$ links (ground, sun, ring, carrier, planet), $j_1 = 4$ revolute pairs, and $j_2 = 2$ gear-mesh half-joints confirms exactly **2 degrees of freedom**:
+Applying Grübler's planar mobility equation $F = 3(n - 1) - 2j_1 - j_2$ to a single-planet kinematic branch ($N = 1$; additional identical planets add redundant constraints) with $n = 5$ links (ground, sun, ring, carrier, planet), $j_1 = 4$ revolute pairs, and $j_2 = 2$ gear-mesh half-joints confirms exactly **2 degrees of freedom**:
 
 $$
 F = 3(5 - 1) - 2(4) - 2 = 2
@@ -61,7 +61,7 @@ def planetary_1dof_ratio(
     fixed_member: str = "ring",
 ) -> dict[str, float | str]:
     """Compute 1-DOF planetary transmission ratio from sun/ring teeth and held member."""
-    if z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
         raise ValueError("Coaxial condition z_r = z_s + 2*z_p violated.")
     z_planet = (z_ring - z_sun) // 2
     if fixed_member == "ring":

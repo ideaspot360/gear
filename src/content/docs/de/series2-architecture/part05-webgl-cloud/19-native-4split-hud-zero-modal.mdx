@@ -29,24 +29,26 @@ H-GEAR STUDIO setzt auf eine **Zero-Modal 4-Split Native HUD**: Parameter links,
 
 ## 1. Architektur der 4-geteilten HUD-Oberfläche
 
-Im Next.js 14 App Router bleibt die Oberfläche fest in `100dvh` mit CSS-Grid-Splittern verankert.
+Im Next.js 14 App Router bleibt die Oberfläche fest in `100dvh` mit `overflow: hidden` und CSS-Grid-Splittern verankert.
 
 | Bereich | Aufgabe | Aktualisierung | UI-Regel |
 | :--- | :--- | :--- | :--- |
-| **Links (Parameter)** | Zähnezahl, Modul, Verschiebung | Sofort (lokal) | Keine Modaldialoge |
+| **Links (Parameter)** | Zähnezahl, Modul, Verschiebung, 111 Mikrokorrekturen | Sofort (lokal) | Keine Modaldialoge |
 | **Mitte (3D-Viewport)** | Three.js BufferGeometry + Shader | 60 fps (`rAF`) | Kein Vollbild-Ladeoverlay |
 | **Rechts (Kennwerte)** | ISO 6336 $S_F, S_H$, Überdeckung | Bei Solver-Antwort | Kein Tab-Wechselzwang |
 | **Unten (TE-Zeitachse)** | STE-Signal, FFT-Ordnungen, Phase | Slider-gekoppelt | Keine Chart-Popups |
 
 ## 2. Race-Condition-Schutz mit AbortController
 
-Beim Schieben eines Reglers bricht `AbortController.abort()` veraltete Solver-Anfragen sofort ab:
+Beim Schieben eines Reglers bricht `AbortController.abort()` die clientseitige `fetch`-Anfrage ab und verhindert veraltete UI-Commits (zum Stoppen laufender Backend-Solver sind Debounce und serverseitige Abbruchprüfungen nötig):
 
 ![Zero-Modal-Zustandsabgleich & AbortController](/images/series2/part05/de/ch19_fig2_zero_modal_state_sync.png)
 
 $$
 T_{\text{effective}} = \Delta t_{\text{debounce}} + T_{\text{solver}}(\theta_{\text{latest}}) + T_{\text{gpu\_upload}}
 $$
+
+(Rechen-/Upload-Budget unter Vernachlässigung der Netzwerklatenz $T_{\text{net}}$.)
 
 ```python
 from dataclasses import dataclass
@@ -67,4 +69,3 @@ class RequestTracker:
 Im Abschlusskapitel von Serie 2 behandeln wir **Cloud-Worker-Warteschlangen und Zero-Downtime-Deployment**.
 
 [Quelle: https://nextjs.org/docs / ISO 9241-110]
-[Source: https://nextjs.org/docs / ISO 9241-110]

@@ -23,7 +23,7 @@ reserved_at: "2027-01-05 16:15:37"
 ---
 유성기어 장치는 선 기어($S$), 링 기어($R$), 캐리어($C$), 그리고 유성 기어($P$)가 동시에 회전하기 때문에 지상(하우징)에 서서 바라보면 각속도 관계를 한눈에 계산하기가 매우 어렵다. 특히 유성 기어는 캐리어를 따라 공전하면서 동시에 제자리에서 자전하므로 단순 외접 기어비 공식을 바로 쓸 수 없다.
 
-로버트 윌리스(Robert Willis)는 이 문제를 **"관찰자가 캐리어 위에 올라타서 캐리어와 같은 속도로 함께 회전한다"** 는 단 한 번의 좌표 변환으로 해결했다. 본 장에서는 상대속도 좌표 변환을 통한 윌리스 방정식의 정통 유도와 6가지 작동 모드 변속비, 그리고 베어링 수명을 지배하는 유성 기어 자전 속도 $\omega_p$ 계산법을 정리한다.
+로버트 윌리스(Robert Willis)는 이 문제를 **"관찰자가 캐리어 위에 올라타서 캐리어와 같은 속도로 함께 회전한다"** 는 단 한 번의 좌표 변환으로 해결했다. 본 장에서는 상대속도 좌표 변환을 통한 윌리스 방정식의 정통 유도와 6가지 작동 모드 변속비, 그리고 베어링 수명을 지배하는 유성 기어 상대 자전속도 $\omega_{p,\text{rel}}$ 계산법을 정리한다.
 
 ![윌리스(Willis) 상대속도 좌표계 변환 및 기본방정식 유도](/images/series1/part-f/ko/ch33_fig1_willis_relative_velocity_frame.png)
 
@@ -54,7 +54,9 @@ $$
 | **모드 1 (표준 감속)** | 링 ($R$) | 선 ($S$) → 캐리어 ($C$) | $1 + k$ (예: $3\text{–}12$) | 동방향 |
 | **모드 2 (표준 증속)** | 링 ($R$) | 캐리어 ($C$) → 선 ($S$) | $1 / (1 + k)$ | 동방향 |
 | **모드 3 (소폭 감속)** | 선 ($S$) | 링 ($R$) → 캐리어 ($C$) | $1 + 1/k$ ($1 < i < 2$) | 동방향 |
+| **모드 4 (소폭 증속)** | 선 ($S$) | 캐리어 ($C$) → 링 ($R$) | $k / (1 + k)$ ($0.5 < i < 1$) | 동방향 |
 | **모드 5 (역전 감속)** | 캐리어 ($C$) | 선 ($S$) → 링 ($R$) | $-k$ (스타 기어) | 역방향 |
+| **모드 6 (역전 증속)** | 캐리어 ($C$) | 링 ($R$) → 선 ($S$) | $-1 / k$ | 역방향 |
 
 ```python
 def solve_willis_planetary(
@@ -64,12 +66,14 @@ def solve_willis_planetary(
     omega_ring_rpm: float | None = None,
     omega_carrier_rpm: float | None = None,
 ) -> dict[str, float]:
-    """윌리스 방정식 ωs + k*ωr - (1+k)*ωc = 0 으로 미지 포트 속도와 유성 자전속도를 계산한다."""
+    """윌리스 방정식 ωs + k*ωr - (1+k)*ωc = 0 (무전위 동축 조건 z_r = z_s + 2*z_p)으로 미지 속도와 유성 자전속도를 계산한다."""
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("동축 조건(z_sun > 0, z_ring > z_sun, z_ring - z_sun 짝수) 위반")
     k = z_ring / z_sun
-    z_planet = (z_ring - z_sun) / 2.0
+    z_planet = (z_ring - z_sun) // 2
     known = [omega_sun_rpm is not None, omega_ring_rpm is not None, omega_carrier_rpm is not None]
     if sum(known) != 2:
-        raise ValueError("Specify exactly two angular velocities among sun, ring, and carrier.")
+        raise ValueError("선, 링, 캐리어 중 정확히 2개의 각속도를 지정해야 합니다.")
 
     if omega_sun_rpm is None:
         omega_sun_rpm = (1.0 + k) * omega_carrier_rpm - k * omega_ring_rpm

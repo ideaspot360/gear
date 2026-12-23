@@ -56,7 +56,7 @@ $$
 \varepsilon_\beta = \frac{b_h \sin\beta}{\pi m_n}, \qquad \varepsilon_\gamma = \varepsilon_\alpha + \varepsilon_\beta
 $$
 
-Eine Erhöhung von $\beta$ von $15^\circ$ auf $30^\circ$ vergrößert $\varepsilon_\beta$ um den Faktor $\sin 30^\circ / \sin 15^\circ \approx 1.93$ bei unveränderter Breite und Modul. Stabilere Eingriffslinien glätten die Verzahnungssteifigkeit und mindern das Laufgeräusch. Die Mittelnut verhindert zudem Ölstau (Oil Trapping) und senkt Planschverluste bei hohen Umfangsgeschwindigkeiten.
+Eine Erhöhung von $\beta$ von $15^\circ$ auf $30^\circ$ vergrößert $\varepsilon_\beta$ um den Faktor $\sin 30^\circ / \sin 15^\circ \approx 1{,}93$ bei unveränderter Breite und Modul. Stabilere Eingriffslinien glätten die Verzahnungssteifigkeit und mindern das Laufgeräusch. Die Mittelnut verhindert zudem Ölstau (Oil Trapping) und senkt Planschverluste bei hohen Umfangsgeschwindigkeiten.
 
 ## 3. Spitzenfehler ($\Delta s_a$) & schwimmende Lagerung
 
@@ -70,10 +70,10 @@ $$
 \Delta F_t = \frac{1}{2} k_{t,h} \delta_t = \frac{1}{2} k_{t,h} \Delta s_a \tan\beta, \qquad \Delta F_a = (F_{t,L} - F_{t,R})\tan\beta = 2 \Delta F_t \tan\beta
 $$
 
-Industriegetriebe lagern daher **eine Welle axial schwimmend** — meist die leichtere Ritzelwelle — auf Zylinderrollenlagern in Kombination mit einer axial nachgiebigen Kupplung. Im Gleichgewicht ($F_{a,L} = F_{a,R}$) verschiebt sich das Ritzel selbstständig um $\Delta s_a / 2$ und stellt exakt **50.0% : 50.0%** Lastverteilung her:
+Industriegetriebe lagern daher **eine Welle axial schwimmend** — meist die leichtere Ritzelwelle — auf Zylinderrollenlagern in Kombination mit einer axial nachgiebigen Kupplung. Im Gleichgewicht ($|F_{a,L}| = |F_{a,R}|$) verschiebt sich das Ritzel selbstständig um $\Delta s_a / 2$ und stellt exakt **50,0 % : 50,0 %** Lastverteilung her:
 
 $$
-\text{Floating Shaft Equilibrium:} \quad F_{a,L} = F_{a,R} \implies F_{t,L} = F_{t,R} = \frac{F_t}{2}, \quad \Delta F_a = 0
+\text{Gleichgewicht (Loswelle):} \quad |F_{a,L}| = |F_{a,R}| \implies F_{t,L} = F_{t,R} = \frac{F_t}{2}, \quad \Delta F_a = 0
 $$
 
 Bei sehr hohen Drehzahlen regt der axiale Planschlag dynamische Massenkräfte $F_{\text{dyn}} = m \ddot{x}$ gegen die Reibungshysterese der Kupplung an. Daher gelten für Flanken, Schrägung und Laufgenauigkeit DIN/ISO Grad 5–6, während der Spitzenfehler $\Delta s_a$ gesondert nach Zeichnung oder AGMA 6011 toleriert wird.
@@ -153,6 +153,6 @@ if __name__ == "__main__":
     print(res)
 ```
 
-Für das Referenzbeispiel ($T_1 = 4,500\text{ N}\cdot\text{m}, d_1 = 180.0\text{ mm}, b = 140.0\text{ mm}, \beta = 30^\circ, \alpha_n = 20^\circ, \Delta s_a = 25.0\,\mu\text{m}, c_\gamma = 20.0\text{ N/(mm}\cdot\mu\text{m)}$) gilt $\alpha_t = 22.80^\circ$ ($\cos^2\alpha_t = 0.850$) und $F_t = 50,000.0\text{ N}$, während ein Einfach-Schrägstirnrad $28,867.5\text{ N}$ Außenschub erzeugen würde. Bei Festlagerung verschiebt ein $25.0\,\mu\text{m}$-Fehler die Last auf $67.17\% : 32.83\%$ ($33,586.9\text{ N}$ vs. $16,413.1\text{ N}$) mit $\Delta F_a = 9,915.3\text{ N}$ Restschub. Die schwimmende Lagerung gleicht dies durch $12.50\,\mu\text{m}$ Axialversatz exakt auf $50.0\% : 50.0\%$ und $\Delta F_a = 0.0\text{ N}$ aus.
+Für das Referenzbeispiel ($T_1 = 4\,500\text{ N}\cdot\text{m}, d_1 = 180{,}0\text{ mm}, b = 140{,}0\text{ mm}, \beta = 30^\circ, \alpha_n = 20^\circ, \Delta s_a = 25{,}0\,\mu\text{m}, c_\gamma = 20{,}0\text{ N/(mm}\cdot\mu\text{m)}$) gilt $\alpha_t = 22{,}80^\circ$ ($\cos^2\alpha_t = 0{,}850$) und $F_t = 50\,000{,}0\text{ N}$, während ein Einfach-Schrägstirnrad $28\,867{,}5\text{ N}$ Außenschub erzeugen würde. Bei Festlagerung verschiebt ein $25{,}0\,\mu\text{m}$-Fehler die Last auf $67{,}17\,\% : 32{,}83\,\%$ ($33\,586{,}9\text{ N}$ vs. $16\,413{,}1\text{ N}$) mit $\Delta F_a = 9\,915{,}3\text{ N}$ Restschub. Die schwimmende Lagerung gleicht dies durch $12{,}50\,\mu\text{m}$ Axialversatz exakt auf $50{,}0\,\% : 50{,}0\,\%$ und $\Delta F_a = 0{,}0\text{ N}$ aus.
 
 > Quelle: ISO 6336-1:2019, ISO 21771:2007, AGMA 6011-J14 (*Specification for High Speed Helical Gear Units*).

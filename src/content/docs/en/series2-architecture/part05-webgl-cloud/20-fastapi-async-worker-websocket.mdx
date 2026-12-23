@@ -35,13 +35,13 @@ Under Python's GIL, `ThreadPoolExecutor` cannot deliver true multi-core CPU scal
 | :--- | :--- | :--- | :--- |
 | **API Gateway** | Uvicorn `asyncio` event loop | Pydantic validation, JWT auth, WS relay | Zero downtime (no CPU solves) |
 | **Task Queue / Broker** | Async semaphore + priority queue | Concurrency cap, backpressure control | Immediate `429` when saturated |
-| **CAE Solver Worker** | Isolated OS child process | LTCA contact solve, 3D mesh gen, ISO 6336 | Contained to single `job_id` + respawn |
+| **CAE Solver Worker** | Isolated OS child process | LTCA contact solve, 3D mesh gen, ISO 6336 | Single `job_id` isolation via supervisor/per-task process |
 | **Observability Agent** | Async metrics exporter | Prometheus scrape, OTel trace export | Independent of solver path |
 
-Given a maximum worker concurrency $N_{\text{workers}}$ and per-job timeout $T_{\max}$, the sustainable throughput ceiling $\lambda_{\max}$ and total memory envelope $M_{\text{total}}$ are bounded as follows:
+Given maximum worker concurrency $N_{\text{workers}}$, expected solve time $\mathbb{E}[T_{\text{solve}}]$, gateway RSS $M_{\text{gateway}}$, and OS/cgroup-enforced per-worker RSS cap $M_{\text{rss\_cap}}$, stable queuing ($\lambda < \lambda_{\max}$) and total memory envelope $M_{\text{total}}$ are bounded as follows:
 
 $$
-\lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
+\lambda < \lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
 $$
 
 ## 2. Real-Time WebSocket Progress and Binary Mesh Streaming
@@ -53,38 +53,60 @@ Polling REST endpoints for multi-second nonlinear load distribution (LTCA) or fu
 If a client connection drops mid-solve, the isolated worker continues computing and retains checkpoints. Upon reconnecting, the client uses exponential backoff $\Delta t_k$ to resubscribe to the same `job_id` stream without restarting the solve.
 
 $$
-\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k\right) + \eta_{\text{jitter}}
+\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k + \eta_{\text{jitter}}\right)
 $$
+
+(With initial delay $\Delta t_0$, cap $\Delta t_{\max}$, retry index $k$, and jitter $\eta_{\text{jitter}}$.) The reference snippet below uses FastAPI `lifespan` pool management and `BrokenProcessPool` recovery; hard process termination on timeout and binary mesh checkpoint resume belong in the dedicated worker supervisor.
 
 ```python
 import asyncio
+from contextlib import asynccontextmanager
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-app = FastAPI(title="H-GEAR CAE Streaming Gateway")
-solver_pool = ProcessPoolExecutor(max_workers=4)
+solver_pool: ProcessPoolExecutor | None = None
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global solver_pool
+    solver_pool = ProcessPoolExecutor(max_workers=4)
+    try:
+        yield
+    finally:
+        solver_pool.shutdown(wait=False, cancel_futures=True)
+
+
+app = FastAPI(title="H-GEAR CAE Streaming Gateway", lifespan=lifespan)
 
 
 def run_isolated_ltca(payload: dict) -> dict:
-    # Execute NumPy/C++ solver kernels strictly inside an isolated OS process.
+    # Stub example: production LTCA/ISO kernels run strictly inside isolated OS processes.
     teeth = int(payload["teeth"])
     torque_nm = float(payload["torque_nm"])
-    root_stress_mpa = round((torque_nm * 1.42) / max(teeth, 8), 3)
-    return {"status": "done", "root_stress_mpa": root_stress_mpa}
+    proxy_score = round((torque_nm * 1.42) / max(teeth, 8), 3)
+    return {"status": "done", "root_stress_proxy": proxy_score}
 
 
 @app.websocket("/ws/solve/{job_id}")
 async def stream_solver(websocket: WebSocket, job_id: str) -> None:
+    global solver_pool
     await websocket.accept()
     loop = asyncio.get_running_loop()
     try:
         payload = await websocket.receive_json()
         await websocket.send_json({"job_id": job_id, "progress": 10, "stage": "queued"})
+        # Note: asyncio.wait_for enforces client response timeout only; hard-killing hung workers needs a supervisor.
         result = await asyncio.wait_for(
             loop.run_in_executor(solver_pool, run_isolated_ltca, payload),
             timeout=15.0,
         )
         await websocket.send_json({"job_id": job_id, "progress": 100, **result})
+    except BrokenProcessPool:
+        solver_pool = ProcessPoolExecutor(max_workers=4)
+        await websocket.send_json({"job_id": job_id, "error": "WORKER_POOL_RESTARTED"})
+        await websocket.close(code=1011)
     except WebSocketDisconnect:
         return
     except asyncio.TimeoutError:

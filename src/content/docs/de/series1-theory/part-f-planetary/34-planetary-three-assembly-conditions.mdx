@@ -21,7 +21,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-06 12:11:41"
 ---
-Werden Zähnezahlen eines Planetengetriebes allein nach der gewünschten Übersetzung $i = 1 + z_r / z_s$ gewählt, scheitert oft die Montage: Entweder lässt sich der letzte Planet nicht in das Hohlrad einfügen oder benachbarte Kopfkreise stoßen zusammen. Da Sonne, $N$ Planeten und Hohlrad gleichzeitig koaxial kämmen müssen, sind **drei geometrische Montagebedingungen** zwingend einzuhalten.
+Werden Zähnezahlen eines Planetengetriebes allein nach der gewünschten Übersetzung (Hohlrad fest, Sonne Antrieb, Steg Abtrieb) $i = 1 + z_r / z_s$ gewählt, scheitert oft die Montage: Entweder lässt sich der letzte Planet nicht in das Hohlrad einfügen oder benachbarte Kopfkreise stoßen zusammen. Da Sonne, $N$ Planeten und Hohlrad gleichzeitig koaxial kämmen müssen, sind **drei geometrische Montagebedingungen** zwingend einzuhalten.
 
 Dieses Kapitel beweist Koaxial-, Teilungs- und Nachbarschaftsbedingung und zeigt die Lösung über ungleichmäßige Planetenteilung.
 
@@ -31,7 +31,7 @@ Dieses Kapitel beweist Koaxial-, Teilungs- und Nachbarschaftsbedingung und zeigt
 
 Die **Koaxialbedingung** fordert identische Achsabstände $a_{sp} = a_{pr}$. Bei Nullverzahnungen folgt $z_r = z_s + 2z_p$; bei Profilverschiebung müssen die Betriebseingriffswinkel exakt $a_{w,sp} = a_{w,pr}$ erfüllen.
 
-Die **Teilungsbedingung** verlangt, dass alle $N$ im Winkelabstand $2\pi / N$ angeordneten Planeten gleichzeitig phasenrichtig in Sonne und Hohlrad greifen:
+Die **Teilungsbedingung** verlangt, dass alle $N$ im Winkelabstand $2\pi / N$ angeordneten Planeten gleichzeitig phasenrichtig in Sonne und Hohlrad greifen. Hält man die Sonne fest und dreht den Steg um $\Delta\theta_c = 2\pi / N$, so dreht sich das Hohlrad um $\Delta\theta_r = \frac{2\pi}{N}\left(1 + \frac{z_s}{z_r}\right) = \frac{2\pi}{N}\frac{z_s + z_r}{z_r}$, also genau um ein ganzzahliges Vielfaches der Hohlradteilung ($2\pi / z_r$), wenn gilt:
 
 $$
 \frac{z_s + z_r}{N} = k \in \mathbb{Z}^+
@@ -45,7 +45,7 @@ $$
 
 ## 2. Nachbarschaftsbedingung & ungleichmäßige Teilung
 
-Die **Nachbarschaftsbedingung** stellt sicher, dass der Sehnenabstand zweier benachbarter Planetenbolzen größer als der Planeten-Kopfkreisdurchmesser $d_{ap}$ bleibt:
+Die **Nachbarschaftsbedingung** stellt sicher, dass der Sehnenabstand zweier benachbarter Planetenbolzen ($a_{sp} = m(z_s + z_p)/2$, bei Profilverschiebung $a_{w,sp}$; Annahme $h_a^* = 1, k = 0$) größer als der Planeten-Kopfkreisdurchmesser $d_{ap}$ bleibt:
 
 ![Nachbarschafts-Geometrie & ungleichmäßige Planetenteilung](/images/series1/part-f/de/ch34_fig2_adjacent_planet_clearance.png)
 
@@ -66,7 +66,9 @@ def verify_planetary_assembly_conditions(
     num_planets: int,
     module_mm: float = 2.0,
 ) -> dict[str, bool | float]:
-    """Prüft Koaxial-, Teilungs- und Nachbarschaftsbedingung von Planetengetrieben."""
+    """Prüft Koaxial-, Teilungs- und Nachbarschaftsbedingung von Planetengetrieben (N >= 2, x = 0)."""
+    if num_planets < 2:
+        raise ValueError("num_planets muss >= 2 sein.")
     coaxial_ok = (z_ring == z_sun + 2 * z_planet)
     assembly_rem = (z_sun + z_ring) % num_planets
     assembly_ok = (assembly_rem == 0)
@@ -92,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. Koaxial-Abgleich bei profilverschobenen Planetenstufen
 
-Um Grübchen- und Zahnfußsicherheit anzugleichen, erhalten Sonne–Planet und Planet–Hohlrad oft unterschiedliche Profilverschiebungen. Auch bei $z_r \neq z_s + 2z_p$ bleibt die Koaxialität exakt gewahrt, sobald $a_{w,sp} = a_{w,pr}$ erfüllt ist.
+Um Grübchen- und Zahnfußsicherheit anzugleichen, erhalten Sonne–Planet und Planet–Hohlrad oft unterschiedliche Profilverschiebungen. Auch bei $z_r \neq z_s + 2z_p$ bleibt die Koaxialität exakt gewahrt, sobald über die Evolventenfunktionen $\text{inv}\,\alpha_{w,sp}$ und $\text{inv}\,\alpha_{w,pr}$ die Betriebseingriffswinkel $\alpha_{w,sp}, \alpha_{w,pr}$ so abgestimmt werden, dass $a_{w,sp} = a_{w,pr}$ erfüllt ist.
 
-[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]
+[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)]

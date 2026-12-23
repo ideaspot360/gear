@@ -54,7 +54,9 @@ Hält man eine der drei Zentralwellen ($S, R, C$) fest und weist den beiden übr
 | **Modus 1 (Standard)** | Hohlrad ($R$) | Sonne ($S$) → Steg ($C$) | $1 + k$ (typ. $3\text{–}12$) | Gleichsinnig |
 | **Modus 2 (Schnell)** | Hohlrad ($R$) | Steg ($C$) → Sonne ($S$) | $1 / (1 + k)$ | Gleichsinnig |
 | **Modus 3 (Leicht)** | Sonne ($S$) | Hohlrad ($R$) → Steg ($C$) | $1 + 1/k$ ($1 < i < 2$) | Gleichsinnig |
+| **Modus 4 (Leichte Übers.)** | Sonne ($S$) | Steg ($C$) → Hohlrad ($R$) | $k / (1 + k)$ ($0{,}5 < i < 1$) | Gleichsinnig |
 | **Modus 5 (Stand)** | Steg ($C$) | Sonne ($S$) → Hohlrad ($R$) | $-k$ | Gegenläufig |
+| **Modus 6 (Stand-Übers.)** | Steg ($C$) | Hohlrad ($R$) → Sonne ($S$) | $-1 / k$ | Gegenläufig |
 
 ```python
 def solve_willis_planetary(
@@ -64,12 +66,14 @@ def solve_willis_planetary(
     omega_ring_rpm: float | None = None,
     omega_carrier_rpm: float | None = None,
 ) -> dict[str, float]:
-    """Löst unbekannte Zentralwellendrehzahl und relative Planetendrehzahl nach Willis."""
+    """Löst unbekannte Zentralwellendrehzahl und relative Planetendrehzahl nach Willis (Standard-Koaxialität z_r = z_s + 2*z_p)."""
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("Koaxialbedingung verletzt (z_sun > 0, z_ring > z_sun, gerades z_ring - z_sun erforderlich).")
     k = z_ring / z_sun
-    z_planet = (z_ring - z_sun) / 2.0
+    z_planet = (z_ring - z_sun) // 2
     known = [omega_sun_rpm is not None, omega_ring_rpm is not None, omega_carrier_rpm is not None]
     if sum(known) != 2:
-        raise ValueError("Specify exactly two angular velocities among sun, ring, and carrier.")
+        raise ValueError("Genau zwei Winkelgeschwindigkeiten aus Sonne, Hohlrad und Steg angeben.")
 
     if omega_sun_rpm is None:
         omega_sun_rpm = (1.0 + k) * omega_carrier_rpm - k * omega_ring_rpm
@@ -97,4 +101,4 @@ if __name__ == "__main__":
 
 Die Nadellager der Planetenräder werden nicht durch die absolute, sondern durch die **relative Eigendrehzahl gegenüber dem Steg** $\omega_{p,\text{rel}} = -(z_s / z_p)(\omega_s - \omega_c)$ beansprucht. Bei großen Übersetzungen steigt $(\omega_s - \omega_c)$ stark an, weshalb die Planetenlager zwingend gekoppelt nachgewiesen werden müssen.
 
-[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]
+[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)]

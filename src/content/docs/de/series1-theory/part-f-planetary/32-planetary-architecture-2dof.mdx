@@ -35,7 +35,7 @@ $$
 r_s + 2 r_p = r_r \implies z_r = z_s + 2 z_p
 $$
 
-Mit der Grübler-Gleichung $F = 3(n - 1) - 2j_1 - j_2$ für $n = 5$ Glieder, $j_1 = 4$ Drehgelenke und $j_2 = 2$ Wälzeingriffe ergibt sich exakt der **Laufgrad 2**:
+Mit der Grübler-Gleichung $F = 3(n - 1) - 2j_1 - j_2$ für einen Einzelplaneten-Strang ($N = 1$; weitere identische Planeten erzeugen redundante Bindungen) mit $n = 5$ Gliedern (Gestell, Sonne, Hohlrad, Steg, Planet), $j_1 = 4$ Drehgelenken und $j_2 = 2$ Wälzeingriffen ergibt sich exakt der **Laufgrad 2**:
 
 $$
 F = 3(5 - 1) - 2(4) - 2 = 2
@@ -61,7 +61,7 @@ def planetary_1dof_ratio(
     fixed_member: str = "ring",
 ) -> dict[str, float | str]:
     """Berechnet 1-DOF-Planetenübersetzung aus Zähnezahlen und festgesetztem Glied."""
-    if z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
         raise ValueError("Coaxial condition z_r = z_s + 2*z_p violated.")
     z_planet = (z_ring - z_sun) // 2
     if fixed_member == "ring":
@@ -87,4 +87,4 @@ if __name__ == "__main__":
 
 Theoretisch trägt jeder Planet $1/N$ des Moments. Teilungsfehler der Stegbohrungen und Exzentrizitäten führen jedoch zu ungleicher Lastverteilung, weshalb ISO 6336 und AGMA 6123 den Lastaufteilungsfaktor $K_\gamma$ (typisch $1{,}0\text{–}1{,}1$ bei $N = 3$, bzw. $1{,}1\text{–}1{,}25$ bei $N \ge 4$ mit schwimmender Sonne) vorschreiben.
 
-[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)] [Source: ISO 21771-1 & AGMA 6123]
+[Quelle: ISO 21771-1:2025 und AGMA 6123-C16 (Stand Dezember 2026)]

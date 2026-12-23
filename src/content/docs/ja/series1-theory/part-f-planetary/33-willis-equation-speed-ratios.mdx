@@ -23,7 +23,7 @@ reserved_at: "2027-01-05 16:15:37"
 ---
 遊星歯車装置では太陽歯車（$S$）・内歯車（$R$）・キャリア（$C$）・遊星歯車（$P$）が同時に回転するため、静止したハウジング上から各軸の角速度関係を直感的に把握することは難しい。特に遊星歯車はキャリアとともに公転しながら自転するため、通常の外接歯車比の公式をそのまま適用できない。
 
-ロバート・ウィリス（Robert Willis）は、<strong>「観測者がキャリアの上に乗り、キャリアと同じ速度で共に回転する」</strong>という座標変換によってこの問題を鮮やかに解決した。本章ではウィリス基本方程式の導出、6種類の作動モード別変速比、および軸受寿命を支配する遊星相対自転速度 $\omega_p$ の計算法を整理する。
+ロバート・ウィリス（Robert Willis）は、<strong>「観測者がキャリアの上に乗り、キャリアと同じ速度で共に回転する」</strong>という座標変換によってこの問題を鮮やかに解決した。本章ではウィリス基本方程式の導出、6種類の作動モード別変速比、および軸受寿命を支配する遊星相対自転速度 $\omega_{p,\text{rel}}$ の計算法を整理する。
 
 ![ウィリス(Willis)相対速度座標変換および基本方程式の導出](/images/series1/part-f/ja/ch33_fig1_willis_relative_velocity_frame.png)
 
@@ -51,10 +51,12 @@ $$
 
 | 作動モード | 固定要素 | 入力 → 出力 | 変速比 ($i = \omega_{\text{in}} / \omega_{\text{out}}$) | 回転方向 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mode 1 (標準減速)** | 内歯車 ($R$) | 太陽 ($S$) → キャリア ($C$) | $1 + k$ (例: $3\text{–}12$) | 同方向 |
-| **Mode 2 (標準増速)** | 内歯車 ($R$) | キャリア ($C$) → 太陽 ($S$) | $1 / (1 + k)$ | 同方向 |
-| **Mode 3 (小幅減速)** | 太陽 ($S$) | 内歯車 ($R$) → キャリア ($C$) | $1 + 1/k$ ($1 < i < 2$) | 同方向 |
-| **Mode 5 (逆転減速)** | キャリア ($C$) | 太陽 ($S$) → 内歯車 ($R$) | $-k$ (スター型) | 逆方向 |
+| <strong>モード1 (標準減速)</strong> | 内歯車 ($R$) | 太陽 ($S$) → キャリア ($C$) | $1 + k$ (例: $3\text{–}12$) | 同方向 |
+| <strong>モード2 (標準増速)</strong> | 内歯車 ($R$) | キャリア ($C$) → 太陽 ($S$) | $1 / (1 + k)$ | 同方向 |
+| <strong>モード3 (小幅減速)</strong> | 太陽 ($S$) | 内歯車 ($R$) → キャリア ($C$) | $1 + 1/k$ ($1 < i < 2$) | 同方向 |
+| <strong>モード4 (小幅増速)</strong> | 太陽 ($S$) | キャリア ($C$) → 内歯車 ($R$) | $k / (1 + k)$ ($0.5 < i < 1$) | 同方向 |
+| <strong>モード5 (逆転減速)</strong> | キャリア ($C$) | 太陽 ($S$) → 内歯車 ($R$) | $-k$ (スター型) | 逆方向 |
+| <strong>モード6 (逆転増速)</strong> | キャリア ($C$) | 内歯車 ($R$) → 太陽 ($S$) | $-1 / k$ | 逆方向 |
 
 ```python
 def solve_willis_planetary(
@@ -64,12 +66,14 @@ def solve_willis_planetary(
     omega_ring_rpm: float | None = None,
     omega_carrier_rpm: float | None = None,
 ) -> dict[str, float]:
-    """ウィリス方程式 ωs + k*ωr - (1+k)*ωc = 0 で未知速度と遊星相対自転速度を求める。"""
+    """ウィリス方程式 ωs + k*ωr - (1+k)*ωc = 0（標準同軸 z_r = z_s + 2*z_p）で未知速度と遊星相対自転速度を求める。"""
+    if z_sun <= 0 or z_ring <= z_sun or (z_ring - z_sun) % 2 != 0:
+        raise ValueError("同軸条件違反（z_sun > 0、z_ring > z_sun、z_ring - z_sun が偶数であること）。")
     k = z_ring / z_sun
-    z_planet = (z_ring - z_sun) / 2.0
+    z_planet = (z_ring - z_sun) // 2
     known = [omega_sun_rpm is not None, omega_ring_rpm is not None, omega_carrier_rpm is not None]
     if sum(known) != 2:
-        raise ValueError("Specify exactly two angular velocities among sun, ring, and carrier.")
+        raise ValueError("太陽・内歯車・キャリアのうち厳密に2軸の角速度を指定してください。")
 
     if omega_sun_rpm is None:
         omega_sun_rpm = (1.0 + k) * omega_carrier_rpm - k * omega_ring_rpm
@@ -97,4 +101,4 @@ if __name__ == "__main__":
 
 設計実務で見落とされやすいのが、遊星歯車内部に組み込まれる針状ころ軸受の回転数である。遊星軸受に作用するのは絶対自転速度ではなく<strong>キャリアに対する相対自転速度</strong> $\omega_{p,\text{rel}} = -(z_s / z_p)(\omega_s - \omega_c)$ であり、高減速比ほど $d_m n$ 値が急増するため、必ず遊星相対速度と連成して軸受寿命を検証しなければならない。
 
-[出典: ISO 21771-1:2025 および AGMA 6123-C16（2026年12月時点）] [Source: ISO 21771-1 & AGMA 6123]
+[出典: ISO 21771-1:2025 および AGMA 6123-C16（2026年12月時点）]

@@ -21,7 +21,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-06 12:11:41"
 ---
-Selecting planetary tooth counts solely to hit a target speed ratio $i = 1 + z_r / z_s$ frequently ends in shop-floor failure: either the last planet refuses to drop into the ring tooth space, or neighboring planet tips collide during carrier assembly. Because the sun, $N$ planets, and ring must mesh simultaneously on a single concentric centerline, every planetary stage must satisfy **three geometric assembly conditions**.
+Selecting planetary tooth counts solely to hit a target speed ratio (ring held, sun input, carrier output) $i = 1 + z_r / z_s$ frequently ends in shop-floor failure: either the last planet refuses to drop into the ring tooth space, or neighboring planet tips collide during carrier assembly. Because the sun, $N$ planets, and ring must mesh simultaneously on a single concentric centerline, every planetary stage must satisfy **three geometric assembly conditions**.
 
 This chapter proves the coaxial, equal-spacing assembly, and adjacent clearance conditions mathematically, and explains unequal-spacing phasing when hunting-tooth ratios prohibit equal division.
 
@@ -31,7 +31,7 @@ This chapter proves the coaxial, equal-spacing assembly, and adjacent clearance 
 
 The **Coaxial Condition** demands exact equality between sun–planet and planet–ring center distances ($a_{sp} = a_{pr}$). For unshifted standard gears, $r_s + 2r_p = r_r$ reduces directly to $z_r = z_s + 2z_p$; with profile shifts, working pressure angles $\alpha_{w,sp}$ and $\alpha_{w,pr}$ must satisfy $a_{w,sp} = a_{w,pr}$.
 
-The **Equal-Spacing Assembly Condition** requires that when $N$ planets are placed at angular intervals $2\pi / N$ around the carrier, all planets engage sun and ring tooth spaces simultaneously. Rotating the sun relative to the ring by $2\pi / N$ advances an integer number of combined tooth pitches only if:
+The **Equal-Spacing Assembly Condition** requires that when $N$ planets are placed at angular intervals $2\pi / N$ around the carrier, all planets engage sun and ring tooth spaces simultaneously. Holding the sun fixed and rotating the carrier by $\Delta\theta_c = 2\pi / N$ turns the ring by $\Delta\theta_r = \frac{2\pi}{N}\left(1 + \frac{z_s}{z_r}\right) = \frac{2\pi}{N}\frac{z_s + z_r}{z_r}$, which equals an integer number of ring tooth pitches ($2\pi / z_r$) if and only if:
 
 $$
 \frac{z_s + z_r}{N} = k \in \mathbb{Z}^+
@@ -45,7 +45,7 @@ $$
 
 ## 2. Adjacent Planet Clearance & Unequal-Spacing Phasing
 
-The **Adjacent Clearance Condition** ensures the chord distance between neighboring planet centers exceeds the planet tip diameter $d_{ap}$:
+The **Adjacent Clearance Condition** ensures the chord distance between neighboring planet centers (at $a_{sp} = m(z_s + z_p)/2$, or working center distance $a_{w,sp}$ when shifted; assuming $h_a^* = 1, k = 0$) exceeds the planet tip diameter $d_{ap}$:
 
 ![Adjacent Planet Clearance Geometry & Unequal-Spacing Phasing](/images/series1/part-f/en/ch34_fig2_adjacent_planet_clearance.png)
 
@@ -66,7 +66,9 @@ def verify_planetary_assembly_conditions(
     num_planets: int,
     module_mm: float = 2.0,
 ) -> dict[str, bool | float]:
-    """Verify coaxial, equal-spacing assembly, and adjacent planet clearance rules."""
+    """Verify coaxial, equal-spacing assembly, and adjacent planet clearance rules (N >= 2, unshifted x = 0)."""
+    if num_planets < 2:
+        raise ValueError("num_planets must be >= 2.")
     coaxial_ok = (z_ring == z_sun + 2 * z_planet)
     assembly_rem = (z_sun + z_ring) % num_planets
     assembly_ok = (assembly_rem == 0)
@@ -92,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. Profile-Shifted Coaxial Center-Distance Matching
 
-In automotive and robotics drives, distinct profile shifts are frequently applied to the sun–planet and planet–ring meshes to balance pitting life. Even when $z_r \neq z_s + 2z_p$, solving the involute working pressure angles $\alpha_{w,sp}$ and $\alpha_{w,pr}$ so that $a_{w,sp} = a_{w,pr}$ restores exact coaxial assembly.
+In automotive and robotics drives, distinct profile shifts are frequently applied to the sun–planet and planet–ring meshes to balance pitting life. Even when $z_r \neq z_s + 2z_p$, solving the involute functions $\text{inv}\,\alpha_{w,sp}$ and $\text{inv}\,\alpha_{w,pr}$ for working pressure angles $\alpha_{w,sp}$ and $\alpha_{w,pr}$ so that $a_{w,sp} = a_{w,pr}$ restores exact coaxial assembly.
 
 [Source: ISO 21771-1:2025 and AGMA 6123-C16 (December 2026)]

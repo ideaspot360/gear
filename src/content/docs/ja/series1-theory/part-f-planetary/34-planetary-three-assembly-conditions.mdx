@@ -21,7 +21,7 @@ required_diagrams:
 series: theory
 reserved_at: "2027-01-06 12:11:41"
 ---
-遊星歯車減速機において、目標減速比 $i = 1 + z_r / z_s$ だけに合わせて歯数を決定すると、加工完了後の組立て段階で遊星歯車が内歯車の歯溝に入らなかったり、隣り合う遊星歯車の歯先同士が衝突したりするトラブルが頻発する。太陽歯車・$N$ 個の遊星歯車・内歯車が同一軸心上で同時にかみあうためには、<strong>3大幾何学的組立て条件</strong>を1つも漏らさず満たさなければならない。
+遊星歯車減速機において、目標減速比（内歯車固定・太陽入力・キャリア出力）$i = 1 + z_r / z_s$ だけに合わせて歯数を決定すると、加工完了後の組立て段階で遊星歯車が内歯車の歯溝に入らなかったり、隣り合う遊星歯車の歯先同士が衝突したりするトラブルが頻発する。太陽歯車・$N$ 個の遊星歯車・内歯車が同一軸心上で同時にかみあうためには、<strong>3大幾何学的組立て条件</strong>を1つも漏らさず満たさなければならない。
 
 本章では同軸条件・等配組立て条件・隣接干渉条件をそれぞれ数学的に証明し、不等配角（Unequal-Spacing）による回避策を整理する。
 
@@ -31,7 +31,7 @@ reserved_at: "2027-01-06 12:11:41"
 
 第1の<strong>同軸条件（Coaxial Condition）</strong>は、太陽-遊星間の中心距離 $a_{sp}$ と遊星-内歯車間の中心距離 $a_{pr}$ の厳密一致を要求する。標準歯車では $r_s + 2r_p = r_r$ より $z_r = z_s + 2z_p$ となり、転位歯車ではかみあい圧力角を反映した中心距離 $a_{w,sp} = a_{w,pr}$ が一致しなければならない。
 
-第2の<strong>等配組立て条件（Equal-Spacing Assembly Condition）</strong>は、キャリア上に $N$ 個の遊星歯車を $2\pi / N$ 間隔で等配したとき、全遊星歯車の歯溝位相が同時に一致する条件であり、次式で証明される。
+第2の<strong>等配組立て条件（Equal-Spacing Assembly Condition）</strong>は、キャリア上に $N$ 個の遊星歯車を $2\pi / N$ 間隔で等配したとき、全遊星歯車の歯溝位相が同時に一致する条件である。太陽歯車を固定してキャリアを $\Delta\theta_c = 2\pi / N$ だけ回転させると、内歯車は $\Delta\theta_r = \frac{2\pi}{N}\left(1 + \frac{z_s}{z_r}\right) = \frac{2\pi}{N}\frac{z_s + z_r}{z_r}$ 回転するため、内歯車ピッチ（$2\pi / z_r$）の整数倍となる次式が導かれる。
 
 $$
 \frac{z_s + z_r}{N} = k \in \mathbb{Z}^+
@@ -45,7 +45,7 @@ $$
 
 ## 2. 隣接遊星干渉条件と不等配角（Unequal-Spacing）回避
 
-第3の<strong>隣接干渉条件（Adjacent Clearance Condition）</strong>は、隣り合う2つの遊星中心間の弦長が遊星歯車歯先円直径 $d_{ap}$ より大きいことを要求する。
+第3の<strong>隣接干渉条件（Adjacent Clearance Condition）</strong>は、隣り合う2つの遊星中心間の弦長（$a_{sp} = m(z_s + z_p)/2$、転位時は $a_{w,sp}$、$h_a^* = 1, k = 0$ 仮定）が遊星歯車歯先円直径 $d_{ap}$ より大きいことを要求する。
 
 ![隣接遊星干渉幾何学および不等配角（Unequal-Spacing）設計](/images/series1/part-f/ja/ch34_fig2_adjacent_planet_clearance.png)
 
@@ -66,7 +66,9 @@ def verify_planetary_assembly_conditions(
     num_planets: int,
     module_mm: float = 2.0,
 ) -> dict[str, bool | float]:
-    """遊星歯車の3大組立て条件(同軸・等配・隣接干渉)を数値検証する。"""
+    """遊星歯車の3大組立て条件(同軸・等配・隣接干渉、N >= 2・x = 0 仮定)を数値検証する。"""
+    if num_planets < 2:
+        raise ValueError("num_planets は 2 以上を指定してください。")
     coaxial_ok = (z_ring == z_sun + 2 * z_planet)
     assembly_rem = (z_sun + z_ring) % num_planets
     assembly_ok = (assembly_rem == 0)
@@ -92,6 +94,6 @@ if __name__ == "__main__":
 
 ## 3. 転位遊星歯車における同軸中心距離の整合
 
-自動車やロボット用遊星減速機では面圧バランスを取るため太陽-遊星と遊星-内歯車に異なる転位を与えることが多い。この場合、$z_r \neq z_s + 2z_p$ であってもインボリュートかみあい中心距離 $a_{w,sp} = a_{w,pr}$ を厳密一致させれば同軸組立てが成立する。
+自動車やロボット用遊星減速機では面圧バランスを取るため太陽-遊星と遊星-内歯車に異なる転位を与えることが多い。この場合、$z_r \neq z_s + 2z_p$ であってもインボリュート関数 $\text{inv}\,\alpha_{w,sp}, \text{inv}\,\alpha_{w,pr}$ とかみあい圧力角 $\alpha_{w,sp}, \alpha_{w,pr}$ を調整し、中心距離 $a_{w,sp} = a_{w,pr}$ を厳密一致させれば同軸組立てが成立する。
 
-[出典: ISO 21771-1:2025 および AGMA 6123-C16（2026年12月時点）] [Source: ISO 21771-1 & AGMA 6123]
+[出典: ISO 21771-1:2025 および AGMA 6123-C16（2026年12月時点）]

@@ -35,13 +35,13 @@ PythonのGIL（Global Interpreter Lock）環境下では、`ThreadPoolExecutor` 
 | :--- | :--- | :--- | :--- |
 | **APIゲートウェイ** | Uvicorn `asyncio` イベントループ | Pydantic検証、JWT認証、WS中継 | 無停止維持（CPU演算禁止） |
 | **タスクキュー / ブローカー** | 非同期セマフォ + 優先度キュー | 同時実行数上限、バックプレッシャー制御 | 飽和時は即座に `429` 返却 |
-| **CAEソルバーワーカー** | 分離されたOS子プロセス | LTCA接触解析、3Dメッシュ生成、ISO 6336 | 該当 `job_id` のみに封じ込め・自動再起動 |
+| **CAEソルバーワーカー** | 分離されたOS子プロセス | LTCA接触解析、3Dメッシュ生成、ISO 6336 | スーパーバイザ/個別子プロセスにより `job_id` 単位に封じ込め |
 | **可観測性エージェント** | 非同期メトリクスエクスポーター | Prometheusスクレイプ、OTelトレース送信 | 解析パスから独立動作 |
 
-最大ワーカー並列数 $N_{\text{workers}}$ とジョブ単位のタイムアウト上限 $T_{\max}$ が与えられたとき、安定スループット上限 $\lambda_{\max}$ および総メモリ上限 $M_{\text{total}}$ は次式で制約される。
+最大ワーカー並列数 $N_{\text{workers}}$、平均解析時間 $\mathbb{E}[T_{\text{solve}}]$、ゲートウェイRSS $M_{\text{gateway}}$、および OS/cgroup で強制されたワーカー上限 $M_{\text{rss\_cap}}$ に対して、安定条件（$\lambda < \lambda_{\max}$）と総メモリ上限 $M_{\text{total}}$ は次式で制約される。
 
 $$
-\lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
+\lambda < \lambda_{\max} = \frac{N_{\text{workers}}}{\mathbb{E}[T_{\text{solve}}]}, \qquad M_{\text{total}} \le M_{\text{gateway}} + N_{\text{workers}} \cdot M_{\text{rss\_cap}}
 $$
 
 ## 2. WebSocketによるリアルタイム進捗およびバイナリメッシュ配信
@@ -53,38 +53,60 @@ $$
 クライアント接続が一時的に切断されても、分離ワーカーは計算を継続してチェックポイントを保持する。再接続時、クライアントは指数バックオフ間隔 $\Delta t_k$ で再接続し、同じ `job_id` ストリームへ即座に再合流できる。
 
 $$
-\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k\right) + \eta_{\text{jitter}}
+\Delta t_k = \min\left(\Delta t_{\max},\; \Delta t_0 \cdot 2^k + \eta_{\text{jitter}}\right)
 $$
+
+（初期遅延 $\Delta t_0$、上限 $\Delta t_{\max}$、再試行回数 $k$、ジッタ $\eta_{\text{jitter}}$。）下例は FastAPI `lifespan` 管理と `BrokenProcessPool` 復旧の参照実装であり、タイムアウト時の強制終了およびバイナリメッシュ・チェックポイント再開は専用スーパーバイザ側で担う。
 
 ```python
 import asyncio
+from contextlib import asynccontextmanager
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 
-app = FastAPI(title="H-GEAR CAE Streaming Gateway")
-solver_pool = ProcessPoolExecutor(max_workers=4)
+solver_pool: ProcessPoolExecutor | None = None
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global solver_pool
+    solver_pool = ProcessPoolExecutor(max_workers=4)
+    try:
+        yield
+    finally:
+        solver_pool.shutdown(wait=False, cancel_futures=True)
+
+
+app = FastAPI(title="H-GEAR CAE Streaming Gateway", lifespan=lifespan)
 
 
 def run_isolated_ltca(payload: dict) -> dict:
-    # 独立したOS子プロセス内部でのみNumPy/C++ソルバーを実行する。
+    # スタブ例：本番LTCA/ISOカーネルは独立したOS子プロセス内部でのみ実行する。
     teeth = int(payload["teeth"])
     torque_nm = float(payload["torque_nm"])
-    root_stress_mpa = round((torque_nm * 1.42) / max(teeth, 8), 3)
-    return {"status": "done", "root_stress_mpa": root_stress_mpa}
+    proxy_score = round((torque_nm * 1.42) / max(teeth, 8), 3)
+    return {"status": "done", "root_stress_proxy": proxy_score}
 
 
 @app.websocket("/ws/solve/{job_id}")
 async def stream_solver(websocket: WebSocket, job_id: str) -> None:
+    global solver_pool
     await websocket.accept()
     loop = asyncio.get_running_loop()
     try:
         payload = await websocket.receive_json()
         await websocket.send_json({"job_id": job_id, "progress": 10, "stage": "queued"})
+        # 注：asyncio.wait_for は応答タイムアウトのみで、実行中子プロセスの強制停止には監視機構が必要。
         result = await asyncio.wait_for(
             loop.run_in_executor(solver_pool, run_isolated_ltca, payload),
             timeout=15.0,
         )
         await websocket.send_json({"job_id": job_id, "progress": 100, **result})
+    except BrokenProcessPool:
+        solver_pool = ProcessPoolExecutor(max_workers=4)
+        await websocket.send_json({"job_id": job_id, "error": "WORKER_POOL_RESTARTED"})
+        await websocket.close(code=1011)
     except WebSocketDisconnect:
         return
     except asyncio.TimeoutError:
@@ -98,4 +120,4 @@ async def stream_solver(websocket: WebSocket, job_id: str) -> None:
 
 以上をもって全20章にわたるSeries 2の設計体系——数値カーネル精度（Part 1）、ソルバーエンジン（Part 2）、CADジオメトリ連携（Part 3）、データ性能（Part 4）、WebGL・クラウド配備（Part 5）——は、一貫したエンタープライズCAE/CAD基盤として完結する。
 
-[出典: FastAPI公式WebSocketドキュメントおよびPython concurrent.futures標準ライブラリ仕様（2026年12月時点）] [Source: FastAPI Docs & RFC 6455]
+[出典: FastAPI公式WebSocketドキュメントおよびPython concurrent.futures標準ライブラリ仕様（2026年12月時点）]

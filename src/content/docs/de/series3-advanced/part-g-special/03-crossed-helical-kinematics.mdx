@@ -47,7 +47,7 @@ $$
 u = \frac{\omega_1}{\omega_2} = \frac{z_2}{z_1} = \frac{d_2 \cos\beta_2}{d_1 \cos\beta_1} \neq \frac{d_2}{d_1} \qquad (\beta_1 \neq \beta_2)
 $$
 
-Beim Referenzbeispiel $m_n = 2.0\text{ mm}, z_1 = 12, z_2 = 24$ ($u = 2.0$) und $\Sigma = 90^\circ$ liefert die Aufteilung $\beta_1 = 65^\circ, \beta_2 = 25^\circ$ die Durchmesser $d_1 = 56.79\text{ mm}$ und $d_2 = 52.96\text{ mm}$ — das **12-Zahn-Antriebsrad ist $3.83\text{ mm}$ größer als das 24-Zahn-Abtriebsrad**. Diese Freiheit erlaubt es, den Achsabstand $a$ ohne neue Werkzeuge fein anzupassen.
+Beim Referenzbeispiel $m_n = 2{,}0\text{ mm}, z_1 = 12, z_2 = 24$ ($u = 2{,}0$) und $\Sigma = 90^\circ$ liefert die Aufteilung $\beta_1 = 65^\circ, \beta_2 = 25^\circ$ die Durchmesser $d_1 = 56{,}79\text{ mm}$ und $d_2 = 52{,}96\text{ mm}$ — das **12-Zahn-Antriebsrad ist $3{,}83\text{ mm}$ größer als das 24-Zahn-Abtriebsrad**. Diese Freiheit erlaubt es, den Achsabstand $a$ ohne neue Werkzeuge fein anzupassen.
 
 ## 2. Geschwindigkeitsdreieck am Punkt $P$ & Dauergleiten
 
@@ -75,7 +75,7 @@ Bei orthogonalen Achsen ($\Sigma = 90^\circ$, $\beta_1 + \beta_2 = 90^\circ$) ve
 | **Wälzpunkt-Gleiten ($v_s$)** | $0$ (reines Rollen) | $\sqrt{v_1^2 + v_2^2}$ (dauerhaft) | $v_1 / \cos\gamma_1$ (identisch, aber sehr hoch ggü. $v_2$ bei kleinem $\gamma_1$) |
 | **Einbaufehler-Empfindlichkeit** | Hoch (Kantentragen) | Sehr gering (selbstausrichtend) | Hoch (exakte Axialjustage) |
 | **Drehmomentdichte** | Sehr hoch | Gering (Fress-/Verschleißgrenze) | Mittel bis hoch (Einlauf) |
-| **Typischer Wirkungsgrad** | 98.0–99.0% | 75.0–90.0% | 50.0–92.0% |
+| **Typischer Wirkungsgrad** | 98,0–99,0 % | 75,0–90,0 % | 50,0–92,0 % |
 
 ## 3. Wirkungsgrad, optimaler Schrägungswinkel & Werkstoffe
 
@@ -89,10 +89,10 @@ Für $\Sigma = 90^\circ$ und $\beta_1 = 90^\circ - \gamma$ geht diese Gleichung 
 
 | Werkstoffpaarung (Antrieb / Abtrieb) | Schmierung | Typisches $\mu$ | Praxishinweis |
 | :--- | :--- | :---: | :--- |
-| **Einsatzstahl / Einsatzstahl** | EP-Getriebeöl (ISO VG EP) | $0.06\text{–}0.10$ | Nur Niedriglast/-drehzahl (Fressgefahr) |
-| **Gehärteter Stahl / Bronze** | Synthetisches EP-/Schneckenöl | $0.04\text{–}0.07$ | Einlauf vergrößert die Tragfläche |
-| **Geschliffener Stahl / Polymer (POM/PA)** | Fett oder trocken | $0.08\text{–}0.15$ | Geräuscharm; Temperaturgrenze prüfen |
-| **Nitrierstahl / Grauguss** | Motoröl-Spritzschmierung | $0.05\text{–}0.08$ | Gute Notlaufeigenschaften bei Ölpumpen |
+| **Einsatzstahl / Einsatzstahl** | EP-Getriebeöl (ISO VG EP) | $0{,}06\text{–}0{,}10$ | Nur Niedriglast/-drehzahl (Fressgefahr) |
+| **Gehärteter Stahl / Bronze** | Synthetisches EP-/Schneckenöl | $0{,}04\text{–}0{,}07$ | Einlauf vergrößert die Tragfläche |
+| **Geschliffener Stahl / Polymer (POM/PA)** | Fett oder trocken | $0{,}08\text{–}0{,}15$ | Geräuscharm; Temperaturgrenze prüfen |
+| **Nitrierstahl / Grauguss** | Motoröl-Spritzschmierung | $0{,}05\text{–}0{,}08$ | Gute Notlaufeigenschaften bei Ölpumpen |
 
 In der Praxis neigt die Paarung Stahl/Stahl unter Dauerlast rasch zu Fressschäden an der kleinen Kontaktellipse. Bewährt sind Paarungen aus gehärtetem Stahl mit Bronze oder technischen Kunststoffen sowie — sofern baulich möglich — die symmetrische Auslegung $\beta_1 = \beta_2 = \Sigma / 2$.
 
@@ -158,6 +158,6 @@ if __name__ == "__main__":
     print("ASYM 65/25:", asym)
 ```
 
-Für das Referenzbeispiel ($m_n = 2.0\text{ mm}, z_1 = 12, z_2 = 24, \alpha_n = 20^\circ, n_1 = 1800\text{ rpm}, \mu = 0.06$) liefert die symmetrische Teilung ($45^\circ / 45^\circ$) $d_1 = 33.94\text{ mm}$, $d_2 = 67.88\text{ mm}$, $a = 50.91\text{ mm}$, $v_s = 4.524\text{ m/s}$ und $\eta = 88.00\%$; das exakte Maximum ($\beta_1 = 46.83^\circ, \beta_2 = 43.17^\circ$) liegt bei $\eta_{\max} = 88.02\%$. Bei asymmetrischer Teilung ($65^\circ / 25^\circ$) kehrt sich die Durchmesserfolge um ($d_1 = 56.79\text{ mm}$, $d_2 = 52.96\text{ mm}$), das Gleiten steigt auf $v_s = 5.906\text{ m/s}$ und der Wirkungsgrad sinkt auf $\eta = 85.34\%$.
+Für das Referenzbeispiel ($m_n = 2{,}0\text{ mm}, z_1 = 12, z_2 = 24, \alpha_n = 20^\circ, n_1 = 1800\text{ rpm}, \mu = 0{,}06$) liefert die symmetrische Teilung ($45^\circ / 45^\circ$) $d_1 = 33{,}94\text{ mm}$, $d_2 = 67{,}88\text{ mm}$, $a = 50{,}91\text{ mm}$, $v_s = 4{,}524\text{ m/s}$ und $\eta = 88{,}00\,\%$; das exakte Maximum ($\beta_1 = 46{,}83^\circ, \beta_2 = 43{,}17^\circ$) liegt bei $\eta_{\max} = 88{,}02\,\%$. Bei asymmetrischer Teilung ($65^\circ / 25^\circ$) kehrt sich die Durchmesserfolge um ($d_1 = 56{,}79\text{ mm}$, $d_2 = 52{,}96\text{ mm}$), das Gleiten steigt auf $v_s = 5{,}906\text{ m/s}$ und der Wirkungsgrad sinkt auf $\eta = 85{,}34\,\%$.
 
 > Quelle: ISO 21771:2007, Litvin & Fuentes (*Gear Geometry and Applied Theory*, 2nd ed., Cambridge University Press), DIN 3975-1 / Niemann & Winter (*Maschinenelemente Band 2*).
