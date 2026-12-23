@@ -45,9 +45,10 @@
   <text x="390" y="234" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700">v<tspan baseline-shift="sub" font-size="72%">gl</tspan></text>
 
   <!-- Spiral angle arcs measured from common normal v_n -->
-  <!-- βm2 arc: from (210,395) on vn to (243.4,403.0) on v2 (radius 70) -->
+  <!-- βm2 arc: from (210,395) on vn to (243.4,403.0) on v2 (radius 70); label cleanly left of vn with short leader -->
   <path d="M 210 395 A 70 70 0 0 1 243.4 403.0" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
-  <text x="220" y="382" font-family="Consolas, sans-serif" fill="#7dd3fc" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m2</tspan></text>
+  <polyline points="227,397 195,414 185,414" fill="none" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <text x="180" y="418" text-anchor="end" font-family="Consolas, sans-serif" fill="#7dd3fc" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m2</tspan></text>
   <!-- βm1 arc: from (210,350) on vn to (299.6,393.3) on v1 (radius 115), label clear of v2 shaft -->
   <path d="M 210 350 A 115 115 0 0 1 299.6 393.3" fill="none" stroke="#6ee7b7" stroke-width="1.6"/>
   <text x="292" y="348" font-family="Consolas, sans-serif" fill="#6ee7b7" font-size="12" font-weight="700">β<tspan baseline-shift="sub" font-size="72%">m1</tspan></text>

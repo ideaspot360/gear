@@ -12,7 +12,7 @@
   </defs>
   <rect width="1200" height="700" fill="url(#bg2)"/>
   <text x="600" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700">第3-02章 局所接触楕円(TCA)と非対称スラスト荷重特性</text>
-  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">半径方向の歯形テーパ、Δzによる中央接触設計、ピニオン軸力ゼロ(Fa1 = 0)の利点</text>
+  <text x="600" y="78" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14.5">半径方向の歯形テーパ、Δzによる中央接触設計、ピニオン軸力ゼロ(F<tspan baseline-shift="sub" font-size="72%">a1</tspan> = 0)の利点</text>
 
   <!-- Left Panel: Radial Tooth Taper & Contact Ellipse -->
   <rect x="55" y="120" width="510" height="525" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
@@ -33,18 +33,18 @@
   <circle cx="310" cy="339" r="5" fill="#f8fafc"/>
 
   <!-- Boundary labels -->
-  <text x="125" y="492" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R1 (アンダーカット)</text>
-  <text x="310" y="492" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">Rm (局所接触楕円)</text>
-  <text x="495" y="492" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R2 (歯先尖り)</text>
+  <text x="125" y="492" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R<tspan baseline-shift="sub" font-size="72%">1</tspan> (アンダーカット)</text>
+  <text x="310" y="492" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R<tspan baseline-shift="sub" font-size="72%">m</tspan> (局所接触楕円)</text>
+  <text x="495" y="492" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700">R<tspan baseline-shift="sub" font-size="72%">2</tspan> (歯先尖り)</text>
 
   <!-- Thrust Force Banner -->
   <rect x="85" y="540" width="450" height="58" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="310" y="575" text-anchor="middle" fill="#fde68a" font-family="Consolas, Segoe UI, sans-serif" font-size="13.5" font-weight="700">ピニオン Fa1 = 0  |  フェースギヤ Fa2 = Ft · tan αr</text>
+  <text x="310" y="575" text-anchor="middle" fill="#fde68a" font-family="Consolas, Segoe UI, sans-serif" font-size="13.5" font-weight="700">ピニオン F<tspan baseline-shift="sub" font-size="72%">a1</tspan> = 0  |  フェースギヤ F<tspan baseline-shift="sub" font-size="72%">a2</tspan> = F<tspan baseline-shift="sub" font-size="72%">t</tspan> · tan α<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
 
   <!-- Right 3 Theory Cards -->
   <rect x="595" y="120" width="550" height="158" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
   <text x="625" y="160" fill="#7dd3fc" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700">1. 非対称スラスト荷重配分</text>
-  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="15" font-weight="700">Fa1 = 0,   Fa2 = Ft · tan αr</text>
+  <text x="625" y="202" fill="#fde68a" font-family="Consolas, monospace" font-size="15" font-weight="700">F<tspan baseline-shift="sub" font-size="72%">a1</tspan> = 0,   F<tspan baseline-shift="sub" font-size="72%">a2</tspan> = F<tspan baseline-shift="sub" font-size="72%">t</tspan> · tan α<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
   <text x="625" y="242" fill="#e2e8f0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5">平歯ピニオンは軸力ゼロで軸受構成を大幅に簡素化可能</text>
 
   <rect x="595" y="303" width="550" height="158" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
