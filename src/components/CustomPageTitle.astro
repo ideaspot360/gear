@@ -9,6 +9,7 @@ const locale = Astro.props.locale || Astro.locals?.starlightRoute?.locale || 'ko
 const isSeries1 = pathname.includes('/series1-theory/');
 const isSeries2 = pathname.includes('/series2-architecture/');
 const isSeries3 = pathname.includes('/series3-advanced/');
+const isMetaPage = /\/(about|contact|privacy|legal|guestbook)\/?$/.test(pathname);
 
 // 4개 국어 브레드크럼 다국어 레이블 및 링크 매핑
 const i18n = {
@@ -125,11 +126,13 @@ if (pathname.includes('/part-a-spur/')) {
 
   <h1 id="_top" class="page-title-heading">{pageTitle}</h1>
 
-  <div class="page-meta-row">
-    <span class="badge badge-standard">{standardBadge}</span>
-    <span class="badge badge-time">⏱ {readingTime}</span>
-    <span class="badge badge-rigor">{i18n.verified}</span>
-  </div>
+  {!isMetaPage && (
+    <div class="page-meta-row">
+      <span class="badge badge-standard">{standardBadge}</span>
+      <span class="badge badge-time">⏱ {readingTime}</span>
+      <span class="badge badge-rigor">{i18n.verified}</span>
+    </div>
+  )}
 </div>
 
 <style>
