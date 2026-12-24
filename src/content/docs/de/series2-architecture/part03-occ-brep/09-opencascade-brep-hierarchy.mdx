@@ -45,7 +45,10 @@ Selbst wenn ein numerischer Löser Evolventen- und Trochoidenkoordinaten bis auf
 OCCT trennt mathematische Geometrieobjekte (`Geom_BSplineCurve`, `Geom_Surface`) konsequent von leichtgewichtigen Topologieknoten (`TopoDS_TShape`). Jedes `TopoDS_Shape` ist ein 24–32 Byte großes Handle-Tupel:
 
 $$
-\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\begin{aligned}
+\text{TopoDS\_Shape} \equiv \bigl(&\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3), \\
+&\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\end{aligned}
 $$
 
 Bei einem 20-Zahn-Stirnrad werden die NURBS-Kontrollpunkte dank dieses Konzepts kein einziges Mal dupliziert: Alle Zähne teilen ein gemeinsames `TopoDS_TShape` und unterscheiden sich nur über `TopLoc_Location` ($\Delta\theta = 2\pi/z$), was rund $95\%$ Speicher einspart.
@@ -88,7 +91,10 @@ $$
 Ein 20-Zahn-Stirnrad mit zentraler Bohrung ($G = 1, S = 1$) und 140 Flächen erfüllt exakt $\chi = 0$. Fehlt auch nur eine Fläche, schlägt `BRepCheck_Analyzer` mit `IsValid() == False` an:
 
 $$
-V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\begin{aligned}
+&V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \\
+&\implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\end{aligned}
 $$
 
 Der folgende ausführbare Python-Verifikationskern prüft sowohl die Euler-Poincaré-Invariante als auch die `SameParameter`- und Vertextoleranzgrenzen:

@@ -45,7 +45,10 @@ Over 90% of these kernel failures stem not from curve math, but from violating t
 OCCT cleanly separates heavy mathematical entities (`Geom_BSplineCurve`, `Geom_Surface`) from lightweight topological connectivity nodes (`TopoDS_TShape`). Every `TopoDS_Shape` passed by value in C++ or Python is a 24–32 byte handle tuple:
 
 $$
-\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\begin{aligned}
+\text{TopoDS\_Shape} \equiv \bigl(&\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3), \\
+&\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\end{aligned}
 $$
 
 Thanks to this indirection, instancing a 20-tooth spur gear or 60-tooth helical gear never duplicates NURBS control points. Sharing a single `TopoDS_TShape` while assigning distinct `TopLoc_Location` transforms ($\Delta\theta = 2\pi/z$) cuts memory consumption by roughly $95\%$ while preserving exact geometric identity.
@@ -88,7 +91,10 @@ $$
 For a 20-tooth spur gear with one central bore ($G = 1, S = 1$) partitioned into 140 faces, $\chi$ evaluates identically to $0$. Any missing face or non-manifold seam breaks this invariant and triggers `BRepCheck_Analyzer::IsValid() == False`:
 
 $$
-V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\begin{aligned}
+&V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \\
+&\implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\end{aligned}
 $$
 
 The following executable Python verification kernel validates both the Euler-Poincaré invariant and the `SameParameter` / vertex tolerance gates:

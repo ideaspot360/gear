@@ -32,7 +32,7 @@ series: architecture
 평치차와 헬리컬 기어의 모든 유효 접촉은 두 기초원통에 접하는 공통 접평면인 **작용면** 위에서 일어난다. 작용면의 가로 길이는 치폭 $b$, 세로 길이는 물림 길이 $L_a = \varepsilon_\alpha p_{bt}$이다.
 
 1. **슬라이스 분할**: 치폭 $z \in [0, b]$를 $M$개의 균일 슬라이스로 나눈다.
-2. **접촉선 방정식**: 피니언 회전각 $\theta$에서 $k$번째 치아 쌍의 접촉선 위치 $s_k(z, \theta)$는 기초원 나선각 $\beta_b$를 따라 선형으로 변한다.
+2. **접촉선 방정식**: 피니언 회전각 $\theta$ [rad]에서 $k$번째 치아 쌍 ($k \in \mathbb{Z}$)의 접촉선 위치 $s_k(z, \theta)$는 기초원 나선각 $\beta_b$를 따라 선형으로 변한다.
    $$
    s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
    $$
@@ -65,7 +65,7 @@ $$
 import numpy as np
 
 def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
-    """비음수 조건(F_i >= 0)과 총 하중 평형(sum F_i = f_total)을 만족하는 Active-Set LTCA 솔버."""
+    """외부 비선형 헤르츠 루프 내부의 선형 Active-Set QP 서브 솔버 (F_i >= 0, sum F_i = f_total)."""
     n = len(delta0)
     active = np.ones(n, dtype=bool)
     f = np.zeros(n)

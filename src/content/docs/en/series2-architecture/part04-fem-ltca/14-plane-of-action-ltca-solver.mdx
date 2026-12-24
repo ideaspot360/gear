@@ -32,7 +32,7 @@ This chapter structures the full LTCA solver loop: discretizing moving contact l
 All active involute contact occurs on the common tangent plane of the two base cylinders—spanning facewidth $b$ and active path length $L_a = \varepsilon_\alpha p_{bt}$.
 
 1. **Axial Slicing**: Partition facewidth $z \in [0, b]$ into $M$ uniform slices.
-2. **Contact Line Trajectory**: At pinion rotation angle $\theta$, the position $s_k(z, \theta)$ of tooth pair $k$ varies linearly with $\tan\beta_b$:
+2. **Contact Line Trajectory**: At pinion rotation angle $\theta$ [rad], the position $s_k(z, \theta)$ of tooth pair $k$ ($k \in \mathbb{Z}$) varies linearly with $\tan\beta_b$:
    $$
    s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
    $$
@@ -46,7 +46,7 @@ All active involute contact occurs on the common tangent plane of the two base c
 
 ## 2. Nonlinear Hertzian Update & Active-Set QP Loop
 
-While bending, shear, and foundation compliance $[C_{\text{tooth}}]$ is linear, local Hertzian contact deformation $\delta_H$ varies nonlinearly with load ($\delta_H \propto F^{0.9}$).
+While bending, shear, and foundation compliance $[C_{\text{tooth}}]$ is linear, local Hertzian contact deformation $\delta_H$ varies nonlinearly with load ($\delta_H \propto F^{0.9}$, or via the Palmgren/Lundberg logarithmic line-contact relation).
 
 ![Nonlinear Load-Sharing Solver Loop & TE Extraction](/images/series2/part04/en/ch14_fig2_nonlinear_load_sharing_te.png)
 
@@ -65,7 +65,7 @@ Because $\delta_{0,i}$ encodes tip relief, lead crowning, and shaft misalignment
 import numpy as np
 
 def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
-    """Active-Set LTCA solver enforcing F_i >= 0 and total force equilibrium sum(F_i) = f_total."""
+    """Linear Active-Set QP sub-solver inside the outer nonlinear Hertzian loop (F_i >= 0, sum(F_i) = f_total)."""
     n = len(delta0)
     active = np.ones(n, dtype=bool)
     f = np.zeros(n)

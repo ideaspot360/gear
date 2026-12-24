@@ -56,7 +56,10 @@ $$
 ISO 6336-2:2019 の歯面接触応力 $\sigma_{H0}$（外接歯車：$(u+1)/u$）では法線投射を表す $Z_\beta = (\cos\beta)^{-0.5}$（角度 $\beta$ ラジアン基準）と重なりかみ合い率を反映する $Z_\varepsilon$ が結合します（実応力は $\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha}$、$\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_\gamma K_v K_{H\beta} K_{H\alpha}}$）：
 
 $$
-Z_\beta = \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \qquad \sigma_{H0} = Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
+\begin{aligned}
+Z_\beta &= \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \\
+\sigma_{H0} &= Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
+\end{aligned}
 $$
 
 ### 15.2.2 AGMA 2001-D04 統合形状係数($J, I$)との対応および歯幅荷重分布係数($K_{H\beta}, K_{F\beta}$)
@@ -74,7 +77,10 @@ $$
 両規格とも歯幅偏荷重を $K_{H\beta}$ / $C_m$ で評価します。ISO 6336-1:2019 Method C の線形関係は<strong>全歯幅接触</strong>（$K_{H\beta} < 2$）条件で有効等価ミスアライメント $F_{\beta y}$ と $F_m = F_t K_A K_\gamma K_v$ を用いて適用され（部分接触 $K_{H\beta} \ge 2$ は平方根式）、$b/h = \min((b/h)_1, (b/h)_2)$ の指数 $N_F$ により $K_{F\beta}$ を算出します：
 
 $$
-K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+\begin{aligned}
+K_{H\beta} &= 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \\
+K_{F\beta} &= \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+\end{aligned}
 $$
 
 ## 15.3 主要公式一覧および段階的数値計算例

@@ -32,7 +32,7 @@ series: architecture
 有効なかみ合いはすべて2つの基礎円筒の共通接平面である作用面（歯幅 $b$、かみ合い長さ $L_a = \varepsilon_\alpha p_{bt}$）上で生じる。
 
 1. **スライス分割**: 歯幅 $z \in [0, b]$ を $M$ 個のスライスに分割する。
-2. **接触線方程式**: ピニオン回転角 $\theta$ における第 $k$ 歯対の接触線位置 $s_k(z, \theta)$ は次式で与えられる。
+2. **接触線方程式**: ピニオン回転角 $\theta$ [rad] における第 $k$ 歯対 ($k \in \mathbb{Z}$) の接触線位置 $s_k(z, \theta)$ は次式で与えられる。
    $$
    s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
    $$
@@ -46,7 +46,7 @@ series: architecture
 
 ## 2. 非線形ヘルツ更新とActive-Set QPループ
 
-歯たわみ柔軟性 $[C_{\text{tooth}}]$ は線形であるが、局所ヘルツ接触変形 $\delta_H$ は荷重に対して非線形（$\delta_H \propto F^{0.9}$）である。
+歯たわみ柔軟性 $[C_{\text{tooth}}]$ は線形であるが、局所ヘルツ接触変形 $\delta_H$ は荷重に対して非線形（$\delta_H \propto F^{0.9}$、またはPalmgren/Lundbergの線接触対数式）である。
 
 ![非線形荷重分担ソルバー収束ループと伝達誤差 TE](/images/series2/part04/ja/ch14_fig2_nonlinear_load_sharing_te.png)
 
@@ -65,7 +65,7 @@ $$
 import numpy as np
 
 def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
-    """非負制約(F_i >= 0)と総荷重釣合い(sum F_i = f_total)を満たすActive-Set LTCAソルバー."""
+    """外側非線形ヘルツ反復内の線形Active-Set QPサブソルバー (F_i >= 0, sum F_i = f_total)."""
     n = len(delta0)
     active = np.ones(n, dtype=bool)
     f = np.zeros(n)

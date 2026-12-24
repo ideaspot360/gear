@@ -214,7 +214,10 @@ Gear design parameters—profile shift coefficient $x$, tool tip radius $\rho_{a
 The tangency boundary on the rack tool occurs at $u_{\text{trans}} = \frac{h_f - x m - \rho_{a0}(1 - \sin\alpha_0)}{\sin\alpha_0}$, and the active action length $L_{\text{trans}} = r_p \sin\alpha_0 - u_{\text{trans}}$ establishes the form circle radius $r_{Ff} = \sqrt{r_b^2 + L_{\text{trans}}^2}$. The geometric regime is determined by:
 
 $$
-d_{Ff} > d_b \iff r_{Ff} > r_b \quad (\text{Normal Involute}), \quad d_{Ff} \le d_b \iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\begin{aligned}
+d_{Ff} > d_b &\iff r_{Ff} > r_b \quad (\text{Normal Involute}), \\
+d_{Ff} \le d_b &\iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\end{aligned}
 $$
 
 In standard gears ($z \ge z_{\min}$ and positive shift $x > 0$), $d_{Ff} > d_b$, ensuring the form circle lies safely on the usable involute flank. However, under heavy negative shift or when tooth count drops below the undercutting threshold $z_{\min}$, the trochoid sweeps inside the base circle, resulting in $d_{Ff} \le d_b$:

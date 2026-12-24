@@ -32,7 +32,7 @@ Dieses Kapitel beschreibt die Diskretisierung der Eingriffsebene, das nichtlinea
 Jeder Evolventenkontakt findet auf der gemeinsamen Tangentialebene der Grundzylinder statt (Breite $b$, Eingriffslänge $L_a = \varepsilon_\alpha p_{bt}$).
 
 1. **Scheibeneinteilung**: Zerlegung von $z \in [0, b]$ in $M$ Scheiben.
-2. **Berührlinienbahn**: Bei Ritzelwinkel $\theta$ gilt für das $k$-te Zahnpaar:
+2. **Berührlinienbahn**: Bei Ritzelwinkel $\theta$ [rad] gilt für das $k$-te Zahnpaar ($k \in \mathbb{Z}$):
    $$
    s_k(z, \theta) = r_{b1}\theta + k\,p_{bt} - z \tan\beta_b
    $$
@@ -46,7 +46,7 @@ Jeder Evolventenkontakt findet auf der gemeinsamen Tangentialebene der Grundzyli
 
 ## 2. Nichtlineares Hertz-Update & Active-Set-QP
 
-Während $[C_{\text{tooth}}]$ linear ist, hängt die lokale Hertzsche Abplattung $\delta_H$ nichtlinear von der Kraft ab ($\delta_H \propto F^{0{,}9}$).
+Während $[C_{\text{tooth}}]$ linear ist, hängt die lokale Hertzsche Abplattung $\delta_H$ nichtlinear von der Kraft ab ($\delta_H \propto F^{0{,}9}$ bzw. nach der logarithmischen Linienkontaktbeziehung von Palmgren/Lundberg).
 
 ![Nichtlinearer Lastverteilungslöser & Drehwegfehler](/images/series2/part04/de/ch14_fig2_nonlinear_load_sharing_te.png)
 
@@ -65,7 +65,7 @@ Da $\delta_{0,i}$ Profilrücknahme, Breitenballigkeit und Achsabweichung enthäl
 import numpy as np
 
 def solve_ltca_active_set(C: np.ndarray, delta0: np.ndarray, f_total: float, max_iter: int = 50):
-    """Active-Set-LTCA-Löser mit F_i >= 0 und Kraftgleichgewicht sum(F_i) = f_total."""
+    """Linearer Active-Set-QP-Sublöser innerhalb der äußeren nichtlinearen Hertz-Schleife (F_i >= 0, sum(F_i) = f_total)."""
     n = len(delta0)
     active = np.ones(n, dtype=bool)
     f = np.zeros(n)

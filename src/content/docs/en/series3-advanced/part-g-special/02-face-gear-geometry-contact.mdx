@@ -34,13 +34,13 @@ Consider an orthogonal face gear pair with pinion tooth count $z_1$, face gear t
 The practical remedy is an intentional <strong>shaper tooth offset</strong>. The generating cutter is designed with $1\text{–}3$ more teeth than the actual driving pinion:
 
 $$
-z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\}
+z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\} \tag{1}
 $$
 
 During generation, the cutter-to-gear angular velocity ratio $m_{2s}$ differs slightly from the operating ratio $m_{21}$. That tiny kinematic mismatch naturally introduces longitudinal flank crowning between the driving pinion and the face gear surface:
 
 $$
-m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2}
+m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2} \tag{2}
 $$
 
 Under operation, theoretical line contact transforms into localized <strong>point contact</strong> centered near the mean radius $R_m = (R_1 + R_2)/2$, expanding under elastic load into a stable elliptical bearing pattern that stays clear of both tooth ends.
@@ -50,7 +50,7 @@ Under operation, theoretical line contact transforms into localized <strong>poin
 What separates a face gear from cylindrical spur or helical gears is that its **cross-sectional tooth profile changes continuously with radius $R$**. Using the pinion base radius $r_{b1} = \frac{m z_1}{2}\cos\alpha_0$ and the nominal face gear pitch radius $R_0 = \frac{m z_2}{2}$, the local effective pressure angle $\alpha_r(R)$ satisfies the closed-form Litvin conjugacy relation:
 
 $$
-\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m}
+\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m} \tag{3}
 $$
 
 Two hard geometric boundaries follow directly from this equation.
@@ -62,7 +62,7 @@ As radius $R$ moves inward below $R_0$, $\cos\alpha_r(R)$ rises toward $1$ and t
 As radius $R$ increases outward, $\cos\alpha_r(R)$ drops and $\alpha_r(R)$ climbs steeply past $30^\circ\text{–}40^\circ$. As a preliminary approximation near nominal radius $R_0$ with addendum $h_a \approx m$, the top-land tooth thickness $s_a(R)$ narrows rapidly:
 
 $$
-s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R)
+s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R) \tag{4}
 $$
 
 *(Note: Exact sizing should account for operating-pitch tooth thickness $s_2(r_{w1})$ at $r_{w1}(R) = m_{21} R$ and the rising effective addendum $h_{a,\text{eff}}(R) = m + m_{21}(R - R_0)$ to the fixed tip plane; the expression above is an initial estimate.)*
@@ -85,7 +85,7 @@ The primary mechanical advantage of face gears in rotorcraft and precision drive
 Because the orthogonal spur pinion has zero helix angle ($\beta_1 = 0^\circ$), its tooth flank runs parallel to the pinion axis. At the mean radius $R_m$ where the pinion's operating pitch radius is $r_{w1}(R_m) = m_{21} R_m$, tangential force $F_t(R_m) = T_1 / r_{w1}(R_m)$ produces radial load $F_{r1}$ but theoretically zero axial thrust on the pinion. On the orthogonal face gear disk, that exact radial force becomes axial thrust $F_{a2}$:
 
 $$
-F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m}
+F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m} \tag{5}
 $$
 
 This eliminates heavy paired tapered roller bearings on the compact, high-speed pinion shaft, leaving only a cylindrical roller bearing and a light locating ball bearing while pushing thrust reaction into the larger disk housing. In helicopter <strong>split-torque</strong> transmissions, one central spur pinion drives two opposed face gears simultaneously. Radial forces $F_{r1}$ cancel out directly across the pinion, cutting shaft bending reactions and delivering high torque density across single-stage ratios of $i = 4\text{:}1\text{–}6\text{:}1$.
@@ -101,7 +101,7 @@ This eliminates heavy paired tapered roller bearings on the compact, high-speed 
 To predict how the contact ellipse behaves under mounting errors ($\Delta q$ axial shift, $\Delta\gamma$ shaft-angle error), Tooth Contact Analysis (TCA) aligns both unit normals to the same half-space (with initial phase $\phi_{10} = \phi_{20} = 0$) and solves five independent scalar equations expressing coincident position and unit normal vectors in the fixed frame:
 
 $$
-\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2)
+\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2) \tag{6}
 $$
 
 Tracking solutions over pinion rotation $\phi_1$ yields the peak-to-peak transmission error ($\Delta\phi_2 = \phi_2 - m_{21}\phi_1$) and path of contact. With $\Delta z = 1\text{–}3$, slight shaft-angle errors keep the bearing ellipse centered inside the flank and maintain a smooth parabolic transmission error curve favorable for low NVH.

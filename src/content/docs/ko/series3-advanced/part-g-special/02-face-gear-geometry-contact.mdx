@@ -34,23 +34,23 @@ reserved_at: "2027-01-09 11:47:08"
 이 문제를 해결하는 핵심 설계 기법이 바로 <strong>커터 잇수 오프셋</strong> (Shaper Tooth Number Difference)이다. 실제 가공에서는 구동 피니언보다 잇수가 $1\text{–}3$ 개 더 많은 셰이퍼 커터를 사용하여 페이스 기어 치면을 창성한다.
 
 $$
-z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\}
+z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\} \tag{1}
 $$
 
 창성 시 커터와 페이스 기어의 회전각비 $m_{2s}$ 는 구동 피니언과 페이스 기어의 회전각비 $m_{21}$ 과 미세하게 달라지며, 피니언 치면의 축방향 프로파일과 페이스 기어 치면 사이에 의도된 곡률 차이(Longitudinal Crowning 효과)가 자연스럽게 형성된다.
 
 $$
-m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2}
+m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2} \tag{2}
 $$
 
 이 미세한 오프셋 덕분에 실제 구동 피니언이 맞물릴 때는 이론적 선접촉이 치폭 중앙 $R_m = (R_1 + R_2)/2$ 부근의 <strong>국소 점접촉</strong> (Point Contact)으로 바뀌며, 탄성 변형 후에는 안정적인 타원형 접촉 흔적(Bearing Contact Ellipse)을 유지하게 된다.
 
 ## 2. 반경별 유효 압력각 변화와 유효 치폭 한계($R_1$, $R_2$)
 
-페이스 기어가 일반 스퍼·헬리컬 기어와 가장 크게 다른 점은 **치면의 단면 형상이 반경 $R$ 에 따라 연속적으로 변한다**는 사실이다. 스퍼 피니언의 기초원 반경 $r_{b1} = \frac{m z_1}{2}\cos\alpha_0$ 와 공칭 피치 반경 $R_0 = \frac{m z_2}{2}$ 를 기준으로, 페이스 기어 반경 $R$ 위치에서의 국소 유효 압력각 $\alpha_r(R)$ 은 Litvin 공액 조건에 의해 다음 폐형식으로 결정된다.
+페이스 기어가 일반 스퍼·헬리컬 기어와 가장 크게 다른 점은 <strong>치면의 단면 형상이 반경 </strong>$R$<strong>에 따라 연속적으로 변한다</strong>는 사실이다. 스퍼 피니언의 기초원 반경 $r_{b1} = \frac{m z_1}{2}\cos\alpha_0$ 와 공칭 피치 반경 $R_0 = \frac{m z_2}{2}$ 를 기준으로, 페이스 기어 반경 $R$ 위치에서의 국소 유효 압력각 $\alpha_r(R)$ 은 Litvin 공액 조건에 의해 다음 폐형식으로 결정된다.
 
 $$
-\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m}
+\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m} \tag{3}
 $$
 
 위 식에서 두 가지 결정적인 기하학적 경계가 즉각 도출된다.
@@ -62,7 +62,7 @@ $$
 반대로 반경 $R$ 이 바깥쪽으로 커지면 $\cos\alpha_r(R)$ 이 감소하면서 국소 압력각 $\alpha_r(R)$ 이 $30^\circ\text{–}40^\circ$ 이상으로 가파르게 상승한다. 유효 이끝높이 $h_a \approx m$ 인 공칭 반경 $R_0$ 근방의 간이 추정식으로, 반경 $R$ 위치의 치끝 두께(Top-land Thickness) $s_a(R)$ 는 다음과 같이 급감한다.
 
 $$
-s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R)
+s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R) \tag{4}
 $$
 
 *(주의: 정밀 설계에서는 작동 피치원 $r_{w1}(R) = m_{21} R$ 상의 치두께 $s_2(r_{w1})$ 변화와 고정 치끝 평면까지의 유효 이끝높이 $h_{a,\text{eff}}(R) = m + m_{21}(R - R_0)$ 를 함께 반영해야 하며, 위 식은 초기 외측 반경 추정용 근사식이다.)*
@@ -85,7 +85,7 @@ $s_a(R) \to 0$ 이 되는 지점이 <strong>치끝 뾰족화</strong> (Tooth Poi
 직교 스퍼 피니언($\beta_1 = 0^\circ$)의 치면은 피니언 축방향과 평행하므로, 평균 반경 $R_m$ 의 작동 피치 반경 $r_{w1}(R_m) = m_{21} R_m$ 에서 전달하는 접선력 $F_t(R_m) = T_1 / r_{w1}(R_m)$ 에 대해 피니언의 반경 방향 힘 $F_{r1}$ 은 존재하지만 축방향 스러스트는 이론상 정확히 $0$ 이 된다. 반면 이 반경 방향 힘이 직교 배치된 페이스 기어 입장에서는 그대로 축방향 스러스트 $F_{a2}$ 로 작용한다.
 
 $$
-F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m}
+F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m} \tag{5}
 $$
 
 즉, 고속·소형 피니언을 지지하는 베어링에서는 무거운 테이퍼 롤러 베어링 쌍을 제거하고 컴팩트한 원통 롤러 베어링과 위치 결정용 볼 베어링만 배치할 수 있으며, 페이스 기어 쪽의 대구경 지지부에만 스러스트 반력을 집중시키면 된다. 특히 헬리콥터 주감속기(Split-Torque Architecture)에서는 하나의 중앙 스퍼 피니언이 상·하 두 개의 마주 보는 페이스 기어를 동시에 구동한다. 이때 두 페이스 기어에서 발생하는 $F_{r1}$ 이 서로 반대 방향으로 완벽히 상쇄되어 피니언의 굽힘 반력까지 사라지고, 1단 감속비 $i = 4\text{:}1\text{–}6\text{:}1$ 구간에서 유성 기어 대비 훨씬 단순한 구조로 동등 이상의 토크 밀도를 달성할 수 있다.
@@ -101,7 +101,7 @@ $$
 조립 오차($\Delta q$: 피니언 축방향 이동, $\Delta\gamma$: 축각 오차)가 발생할 때의 접촉 타원 거동을 제어하는 치면 접촉 해석(TCA)에서는, 두 곡면의 단위 법선을 동일 반공간 방향으로 정렬하고 초기 위상을 $\phi_{10} = \phi_{20} = 0$ 으로 둔 상태에서 위치 벡터와 단위 법선 벡터가 일치하는 다음 5개 독립 스칼라 방정식을 풀이한다.
 
 $$
-\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2)
+\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2) \tag{6}
 $$
 
 이 방정식을 시간/회전각 $\phi_1$ 에 따라 연속 추적하면 전달 오차(Transmission Error, $\Delta\phi_2 = \phi_2 - m_{21}\phi_1$)의 피크 투 피크(Peak-to-Peak) 진폭과 접촉 경로의 방향을 정량 예측할 수 있다. $\Delta z = 1\text{–}3$ 으로 설계된 페이스 기어는 미세한 축각 오차에서도 접촉 타원이 치폭 중앙 근처에 머물며 완만한 포물선형 전달 오차를 형성해 저소음 NVH 거동을 유지한다.

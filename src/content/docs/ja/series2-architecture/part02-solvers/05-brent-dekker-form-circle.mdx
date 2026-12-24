@@ -214,7 +214,10 @@ $$
 ラック工具の歯先円弧と直線歯形の境界パラメータ $u_{\text{trans}} = \frac{h_f - x m - \rho_{a0}(1 - \sin\alpha_0)}{\sin\alpha_0}$ および作用線上の有効接触長さ $L_{\text{trans}} = r_p \sin\alpha_0 - u_{\text{trans}}$ により、創成円半径 $r_{Ff} = \sqrt{r_b^2 + L_{\text{trans}}^2}$ が確定する:
 
 $$
-d_{Ff} > d_b \iff r_{Ff} > r_b \quad (\text{Normal Involute}), \quad d_{Ff} \le d_b \iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\begin{aligned}
+d_{Ff} > d_b &\iff r_{Ff} > r_b \quad (\text{Normal Involute}), \\
+d_{Ff} \le d_b &\iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\end{aligned}
 $$
 
 アンダーカットのない標準諸元では $d_{Ff} > d_b$ となり、創成円はインボリュート主歯面上に安全に位置する。しかし過度な負の転位や限界歯数 $z_{\min}$ を下回る極端な条件では、トロコイドが基礎円内部へと切り込み、$d_{Ff} \le d_b$ の状態となる:

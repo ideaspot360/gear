@@ -21,7 +21,7 @@ required_diagrams:
   - "/images/series2/part04/ko/ch16_fig2_j2_return_mapping_newton.png"
 series: architecture
 ---
-치근 필렛(Root Fillet)은 곡률이 급변하는 기하학적 노치(Notch) 구간이므로, 1차 4절점 사각 요소(Q4)로 메시를 짜면 굽힘 모멘트 하에서 **전단 잠김** (Shear Locking) 현상이 발생해 응력을 실제보다 낮게 과소평가한다. 반대로 8절점 2차 세렌디피티 요소(**QUAD8**)를 도입하면 변위장이 2차 곡선으로 보간되어 트로코이드 필렛 곡면을 높은 정밀도로 근사 추종할 뿐 아니라, 치근 인장 응력 집중 계수 $K_f$를 정밀하게 포착한다.
+치근 필렛(Root Fillet)은 곡률이 급변하는 기하학적 노치(Notch) 구간이므로, 1차 4절점 사각 요소(Q4)로 메시를 짜면 굽힘 모멘트 하에서 **전단 잠김** (Shear Locking) 현상이 발생해 응력을 실제보다 낮게 과소평가한다. 반대로 8절점 2차 세렌디피티 요소(**QUAD8**)를 도입하면 변위장이 2차 곡선으로 보간되어 트로코이드 필렛 곡면을 높은 정밀도로 근사 추종할 뿐 아니라, 치근 인장 피로 노치 계수 $K_f$ (탄성 응력 집중 계수 $K_t$, ISO 6336-3 응력 보정 계수 $Y_S$ / $Y_{Sa}$와 구분)를 정밀하게 포착한다.
 
 여기에 충격 토크나 과부하 운전 시 치근 표면에서 국소 항복이 시작되는 탄소성 거동을 해석하려면, 평면응력($\sigma_{33} = 0$) 구속 조건을 만족하는 **J2 혼합 경화 복귀 사상** (Return Mapping) 솔버가 필수적이다.
 
@@ -32,10 +32,10 @@ series: architecture
 자연 좌표계 $(\xi, \eta) \in [-1, 1]^2$ 위에서 정의되는 8절점 세렌디피티 요소는 꼭짓점 4개와 변 중앙 절점 4개로 구성된다. 변 중앙 절점의 도입으로 요소 변이 포물선 형태로 휘어질 수 있어 굽힘 지배 문제에서 전단 잠김을 억제한다.
 
 $$
-\mathbf{K}_e = \int_{-1}^{1} \int_{-1}^{1} \mathbf{B}^T(\xi,\eta)\, \mathbf{D}_{\text{ep}}\, \mathbf{B}(\xi,\eta)\, t\, \det\mathbf{J}(\xi,\eta)\, d\xi\, d\eta
+\mathbf{K}_{e,\text{tan}} = \int_{-1}^{1} \int_{-1}^{1} \mathbf{B}^T(\xi,\eta)\, \mathbf{D}_{\text{ep}}\, \mathbf{B}(\xi,\eta)\, t\, \det\mathbf{J}(\xi,\eta)\, d\xi\, d\eta
 $$
 
-이때 $3 \times 3$ 완전 적분 대신 $2 \times 2$ 감차 적분(Reduced Integration)을 적용하면 가우스 점에서의 응력 정확도(Barlow Points)가 극대화되며 연산량도 55% 이상 절감된다.
+이때 $3 \times 3$ 완전 적분 대신 $2 \times 2$ 감차 적분(Reduced Integration)을 적용하면 가우스 점에서의 응력 정확도(Barlow Points)가 극대화되며 연산량도 55% 이상 절감된다. 다만 단일 QUAD8 요소에 $2 \times 2$ 감차 적분을 적용하면 1개의 가짜 영에너지(Hourglass) 모드가 존재하므로, 실제 해석에서는 다중 요소 결합과 경계 조건으로 이 모드를 억제해야 한다.
 
 | 요소 유형 | 절점 수 | 변형률 차수 | 치근 필렛 추종성 | 적분 규칙 |
 | :--- | :---: | :--- | :--- | :--- |
@@ -48,13 +48,13 @@ $$
 
 ![평면응력 J2 혼합 경화 복귀 사상 알고리즘](/images/series2/part04/ko/ch16_fig2_j2_return_mapping_newton.png)
 
-먼저 탄성 예측자(Trial Stress) $\boldsymbol{\sigma}^{\text{tr}} = \mathbf{C}_{\text{ps}} : (\boldsymbol{\varepsilon}_{n+1} - \boldsymbol{\varepsilon}_n^p)$를 계산한 뒤, 이동 경화 배면응력 $\boldsymbol{\beta}$를 포함한 편차 응력 $\boldsymbol{\xi}^{\text{tr}} = \mathbf{s}^{\text{tr}} - \boldsymbol{\beta}_n$에 대해 폰 미제스(von Mises) 항복 함수 $f$를 검사한다.
+먼저 탄성 예측자(Trial Stress) $\boldsymbol{\sigma}^{\text{tr}} = \mathbf{C}_{\text{ps}} : (\boldsymbol{\varepsilon}_{n+1} - \boldsymbol{\varepsilon}_n^p)$를 계산한 뒤, 이동 경화 배면응력 $\boldsymbol{\beta}$를 포함한 이동 편차 응력 $\boldsymbol{\xi}^{\text{tr}} = \mathbf{s}^{\text{tr}} - \boldsymbol{\beta}_n$ (여기서 벡터 $\boldsymbol{\xi}$는 1절의 자연좌표 $\xi$와 구분됨)에 대해 폰 미제스(von Mises) 항복 함수 $f$를 검사한다.
 
 $$
 f(\boldsymbol{\xi}, \bar{\varepsilon}^p) = \sqrt{\frac{3}{2} \boldsymbol{\xi} : \boldsymbol{\xi}} - \left( \sigma_{y0} + H_{\text{iso}}\, \bar{\varepsilon}^p \right) \le 0
 $$
 
-$f > 0$인 소성 구간에서는 소성 승수 $\Delta\gamma$에 대한 스칼라 비선형 방정식을 뉴턴-랩슨 법으로 풀어 항복면 위로 직교 투영(Closest-Point Projection)하고, 2차 수렴을 보장하는 **일관성 접선 강성 행렬** $\mathbf{D}_{\text{ep}}$를 조립한다.
+이동 경화 배면응력 $\boldsymbol{\beta}$의 진화는 선형 Prager 법칙($\Delta\boldsymbol{\beta} = \frac{2}{3} H_{\text{kin}} \Delta\boldsymbol{\varepsilon}^p$) 또는 비선형 Armstrong-Frederick 법칙을 따른다. $f > 0$인 소성 구간에서는 소성 승수 $\Delta\gamma$에 대한 스칼라 비선형 방정식을 뉴턴-랩슨 법으로 풀어 항복면 위로 직교 투영(Closest-Point Projection)하고, 2차 수렴을 보장하는 **일관성 접선 강성 행렬** $\mathbf{D}_{\text{ep}}$를 조립한다.
 
 ```python
 import numpy as np
@@ -83,4 +83,4 @@ def quad8_shape_functions(xi: float, eta: float) -> tuple[np.ndarray, np.ndarray
 
 다음 장에서는 이 FEM 엔진을 통해 **ISO 6336-3 치근 굽힘 응력 및 응력 집중 계수($K_f$)와의 교차 검증**을 수행한다.
 
-[출처: Simo & Hughes (1998) / ISO 6336-3:2019 (2026년 12월 기준)]
+[출처: Simo & Hughes (1998) / ISO 6336-3:2019]

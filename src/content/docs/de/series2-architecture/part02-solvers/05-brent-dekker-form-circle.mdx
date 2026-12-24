@@ -214,7 +214,10 @@ Die Zahnradparameter—Profilverschiebungsfaktor $x$, Werkzeug-Kopfrundung $\rho
 Die Übergangsgrenze auf der Zahnstange liegt bei $u_{\text{trans}} = \frac{h_f - x m - \rho_{a0}(1 - \sin\alpha_0)}{\sin\alpha_0}$. Mit der wirksamen Eingriffslänge $L_{\text{trans}} = r_p \sin\alpha_0 - u_{\text{trans}}$ berechnet sich der Formkreisradius zu $r_{Ff} = \sqrt{r_b^2 + L_{\text{trans}}^2}$:
 
 $$
-d_{Ff} > d_b \iff r_{Ff} > r_b \quad (\text{Normal Involute}), \quad d_{Ff} \le d_b \iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\begin{aligned}
+d_{Ff} > d_b &\iff r_{Ff} > r_b \quad (\text{Normal Involute}), \\
+d_{Ff} \le d_b &\iff r_{Ff} \le r_b \quad (\text{Undercut / Sub-base Fillet})
+\end{aligned}
 $$
 
 Bei Standardrädern ohne Hinterschnitt gilt $d_{Ff} > d_b$. Bei extremer negativer Profilverschiebung oder Unterschreitung der Grenzzähnezahl $z_{\min}$ reicht die Trochoide unter den Grundkreis ($d_{Ff} \le d_b$):

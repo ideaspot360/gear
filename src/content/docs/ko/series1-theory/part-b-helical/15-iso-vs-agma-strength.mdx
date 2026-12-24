@@ -56,7 +56,10 @@ $$
 한편 ISO 6336-2:2019의 치면 접촉 응력($\sigma_{H0}$, 외접기어 기준 $(u+1)/u$)에서는 법선 방향 하중 투영을 반영하는 $Z_\beta = (\cos\beta)^{-0.5}$ (각도 $\beta$ 라디안 기준)와, 헬리컬 겹침 물림률($\varepsilon_\beta \ge 1.0$)에 의한 실질 접촉선 길이 확장 이득을 반영하는 $Z_\varepsilon$ 가 결합되어 평치차 대비 면압 응력을 유의미하게 낮춥니다. (실제 응력은 $\sigma_F = \sigma_{F0} K_A K_\gamma K_v K_{F\beta} K_{F\alpha}$, $\sigma_H = Z_B \sigma_{H0} \sqrt{K_A K_\gamma K_v K_{H\beta} K_{H\alpha}}$로 산출합니다.)
 
 $$
-Z_\beta = \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \qquad \sigma_{H0} = Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
+\begin{aligned}
+Z_\beta &= \sqrt{\frac{1}{\cos\beta}} = (\cos\beta)^{-0.5}, \qquad Z_\varepsilon = \sqrt{\frac{1}{\varepsilon_\alpha}} \quad (\varepsilon_\beta \ge 1.0), \\
+\sigma_{H0} &= Z_H\,Z_E\,Z_\varepsilon\,Z_\beta\sqrt{\frac{F_t}{b\,d_1}\frac{u+1}{u}}
+\end{aligned}
 $$
 
 ### 15.2.2 AGMA 2001-D04 통합 형상 계수($J, I$)와의 대응 및 치폭 분포 계수($K_{H\beta}, K_{F\beta}$)
@@ -74,7 +77,10 @@ $$
 또한 양 규격 모두 치폭 방향 편하중을 반영하는 치폭 하중 분포 계수($K_{H\beta}$ / $C_m$)를 핵심 안전율 지배 인자로 다루며, ISO 6336-1:2019 Method C에서는 <strong>전 치폭 접촉</strong> ($K_{H\beta} < 2$) 조건에서 유효 등가 오정렬량 $F_{\beta y}$와 $F_m = F_t K_A K_\gamma K_v$로부터 $K_{H\beta}$를 구하고(부분 접촉 $K_{H\beta} \ge 2$는 별도 제곱근 식 적용), $b/h = \min((b/h)_1, (b/h)_2)$ 지수 $N_F$로 굽힘 치폭 계수 $K_{F\beta}$를 환산합니다:
 
 $$
-K_{H\beta} = 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \qquad K_{F\beta} = \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+\begin{aligned}
+K_{H\beta} &= 1 + \frac{b\,c_{\gamma\beta}\,F_{\beta y}}{2\,F_{m}} \quad (K_{H\beta} < 2), \\
+K_{F\beta} &= \left(K_{H\beta}\right)^{N_F}, \qquad N_F = \frac{(b/h)^2}{1 + (b/h) + (b/h)^2}
+\end{aligned}
 $$
 
 ## 15.3 핵심 공식 요약표 및 단계별 수치 계산 예제

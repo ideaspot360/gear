@@ -73,7 +73,10 @@ $$
 인벌류트 함수 전개에 따라 기초원 원호 치두께 $s_b$는 다음과 같이 도출됩니다.
 
 $$
-s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+\begin{aligned}
+s_b &= d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] \\
+&= m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+\end{aligned}
 $$
 
 여기서 인벌류트 함수는 $\operatorname{inv} \alpha = \tan \alpha - \alpha$ (단위: rad, 라디안)입니다.
@@ -267,7 +270,10 @@ A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk}
 $$
 
 $$
-A_{Mne} \approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
+\begin{aligned}
+A_{Mne} &\approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \\
+T_{Md} &\approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
+\end{aligned}
 $$
 
 (단, 우수 잇수는 $\cos(90^\circ/z)$ 대신 $1$을 사용합니다.) 참고로 치두께 감소량($\Delta s < 0$)에 따른 법선 백래시 $j_n$, 원주 백래시 $j_t$, 반경 백래시 $j_r$의 근사 환산 관계는 $j_n \approx -\Delta s \cos\alpha$, $j_t = j_n / \cos\alpha$, $j_r = j_n / (2\sin\alpha)$입니다.

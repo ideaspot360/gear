@@ -70,7 +70,10 @@ $$
 Layer 4(`verify_regression_harness.py`)는 현업에서 검증된 **111종 골든 케이스**(평치차, 헬리컬 기어, 극단 전위계수, 내치차 및 111종 마이크로 치형 보정 조합)를 대상으로 신규 커널의 출력 점군 $U$와 기준 골든 점군 $V$ 사이의 <strong>대칭 하우스도르프 거리(Symmetric Hausdorff Distance, </strong>$L_\infty$<strong> 최악 점별 유클리드 오차)</strong>를 계산합니다:
 
 $$
-d_H(U, V) = \max \left\{ h(U, V), \; h(V, U) \right\} = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
+\begin{aligned}
+d_H(U, V) &= \max \left\{ h(U, V), \; h(V, U) \right\} \\
+&= \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
+\end{aligned}
 $$
 
 실무 파이프라인에서는 점대점 엄격 비교와 함께 최신 **SciPy 1.17.1**의 `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)` (SPEC-007 표준에 따라 `seed`에서 `rng`로 전환된 시그니처 적용) 및 **NumPy 2.4.4**의 `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)`를 결합하여 단 1개의 아웃라이어 점이나 NaN도 놓치지 않습니다:

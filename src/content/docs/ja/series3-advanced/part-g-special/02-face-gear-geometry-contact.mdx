@@ -34,13 +34,13 @@ reserved_at: "2027-01-09 11:47:08"
 実用設計ではこれを避けるため、駆動ピニオンより歯数が $1\text{–}3$ 枚多いカッタで創成する<strong>カッタ歯数オフセット</strong>を与える。
 
 $$
-z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\}
+z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\} \tag{1}
 $$
 
 創成時の回転速度比 $m_{2s}$ は運転時の減速比 $m_{21}$ からわずかにずれ、ピニオンとフェースギヤの歯面間に自然なクラウニング曲率差が形成される。
 
 $$
-m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2}
+m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2} \tag{2}
 $$
 
 その結果、運転時の噛み合いは歯幅中央 $R_m = (R_1 + R_2)/2$ 付近を中心とした<strong>局所点接触</strong>となり、弾性変形後は歯端から十分に離れた安定した楕円接触パターンを形成する。
@@ -50,7 +50,7 @@ $$
 フェースギヤが円筒歯車と本質的に異なるのは、**断面歯形が半径 $R$ に応じて連続的に変化する**点にある。ピニオン基礎円半径 $r_{b1} = \frac{m z_1}{2}\cos\alpha_0$ とフェースギヤ公称ピッチ半径 $R_0 = \frac{m z_2}{2}$ を基準とすると、半径 $R$ における局所圧力角 $\alpha_r(R)$ は Litvin の共役条件から次の閉形式で与えられる。
 
 $$
-\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m}
+\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m} \tag{3}
 $$
 
 この式から、設計上守るべき二つの幾何学的境界が直接導かれる。
@@ -62,7 +62,7 @@ $$
 逆に外側へ向かうと $\cos\alpha_r(R)$ が低下し、局所圧力角は $30^\circ\text{–}40^\circ$ 以上まで急増する。歯末のたけ $h_a \approx m$ とした公称半径 $R_0$ 近傍の簡易推定式では、歯先厚 $s_a(R)$ が次のように急減する。
 
 $$
-s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R)
+s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R) \tag{4}
 $$
 
 *(注記: 厳密設計では作動ピッチ円 $r_{w1}(R) = m_{21} R$ 上の歯厚 $s_2(r_{w1})$ 変化および固定歯先平面までの有効歯末のたけ $h_{a,\text{eff}}(R) = m + m_{21}(R - R_0)$ を含めて評価する。)*
@@ -85,7 +85,7 @@ $s_a(R) \to 0$ となる半径が<strong>歯先尖り</strong>(ポインティ�
 直交平歯ピニオン($\beta_1 = 0^\circ$)の歯面は軸方向に平行なため、平均半径 $R_m$ の作動ピッチ半径 $r_{w1}(R_m) = m_{21} R_m$ における接線力 $F_t(R_m) = T_1 / r_{w1}(R_m)$ に対してラジアル力 $F_{r1}$ は発生するが、理論上の軸方向スラストはゼロである。一方、直交配置されたフェースギヤ側ではこのラジアル力がそのままスラスト荷重 $F_{a2}$ となる。
 
 $$
-F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m}
+F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m} \tag{5}
 $$
 
 これにより高速・小型ピニオン側の大型テーパころ軸受を廃止でき、円筒ころ軸受と位置決め用の軽負荷玉軸受だけで構成できる。さらにヘリコプタ主減速機の<strong>スプリットトルク</strong>構造では、1本の平歯ピニオンが上下2枚のフェースギヤを同時駆動することで $F_{r1}$ が完全に相殺され、単段減速比 $i = 4\text{:}1\text{–}6\text{:}1$ で極めて高いトルク密度を実現する。
@@ -101,7 +101,7 @@ $$
 組立誤差($\Delta q$ 軸方向ずれ、$\Delta\gamma$ 軸角誤差)下での接触楕円挙動を予測する歯当たり解析(TCA)では、両歯面の単位法線ベクトルを同一半空間向きに揃え、初期位相を $\phi_{10} = \phi_{20} = 0$ とした上で、固定座標系における位置ベクトルと単位法線ベクトルの一致条件を表す5本の独立方程式を連立して解く。
 
 $$
-\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2)
+\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2) \tag{6}
 $$
 
 ピニオン回転角 $\phi_1$ に沿って追跡することで、伝達誤差($\Delta\phi_2 = \phi_2 - m_{21}\phi_1$)の振幅と接触経路を定量化できる。$\Delta z = 1\text{–}3$ の設計では微小な軸角誤差でも接触楕円が歯幅中央にとどまり、低NVHに有利な滑らかな放物線状の伝達誤差特性が得られる。
@@ -174,4 +174,4 @@ if __name__ == "__main__":
     print(res)
 ```
 
-基準諸元($m = 2.5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$)では $R_0 = 100.0\text{ mm}$、$R_{\text{singular}} = 93.97\text{ mm}$、$R_1 = 96.00\text{ mm}$、$R_2 = 112.61\text{ mm}$ が得られる。有効歯幅 $b = 16.61\text{ mm}$($b/m = 6.64$、$\alpha_r(R_m) = 25.72^\circ$、$r_{w1}(R_m) = 26.08\text{ mm}$)の区間でエネルギー保存を満たす接線力は $F_t(R_m) = 6,902.8\text{ N}$、ピニオン軸力は $F_{a1} = 0.0\text{ N}$、フェースギヤ軸力は $F_{a2}(R_m) = 3,325.5\text{ N}$($T_2 = F_t(R_m) R_m = 720.0\text{ N}\cdot\text{m}$)となる。
+基準諸元($m = 2.5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$)では $R_0 = 100.0\text{ mm}$、$R_{\text{singular}} = 93.97\text{ mm}$、$R_1 = 96.00\text{ mm}$、簡易式(4)基準の外側尖り限界 $R_2 = 112.61\text{ mm}$ が得られる。有効歯幅 $b = 16.61\text{ mm}$($b/m = 6.64$、$\alpha_r(R_m) = 25.72^\circ$、$r_{w1}(R_m) = 26.08\text{ mm}$)の区間でエネルギー保存を満たす接線力は $F_t(R_m) = 6,902.8\text{ N}$、ピニオン軸力は $F_{a1} = 0.0\text{ N}$、フェースギヤ軸力は $F_{a2}(R_m) = 3,325.5\text{ N}$($T_2 = F_t(R_m) R_m = 720.0\text{ N}\cdot\text{m}$)となる。

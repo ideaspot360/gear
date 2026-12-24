@@ -45,7 +45,10 @@ tags:
 OCCT は重い数式実体（`Geom_BSplineCurve`, `Geom_Surface`）と連結関係のみを保持する位相実体（`TopoDS_TShape`）を完全に分離します。`TopoDS_Shape` は実体データを複製しない 24〜32 バイトの軽量ハンドルであり、次の3要素の組として定義されます：
 
 $$
-\text{TopoDS\_Shape} \equiv \bigl(\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3),\;\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\begin{aligned}
+\text{TopoDS\_Shape} \equiv \bigl(&\text{Handle}(\text{TopoDS\_TShape}),\;\mathbf{T}_{\text{TopLoc}} \in SE(3), \\
+&\sigma \in \{\text{FORWARD}, \text{REVERSED}, \text{INTERNAL}, \text{EXTERNAL}\}\bigr)
+\end{aligned}
 $$
 
 この分離設計により、20枚歯平歯車をモデリングする際に NURBS 制御点を20回複製する必要はありません。単一の `TopoDS_TShape` を共有したまま剛体回転（`TopLoc_Location`, $\Delta\theta = 2\pi/z$）のみを変えることで、メモリ消費を約 $95\%$ 削減しつつ厳密な幾何同一性を維持します。
@@ -88,7 +91,10 @@ $$
 中央軸穴（$G = 1, S = 1$）を持つ140面構成の20枚平歯車ソリッドは厳密に $\chi = 0$ となります。面が1枚でも欠損すれば $\chi \ne 0$ となり、`BRepCheck_Analyzer` が即座に `IsValid() == False` を検出します：
 
 $$
-V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\begin{aligned}
+&V_{\text{gear}} = 280, \quad E_{\text{gear}} = 420, \quad F_{\text{gear}} = 140, \quad R = 0, \quad S = 1, \quad G = 1 \\
+&\implies \chi_{\text{B-Rep}} = 280 - 420 + 140 - 0 = 0 = 2(1 - 1)
+\end{aligned}
 $$
 
 以下の実行可能 Python 検証カーネルは、オイラー・ポアンカレ不変量および `SameParameter`・頂点公差ゲートを数値検証します：

@@ -73,7 +73,10 @@ $$
 インボリュート関数展開により、基礎円円弧歯厚 $s_b$ は次のように導出されます。
 
 $$
-s_b = d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] = m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+\begin{aligned}
+s_b &= d_b \left( \frac{s}{d} + \operatorname{inv} \alpha \right) = z m \cos \alpha \left[ \frac{\pi/2 + 2 x \tan \alpha}{z} + \operatorname{inv} \alpha \right] \\
+&= m \cos \alpha \left( \frac{\pi}{2} + 2 x \tan \alpha + z \operatorname{inv} \alpha \right)
+\end{aligned}
 $$
 
 ここでインボリュート関数は $\operatorname{inv} \alpha = \tan \alpha - \alpha$ （単位：rad、ラジアン）です。
@@ -261,7 +264,10 @@ A_{Wne} = A_{sne} \cos \alpha, \quad A_{Wni} = A_{sni} \cos \alpha, \quad T_{Wk}
 $$
 
 $$
-A_{Mne} \approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad T_{Md} \approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
+\begin{aligned}
+A_{Mne} &\approx A_{sne} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \quad A_{Mni} \approx A_{sni} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right), \\
+T_{Md} &\approx T_{sn} \frac{\cos \alpha}{\sin \alpha_M} \cos\left(\frac{90^\circ}{z}\right)
+\end{aligned}
 $$
 
 （偶数歯では $\cos(90^\circ/z)$ の代わりに $1$ を用います。）歯厚減少量 $\Delta s < 0$ に対するバックラッシ近似換算式は $j_n \approx -\Delta s \cos\alpha$、$j_t = j_n / \cos\alpha$、$j_r = j_n / (2\sin\alpha)$ です。

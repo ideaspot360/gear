@@ -34,13 +34,13 @@ Betrachtet wird ein orthogonales Planradpaar mit Ritzelzähnezahl $z_1$, Planrad
 Die praxisgerechte Abhilfe ist eine gezielte <strong>Schneidrad-Zähnezahldifferenz</strong>: Das Schneidrad erhält $1\text{–}3$ Zähne mehr als das spätere Antriebsritzel:
 
 $$
-z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\}
+z_s = z_1 + \Delta z, \qquad \Delta z \in \{1, 2, 3\} \tag{1}
 $$
 
 Dadurch weicht das Übersetzungsverhältnis bei der Erzeugung ($m_{2s}$) geringfügig vom Betriebsverhältnis ($m_{21}$) ab. Diese feine kinematische Differenz bewirkt automatisch eine Längsballigkeit zwischen Ritzel und Planradflanke:
 
 $$
-m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2}
+m_{21} = \frac{\omega_2}{\omega_1} = \frac{z_1}{z_2}, \qquad m_{2s} = \frac{\omega_2}{\omega_s} = \frac{z_s}{z_2} = m_{21} + \frac{\Delta z}{z_2} \tag{2}
 $$
 
 Im Betrieb geht der Linienkontakt in einen lokalisierten <strong>Punktkontakt</strong> nahe dem mittleren Radius $R_m = (R_1 + R_2)/2$ über, der sich unter elastischer Belastung zu einer stabilen Tragbildellipse ausweitet und beide Zahnenden zuverlässig meidet.
@@ -50,7 +50,7 @@ Im Betrieb geht der Linienkontakt in einen lokalisierten <strong>Punktkontakt</s
 Im Gegensatz zu Stirn- oder Schrägzahnrädern ändert sich beim Planrad die **Querschnittsform des Zahnes kontinuierlich mit dem Radius $R$**. Mit dem Grundkreisradius des Ritzels $r_{b1} = \frac{m z_1}{2}\cos\alpha_0$ und dem Nenn-Teilkreisradius $R_0 = \frac{m z_2}{2}$ lautet die exakte Litvin-Konjugationsbedingung für den lokalen Eingriffswinkel $\alpha_r(R)$:
 
 $$
-\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m}
+\cos\alpha_r(R) = \frac{r_{b1}}{R \cdot m_{21}} = \frac{R_0 \cos\alpha_0}{R} = \frac{z_2 \cos\alpha_0}{2R / m} \tag{3}
 $$
 
 Daraus folgen unmittelbar zwei harte geometrische Auslegungsgrenzen.
@@ -62,7 +62,7 @@ Sinkt der Radius $R$ unter $R_0$, nähert sich $\cos\alpha_r(R)$ dem Wert $1$, s
 Mit steigendem Radius $R$ nimmt $\cos\alpha_r(R)$ ab, und der lokale Eingriffswinkel steigt über $30^\circ\text{–}40^\circ$ hinaus. Als erste Näherung nahe dem Nennradius $R_0$ mit Kopfhöhe $h_a \approx m$ verjüngt sich die Zahnkopfdicke $s_a(R)$ rasch:
 
 $$
-s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R)
+s_a(R) \approx s_0 - 2 h_a \tan\alpha_r(R) = \frac{\pi m}{2} - 2 m \tan\alpha_r(R) \tag{4}
 $$
 
 *(Hinweis: Eine exakte Auslegung berücksichtigt zusätzlich die veränderliche Zahndicke $s_2(r_{w1})$ bei $r_{w1}(R) = m_{21} R$ sowie die steigende wirksame Kopfhöhe $h_{a,\text{eff}}(R) = m + m_{21}(R - R_0)$ zur festen Kopfkreis-Ebene.)*
@@ -85,7 +85,7 @@ Der entscheidende mechanische Vorteil von Planradgetrieben liegt in der **Asymme
 Da das orthogonale Stirnritzel keinen Schrägungswinkel besitzt ($\beta_1 = 0^\circ$), verlaufen seine Zahnflanken parallel zur Ritzelachse. Am mittleren Radius $R_m$ mit dem Betriebswälzradius $r_{w1}(R_m) = m_{21} R_m$ erzeugt $F_t(R_m) = T_1 / r_{w1}(R_m)$ am Ritzel zwar eine Radialkraft $F_{r1}$, aber theoretisch keinerlei Axialschub. Für das orthogonal angeordnete Planrad stellt exakt diese Radialkraft den Axialschub $F_{a2}$ dar:
 
 $$
-F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m}
+F_{a1} = 0, \qquad F_{r1} = F_{a2} = F_t(R_m) \tan\alpha_r(R_m), \qquad F_t(R_m) = \frac{T_1}{m_{21} R_m} \tag{5}
 $$
 
 Schwere gepaarte Kegelrollenlager am schnell laufenden Ritzel entfallen vollständig; es genügen ein kompaktes Zylinderrollenlager und ein leichtes Festlager. In Hubschrauber-Getrieben mit <strong>Leistungsverzweigung</strong> (Split-Torque) treibt ein zentrales Stirnritzel gleichzeitig zwei gegenüberliegende Planräder an. Die Radialkräfte $F_{r1}$ heben sich direkt auf, die Ritzelbiegung sinkt drastisch, und Einstufen-Übersetzungen von $i = 4\text{:}1\text{–}6\text{:}1$ erreichen sehr hohe Drehmomentdichten.
@@ -101,7 +101,7 @@ Schwere gepaarte Kegelrollenlager am schnell laufenden Ritzel entfallen vollstä
 Zur Bewertung des Tragbilds unter Einbaufehlern ($\Delta q$ Axialversatz, $\Delta\gamma$ Achswinkelfehler) richtet die Zahnkontaktanalyse (TCA) beide Einheitsnormalen gleichsinnig aus (Anfangsphase $\phi_{10} = \phi_{20} = 0$) und löst fünf unabhängige Gleichungen für übereinstimmende Ortsvektoren und Einheitsnormalen im raumfesten Koordinatensystem:
 
 $$
-\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2)
+\mathbf{r}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{r}_f^{(2)}(\phi_2, u_2, \theta_2), \qquad \mathbf{n}_f^{(1)}(\phi_1, u_1, \theta_1) = \mathbf{n}_f^{(2)}(\phi_2, u_2, \theta_2) \tag{6}
 $$
 
 Die Auswertung über den Drehwinkel $\phi_1$ liefert die Drehwegabweichung ($\Delta\phi_2 = \phi_2 - m_{21}\phi_1$) sowie die Kontaktbahn. Mit $\Delta z = 1\text{–}3$ bleibt die Tragbildellipse selbst bei kleinen Achswinkelfehlern mittig auf der Flanke und erzeugt eine glatte parabolische Drehwegabweichung für günstiges NVH-Verhalten.
@@ -174,4 +174,4 @@ if __name__ == "__main__":
     print(res)
 ```
 
-Für das Referenzbeispiel ($m = 2{,}5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$) ergeben sich $R_0 = 100{,}0\text{ mm}$, $R_{\text{singular}} = 93{,}97\text{ mm}$, $R_1 = 96{,}00\text{ mm}$ und $R_2 = 112{,}61\text{ mm}$. Über die nutzbare Zahnbreite $b = 16{,}61\text{ mm}$ ($b/m = 6{,}64$, $\alpha_r(R_m) = 25{,}72^\circ$, $r_{w1}(R_m) = 26{,}08\text{ mm}$) beträgt die energieerhaltende Umfangskraft $F_t(R_m) = 6\,902{,}8\text{ N}$; das Ritzel trägt null Axialschub ($F_{a1} = 0{,}0\text{ N}$), während am Planrad $F_{a2}(R_m) = 3\,325{,}5\text{ N}$ wirken ($T_2 = F_t(R_m) R_m = 720{,}0\text{ N}\cdot\text{m}$).
+Für das Referenzbeispiel ($m = 2{,}5\text{ mm}, z_1 = 20, z_2 = 80, \alpha_0 = 20^\circ, T_1 = 180\text{ N}\cdot\text{m}, \Delta z = 2$) ergeben sich $R_0 = 100{,}0\text{ mm}$, $R_{\text{singular}} = 93{,}97\text{ mm}$, $R_1 = 96{,}00\text{ mm}$ und $R_2 = 112{,}61\text{ mm}$ aus Gl. (4). Über die nutzbare Zahnbreite $b = 16{,}61\text{ mm}$ ($b/m = 6{,}64$, $\alpha_r(R_m) = 25{,}72^\circ$, $r_{w1}(R_m) = 26{,}08\text{ mm}$) beträgt die energieerhaltende Umfangskraft $F_t(R_m) = 6\,902{,}8\text{ N}$; das Ritzel trägt null Axialschub ($F_{a1} = 0{,}0\text{ N}$), während am Planrad $F_{a2}(R_m) = 3\,325{,}5\text{ N}$ wirken ($T_2 = F_t(R_m) R_m = 720{,}0\text{ N}\cdot\text{m}$).

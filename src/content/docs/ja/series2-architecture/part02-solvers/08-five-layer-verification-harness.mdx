@@ -70,7 +70,10 @@ $$
 Layer 4(`verify_regression_harness.py`)は実務検証済みの**111種ゴールデンケース**（平歯車、はすば歯車、極端転位、内歯車、111種マイクロ歯形修整）に対し、候補点群 $U$ と基準ゴールデン点群 $V$ 間の<strong>対称ハウスドルフ距離(Symmetric Hausdorff Distance, </strong>$L_\infty$<strong> 最大点別ユークリッド誤差)</strong>を算出します：
 
 $$
-d_H(U, V) = \max \left\{ h(U, V), \; h(V, U) \right\} = \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
+\begin{aligned}
+d_H(U, V) &= \max \left\{ h(U, V), \; h(V, U) \right\} \\
+&= \max \left\{ \sup_{u \in U} \inf_{v \in V} \| u - v \|_2, \; \sup_{v \in V} \inf_{u \in U} \| u - v \|_2 \right\} < 10^{-6}\;\mu\text{m}
+\end{aligned}
 $$
 
 実運用では **SciPy 1.17.1** の `scipy.spatial.distance.directed_hausdorff(u, v, rng=0)`（SPEC-007により `seed` から `rng` へ移行）と **NumPy 2.4.4** の `numpy.testing.assert_allclose(actual, desired, rtol=1e-12, atol=1e-12, equal_nan=False, strict=False)` を組み合わせ、1点の外れ値や NaN も見逃しません：
