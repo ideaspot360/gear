@@ -40,7 +40,10 @@ $$
 歯面接触応力 $\sigma_H$（ISO 10300-2 Method B1）および歯元曲げ応力 $\sigma_F$（ISO 10300-3 Method B1）は、仮想ピッチ円直径 $d_{v1}$、平均接線力 $F_{mt}$、有効歯幅 $b_m$ に基づき次式で評価される（安全率 $S_H = \sigma_{HG}/\sigma_H$、$S_F = \sigma_{FG}/\sigma_F$、許容応力 $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$、$\sigma_{FP} = \sigma_{FG}/S_{F,\min}$）。
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\begin{aligned}
+\sigma_H &= Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \\
+\sigma_F &= \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\end{aligned}
 $$
 
 ここで $K_{H\beta}$ と $K_{F\beta}$ は軸受支持剛性と取付誤差（$E, P, \Sigma$）に敏感であるため、前章の3軸分力解析およびハウジング変位と連成して決定する必要がある。

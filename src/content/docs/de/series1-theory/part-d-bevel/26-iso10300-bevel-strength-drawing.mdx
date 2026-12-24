@@ -40,7 +40,10 @@ $$
 Die Zahnflankenpressung $\sigma_H$ (ISO 10300-2 Methode B1) und Zahnfußspannung $\sigma_F$ (ISO 10300-3 Methode B1) ergeben sich mit $d_{v1}$, der mittleren Umfangskraft $F_{mt}$ und der wirksamen Zahnbreite $b_m$ (Sicherheiten $S_H = \sigma_{HG}/\sigma_H$, $S_F = \sigma_{FG}/\sigma_F$, zulässige Spannungen $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$, $\sigma_{FP} = \sigma_{FG}/S_{F,\min}$):
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\begin{aligned}
+\sigma_H &= Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \\
+\sigma_F &= \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\end{aligned}
 $$
 
 Da $K_{H\beta}$ und $K_{F\beta}$ stark auf Lagersteifigkeit und Einbauabweichungen ($E, P, \Sigma$) reagieren, müssen sie mit der 3-Achs-Kraftberechnung und Gehäuseverformung gekoppelt werden.

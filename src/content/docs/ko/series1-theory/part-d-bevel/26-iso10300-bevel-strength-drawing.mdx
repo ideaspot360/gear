@@ -40,7 +40,10 @@ $$
 치면 접촉 응력 $\sigma_H$ (ISO 10300-2 Method B1)와 치근 굽힘 응력 $\sigma_F$ (ISO 10300-3 Method B1)은 가상 원통 기어의 피치원 직경 $d_{v1}$, 접선력 $F_{mt}$ 및 유효 치폭 $b_m$ (가상 기어폭)을 기준으로 다음과 같이 계산된다(안전율은 $S_H = \sigma_{HG}/\sigma_H$, $S_F = \sigma_{FG}/\sigma_F$, 허용응력은 $\sigma_{HP} = \sigma_{HG}/S_{H,\min}$, $\sigma_{FP} = \sigma_{FG}/S_{F,\min}$).
 
 $$
-\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \qquad \sigma_F = \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\begin{aligned}
+\sigma_H &= Z_H Z_E Z_\varepsilon Z_\beta Z_{M\text{-}B} Z_{LS} \sqrt{\frac{F_{mt}}{d_{v1} b_m} \frac{u_v + 1}{u_v}} \sqrt{K_A K_v K_{H\beta} K_{H\alpha}} \le \sigma_{HP}, \\
+\sigma_F &= \frac{F_{mt}}{b_m m_{mn}} Y_{Fa} Y_{Sa} Y_\varepsilon Y_K Y_{LS} K_A K_v K_{F\beta} K_{F\alpha} \le \sigma_{FP}
+\end{aligned}
 $$
 
 여기서 $K_{H\beta}$ 와 $K_{F\beta}$ 는 베어링 지지 강성과 장착 오차(축간 오프셋 $E$, 조립 거리 오차 $P$, 축각 오차 $\Sigma$)에 민감하게 반응하므로, 이전 장에서 구한 3축 분력과 하우징 변형량을 반드시 반영해야 한다.

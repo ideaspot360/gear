@@ -39,7 +39,10 @@ $$
 歯直角圧力角を $\alpha_n$、平均ねじれ角を $\beta_m$、ピニオンのピッチ円錐角を $\delta_1$ とおけば、傾斜したピッチ円錐面での力の釣合いよりラジアル力 $F_{r1}$ およびスラスト力 $F_{a1}$ が得られる（すぐばかさ歯車は $\beta_m = 0$ の特殊解となる）。
 
 $$
-F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\begin{aligned}
+F_{r1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \\
+F_{a1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\end{aligned}
 $$
 
 上式の複号（$\pm, \mp$）はねじれ方向と回転方向の組合せによって定まり、<strong>下側符号</strong>が頂点 $O$ から押し出す条件（$+F_a$、`push_out=True`）、上側符号が引き込む条件（$-F_a$、`push_out=False`）に対応する。局所座標規約（$+F_r$：自軸向き、$+F_a$：円錐頂点反対向き）において軸角 $90^\circ$ の直交かさ歯車（$\Sigma = 90^\circ$、$\delta_1 + \delta_2 = 90^\circ$）では作用・反作用の法則より $F_{a1} = F_{r2}$、$F_{r1} = F_{a2}$ となり、全体座標ベクトルとしてはいずれも大きさが等しく逆向きになる。

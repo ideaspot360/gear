@@ -39,7 +39,10 @@ $$
 With normal pressure angle $\alpha_n$, mean spiral angle $\beta_m$, and pinion pitch angle $\delta_1$, force equilibrium on the inclined pitch cone yields the radial separating force $F_{r1}$ and axial thrust force $F_{a1}$ (straight bevel gears correspond to the special case $\beta_m = 0$):
 
 $$
-F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\begin{aligned}
+F_{r1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \\
+F_{a1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\end{aligned}
 $$
 
 The alternating signs ($\pm, \mp$) depend on the spiral hand and driving rotation sense: the **lower sign** corresponds to push-out ($+F_a$, `push_out=True`) away from pitch apex $O$, and the upper sign to pull-in ($-F_a$, `push_out=False`). Under the local gear sign convention ($+F_r$ toward each gear's own axis, $+F_a$ away from apex $O$), Newton's third law for orthogonal bevel gears ($\Sigma = 90^\circ$, $\delta_1 + \delta_2 = 90^\circ$) gives $F_{a1} = F_{r2}$ and $F_{r1} = F_{a2}$ (equal and opposite for both pairs as global vectors).

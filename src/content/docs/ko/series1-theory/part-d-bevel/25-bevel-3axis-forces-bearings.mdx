@@ -39,7 +39,10 @@ $$
 스파이럴 베벨 기어의 치직각 압력각을 $\alpha_n$, 중원추 나선각을 $\beta_m$, 피치 원추각을 $\delta_1$ 이라 할 때, 피니언에 작용하는 반경력 $F_{r1}$ 과 축방향 스러스트 $F_{a1}$ 은 원추 경사면에서의 힘의 평형으로부터 다음과 같이 분해된다. (직선 베벨 기어는 $\beta_m = 0$ 을 대입한 특수해이다.)
 
 $$
-F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\begin{aligned}
+F_{r1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \\
+F_{a1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\end{aligned}
 $$
 
 위 식에서 복부호($\pm, \mp$)는 스파이럴 비틀림 방향과 회전 방향의 조합에 의해 결정되며, **하부 부호**가 정점 $O$에서 밀어내는 조건($+F_a$, `push_out=True`), 상부 부호가 당기는 조건($-F_a$, `push_out=False`)에 대응한다. 로컬 기어 좌표 규약($+F_r$: 자체 축 방향, $+F_a$: 원추 정점 반대 방향)에서 직교 베벨 기어($\Sigma = 90^\circ$, $\delta_1 + \delta_2 = 90^\circ$)는 뉴턴 제3법칙에 따라 $F_{a1} = F_{r2}$, $F_{r1} = F_{a2}$를 만족하며, 전역 물리 벡터로는 두 쌍 모두 크기가 같고 방향이 반대다.

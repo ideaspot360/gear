@@ -39,7 +39,10 @@ $$
 Mit Normaleingriffswinkel $\alpha_n$, mittlerem Spiralwinkel $\beta_m$ und Ritzel-Teilkegelwinkel $\delta_1$ liefert das Kräftegleichgewicht am geneigten Teilkegel die Radialkraft $F_{r1}$ und Axialkraft $F_{a1}$ (Geradkegelräder entsprechen dem Sonderfall $\beta_m = 0$):
 
 $$
-F_{r1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \qquad F_{a1} = \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\begin{aligned}
+F_{r1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \cos\delta_1 \pm \sin\beta_m \sin\delta_1\right), \\
+F_{a1} &= \frac{F_t}{\cos\beta_m} \left(\tan\alpha_n \sin\delta_1 \mp \sin\beta_m \cos\delta_1\right)
+\end{aligned}
 $$
 
 Die Vorzeichen ($\pm, \mp$) hängen von Spiralrichtung und Drehsinn ab: das **untere Vorzeichen** entspricht dem Wegdrücken ($+F_a$, `push_out=True`) von der Kegelspitze $O$, das obere dem Einziehen ($-F_a$, `push_out=False`). In der lokalen Koordinatenkonvention ($+F_r$ zur eigenen Achse, $+F_a$ weg von $O$) gilt bei rechtwinkliger Achsanordnung ($\Sigma = 90^\circ$, $\delta_1 + \delta_2 = 90^\circ$) nach dem dritten Newtonschen Gesetz $F_{a1} = F_{r2}$ und $F_{r1} = F_{a2}$ (als globale Vektoren sind beide Paare entgegengesetzt gleich groß).

@@ -690,4 +690,44 @@ starlight-toc ul ul {
   color: #334155;
 }
 
+/* 9. Mobile (390px) horizontal overflow guard for hub cards, code blocks, and KaTeX */
+.sl-markdown-content,
+.content-panel,
+.sl-container,
+.expressive-code,
+.expressive-code .frame,
+.expressive-code pre,
+.series-hub-dashboard .card,
+.hub-part-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hub-chapter-item,
+.hub-chapter-item > a,
+.hub-chapter-item > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Mobile (390px) horizontal overflow guard for hub cards, code blocks, and KaTeX */
+@media (max-width: 50rem) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  .sl-markdown-content {
+    overflow-x: clip;
+  }
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .expressive-code pre {
+    overflow-x: auto;
+  }
+}
+
 
