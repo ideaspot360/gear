@@ -13,25 +13,27 @@ const locale = Astro.props.locale || Astro.locals?.starlightRoute?.locale || 'ko
 // 현재 URL 기반 엄격한 활성 시리즈 판정 (루트 홈 /ko/ 진입 시 시리즈1 오작동 활성화 방지)
 const isSeries1 = pathname.includes('/series1-theory/');
 const isSeries2 = pathname.includes('/series2-architecture/');
+const isSeries3 = pathname.includes('/series3-advanced/');
 
 const s1HubUrl = `/${locale}/series1-theory/`;
 const s2HubUrl = `/${locale}/series2-architecture/`;
+const s3HubUrl = `/${locale}/series3-advanced/`;
 
 // 다국어 탭 레이블 매핑
 const tabLabels = {
-  ko: { s1: '⚙️ 시리즈 1: 순수 기어 공학 (35)', s2: '💻 시리즈 2: CAE 아키텍처 (20)' },
-  en: { s1: '⚙️ Series 1: Pure Gear (35)', s2: '💻 Series 2: CAE Architecture (20)' },
-  de: { s1: '⚙️ Serie 1: Reine Zahnradtechnik (35)', s2: '💻 Serie 2: CAE-Architektur (20)' },
-  ja: { s1: '⚙️ シリーズ1: 純粋歯車工学 (35)', s2: '💻 シリーズ2: CAEアーキテクチャ (20)' },
-}[locale] || { s1: '⚙️ Series 1: Pure Gear (35)', s2: '💻 Series 2: CAE Architecture (20)' };
+  ko: { s1: '⚙️ 시리즈 1: 기어 공학', s2: '💻 시리즈 2: CAE 아키텍처', s3: '🔬 시리즈 3: 심화·특수' },
+  en: { s1: '⚙️ Series 1: Pure Gear', s2: '💻 Series 2: CAE Architecture', s3: '🔬 Series 3: Advanced' },
+  de: { s1: '⚙️ Serie 1: Zahnradtechnik', s2: '💻 Serie 2: CAE-Architektur', s3: '🔬 Serie 3: Spezial' },
+  ja: { s1: '⚙️ シリーズ1: 歯車工学', s2: '💻 シリーズ2: CAE設計', s3: '🔬 シリーズ3: 深化・特殊' },
+}[locale] || { s1: '⚙️ Series 1: Pure Gear', s2: '💻 Series 2: CAE Architecture', s3: '🔬 Series 3: Advanced' };
 
 // 801px~1200px 중간 뷰포트용 콤팩트 레이블 매핑 (줄바꿈 방지)
 const tabLabelsCompact = {
-  ko: { s1: '⚙️ S1 기어 (35)', s2: '💻 S2 CAE (20)' },
-  en: { s1: '⚙️ S1 Pure Gear (35)', s2: '💻 S2 CAE (20)' },
-  de: { s1: '⚙️ S1 Zahnrad (35)', s2: '💻 S2 CAE (20)' },
-  ja: { s1: '⚙️ S1 歯車 (35)', s2: '💻 S2 CAE (20)' },
-}[locale] || { s1: '⚙️ S1 Pure Gear (35)', s2: '💻 S2 CAE (20)' };
+  ko: { s1: '⚙️ S1 기어', s2: '💻 S2 CAE', s3: '🔬 S3 심화' },
+  en: { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Adv' },
+  de: { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Spez' },
+  ja: { s1: '⚙️ S1 歯車', s2: '💻 S2 CAE', s3: '🔬 S3 深化' },
+}[locale] || { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Adv' };
 ---
 
 <!-- Starlight PageFrame.astro의 <header class="header"> 내부 슬롯이므로 루트는 div.header-inner 사용 (W3C landmark 중첩 방지) -->
@@ -56,6 +58,14 @@ const tabLabelsCompact = {
     >
       <span class="tab-label-full">{tabLabels.s2}</span>
       <span class="tab-label-compact">{tabLabelsCompact.s2}</span>
+    </a>
+    <a
+      href={s3HubUrl}
+      class:list={['series-tab-item', { active: isSeries3 }]}
+      aria-current={isSeries3 ? 'page' : undefined}
+    >
+      <span class="tab-label-full">{tabLabels.s3}</span>
+      <span class="tab-label-compact">{tabLabelsCompact.s3}</span>
     </a>
   </nav>
 

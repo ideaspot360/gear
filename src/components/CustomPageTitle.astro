@@ -8,6 +8,7 @@ const locale = Astro.props.locale || Astro.locals?.starlightRoute?.locale || 'ko
 
 const isSeries1 = pathname.includes('/series1-theory/');
 const isSeries2 = pathname.includes('/series2-architecture/');
+const isSeries3 = pathname.includes('/series3-advanced/');
 
 // 4개 국어 브레드크럼 다국어 레이블 및 링크 매핑
 const i18n = {
@@ -15,6 +16,7 @@ const i18n = {
     home: '홈',
     series1: '시리즈 1: 순수 기어 공학',
     series2: '시리즈 2: CAE 아키텍처',
+    series3: '시리즈 3: 심화·특수 이론',
     verified: '⚖️ 무결점 5중 검증',
     defaultReadingTime: '15분 독서',
   },
@@ -22,6 +24,7 @@ const i18n = {
     home: 'Home',
     series1: 'Series 1: Pure Gear Engineering',
     series2: 'Series 2: CAE Architecture',
+    series3: 'Series 3: Advanced Gear Theory',
     verified: '⚖️ 5-Layer Verified',
     defaultReadingTime: '15 min read',
   },
@@ -29,6 +32,7 @@ const i18n = {
     home: 'Startseite',
     series1: 'Serie 1: Reine Zahnradtechnik',
     series2: 'Serie 2: CAE-Architektur',
+    series3: 'Serie 3: Spezial- & Fortgeschritten',
     verified: '⚖️ 5-stufig verifiziert',
     defaultReadingTime: '15 Min. Lesezeit',
   },
@@ -36,6 +40,7 @@ const i18n = {
     home: 'ホーム',
     series1: 'シリーズ1: 純粋歯車工学',
     series2: 'シリーズ2: CAEアーキテクチャ',
+    series3: 'シリーズ3: 深化・特殊理論',
     verified: '⚖️ 無欠点5重検証',
     defaultReadingTime: '15分 読了',
   },
@@ -43,6 +48,7 @@ const i18n = {
   home: 'Home',
   series1: 'Series 1: Pure Gear Engineering',
   series2: 'Series 2: CAE Architecture',
+  series3: 'Series 3: Advanced Gear Theory',
   verified: '⚖️ 5-Layer Verified',
   defaultReadingTime: '15 min read',
 };
@@ -50,14 +56,20 @@ const i18n = {
 const homeUrl = `/${locale}/`;
 const s1HubUrl = `/${locale}/series1-theory/`;
 const s2HubUrl = `/${locale}/series2-architecture/`;
+const s3HubUrl = `/${locale}/series3-advanced/`;
 
 // 허브 대시보드 URL 판정 (브레드크럼 시리즈 링크 자기참조/중복 방지)
 const cleanPath = pathname.replace(/\/$/, '');
 const isS1Hub = cleanPath === s1HubUrl.replace(/\/$/, '');
 const isS2Hub = cleanPath === s2HubUrl.replace(/\/$/, '');
+const isS3Hub = cleanPath === s3HubUrl.replace(/\/$/, '');
 
 // 챕터별 표준 공학 규격 매핑
-const standardBadge = isSeries1 ? 'ISO 6336 / DIN 3960' : 'C++ OCC B-Rep & WebGL GPU';
+const standardBadge = isSeries2
+  ? 'C++ OCC B-Rep & WebGL GPU'
+  : isSeries3
+    ? 'ISO 23509 / ISO 6336 / VDI 2736'
+    : 'ISO 6336 / DIN 3960';
 const readingTime = (entry?.data as any)?.readingTime || i18n.defaultReadingTime;
 const pageTitle = entry?.data?.title || '';
 
@@ -93,6 +105,12 @@ if (pathname.includes('/part-a-spur/')) {
     {isSeries2 && !isS2Hub && (
       <>
         <a href={s2HubUrl}>{i18n.series2}</a>
+        <span class="sep">/</span>
+      </>
+    )}
+    {isSeries3 && !isS3Hub && (
+      <>
+        <a href={s3HubUrl}>{i18n.series3}</a>
         <span class="sep">/</span>
       </>
     )}

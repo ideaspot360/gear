@@ -11,38 +11,43 @@ const locale = Astro.props.locale || starlightRoute?.locale || 'ko';
 
 const toolsI18n = {
   ko: {
-    title: '⚡️ H-GEAR Studio 빠른 연동',
-    sim: '📐 치형 기하학 실시간 시뮬레이터',
-    export: '📥 ISO 6336 계산서 내보내기',
-    cad: '⚙️ 3D B-Rep CAD STEP 검증기',
+    title: '📚 시리즈 바로가기',
+    s1: '⚙️ 시리즈 1: 순수 기어 공학',
+    s2: '💻 시리즈 2: CAE/CAD 아키텍처',
+    s3: '🔬 시리즈 3: 심화·특수 이론',
+    about: '📖 검증 원칙 및 소개',
     reading: '독서 진행률',
   },
   en: {
-    title: '⚡️ H-GEAR Studio Quick Tools',
-    sim: '📐 Flank Geometry Live Simulator',
-    export: '📥 Export ISO 6336 Calculation Sheet',
-    cad: '⚙️ 3D B-Rep CAD STEP Inspector',
+    title: '📚 Browse Series',
+    s1: '⚙️ Series 1: Pure Gear Theory',
+    s2: '💻 Series 2: CAE/CAD Architecture',
+    s3: '🔬 Series 3: Advanced Theory',
+    about: '📖 Methodology & About',
     reading: 'Reading Progress',
   },
   de: {
-    title: '⚡️ H-GEAR Studio Schnellzugriff',
-    sim: '📐 Zahnflankengeometrie-Live-Simulator',
-    export: '📥 ISO 6336 Berechnungsblatt exportieren',
-    cad: '⚙️ 3D-B-Rep-CAD-STEP-Prüfer',
+    title: '📚 Serien-Navigation',
+    s1: '⚙️ Serie 1: Reine Zahnradtechnik',
+    s2: '💻 Serie 2: CAE/CAD-Architektur',
+    s3: '🔬 Serie 3: Spezialtheorie',
+    about: '📖 Prüfmethodik & Über uns',
     reading: 'Lesefortschritt',
   },
   ja: {
-    title: '⚡️ H-GEAR Studio クイックツール',
-    sim: '📐 歯形幾何学リアルタイムシミュレータ',
-    export: '📥 ISO 6336 計算書エクスポート',
-    cad: '⚙️ 3D B-Rep CAD STEP 検証機',
+    title: '📚 シリーズ移動',
+    s1: '⚙️ シリーズ1: 純粋歯車工学',
+    s2: '💻 シリーズ2: CAE/CAD設計',
+    s3: '🔬 シリーズ3: 深化・特殊理論',
+    about: '📖 検証方針と概要',
     reading: '読書進捗',
   },
 }[locale] || {
-  title: '⚡️ H-GEAR Studio Quick Tools',
-  sim: '📐 Flank Geometry Live Simulator',
-  export: '📥 Export ISO 6336 Calculation Sheet',
-  cad: '⚙️ 3D B-Rep CAD STEP Inspector',
+  title: '📚 Browse Series',
+  s1: '⚙️ Series 1: Pure Gear Theory',
+  s2: '💻 Series 2: CAE/CAD Architecture',
+  s3: '🔬 Series 3: Advanced Theory',
+  about: '📖 Methodology & About',
   reading: 'Reading Progress',
 };
 ---
@@ -71,12 +76,13 @@ const toolsI18n = {
         <!-- 2. 기본 Starlight On-This-Page Table of Contents -->
         <TableOfContents {...Astro.props} />
 
-        <!-- 3. H-GEAR STUDIO 엔지니어링 퀵 툴즈 박스 -->
+        <!-- 3. 시리즈 & 검증 원칙 바로가기 박스 -->
         <div class="quick-tools-box">
           <div class="quick-tools-title">{toolsI18n.title}</div>
-          <a href="https://gear.ideaspot360.com" target="_blank" rel="noopener">{toolsI18n.sim}</a>
-          <a href="https://gear.ideaspot360.com" target="_blank" rel="noopener">{toolsI18n.export}</a>
-          <a href="https://gear.ideaspot360.com" target="_blank" rel="noopener">{toolsI18n.cad}</a>
+          <a href={`/${locale}/series1-theory/`}>{toolsI18n.s1}</a>
+          <a href={`/${locale}/series2-architecture/`}>{toolsI18n.s2}</a>
+          <a href={`/${locale}/series3-advanced/`}>{toolsI18n.s3}</a>
+          <a href={`/${locale}/about/`}>{toolsI18n.about}</a>
         </div>
       </div>
     </div>

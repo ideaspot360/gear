@@ -11,11 +11,17 @@ const locale = Astro.props.locale || starlightRoute?.locale || 'ko';
 
 // 현재 URL 기반 활성 시리즈 결정
 const isSeries2 = pathname.includes('/series2-architecture/');
-const isSeries1 = pathname.includes('/series1-theory/') || (!isSeries2 && !pathname.includes('/series2'));
-const activeSeriesKeyword = isSeries2 ? 'series2-architecture' : 'series1-theory';
+const isSeries3 = pathname.includes('/series3-advanced/');
+const isSeries1 = pathname.includes('/series1-theory/') || (!isSeries2 && !isSeries3);
+const activeSeriesKeyword = isSeries2
+  ? 'series2-architecture'
+  : isSeries3
+    ? 'series3-advanced'
+    : 'series1-theory';
 
 const s1HubUrl = `/${locale}/series1-theory/`;
 const s2HubUrl = `/${locale}/series2-architecture/`;
+const s3HubUrl = `/${locale}/series3-advanced/`;
 
 // 현재 활성 시리즈에 해당하는 사이드바 최상위 그룹 추출
 const filteredSidebar = sidebar.filter((group: any) => {
@@ -34,18 +40,18 @@ const switcherTitles = {
 }[locale] || 'Series Selection';
 
 const mobileTabLabels = {
-  ko: { s1: '⚙️ Series 1: 기어 (35)', s2: '💻 Series 2: CAE (20)' },
-  en: { s1: '⚙️ Series 1: Pure Gear (35)', s2: '💻 Series 2: CAE (20)' },
-  de: { s1: '⚙️ Serie 1: Zahnrad (35)', s2: '💻 Serie 2: CAE (20)' },
-  ja: { s1: '⚙️ シリーズ1: 歯車 (35)', s2: '💻 シリーズ2: CAE (20)' },
-}[locale] || { s1: '⚙️ Series 1: Gear (35)', s2: '💻 Series 2: CAE (20)' };
+  ko: { s1: '⚙️ S1 기어', s2: '💻 S2 CAE', s3: '🔬 S3 심화' },
+  en: { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Adv' },
+  de: { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Spez' },
+  ja: { s1: '⚙️ S1 歯車', s2: '💻 S2 CAE', s3: '🔬 S3 深化' },
+}[locale] || { s1: '⚙️ S1 Gear', s2: '💻 S2 CAE', s3: '🔬 S3 Adv' };
 
 const desktopBadgeLabels = {
-  ko: { s1: '⚙️ SERIES 1: 순수 기어 공학', s2: '💻 SERIES 2: CAE/CAD 아키텍처' },
-  en: { s1: '⚙️ SERIES 1: PURE GEAR ENGINEERING', s2: '💻 SERIES 2: CAE/CAD ARCHITECTURE' },
-  de: { s1: '⚙️ SERIE 1: REINE ZAHNRADTECHNIK', s2: '💻 SERIE 2: CAE/CAD-ARCHITEKTUR' },
-  ja: { s1: '⚙️ シリーズ1: 純粋歯車工学', s2: '💻 シリーズ2: CAE/CADアーキテクチャ' },
-}[locale] || { s1: '⚙️ SERIES 1: PURE GEAR ENGINEERING', s2: '💻 SERIES 2: CAE/CAD ARCHITECTURE' };
+  ko: { s1: '⚙️ SERIES 1: 순수 기어 공학', s2: '💻 SERIES 2: CAE/CAD 아키텍처', s3: '🔬 SERIES 3: 심화·특수 이론' },
+  en: { s1: '⚙️ SERIES 1: PURE GEAR ENGINEERING', s2: '💻 SERIES 2: CAE/CAD ARCHITECTURE', s3: '🔬 SERIES 3: ADVANCED THEORY' },
+  de: { s1: '⚙️ SERIE 1: REINE ZAHNRADTECHNIK', s2: '💻 SERIE 2: CAE/CAD-ARCHITEKTUR', s3: '🔬 SERIE 3: SPEZIALTHEORIE' },
+  ja: { s1: '⚙️ シリーズ1: 純粋歯車工学', s2: '💻 シリーズ2: CAE/CADアーキテクチャ', s3: '🔬 シリーズ3: 深化・特殊理論' },
+}[locale] || { s1: '⚙️ SERIES 1: PURE GEAR ENGINEERING', s2: '💻 SERIES 2: CAE/CAD ARCHITECTURE', s3: '🔬 SERIES 3: ADVANCED THEORY' };
 ---
 
 <nav class="custom-sidebar" aria-label="Sidebar Navigation">
@@ -65,12 +71,18 @@ const desktopBadgeLabels = {
       >
         {mobileTabLabels.s2}
       </a>
+      <a
+        href={s3HubUrl}
+        class:list={['mobile-switch-tab', { active: isSeries3 }]}
+      >
+        {mobileTabLabels.s3}
+      </a>
     </div>
   </div>
 
   <!-- 2. 데스크톱 시리즈 헤더 뱃지 -->
   <div class="sidebar-series-badge sl-hidden md:sl-block">
-    {isSeries2 ? desktopBadgeLabels.s2 : desktopBadgeLabels.s1}
+    {isSeries2 ? desktopBadgeLabels.s2 : isSeries3 ? desktopBadgeLabels.s3 : desktopBadgeLabels.s1}
   </div>
 
   <!-- 3. Part별 지능형 독점 아코디언 컨테이너 -->
@@ -153,8 +165,8 @@ const desktopBadgeLabels = {
   }
   .switcher-buttons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
   }
   .mobile-switch-tab {
     display: flex;

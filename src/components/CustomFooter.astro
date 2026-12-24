@@ -6,34 +6,57 @@ import type { Props } from '@astrojs/starlight/props';
 const starlightRoute = Astro.locals?.starlightRoute || (Astro.props as any);
 const locale = (Astro.props.locale || starlightRoute?.locale || 'en') as string;
 
-const legalContent: Record<string, { copy: string; notice: string; linkLabel: string; href: string }> = {
+const legalContent: Record<
+  string,
+  {
+    copy: string;
+    notice: string;
+    links: Array<{ label: string; href: string }>;
+  }
+> = {
   ko: {
     copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
     notice:
       '본 사이트의 수식·수치·코드 및 기술 정보는 공학적 검증을 거쳐 작성되었으나, 규격 개정이나 편집 과정의 미세한 오차가 포함될 수 있으므로 실무 설계 적용 전 반드시 독립적인 교차 검증을 수행하시기 바랍니다.',
-    linkLabel: '법적 고지 및 데이터 이용 안내',
-    href: '/ko/legal/',
+    links: [
+      { label: '소개', href: '/ko/about/' },
+      { label: '문의 안내', href: '/ko/contact/' },
+      { label: '개인정보처리방침', href: '/ko/privacy/' },
+      { label: '법적 고지 및 데이터 이용 안내', href: '/ko/legal/' },
+    ],
   },
   en: {
     copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
     notice:
       'While all equations, numerical values, and code are carefully verified, minor discrepancies may arise from standard revisions or editorial updates; please perform independent engineering validation before production use.',
-    linkLabel: 'Legal Notice & Data Disclosures',
-    href: '/en/legal/',
+    links: [
+      { label: 'About', href: '/en/about/' },
+      { label: 'Contact', href: '/en/contact/' },
+      { label: 'Privacy Policy', href: '/en/privacy/' },
+      { label: 'Legal Notice & Data Disclosures', href: '/en/legal/' },
+    ],
   },
   de: {
     copy: '© 2026 H-GEAR STUDIO. Alle Rechte vorbehalten.',
     notice:
       'Trotz sorgfältiger fachlicher Prüfung können Angaben, Zahlenwerte oder Normbezüge im Einzelfall Abweichungen enthalten; vor einer konstruktiven oder fertigungstechnischen Anwendung ist stets eine eigenverantwortliche Gegenprüfung erforderlich.',
-    linkLabel: 'Rechtliche Hinweise & Datennutzung',
-    href: '/de/legal/',
+    links: [
+      { label: 'Über uns', href: '/de/about/' },
+      { label: 'Kontakt', href: '/de/contact/' },
+      { label: 'Datenschutzerklärung', href: '/de/privacy/' },
+      { label: 'Rechtliche Hinweise & Datennutzung', href: '/de/legal/' },
+    ],
   },
   ja: {
     copy: '© 2026 H-GEAR STUDIO. All rights reserved.',
     notice:
       '掲載の数式・数値データ・コードは厳密な検証を経て作成していますが、規格改定や編集上の誤差が含まれる場合がありますので、実務設計・量産適用前に必ず独立した技術検証を行ってください。',
-    linkLabel: '法的表記およびデータ利用案内',
-    href: '/ja/legal/',
+    links: [
+      { label: '当サイトについて', href: '/ja/about/' },
+      { label: 'お問い合わせ', href: '/ja/contact/' },
+      { label: 'プライバシーポリシー', href: '/ja/privacy/' },
+      { label: '法的表記およびデータ利用案内', href: '/ja/legal/' },
+    ],
   },
 };
 
@@ -42,11 +65,15 @@ const current = legalContent[locale] || legalContent.en;
 
 <Default {...Astro.props} />
 
-<div class="hgear-legal-footer" role="contentinfo" aria-label={current.linkLabel}>
+<div class="hgear-legal-footer" role="contentinfo" aria-label={current.links[3].label}>
   <div class="hgear-legal-top">
     <span class="hgear-legal-copy">{current.copy}</span>
-    <span class="hgear-legal-sep" aria-hidden="true">·</span>
-    <a class="hgear-legal-link" href={current.href}>{current.linkLabel}</a>
+    {current.links.map((item) => (
+      <>
+        <span class="hgear-legal-sep" aria-hidden="true">·</span>
+        <a class="hgear-legal-link" href={item.href}>{item.label}</a>
+      </>
+    ))}
   </div>
   <p class="hgear-legal-notice">{current.notice}</p>
 </div>

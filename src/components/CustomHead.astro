@@ -1,8 +1,75 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+
+const siteOrigin = 'https://gear.ideaspot360.com';
+const starlightRoute = Astro.locals?.starlightRoute || (Astro.props as any);
+const entry = starlightRoute?.entry || (Astro.props as any)?.entry;
+const locale = (Astro.props as any)?.locale || starlightRoute?.locale || 'en';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImageUrl = `${siteOrigin}/og-image.png`;
+const pageTitle = entry?.data?.title || 'H-GEAR STUDIO Engineering';
+const pageDesc =
+  entry?.data?.description ||
+  'Official Multi-Language Technical Whitepaper & Gear Engineering Knowledge Base';
+const publishedAt = (entry?.data as any)?.published_at as string | undefined;
+const isArticle =
+  Astro.url.pathname.includes('/series1-theory/') ||
+  Astro.url.pathname.includes('/series2-architecture/') ||
+  Astro.url.pathname.includes('/series3-advanced/');
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'H-GEAR STUDIO',
+  url: siteOrigin,
+  logo: `${siteOrigin}/favicon.svg`,
+};
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'H-GEAR STUDIO Engineering',
+  url: `${siteOrigin}/${locale}/`,
+  inLanguage: locale,
+};
+
+const articleLd = isArticle
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: pageTitle,
+      description: pageDesc,
+      url: canonicalUrl,
+      inLanguage: locale,
+      image: ogImageUrl,
+      ...(publishedAt ? { datePublished: publishedAt.replace(' ', 'T') + '+09:00' } : {}),
+      author: {
+        '@type': 'Organization',
+        name: 'H-GEAR STUDIO Engineering',
+        url: `${siteOrigin}/${locale}/about/`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'H-GEAR STUDIO',
+        url: siteOrigin,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteOrigin}/favicon.svg`,
+        },
+      },
+    }
+  : null;
 ---
 
 <Default><slot /></Default>
+
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content={ogImageUrl} />
+<script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+{articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />}
 
 <script>
   import PhotoSwipe from 'photoswipe';
