@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">제3-08장. 반경차 비율(Δρ/ρ₁)에 따른 등가 곡률 증대 효과</text>
+  <text x="36" y="66" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="13.5" fill="#cbd5e1">기준 제원: mₙ = 4 mm, z₁ = 18, z₂ = 54, β = 25°, b = 80 mm (동등 인볼류트 피치점 ρ_eff,inv = 11.10 mm 대비)</text>
+
+  <!-- Chart Card -->
+  <rect x="28" y="108" width="650" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="140" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">원호 반경차 비율 Δρ/ρ₁ vs 등가 곡률반경 ρ_eff [mm]</text>
+
+  <line x1="92.0" y1="488.0" x2="646.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="492.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">0</text><line x1="92.0" y1="434.3" x2="646.0" y2="434.3" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="438.3" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">20</text><line x1="92.0" y1="380.7" x2="646.0" y2="380.7" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="384.7" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">40</text><line x1="92.0" y1="327.0" x2="646.0" y2="327.0" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="331.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">60</text><line x1="92.0" y1="273.3" x2="646.0" y2="273.3" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="277.3" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">80</text><line x1="92.0" y1="219.7" x2="646.0" y2="219.7" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="223.7" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">100</text><line x1="92.0" y1="166.0" x2="646.0" y2="166.0" stroke="#e2e8f0" stroke-width="1"/><text x="82.0" y="170.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="end">120</text><line x1="92.0" y1="166.0" x2="92.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="92.0" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.03</text><line x1="202.8" y1="166.0" x2="202.8" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="202.8" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.06</text><line x1="313.6" y1="166.0" x2="313.6" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="313.6" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.09</text><line x1="424.4" y1="166.0" x2="424.4" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="424.4" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.12</text><line x1="535.2" y1="166.0" x2="535.2" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="535.2" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.15</text><line x1="646.0" y1="166.0" x2="646.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="646.0" y="508.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">0.18</text>
+  <line x1="92.0" y1="166.0" x2="92.0" y2="488.0" stroke="#334155" stroke-width="1.8"/>
+  <line x1="92.0" y1="488.0" x2="646.0" y2="488.0" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Involute baseline -->
+  <line x1="92.0" y1="458.2" x2="646.0" y2="458.2" stroke="#64748b" stroke-width="2.6" stroke-dasharray="8,5"/>
+  <!-- Novikov curve -->
+  <polyline points="121.5,194.8 130.3,211.4 139.0,226.1 147.8,239.3 156.5,251.1 165.3,261.9 174.0,271.6 182.7,280.6 191.5,288.7 200.2,296.3 209.0,303.2 217.7,309.6 226.4,315.6 235.2,321.2 243.9,326.4 252.7,331.2 261.4,335.8 270.1,340.1 278.9,344.1 287.6,347.9 296.4,351.5 305.1,354.9 313.8,358.1 322.6,361.1 331.3,364.0 340.1,366.8 348.8,369.4 357.6,371.9 366.3,374.3 375.0,376.6 383.8,378.8 392.5,380.9 401.3,382.9 410.0,384.8 418.7,386.7 427.5,388.4 436.2,390.1 445.0,391.8 453.7,393.4 462.4,394.9 471.2,396.4 479.9,397.8 488.7,399.1 497.4,400.5 506.1,401.8 514.9,403.0 523.6,404.2 532.4,405.3 541.1,406.5 549.9,407.6 558.6,408.6 567.3,409.6 576.1,410.6 584.8,411.6 593.6,412.5 602.3,413.4 611.0,414.3 619.8,415.2 628.5,416.0 637.3,416.8 646.0,417.6" fill="none" stroke="#2563eb" stroke-width="3.6"/>
+  <circle cx="128.9" cy="208.9" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/><rect x="142.9" y="186.9" width="46" height="19" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#fecaca" stroke-width="0.9"/><text x="165.9" y="200.9" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">104.0</text><circle cx="276.7" cy="343.1" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/><rect x="286.7" y="315.1" width="46" height="19" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#fecaca" stroke-width="0.9"/><text x="309.7" y="329.1" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">54.0</text><circle cx="535.2" cy="405.7" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/><rect x="525.2" y="373.7" width="46" height="19" rx="3" fill="#ffffff" fill-opacity="0.94" stroke="#fecaca" stroke-width="0.9"/><text x="548.2" y="387.7" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">30.7</text>
+
+  <text x="369.0" y="534.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle">반경차 비율 Δρ / ρ₁ = (ρ₂ − ρ₁) / ρ₁</text>
+  <text x="44" y="327.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 44 327.0)">등가 곡률반경 ρ_eff [mm]</text>
+
+  <!-- Legend -->
+  <line x1="76" y1="556" x2="104" y2="556" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="112" y="560" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.2" fill="#0f172a">노비코프 원호 ρ_eff,arc [mm]</text>
+  <line x1="364" y1="556" x2="392" y2="556" stroke="#64748b" stroke-width="2.6" stroke-dasharray="8,5"/>
+  <text x="400" y="560" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.2" fill="#0f172a">인볼류트 피치점 ρ_eff,inv = 11.10 mm</text>
+
+  <!-- Right Card -->
+  <rect x="698" y="108" width="394" height="464" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="720" y="144" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">설계 트레이드오프 요약</text>
+
+  <rect x="718" y="168" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="202" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">Δρ↓ → 면압↓ (중심거리 오차 허용↓)</text>
+  <text x="734" y="228" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569">Δρ/ρ₁ = 0.04 → ρ_eff = 104.0 mm (9.37×)</text>
+
+  <rect x="718" y="266" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="300" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">Δρ↑ → 중심거리 편차 강인성↑ (면압↑)</text>
+  <text x="734" y="326" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569">Δρ/ρ₁ = 0.15 → ρ_eff = 30.7 mm (2.76×)</text>
+
+  <rect x="718" y="364" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="398" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">헬리컬 겹침률 ε_β ≥ 1.2 필수 (연속 전달)</text>
+  <text x="734" y="424" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569">b = 80 mm, pₓ = 29.74 mm → ε_β = 2.69</text>
+
+  <rect x="718" y="462" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="496" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">주의: 실운전은 국소 점접촉(타원 접촉)임</text>
+  <text x="734" y="522" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#475569">σ_H ratio = √(ρ_inv / ρ_arc) [idealized]</text>
+</svg>

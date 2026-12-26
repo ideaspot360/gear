@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">第3-07章. サイクロイド vs インボリュート：圧力角と曲率比較</text>
+  <text x="36" y="66" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="14" fill="#cbd5e1">接触位置に応じた瞬間圧力角 α(φ) = φ/2 の変化と一定 20° インボリュートの対比</text>
+
+  <!-- Chart Card -->
+  <rect x="28" y="108" width="650" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="140" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">転がり円中心角 φ に対する瞬間圧力角 α の比較</text>
+
+  <line x1="92.0" y1="488.0" x2="646.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="492.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">0°</text><line x1="92.0" y1="442.0" x2="646.0" y2="442.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="446.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">5°</text><line x1="92.0" y1="396.0" x2="646.0" y2="396.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="400.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">10°</text><line x1="92.0" y1="350.0" x2="646.0" y2="350.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="354.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">15°</text><line x1="92.0" y1="304.0" x2="646.0" y2="304.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="308.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">20°</text><line x1="92.0" y1="258.0" x2="646.0" y2="258.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="262.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">25°</text><line x1="92.0" y1="212.0" x2="646.0" y2="212.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="216.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">30°</text><line x1="92.0" y1="166.0" x2="646.0" y2="166.0" stroke="#e2e8f0" stroke-width="1"/><text x="80.0" y="170.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="end">35°</text><line x1="92.0" y1="166.0" x2="92.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="92.0" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">0°</text><line x1="184.3" y1="166.0" x2="184.3" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="184.3" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">10°</text><line x1="276.7" y1="166.0" x2="276.7" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="276.7" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">20°</text><line x1="369.0" y1="166.0" x2="369.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="369.0" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">30°</text><line x1="461.3" y1="166.0" x2="461.3" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="461.3" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">40°</text><line x1="553.7" y1="166.0" x2="553.7" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="553.7" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">50°</text><line x1="646.0" y1="166.0" x2="646.0" y2="488.0" stroke="#e2e8f0" stroke-width="1"/><text x="646.0" y="510.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" fill="#475569" text-anchor="middle">60°</text>
+  <line x1="92.0" y1="166.0" x2="92.0" y2="488.0" stroke="#334155" stroke-width="1.8"/>
+  <line x1="92.0" y1="488.0" x2="646.0" y2="488.0" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Curves -->
+  <polyline points="92.0,304.0 646.0,304.0" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="8,5"/>
+  <polyline points="92.0,488.0 646.0,212.0" fill="none" stroke="#2563eb" stroke-width="3.6"/>
+  <circle cx="461.3" cy="304.0" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="464.3" y1="309.0" x2="479.3" y2="346.0" stroke="#dc2626" stroke-width="1.3"/>
+  <rect x="425.3" y="346.0" width="132" height="24" rx="4" fill="#ffffff" fill-opacity="0.96" stroke="#fecaca" stroke-width="1"/>
+  <text x="491.3" y="362.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">φ = 40°, α = 20°</text>
+
+  <text x="369.0" y="536.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">転がり円中心角 φ [deg]  (ピッチ点 P: φ = 0°)</text>
+  <text x="46" y="327.0" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" transform="rotate(-90 46 327.0)">圧力角 α [deg]</text>
+
+  <!-- Legend -->
+  <line x1="88" y1="556" x2="118" y2="556" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="126" y="560" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#0f172a">サイクロイド: α = φ/2 (線形変化)</text>
+  <line x1="386" y1="556" x2="416" y2="556" stroke="#64748b" stroke-width="3" stroke-dasharray="8,5"/>
+  <text x="424" y="560" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#0f172a">標準インボリュート: α = 20° (一定)</text>
+
+  <!-- Right Comparison Card (widened to prevent overflow in all 4 langs) -->
+  <rect x="698" y="108" width="394" height="464" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="720" y="144" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">接触曲率と実務設計の比較</text>
+
+  <rect x="718" y="168" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="202" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">凸-凹接触 (r_c &lt; r/2) → 低いヘルツ面圧</text>
+  <text x="734" y="228" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.8" fill="#475569">κ_e &gt; 0 (convex),  κ_h &lt; 0 (concave)</text>
+
+  <rect x="718" y="266" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="300" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">少歯数に有利 (z = 3〜6 可能、切下げなし)</text>
+  <text x="734" y="326" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.8" fill="#475569">r_c = r / 2 ⇒ ρ_h → ∞ (straight flank)</text>
+
+  <rect x="718" y="364" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="398" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">中心距離誤差に敏感 (時計・ルーツブロワ用途)</text>
+  <text x="734" y="424" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.8" fill="#475569">Δa ≠ 0 ⇒ ω₁ / ω₂ ≠ const</text>
+
+  <rect x="718" y="462" width="354" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="734" y="496" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="600" fill="#1e293b">ピッチ点 P で α = 0° → ラジアル分離力が最小</text>
+  <text x="734" y="522" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="11.8" fill="#475569">F_r = F_t · tan(α) = 0  at  φ = 0°</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+  <rect width="1120" height="620" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">제3-08장. 노비코프(Novikov) 원호 기어 등각 접촉 기하학</text>
+  <text x="36" y="66" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="13.5" fill="#cbd5e1">볼록 피니언(ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>)과 오목 휠(ρ<tspan baseline-shift="sub" font-size="72%">2</tspan>, ρ<tspan baseline-shift="sub" font-size="72%">2</tspan> &gt; ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>)의 법선 단면 등각(Conformal) 원호 맞물림과 축방향 이동 접촉</text>
+
+  <!-- Left Panel -->
+  <rect x="28" y="108" width="540" height="482" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="138" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0f172a">볼록-오목 등각 원호 접촉 단면 (Normal Section)</text>
+
+  <!-- Pitch line -->
+  <line x1="62" y1="378.0" x2="532" y2="378.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <text x="68" y="400.0" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" fill="#64748b">피치선 (αₙ)</text>
+
+  <!-- Centerline vertical through P -->
+  <line x1="330.0" y1="185" x2="330.0" y2="495" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,4"/>
+
+  <!-- Line of contact normal C2 -> P -> K -->
+  <line x1="361.8" y1="394.9" x2="248.8" y2="334.8" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Concave wheel arc (green) & Convex pinion arc (blue) -->
+  <polyline points="301.69,281.88 299.47,283.09 297.27,284.35 295.10,285.65 292.95,286.99 290.83,288.37 288.73,289.79 286.67,291.26 284.63,292.77 282.63,294.31 280.66,295.90 278.71,297.52 276.80,299.18 274.93,300.88 273.08,302.62 271.28,304.39 269.50,306.20 267.77,308.04 266.07,309.92 264.41,311.83 262.78,313.77 261.20,315.74 259.65,317.75 258.14,319.79 256.68,321.85 255.25,323.94 253.87,326.06 252.53,328.21 251.23,330.39 249.98,332.58 248.77,334.81 247.60,337.06 246.48,339.33 245.40,341.62 244.37,343.93 243.39,346.26 242.45,348.61 241.56,350.98 240.71,353.37 239.91,355.77 239.16,358.19 238.46,360.62 237.81,363.07 237.20,365.53 236.65,368.00 236.14,370.48 235.68,372.97 235.27,375.47 234.91,377.97 234.60,380.48 234.34,383.00 234.13,385.53 233.97,388.05 233.86,390.58 233.80,393.11 233.79,395.65 233.83,398.18 233.92,400.71 234.06,403.24 234.25,405.76 234.49,408.28" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="301.57,290.50 299.34,291.26 297.13,292.07 294.94,292.94 292.78,293.87 290.63,294.85 288.52,295.88 286.43,296.97 284.37,298.11 282.34,299.31 280.34,300.55 278.38,301.85 276.44,303.19 274.55,304.59 272.69,306.03 270.86,307.52 269.08,309.06 267.33,310.64 265.63,312.27 263.97,313.94 262.35,315.65 260.78,317.40 259.25,319.19 257.77,321.02 256.33,322.89 254.95,324.79 253.61,326.73 252.32,328.70 251.09,330.71 249.90,332.74 248.77,334.81 247.69,336.90 246.66,339.02 245.69,341.17 244.78,343.34 243.92,345.53 243.12,347.74 242.37,349.98 241.68,352.23 241.05,354.50 240.48,356.78 239.97,359.08 239.51,361.39 239.12,363.71 238.78,366.04 238.50,368.38 238.29,370.73 238.13,373.08 238.04,375.43 238.00,377.79 238.02,380.14 238.11,382.49 238.25,384.84 238.46,387.19 238.73,389.53 239.05,391.86 239.44,394.19 239.88,396.50 240.38,398.80 240.94,401.09 241.56,403.36" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Centers & Contact point -->
+  <circle cx="330.0" cy="378.0" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="361.8" cy="394.9" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="248.8" cy="334.8" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Clean non-overlapping callout pills -->
+  <!-- Convex pinion label (lower-left open space, exact anchor on blue arc) -->
+  <line x1="239.4" y1="394.0" x2="180" y2="452" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="64" y="452" width="166" height="26" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="147" y="469" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">피니언 볼록 치면 (ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>)</text>
+
+  <!-- Concave wheel label (upper-left open space, exact anchor on green arc) -->
+  <line x1="286.5" y1="291.3" x2="210" y2="208" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="64" y="182" width="166" height="26" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="147" y="199" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="middle">휠 오목 치면 (ρ<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text>
+
+  <!-- Contact point K label (upper-right open space) -->
+  <line x1="253.8" y1="329.8" x2="346" y2="246" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="346" y="232" width="182" height="26" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="437" y="249" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">접촉점 K (압력각 αₙ)</text>
+
+  <!-- Pitch point P label (directly right-above P, zero crossing with Oc2) -->
+  <line x1="336.0" y1="376.0" x2="392" y2="352" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="392" y="338" width="144" height="26" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="464" y="355" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">피치점 P (O<tspan baseline-shift="sub" font-size="72%">c1</tspan>)</text>
+
+  <!-- C2 label (lower-right below pitch line, zero crossing with P leader) -->
+  <line x1="365.8" y1="398.9" x2="392" y2="462" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="392" y="450" width="144" height="26" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="464" y="467" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="middle">O<tspan baseline-shift="sub" font-size="72%">c2</tspan> (Δρ = ρ<tspan baseline-shift="sub" font-size="72%">2</tspan> − ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>)</text>
+
+  <!-- Legend bar -->
+  <line x1="48" y1="554" x2="72" y2="554" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="78" y="558" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" fill="#1e293b">ρ<tspan baseline-shift="sub" font-size="72%">1</tspan> (볼록)</text>
+  <line x1="210" y1="554" x2="234" y2="554" stroke="#15803d" stroke-width="4.5"/>
+  <text x="240" y="558" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" fill="#1e293b">ρ<tspan baseline-shift="sub" font-size="72%">2</tspan> (오목)</text>
+  <line x1="380" y1="554" x2="404" y2="554" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="410" y="558" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="11" fill="#1e293b">작용선 (αₙ)</text>
+
+  <!-- Right Info Cards (wide padding) -->
+  <rect x="594" y="108" width="498" height="148" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="618" y="142" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">1. 등가 곡률반경 증대 원리</text>
+  <text x="618" y="182" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">1/ρ_eff = 1/ρ<tspan baseline-shift="sub" font-size="72%">1</tspan> − 1/ρ<tspan baseline-shift="sub" font-size="72%">2</tspan> = Δρ/(ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>ρ<tspan baseline-shift="sub" font-size="72%">2</tspan>)</text>
+  <text x="618" y="218" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" fill="#334155">인볼류트(합)와 달리 곡률을 빼서 접촉 응력 대폭 저감</text>
+
+  <rect x="594" y="275" width="498" height="148" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="618" y="309" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#14532d">2. 정면 물림률 0 → 헬리컬 필수</text>
+  <text x="618" y="349" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#15803d">ε<tspan baseline-shift="sub" font-size="72%">α</tspan> = 0,   ε<tspan baseline-shift="sub" font-size="72%">β</tspan> = b / pₓ &gt; 1.2</text>
+  <text x="618" y="385" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" fill="#334155">순간 점접촉이 치폭을 따라 축방향으로 연속 이동</text>
+
+  <rect x="594" y="442" width="498" height="148" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="618" y="476" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#7f1d1d">3. 중심거리 오차 보상 설계</text>
+  <text x="618" y="516" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#b91c1c">Δρ = ρ<tspan baseline-shift="sub" font-size="72%">2</tspan> − ρ<tspan baseline-shift="sub" font-size="72%">1</tspan>  (통상 0.04~0.12 mₙ)</text>
+  <text x="618" y="552" font-family="Malgun Gothic, Noto Sans CJK KR, Segoe UI, sans-serif" font-size="12.5" fill="#334155">약간의 반경차로 중심거리 편차·조립 오차 흡수</text>
+</svg>
