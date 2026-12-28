@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Ch 3-10. Ravigneaux Two-Plane Architecture &amp; 4F1R Clutch Matrix</text>
+  <text x="36" y="66" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#cbd5e1">Two sun gears (Ss, Sl) and short/long planets (Ps, Pl) sharing carrier (C) and ring (R)</text>
+
+  <!-- Card A: Two-Plane Mesh -->
+  <rect x="28" y="106" width="1064" height="198" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="136" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#0f172a">A. Axial-Offset Two-Plane Mesh Paths (zSs=24, zSl=30, zPs=15, zPl=21, zR=72)</text>
+
+  <!-- Plane 1 Box -->
+  <rect x="52" y="154" width="490" height="104" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="297" y="178" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Plane 1 (Double-Planet: Ss → Ps → Pl → R)</text>
+  <rect x="74" y="192" width="76" height="32" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="112" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Ss (24)</text>
+  <line x1="150" y1="208" x2="180" y2="208" stroke="#1e3a8a" stroke-width="2"/><polygon points="180,203 190,208 180,213" fill="#1e3a8a"/>
+  <rect x="192" y="192" width="76" height="32" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Ps (15)</text>
+  <line x1="268" y1="208" x2="298" y2="208" stroke="#1e3a8a" stroke-width="2"/><polygon points="298,203 308,208 298,213" fill="#1e3a8a"/>
+  <rect x="310" y="192" width="76" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="348" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#78350f" text-anchor="middle">Pl (21)</text>
+  <line x1="386" y1="208" x2="416" y2="208" stroke="#1e3a8a" stroke-width="2"/><polygon points="416,203 426,208 416,213" fill="#1e3a8a"/>
+  <rect x="428" y="192" width="90" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="473" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#14532d" text-anchor="middle">R (72)</text>
+  <text x="297" y="246" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">i0s = +zR / zSs = +72 / 24 = +3.00 (same dir.)</text>
+
+  <!-- Plane 2 Box -->
+  <rect x="578" y="154" width="490" height="104" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="823" y="178" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">Plane 2 (Single-Planet: Sl → Pl → R)</text>
+  <rect x="634" y="192" width="90" height="32" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="679" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">Sl (30)</text>
+  <line x1="724" y1="208" x2="764" y2="208" stroke="#7f1d1d" stroke-width="2"/><polygon points="764,203 774,208 764,213" fill="#7f1d1d"/>
+  <rect x="776" y="192" width="90" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="821" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#78350f" text-anchor="middle">Pl (21)</text>
+  <line x1="866" y1="208" x2="906" y2="208" stroke="#7f1d1d" stroke-width="2"/><polygon points="906,203 916,208 906,213" fill="#7f1d1d"/>
+  <rect x="918" y="192" width="90" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="963" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#14532d" text-anchor="middle">R (72)</text>
+  <text x="823" y="246" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">i0l = -zR / zSl = -72 / 30 = -2.40 (reversed)</text>
+
+  <!-- Dedicated bottom note row in Card A -->
+  <text x="560" y="286" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Shared Long Planet (Pl) &amp; Carrier (C)  |  Triangle layout: a(O-Ps)=19.5m, a(O-Pl)=25.5m, a(Ps-Pl)=18.0m, γ=44.73°</text>
+
+  <!-- Card B: Clutch Matrix -->
+  <rect x="28" y="320" width="1064" height="256" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="346" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#0f172a">B. 4F1R Automatic Transmission Clutch &amp; Brake Matrix (Output: Ring R)</text>
+
+  <!-- Header row -->
+  <rect x="52" y="354" width="1016" height="26" rx="4" fill="#1e293b"/>
+  <text x="140" y="372" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">Range</text>
+  <text x="345" y="372" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">Input Element</text>
+  <text x="580" y="372" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">Held / Locked</text>
+  <text x="790" y="372" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">Ratio (i)</text>
+  <text x="975" y="372" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">Output (@2000 rpm)</text>
+
+  <rect x="52" y="382" width="1016" height="32" rx="4" fill="#eff6ff" stroke="#e2e8f0" stroke-width="1"/><text x="140" y="403" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">1st (Low)</text><text x="345" y="403" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Small Sun Ss (C1)</text><text x="580" y="403" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Carrier C (B1)</text><text x="790" y="403" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">+3.0000</text><text x="975" y="403" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">666.7 rpm</text><rect x="52" y="418" width="1016" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><text x="140" y="439" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">2nd</text><text x="345" y="439" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Small Sun Ss (C1)</text><text x="580" y="439" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Large Sun Sl (B2)</text><text x="790" y="439" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">+1.5882</text><text x="975" y="439" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">1,259.3 rpm</text><rect x="52" y="454" width="1016" height="32" rx="4" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1"/><text x="140" y="475" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">3rd (Direct)</text><text x="345" y="475" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Ss + Sl (C1+C2)</text><text x="580" y="475" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Direct Lock</text><text x="790" y="475" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">+1.0000</text><text x="975" y="475" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">2,000.0 rpm</text><rect x="52" y="490" width="1016" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/><text x="140" y="511" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">4th (OD)</text><text x="345" y="511" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Carrier C (C3)</text><text x="580" y="511" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Large Sun Sl (B2)</text><text x="790" y="511" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">+0.7059</text><text x="975" y="511" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">2,833.3 rpm</text><rect x="52" y="526" width="1016" height="32" rx="4" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1"/><text x="140" y="547" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Reverse</text><text x="345" y="547" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Large Sun Sl (C2)</text><text x="580" y="547" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="middle">Carrier C (B1)</text><text x="790" y="547" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">-2.4000</text><text x="975" y="547" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">-833.3 rpm</text>
+</svg>

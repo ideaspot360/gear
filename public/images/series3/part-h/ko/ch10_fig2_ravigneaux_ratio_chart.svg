@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">제3-10장. 라비뇨 4F1R 기어비 분포 및 단간비(Step Ratio) 설계 요약</text>
+  <text x="36" y="66" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="13.5" fill="#cbd5e1">기준 제원 zSs=24, zSl=30, zPs=15, zPl=21, zR=72, Np=3 (Ratio Spread = 4.25)</text>
+
+  <!-- Left Chart Card -->
+  <rect x="28" y="108" width="666" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">변속단별 기어비 (양수: 전진, 음수: 후진)</text>
+  <text x="108" y="166" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="start">기어비 i = ω_in / ω_R</text>
+
+  <line x1="108" y1="490.0" x2="626" y2="490.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="494.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">-3</text><line x1="108" y1="442.0" x2="626" y2="442.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="446.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">-2</text><line x1="108" y1="394.0" x2="626" y2="394.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="398.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">-1</text><line x1="108" y1="346.0" x2="626" y2="346.0" stroke="#334155" stroke-width="2.0"/><text x="96" y="350.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">+0</text><line x1="108" y1="298.0" x2="626" y2="298.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="302.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">+1</text><line x1="108" y1="250.0" x2="626" y2="250.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="254.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">+2</text><line x1="108" y1="202.0" x2="626" y2="202.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="206.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#475569" text-anchor="end">+3</text>
+  <line x1="108" y1="178" x2="108" y2="490" stroke="#334155" stroke-width="1.8"/>
+  <rect x="136" y="202.0" width="60" height="144.0" rx="4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2"/><text x="166" y="193.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">+3.00</text><text x="166" y="520" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">1단</text><rect x="234" y="269.8" width="60" height="76.2" rx="4" fill="#2563eb" stroke="#1e40af" stroke-width="1.2"/><text x="264" y="260.8" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">+1.59</text><text x="264" y="520" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">2단</text><rect x="332" y="298.0" width="60" height="48.0" rx="4" fill="#0d9488" stroke="#0f766e" stroke-width="1.2"/><text x="362" y="289.0" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+1.00</text><text x="362" y="520" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">3단</text><rect x="430" y="312.1" width="60" height="33.9" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/><text x="460" y="303.1" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#14532d" text-anchor="middle">+0.71</text><text x="460" y="520" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">4단</text><rect x="528" y="346.0" width="60" height="115.2" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/><text x="558" y="479.2" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">-2.40</text><text x="558" y="520" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">후진</text>
+
+  <!-- Right KPI Card -->
+  <rect x="716" y="108" width="376" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="740" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">핵심 기하·변속 검증 수치</text>
+
+  <rect x="738" y="164" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="188" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#64748b">기어비 폭 (Ratio Spread)</text>
+  <text x="756" y="216" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">4.25 : 1</text>
+  <text x="756" y="236" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="11.5" fill="#334155">i1 / i4 = 3.0000 / 0.7059</text>
+
+  <rect x="738" y="264" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="288" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#64748b">단간비 (Step Ratios)</text>
+  <text x="756" y="316" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#0f766e">1.89 / 1.59 / 1.42</text>
+  <text x="756" y="336" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="11.5" fill="#334155">1→2, 2→3, 3→4 점감 기어 계단</text>
+
+  <rect x="738" y="364" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="388" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#64748b">4단 공전 소선기어 비</text>
+  <text x="756" y="416" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#b45309">ωSs / ωC = 2.25×</text>
+  <text x="756" y="436" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="11.5" fill="#334155">고속 영역 Ss 공회전 속도 검토 필수</text>
+
+  <rect x="738" y="464" width="332" height="84" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.3"/>
+  <text x="756" y="488" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="12" fill="#166534">등간격·간극 조건 (Np=3)</text>
+  <text x="756" y="516" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#15803d">PASS (34, 16)</text>
+  <text x="756" y="536" font-family="Noto Sans CJK KR, Malgun Gothic, Segoe UI, sans-serif" font-size="11" fill="#166534">(zSl+zR)/3=34, (zR-zSs)/3=16, Ps-R=7.0m</text>
+</svg>
