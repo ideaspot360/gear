@@ -14,9 +14,10 @@
 
 export const GISCUS_CONFIG = {
   repo: 'ideaspot360/gear',
-  repoId: (import.meta.env.PUBLIC_GISCUS_REPO_ID as string | undefined)?.trim() || '',
+  repoId: (import.meta.env.PUBLIC_GISCUS_REPO_ID as string | undefined)?.trim() || 'R_kgDOVoWy8A',
   category: (import.meta.env.PUBLIC_GISCUS_CATEGORY as string | undefined)?.trim() || 'General',
-  categoryId: (import.meta.env.PUBLIC_GISCUS_CATEGORY_ID as string | undefined)?.trim() || '',
+  categoryId:
+    (import.meta.env.PUBLIC_GISCUS_CATEGORY_ID as string | undefined)?.trim() || 'DIC_kwDOVoWy8M4DOkDV',
   mapping: 'specific',
   term: 'hgear-guestbook-v1',
   strict: '0',
