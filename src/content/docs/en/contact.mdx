@@ -1,27 +1,37 @@
 ---
 title: Contact & Errata
-description: How to report equation errors, standard updates, or technical feedback for H-GEAR STUDIO Engineering via the upcoming guestbook
+description: Public guestbook (Giscus), private inquiry form (Web3Forms), and errata reporting guidelines for H-GEAR STUDIO Engineering
 status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
-tags: ["contact", "errata", "feedback", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com"]
-verification_date: "2026-12-24"
+tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://web3forms.com"]
+verification_date: "2026-12-28"
 sidebar:
   hidden: true
 ---
-We welcome technical errata reports, updated international standard references, and multilingual terminology corrections for **H-GEAR STUDIO Engineering**.
+import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateContactForm from '../../../components/PrivateContactForm.astro';
 
-## 1. Guestbook Channel
+We welcome technical errata reports, updated international standard references, engineering questions, and collaboration inquiries for **H-GEAR STUDIO Engineering**. To prevent spam while keeping corrections transparent, inquiries are separated into a **public guestbook (Giscus)** and a **private inquiry form (Web3Forms)**.
 
-To prevent spam and maintain a transparent correction history, inquiries and errata reports will be collected through an **integrated blog guestbook** rather than a publicly listed email address.
+## 1. Public Guestbook & Technical Q&A (Giscus)
 
-- **Status**: Guestbook integration is planned for an upcoming update and will be linked directly on this page once live.
+Post public questions, errata reports, or standard update notes below. Entries are stored in GitHub Discussions so the technical correction history stays transparent across all four language editions.
+
 - **Helpful details to include when reporting an issue**:
   - Document URL or chapter number (e.g., `series1-theory/part-a-spur/03-meshing-kinematics`)
   - Language version (`en` / `ko` / `de` / `ja`)
   - Exact equation, table, or diagram location along with supporting reference (ISO/DIN/AGMA/KS/JIS clause or derivation)
 
-## 2. Review Principle
+<GiscusGuestbook lang="en" />
+
+## 2. Private Inquiry Form (Web3Forms)
+
+Use the form below for private technical questions, licensing, or collaboration requests that should not appear in a public thread. The administrator email address is never exposed on this page.
+
+<PrivateContactForm lang="en" />
+
+## 3. Review Principle
 
 Every verified engineering correction is checked from first principles, synchronized across all four language editions, passed through the verification pipeline, and deployed to the live site.

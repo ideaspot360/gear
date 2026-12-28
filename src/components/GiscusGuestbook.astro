@@ -1,0 +1,165 @@
+---
+import { GISCUS_CONFIG, isGiscusReady } from '../config/contact';
+
+interface Props {
+  lang?: 'ko' | 'en' | 'de' | 'ja';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  ko: {
+    ariaLabel: '공개 방명록 및 기술 질문 (Giscus)',
+    loginNote: '공개 방명록 작성은 GitHub 계정 로그인이 필요하며, 모든 언어권의 글이 하나의 통합 스레드에 기록됩니다.',
+    repoLinkLabel: 'GitHub Discussions에서 보기',
+    pendingTitle: 'Giscus 방명록 연동 대기 중',
+    pendingBody:
+      '공개 저장소(ideaspot360/gear)의 Discussions 활성화 및 giscus 앱 설치 후 발급되는 repoId·categoryId를 연결하면 이 영역에 바로 댓글 작성창이 표시됩니다.',
+  },
+  en: {
+    ariaLabel: 'Public Guestbook & Technical Q&A (Giscus)',
+    loginNote:
+      'Posting to the public guestbook requires a GitHub account. Entries from all four language editions share a single unified thread.',
+    repoLinkLabel: 'Open GitHub Discussions',
+    pendingTitle: 'Giscus Guestbook Awaiting Configuration',
+    pendingBody:
+      'Once GitHub Discussions is enabled on ideaspot360/gear and the giscus repoId and categoryId are configured, the live comment composer will appear directly here.',
+  },
+  de: {
+    ariaLabel: 'Öffentliches Gästebuch & Fachfragen (Giscus)',
+    loginNote:
+      'Für Beiträge im öffentlichen Gästebuch ist ein GitHub-Konto erforderlich. Einträge aller vier Sprachversionen laufen in einem gemeinsamen Thread zusammen.',
+    repoLinkLabel: 'GitHub Discussions öffnen',
+    pendingTitle: 'Giscus-Gästebuch wartet auf Konfiguration',
+    pendingBody:
+      'Sobald GitHub Discussions für ideaspot360/gear aktiviert und repoId sowie categoryId hinterlegt sind, erscheint das Eingabefeld direkt an dieser Stelle.',
+  },
+  ja: {
+    ariaLabel: '公開ゲストブック・技術質問 (Giscus)',
+    loginNote:
+      '公開ゲストブックへの投稿にはGitHubアカウントが必要です。4言語すべてからの投稿は1つの統合スレッドに記録されます。',
+    repoLinkLabel: 'GitHub Discussionsを開く',
+    pendingTitle: 'Giscusゲストブック連携準備中',
+    pendingBody:
+      '公開リポジトリ（ideaspot360/gear）でDiscussionsを有効化し、giscusのrepoIdおよびcategoryIdを設定すると、ここに直接投稿フォームが表示されます。',
+  },
+}[lang];
+
+const giscusLang = lang;
+---
+
+<section class="hgear-contact-panel hgear-giscus-panel" aria-label={copy.ariaLabel}>
+  <p class="hgear-contact-note">
+    {copy.loginNote}{' '}
+    <a
+      href={`https://github.com/${GISCUS_CONFIG.repo}/discussions`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {copy.repoLinkLabel}
+    </a>
+  </p>
+
+  {isGiscusReady ? (
+    <div
+      id="hgear-giscus-mount"
+      class="hgear-giscus-mount"
+      data-repo={GISCUS_CONFIG.repo}
+      data-repo-id={GISCUS_CONFIG.repoId}
+      data-category={GISCUS_CONFIG.category}
+      data-category-id={GISCUS_CONFIG.categoryId}
+      data-mapping={GISCUS_CONFIG.mapping}
+      data-term={GISCUS_CONFIG.term}
+      data-strict={GISCUS_CONFIG.strict}
+      data-reactions-enabled={GISCUS_CONFIG.reactionsEnabled}
+      data-emit-metadata={GISCUS_CONFIG.emitMetadata}
+      data-input-position={GISCUS_CONFIG.inputPosition}
+      data-lang={giscusLang}
+      data-loading={GISCUS_CONFIG.loading}
+    >
+    </div>
+  ) : (
+    <div class="hgear-integration-pending" role="status">
+      <strong>{copy.pendingTitle}</strong>
+      <p>{copy.pendingBody}</p>
+    </div>
+  )}
+</section>
+
+{isGiscusReady && (
+  <script is:inline>
+    (function () {
+      const mount = document.getElementById('hgear-giscus-mount');
+      if (!mount || mount.dataset.loaded === '1') return;
+      mount.dataset.loaded = '1';
+
+      const getTheme = () =>
+        document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.setAttribute('data-repo', mount.dataset.repo || '');
+      script.setAttribute('data-repo-id', mount.dataset.repoId || '');
+      script.setAttribute('data-category', mount.dataset.category || '');
+      script.setAttribute('data-category-id', mount.dataset.categoryId || '');
+      script.setAttribute('data-mapping', mount.dataset.mapping || 'specific');
+      script.setAttribute('data-term', mount.dataset.term || 'hgear-guestbook-v1');
+      script.setAttribute('data-strict', mount.dataset.strict || '0');
+      script.setAttribute('data-reactions-enabled', mount.dataset.reactionsEnabled || '1');
+      script.setAttribute('data-emit-metadata', mount.dataset.emitMetadata || '0');
+      script.setAttribute('data-input-position', mount.dataset.inputPosition || 'top');
+      script.setAttribute('data-theme', getTheme());
+      script.setAttribute('data-lang', mount.dataset.lang || 'en');
+      script.setAttribute('data-loading', mount.dataset.loading || 'lazy');
+      mount.appendChild(script);
+
+      const syncTheme = () => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getTheme() } } },
+          'https://giscus.app'
+        );
+      };
+
+      const observer = new MutationObserver(syncTheme);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .hgear-contact-panel {
+    margin: 1rem 0 1.75rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.65rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .hgear-contact-note {
+    margin: 0 0 0.9rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    line-height: 1.6;
+  }
+  .hgear-giscus-mount {
+    min-height: 120px;
+  }
+  .hgear-integration-pending {
+    padding: 0.9rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    font-size: var(--sl-text-sm);
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+  .hgear-integration-pending p {
+    margin: 0.35rem 0 0;
+  }
+</style>

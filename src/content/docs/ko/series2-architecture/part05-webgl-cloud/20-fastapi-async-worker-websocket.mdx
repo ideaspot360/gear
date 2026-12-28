@@ -9,6 +9,7 @@ pair_id: "gear_series2-architecture_part05-webgl-cloud_20-fastapi-async-worker-w
 category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 tags: ["gear", "CAE", "FastAPI", "WebSocket", "asyncio", "ProcessPoolExecutor", "Docker", "20-fastapi-async-worker-websocket"]
 status: PUBLISHED
+published_at: "2026-12-27 09:14:12"
 kernel_verified: true
 fact_check_sources:
   - "https://fastapi.tiangolo.com/advanced/websockets/"
@@ -19,8 +20,6 @@ required_diagrams:
   - "/images/series2/part05/ko/ch20_fig1_fastapi_worker_isolation.png"
   - "/images/series2/part05/ko/ch20_fig2_websocket_enterprise_deploy.png"
 series: architecture
-reserved_at: "2026-12-27 09:14:12"
-published_at: "2026-12-27 09:14:12"
 ---
 웹 기반 CAE 백엔드를 처음 구축할 때 가장 흔히 저지르는 치명적 실수는 `async def` 엔드포인트 안에서 NumPy, SciPy, 또는 C++ 기어 솔버를 그대로 호출하는 것이다. Python의 `asyncio` 이벤트 루프는 단일 스레드 위에서 수천 개의 HTTP/WebSocket 연결을 다중화하는데, 단 하나의 요청이 800ms짜리 LTCA 접촉 강성 행렬을 동기적으로 계산하는 순간 같은 워커에 물린 모든 엔지니어의 WebSocket 하트비트와 헬스체크가 일제히 멈춰 선다.
 

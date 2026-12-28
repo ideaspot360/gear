@@ -9,6 +9,7 @@ pair_id: "gear_series2-architecture_part05-webgl-cloud_20-fastapi-async-worker-w
 category: "CAE/CAD 개발자 아키텍처 (Series 2: Architecture)"
 tags: ["gear", "CAE", "FastAPI", "WebSocket", "asyncio", "ProcessPoolExecutor", "Docker", "20-fastapi-async-worker-websocket"]
 status: PUBLISHED
+published_at: "2026-12-27 09:14:12"
 kernel_verified: true
 fact_check_sources:
   - "https://fastapi.tiangolo.com/advanced/websockets/"
@@ -19,8 +20,6 @@ required_diagrams:
   - "/images/series2/part05/de/ch20_fig1_fastapi_worker_isolation.png"
   - "/images/series2/part05/de/ch20_fig2_websocket_enterprise_deploy.png"
 series: architecture
-reserved_at: "2026-12-27 09:14:12"
-published_at: "2026-12-27 09:14:12"
 ---
 Einer der gravierendsten Architekturfehler beim Aufbau eines webbasierten CAE-Backends besteht darin, NumPy-, SciPy- oder C++-Verzahnungs-Solver direkt innerhalb einer `async def`-Route von FastAPI auszuführen. Der `asyncio`-Event-Loop von Python multiplext Tausende von HTTP- und WebSocket-Verbindungen auf einem einzigen Thread; sobald eine einzige Anfrage eine 800-ms-LTCA-Kontaktsteifigkeitsberechnung synchron ausführt, frieren sämtliche WebSocket-Heartbeats und Health-Probes auf demselben Worker gleichzeitig ein.
 

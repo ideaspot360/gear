@@ -1,27 +1,37 @@
 ---
 title: Kontakt & Korrekturen
-description: Hinweise zur Meldung von Gleichungsfehlern, Normupdates und technischem Feedback an H-GEAR STUDIO Engineering über das geplante Gästebuch
+description: Öffentliches Gästebuch (Giscus), vertrauliches Kontaktformular (Web3Forms) und Hinweise zur Fehlermeldung für H-GEAR STUDIO Engineering
 status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
-tags: ["contact", "errata", "feedback", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com"]
-verification_date: "2026-12-24"
+tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://web3forms.com"]
+verification_date: "2026-12-28"
 sidebar:
   hidden: true
 ---
-Wir begrüßen Hinweise auf Fehler in Gleichungen, Zahlenwerten oder Normbezügen sowie sprachliche Verbesserungsvorschläge für **H-GEAR STUDIO Engineering**.
+import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateContactForm from '../../../components/PrivateContactForm.astro';
 
-## 1. Gästebuch-Kanal
+Wir begrüßen Hinweise auf Fehler in Gleichungen, Zahlenwerten oder Normbezügen, Fachfragen sowie Kooperationsanfragen für **H-GEAR STUDIO Engineering**. Um Spam zu vermeiden und Korrekturen nachvollziehbar zu halten, trennen wir **öffentliches Gästebuch (Giscus)** und **vertrauliches Kontaktformular (Web3Forms)**.
 
-Um Spam zu vermeiden und eine nachvollziehbare Korrekturhistorie zu pflegen, werden Anfragen und Fehlermeldungen künftig über ein **direkt in das Blog integriertes Gästebuch** statt über eine veröffentlichte E-Mail-Adresse entgegengenommen.
+## 1. Öffentliches Gästebuch & Fachfragen (Giscus)
 
-- **Status**: Die Gästebuch-Einbindung ist für ein kommendes Update vorgesehen und wird anschließend direkt auf dieser Seite verfügbar sein.
+Öffentliche Fragen, Normhinweise und Fehlermeldungen können unten im **Giscus-Gästebuch** eingetragen werden. Alle Beiträge werden in GitHub Discussions gespeichert und über alle vier Sprachversionen hinweg transparent dokumentiert.
+
 - **Hilfreiche Angaben bei einer Fehlermeldung**:
   - Seiten-URL oder Kapitelnummer (z. B. `series1-theory/part-a-spur/03-meshing-kinematics`)
   - Sprachversion (`de` / `en` / `ko` / `ja`)
   - Konkrete Position (Gleichung, Tabelle oder Abbildung) samt Begründung (ISO/DIN/AGMA/KS/JIS-Abschnitt oder Herleitung)
 
-## 2. Prüfverfahren
+<GiscusGuestbook lang="de" />
+
+## 2. Vertrauliche Anfrage (Web3Forms)
+
+Für vertrauliche Fachanfragen, Lizenzthemen oder Kooperationen, die nicht öffentlich erscheinen sollen, nutzen Sie bitte das folgende Formular. Die Administrator-E-Mail-Adresse wird nicht veröffentlicht.
+
+<PrivateContactForm lang="de" />
+
+## 3. Prüfverfahren
 
 Jede gemeldete Abweichung wird anhand erster Prinzipien geprüft, in allen vier Sprachversionen synchron korrigiert, erneut durch die Prüfpipeline geschleust und auf der Live-Seite aktualisiert.

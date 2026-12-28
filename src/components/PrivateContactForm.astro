@@ -1,0 +1,337 @@
+---
+import { WEB3FORMS_CONFIG, isWeb3FormsReady } from '../config/contact';
+
+interface Props {
+  lang?: 'ko' | 'en' | 'de' | 'ja';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  ko: {
+    ariaLabel: '비공개 문의 폼 (Web3Forms)',
+    intro:
+      '공개 스레드에 올리기 어려운 협업·비공개 기술 문의는 아래 폼으로 전달할 수 있습니다. 관리자 이메일은 페이지에 공개되지 않습니다.',
+    pendingTitle: 'Web3Forms 비공개 문의 폼 연동 대기 중',
+    pendingBody:
+      'Web3Forms access_key가 등록되면 이 영역에 바로 전송 가능한 비공개 문의 폼이 활성화됩니다.',
+    nameLabel: '이름 / 닉네임',
+    namePlaceholder: '홍길동 (또는 소속)',
+    emailLabel: '회신받을 이메일',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: '문의 유형',
+    topics: [
+      { value: 'errata', label: '비공개 오기·수식 제보' },
+      { value: 'technical', label: '기술 질문 / 자문' },
+      { value: 'partnership', label: '협업 / 라이선스' },
+      { value: 'other', label: '기타 문의' },
+    ],
+    refLabel: '관련 문서 URL 또는 챕터 번호 (선택)',
+    refPlaceholder: 'series1-theory/part-a-spur/03-meshing-kinematics',
+    messageLabel: '문의 내용',
+    messagePlaceholder: '문의 내용과 참고 규격·수식 위치를 입력해 주세요.',
+    submitLabel: '비공개 문의 보내기',
+    sendingLabel: '전송 중...',
+    successMsg: '문의가 정상적으로 접수되었습니다. 확인 후 기재하신 이메일로 회신드리겠습니다.',
+    errorMsg: '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+  },
+  en: {
+    ariaLabel: 'Private Inquiry Form (Web3Forms)',
+    intro:
+      'Use this form for private technical inquiries or collaboration requests that should not appear in a public thread. The administrator email is never exposed on this page.',
+    pendingTitle: 'Web3Forms Private Inquiry Form Awaiting Configuration',
+    pendingBody:
+      'Once a Web3Forms access_key is configured, the live private submission form will be enabled here.',
+    nameLabel: 'Name / Nickname',
+    namePlaceholder: 'Your name (or affiliation)',
+    emailLabel: 'Reply Email',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: 'Inquiry Type',
+    topics: [
+      { value: 'errata', label: 'Private Errata Report' },
+      { value: 'technical', label: 'Technical Question' },
+      { value: 'partnership', label: 'Collaboration / Licensing' },
+      { value: 'other', label: 'Other' },
+    ],
+    refLabel: 'Related Document URL or Chapter (Optional)',
+    refPlaceholder: 'series1-theory/part-a-spur/03-meshing-kinematics',
+    messageLabel: 'Message',
+    messagePlaceholder: 'Describe your inquiry along with any relevant standard clause or equation location.',
+    submitLabel: 'Send Private Inquiry',
+    sendingLabel: 'Sending...',
+    successMsg: 'Your inquiry has been submitted. We will reply to the email address you provided.',
+    errorMsg: 'Submission failed. Please try again later.',
+  },
+  de: {
+    ariaLabel: 'Privates Kontaktformular (Web3Forms)',
+    intro:
+      'Nutzen Sie dieses Formular für vertrauliche Fachanfragen oder Kooperationswünsche, die nicht öffentlich sichtbar sein sollen. Die Administrator-E-Mail wird hier nicht veröffentlicht.',
+    pendingTitle: 'Web3Forms-Kontaktformular wartet auf Konfiguration',
+    pendingBody:
+      'Sobald ein Web3Forms access_key hinterlegt ist, wird das aktive Formular an dieser Stelle freigeschaltet.',
+    nameLabel: 'Name / Alias',
+    namePlaceholder: 'Ihr Name (oder Organisation)',
+    emailLabel: 'Antwort-E-Mail',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: 'Anfragetyp',
+    topics: [
+      { value: 'errata', label: 'Vertrauliche Fehlermeldung' },
+      { value: 'technical', label: 'Fachfrage' },
+      { value: 'partnership', label: 'Kooperation / Lizenzierung' },
+      { value: 'other', label: 'Sonstiges' },
+    ],
+    refLabel: 'Zugehörige URL oder Kapitelnummer (optional)',
+    refPlaceholder: 'series1-theory/part-a-spur/03-meshing-kinematics',
+    messageLabel: 'Nachricht',
+    messagePlaceholder: 'Beschreiben Sie Ihr Anliegen inkl. Normbezug oder Gleichungsposition.',
+    submitLabel: 'Vertraulich senden',
+    sendingLabel: 'Wird gesendet...',
+    successMsg: 'Ihre Anfrage wurde erfolgreich übermittelt. Wir antworten an die angegebene E-Mail-Adresse.',
+    errorMsg: 'Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.',
+  },
+  ja: {
+    ariaLabel: '非公開お問い合わせフォーム (Web3Forms)',
+    intro:
+      '公開スレッドへの記載が難しいご相談・非公開の技術お問い合わせは以下のフォームをご利用ください。管理者メールアドレスは本ページに公開されません。',
+    pendingTitle: 'Web3Forms非公開フォーム連携準備中',
+    pendingBody:
+      'Web3Formsのaccess_keyを設定すると、ここに送信可能な非公開お問い合わせフォームが有効化されます。',
+    nameLabel: 'お名前 / ニックネーム',
+    namePlaceholder: 'お名前（またはご所属）',
+    emailLabel: '返信先メールアドレス',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: 'お問い合わせ種別',
+    topics: [
+      { value: 'errata', label: '非公開の誤記・数式報告' },
+      { value: 'technical', label: '技術的なご質問' },
+      { value: 'partnership', label: '協業・ライセンス' },
+      { value: 'other', label: 'その他' },
+    ],
+    refLabel: '対象URLまたは章番号（任意）',
+    refPlaceholder: 'series1-theory/part-a-spur/03-meshing-kinematics',
+    messageLabel: 'お問い合わせ内容',
+    messagePlaceholder: '内容と該当する規格条項・数式位置をご記入ください。',
+    submitLabel: '非公開で送信する',
+    sendingLabel: '送信中...',
+    successMsg: 'お問い合わせを受け付けました。確認後、ご入力のメールアドレスへ返信いたします。',
+    errorMsg: '送信中にエラーが発生しました。時間をおいて再度お試しください。',
+  },
+}[lang];
+
+const formId = `hgear-private-form-${lang}`;
+const statusId = `hgear-private-status-${lang}`;
+---
+
+<section class="hgear-contact-panel hgear-private-panel" aria-label={copy.ariaLabel}>
+  <p class="hgear-contact-note">{copy.intro}</p>
+
+  {isWeb3FormsReady ? (
+    <form
+      id={formId}
+      class="hgear-private-form"
+      action={WEB3FORMS_CONFIG.endpoint}
+      method="POST"
+      data-sending={copy.sendingLabel}
+      data-success={copy.successMsg}
+      data-error={copy.errorMsg}
+      data-submit={copy.submitLabel}
+      data-status-id={statusId}
+    >
+      <input type="hidden" name="access_key" value={WEB3FORMS_CONFIG.accessKey} />
+      <input type="hidden" name="subject" value={`[H-GEAR ${lang.toUpperCase()}] Private Inquiry`} />
+      <input type="hidden" name="from_name" value="H-GEAR STUDIO Engineering" />
+      <input type="checkbox" name="botcheck" class="hgear-hp" tabindex="-1" autocomplete="off" />
+
+      <div class="hgear-form-grid">
+        <label class="hgear-field">
+          <span>{copy.nameLabel}</span>
+          <input type="text" name="name" required maxlength="120" placeholder={copy.namePlaceholder} />
+        </label>
+        <label class="hgear-field">
+          <span>{copy.emailLabel}</span>
+          <input type="email" name="email" required maxlength="180" placeholder={copy.emailPlaceholder} />
+        </label>
+      </div>
+
+      <div class="hgear-form-grid">
+        <label class="hgear-field">
+          <span>{copy.topicLabel}</span>
+          <select name="topic" required>
+            {copy.topics.map((t) => (
+              <option value={t.value}>{t.label}</option>
+            ))}
+          </select>
+        </label>
+        <label class="hgear-field">
+          <span>{copy.refLabel}</span>
+          <input type="text" name="reference" maxlength="300" placeholder={copy.refPlaceholder} />
+        </label>
+      </div>
+
+      <label class="hgear-field">
+        <span>{copy.messageLabel}</span>
+        <textarea name="message" required rows="5" maxlength="5000" placeholder={copy.messagePlaceholder}></textarea>
+      </label>
+
+      <div class="hgear-form-actions">
+        <button type="submit" class="hgear-submit-btn">{copy.submitLabel}</button>
+        <p id={statusId} class="hgear-form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  ) : (
+    <div class="hgear-integration-pending" role="status">
+      <strong>{copy.pendingTitle}</strong>
+      <p>{copy.pendingBody}</p>
+    </div>
+  )}
+</section>
+
+{isWeb3FormsReady && (
+  <script is:inline define:vars={{ formId }}>
+    (function () {
+      const form = document.getElementById(formId);
+      if (!form || form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+
+      const statusEl = document.getElementById(form.dataset.statusId || '');
+      const btn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (!btn || !statusEl) return;
+
+        btn.disabled = true;
+        btn.textContent = form.dataset.sending || 'Sending...';
+        statusEl.textContent = '';
+        statusEl.className = 'hgear-form-status';
+
+        try {
+          const resp = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          const data = await resp.json();
+          if (resp.ok && data && data.success) {
+            form.reset();
+            statusEl.textContent = form.dataset.success || 'Submitted.';
+            statusEl.classList.add('is-success');
+          } else {
+            statusEl.textContent = (data && data.message) || form.dataset.error || 'Error.';
+            statusEl.classList.add('is-error');
+          }
+        } catch (_err) {
+          statusEl.textContent = form.dataset.error || 'Error.';
+          statusEl.classList.add('is-error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = form.dataset.submit || 'Submit';
+        }
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .hgear-contact-panel {
+    margin: 1rem 0 1.75rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.65rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .hgear-contact-note {
+    margin: 0 0 0.9rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    line-height: 1.6;
+  }
+  .hgear-private-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .hgear-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .hgear-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-1);
+    font-weight: 600;
+  }
+  .hgear-field input,
+  .hgear-field select,
+  .hgear-field textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.45rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-sm);
+    font-family: inherit;
+    font-weight: 400;
+  }
+  .hgear-field input:focus,
+  .hgear-field select:focus,
+  .hgear-field textarea:focus {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 1px;
+    border-color: var(--sl-color-accent);
+  }
+  .hgear-hp {
+    display: none !important;
+  }
+  .hgear-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hgear-submit-btn {
+    padding: 0.58rem 1.15rem;
+    border: none;
+    border-radius: 0.45rem;
+    background: var(--sl-color-accent);
+    color: #fff;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hgear-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .hgear-form-status {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .hgear-form-status.is-success {
+    color: #16a34a;
+  }
+  .hgear-form-status.is-error {
+    color: #dc2626;
+  }
+  .hgear-integration-pending {
+    padding: 0.9rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    font-size: var(--sl-text-sm);
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+  .hgear-integration-pending p {
+    margin: 0.35rem 0 0;
+  }
+  @media (max-width: 640px) {
+    .hgear-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
