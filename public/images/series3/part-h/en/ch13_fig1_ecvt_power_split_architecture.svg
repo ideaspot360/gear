@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Ch 3-13. Input-Split Hybrid e-CVT Power-Split Architecture</text>
+  <text x="36" y="66" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" fill="#cbd5e1">Planetary set zS=30, zP=24, zR=78, Np=4 (ρ = zS/zR = 0.3846) — Torque split 27.8% / 72.2%</text>
+
+  <!-- Card A -->
+  <rect x="28" y="106" width="1064" height="296" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="138" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#0f172a">A. Mechanical Path vs Electrical Path Power-Split Topology</text>
+
+  <!-- ICE -->
+  <rect x="52" y="236" width="166" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="135" y="266" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Engine (ICE)</text>
+  <text x="135" y="290" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">Input TE, ωE</text>
+  <line x1="218" y1="272" x2="286" y2="272" stroke="#1e293b" stroke-width="2.6"/>
+  <polygon points="286,266 298,272 286,278" fill="#1e293b"/>
+
+  <!-- PSD -->
+  <rect x="300" y="230" width="216" height="84" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+  <text x="408" y="264" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Power-Split Device (PSD)</text>
+  <text x="408" y="289" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="600" fill="#2563eb" text-anchor="middle">Carrier C Input</text>
+
+  <!-- MG1 above PSD -->
+  <line x1="408" y1="230" x2="408" y2="206" stroke="#ea580c" stroke-width="2.4"/>
+  <polygon points="402,208 408,196 414,208" fill="#ea580c"/>
+  <rect x="300" y="150" width="216" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="408" y="170" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7c2d12" text-anchor="middle">Generator MG1 (Sun S)</text>
+  <text x="408" y="187" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#9a3412" text-anchor="middle">TS = -27.78% · TE</text>
+
+  <!-- Electrical path MG1 -> MG2 (178px wide gap, 2-line label) -->
+  <line x1="516" y1="173" x2="680" y2="173" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="6,4"/>
+  <polygon points="680,167 692,173 680,179" fill="#ea580c"/>
+  <text x="605" y="160" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">Electrical Path</text>
+  <text x="605" y="191" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" font-weight="600" fill="#9a3412" text-anchor="middle">(φe · PE)</text>
+
+  <!-- MG2 -->
+  <rect x="694" y="150" width="216" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="802" y="170" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#78350f" text-anchor="middle">Traction Motor MG2</text>
+  <text x="802" y="187" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">Inverter &amp; DC Bus (ηe = 0.85)</text>
+
+  <!-- MG2 down to Output -->
+  <line x1="802" y1="196" x2="802" y2="236" stroke="#d97706" stroke-width="2.4"/>
+  <polygon points="796,234 802,246 808,234" fill="#d97706"/>
+
+  <!-- Mechanical path PSD -> Output (178px wide gap, 2-line label) -->
+  <line x1="516" y1="278" x2="680" y2="278" stroke="#0d9488" stroke-width="3.2"/>
+  <polygon points="680,272 692,278 680,284" fill="#0d9488"/>
+  <text x="605" y="298" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Mechanical Path</text>
+  <text x="605" y="315" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" font-weight="600" fill="#115e59" text-anchor="middle">(φm · PE, ηm = 0.98)</text>
+
+  <!-- Output Ring -->
+  <rect x="694" y="248" width="216" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="802" y="274" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle">Output Shaft (Ring R)</text>
+  <text x="802" y="297" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#166534" text-anchor="middle">TR,mech = 72.22% · TE</text>
+
+  <!-- Final arrow right -->
+  <line x1="910" y1="280" x2="1038" y2="280" stroke="#16a34a" stroke-width="3"/>
+  <polygon points="1038,273 1052,280 1038,287" fill="#16a34a"/>
+  <text x="980" y="268" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">P_out, ωR</text>
+
+  <!-- Summary eq line -->
+  <text x="560" y="370" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">ρ·ωMG1 + ωR = (1 + ρ)·ωE    |    i_MP = 1 / (1 + ρ) = 0.7222    |    P_mech / P_E = 1 / ((1 + ρ)·i)</text>
+
+  <!-- Card B: 3 Operating Regimes -->
+  <rect x="28" y="420" width="1064" height="156" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="450" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#0f172a">B. Operating Regimes by Speed Ratio (i = ωE / ωR)</text>
+
+  <rect x="52" y="468" width="328" height="86" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="216" y="498" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#991b1b" text-anchor="middle">i &lt; 0.7222 (Power Recirculation)</text>
+  <text x="216" y="528" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#7f1d1d" text-anchor="middle">ωMG1 &lt; 0 → MG2 generates, MG1 motors (Lossy)</text>
+
+  <rect x="396" y="468" width="328" height="86" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.6"/>
+  <text x="560" y="498" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">i = 0.7222 (Mechanical Point)</text>
+  <text x="560" y="528" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">ωMG1 = 0 → 0% elec., 100% mech. (Peak 98.0%)</text>
+
+  <rect x="740" y="468" width="328" height="86" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="904" y="498" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">i &gt; 0.7222 (Normal Split)</text>
+  <text x="904" y="528" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#1e40af" text-anchor="middle">ωMG1 &gt; 0 → MG1 generates, MG2 drives (0 &lt; φe ≤ 1)</text>
+</svg>

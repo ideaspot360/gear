@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Ch 3-13. e-CVT System Efficiency (η_sys) &amp; Mechanical Point</text>
+  <text x="36" y="66" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" fill="#cbd5e1">Baseline efficiencies ηm = 0.98 (mech.), ηe = 0.85 (elec. round-trip), ρ = 30/78</text>
+
+  <!-- Left Chart Card -->
+  <rect x="28" y="108" width="666" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="140" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Overall Efficiency η_sys [%] vs Speed Ratio i = ωE / ωR</text>
+  <text x="100" y="172" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">Efficiency η_sys [%]</text>
+
+  <!-- Shaded regions -->
+  <rect x="100" y="192" width="174" height="288" fill="#fef2f2" fill-opacity="0.55"/>
+  <rect x="274" y="192" width="394" height="288" fill="#eff6ff" fill-opacity="0.45"/>
+  <text x="187" y="468" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">Recirc.</text>
+  <text x="471" y="468" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">Normal Split</text>
+
+  <line x1="100" y1="480.0" x2="668" y2="480.0" stroke="#334155" stroke-width="1.8"/><text x="88" y="484.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">84%</text><line x1="100" y1="408.0" x2="668" y2="408.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="88" y="412.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">88%</text><line x1="100" y1="336.0" x2="668" y2="336.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="88" y="340.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">92%</text><line x1="100" y1="264.0" x2="668" y2="264.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="88" y="268.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">96%</text><line x1="100" y1="192.0" x2="668" y2="192.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="88" y="196.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">100%</text>
+  <line x1="100" y1="192" x2="100" y2="480" stroke="#334155" stroke-width="1.8"/>
+  <line x1="274" y1="192" x2="274" y2="480" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <polyline points="158,338.7 274,228.0 390,293.0 506,349.3 622,405.7" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <circle cx="158" cy="338.7" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><rect x="126" y="308.7" width="64" height="20" rx="3" fill="#ffffff" stroke="#dc2626" stroke-width="1"/><text x="158" y="322.7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">91.85%</text><text x="158" y="504" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">0.55</text><text x="158" y="522" font-family="Segoe UI, Noto Sans, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">φe: -31.3%</text><circle cx="274" cy="228.0" r="6.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/><rect x="242" y="198.0" width="64" height="20" rx="3" fill="#ffffff" stroke="#16a34a" stroke-width="1"/><text x="274" y="212.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" text-anchor="middle">98.00%</text><text x="274" y="504" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">0.7222 (MP)</text><text x="274" y="522" font-family="Segoe UI, Noto Sans, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">φe: 0.0%</text><circle cx="390" cy="293.0" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><rect x="358" y="263.0" width="64" height="20" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="390" y="277.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">94.39%</text><text x="390" y="504" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">1.00</text><text x="390" y="522" font-family="Segoe UI, Noto Sans, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">φe: +27.8%</text><circle cx="506" cy="349.3" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><rect x="474" y="319.3" width="64" height="20" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="506" y="333.3" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">91.26%</text><text x="506" y="504" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">1.50</text><text x="506" y="522" font-family="Segoe UI, Noto Sans, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">φe: +51.9%</text><circle cx="622" cy="405.7" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/><rect x="590" y="375.7" width="64" height="20" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/><text x="622" y="389.7" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">88.13%</text><text x="622" y="504" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">3.00</text><text x="622" y="522" font-family="Segoe UI, Noto Sans, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">φe: +75.9%</text>
+
+  <text x="384" y="552" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Speed Ratio i = ωE / ωR (Left: Overdrive, Right: Launch)</text>
+
+  <!-- Right KPI Card -->
+  <rect x="716" y="108" width="376" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="740" y="140" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Verified Design Summary</text>
+
+  <rect x="738" y="164" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="188" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#64748b">Mechanical Point (ωMG1 = 0)</text>
+  <text x="756" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">i_MP = 0.7222</text>
+  <text x="756" y="236" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#334155">zR / (zR + zS) = 78 / 108</text>
+
+  <rect x="738" y="264" width="332" height="84" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.3"/>
+  <text x="756" y="288" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#166534">Peak Efficiency at MP</text>
+  <text x="756" y="316" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#15803d">98.00 %</text>
+  <text x="756" y="336" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#166534">φm = 100%, φe = 0% (Zero elec. loss)</text>
+
+  <rect x="738" y="364" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="388" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#64748b">Static Torque Split (MG1 / Ring)</text>
+  <text x="756" y="416" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#0f766e">27.8% / 72.2%</text>
+  <text x="756" y="436" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#334155">ρ/(1+ρ) = 5/18, 1/(1+ρ) = 13/18</text>
+
+  <rect x="738" y="464" width="332" height="84" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.3"/>
+  <text x="756" y="488" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#166534">Assembly Conditions (Np = 4)</text>
+  <text x="756" y="516" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" font-weight="700" fill="#15803d">PASS (27)</text>
+  <text x="756" y="536" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#166534">(30+78)/4=27 | Clearance 38.18 &gt; 26</text>
+</svg>
