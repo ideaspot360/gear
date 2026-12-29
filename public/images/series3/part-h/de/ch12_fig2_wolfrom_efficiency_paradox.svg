@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="86" fill="#0f172a"/>
+  <text x="36" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22.5" font-weight="700" fill="#f8fafc">Kap. 3-12. Wirkungsgrad-Paradoxon des Wolfrom-Getriebes</text>
+  <text x="36" y="66" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" fill="#cbd5e1">Standwirkungsgrade η1 = 0.98, η2 = 0.96, Vorstufe i_S→C = 5.00</text>
+
+  <!-- Left Chart Card -->
+  <rect x="28" y="108" width="666" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="140" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Gesamtwirkungsgrad ηW [%] über der Übersetzung iW</text>
+  <text x="108" y="168" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">Wirkungsgrad ηW [%]</text>
+
+  <line x1="108" y1="480.0" x2="640" y2="480.0" stroke="#334155" stroke-width="1.8"/><text x="96" y="484.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">0%</text><line x1="108" y1="420.0" x2="640" y2="420.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="424.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">20%</text><line x1="108" y1="360.0" x2="640" y2="360.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="364.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">40%</text><line x1="108" y1="300.0" x2="640" y2="300.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="304.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">60%</text><line x1="108" y1="240.0" x2="640" y2="240.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="244.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">80%</text><line x1="108" y1="180.0" x2="640" y2="180.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="96" y="184.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#475569" text-anchor="end">100%</text>
+  <line x1="108" y1="180" x2="108" y2="480" stroke="#334155" stroke-width="1.8"/>
+  <rect x="139" y="239.3" width="72" height="240.7" rx="4" fill="#0d9488" fill-opacity="0.88" stroke="#0d9488" stroke-width="1.4"/><text x="175" y="229.3" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#0d9488" text-anchor="middle">80.2%</text><text x="175" y="502.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">iW = 33.3</text><text x="175" y="520.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">P_circ: 5.7×</text><rect x="269" y="284.8" width="72" height="195.2" rx="4" fill="#2563eb" fill-opacity="0.88" stroke="#2563eb" stroke-width="1.4"/><text x="305" y="274.8" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">65.1%</text><text x="305" y="502.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">iW = 69.0</text><text x="305" y="520.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">P_circ: 12.8×</text><rect x="399" y="329.4" width="72" height="150.6" rx="4" fill="#d97706" fill-opacity="0.88" stroke="#d97706" stroke-width="1.4"/><text x="435" y="319.4" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">50.2%</text><text x="435" y="502.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">iW = 125</text><text x="435" y="520.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">P_circ: 24.0×</text><rect x="529" y="380.3" width="72" height="99.7" rx="4" fill="#dc2626" fill-opacity="0.88" stroke="#dc2626" stroke-width="1.4"/><text x="565" y="370.3" font-family="Segoe UI, Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">33.2%</text><text x="565" y="502.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">iW = 250</text><text x="565" y="520.0" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">P_circ: 49.0×</text>
+  <polyline points="175,239.3 305,284.8 435,329.4 565,380.3" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <text x="374" y="552" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Wolfrom-Gesamtübersetzung iW (i0,diff = 0.850 → 0.980)</text>
+
+  <!-- Right KPI Card -->
+  <rect x="716" y="108" width="376" height="464" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="740" y="140" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Geprüfte Basis (iW = 69.00)</text>
+
+  <rect x="738" y="164" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="188" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#64748b">Gesamtübersetzung (iW)</text>
+  <text x="756" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8">69.00 : 1</text>
+  <text x="756" y="236" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#334155">5.00 / (1 - 64/69) = 69.00</text>
+
+  <rect x="738" y="264" width="332" height="84" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="756" y="288" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#64748b">Gesamtwirkungsgrad (ηW)</text>
+  <text x="756" y="316" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#0f766e">65.08 %</text>
+  <text x="756" y="336" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#334155">η_S1=98.40% × η_diff=66.14%</text>
+
+  <rect x="738" y="364" width="332" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="756" y="388" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#991b1b">Realer Momentenfaktor</text>
+  <text x="756" y="416" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#b91c1c">44.90 ×</text>
+  <text x="756" y="436" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11.5" fill="#7f1d1d">-34.9% unter Idealwert 69.00×</text>
+
+  <rect x="738" y="464" width="332" height="84" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.3"/>
+  <text x="756" y="488" font-family="Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#166534">Blindleistung / Sperrung</text>
+  <text x="756" y="516" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#15803d">12.80× / Rücktr.</text>
+  <text x="756" y="536" font-family="Segoe UI, Noto Sans, sans-serif" font-size="11" fill="#166534">i0,diff=0.9275 &lt; η2=0.96 (rücktrieb.)</text>
+</svg>
