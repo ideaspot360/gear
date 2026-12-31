@@ -5,14 +5,15 @@ status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
 tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app"]
-verification_date: "2026-12-28"
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://docs.google.com/forms"]
+verification_date: "2026-12-31"
 sidebar:
   hidden: true
 ---
 import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateInquiryCard from '../../../components/PrivateInquiryCard.astro';
 
-<strong>H-GEAR STUDIO Engineering</strong>의 기술 백서와 관련된 수식·수치 오기 제보, 국제 표준 개정 사항 안내, 그리고 기술 질문을 환영합니다. 스팸 방지와 투명한 정정 이력 관리를 위해 **공개 방명록(Giscus)**을 통해 접수합니다.
+<strong>H-GEAR STUDIO Engineering</strong>의 기술 백서와 관련된 수식·수치 오기 제보, 국제 표준 개정 사항 안내, 그리고 기술 질문을 환영합니다. 공개 질문·정정 이력은 <strong>공개 방명록</strong> (Giscus)으로, 비공개 문의나 GitHub 계정이 없는 분들의 문의는 <strong>Google Form</strong>으로 접수합니다.
 
 ## 1. 공개 방명록·기술 질문 및 오기 제보 (Giscus)
 
@@ -25,6 +26,10 @@ import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
 
 <GiscusGuestbook lang="ko" />
 
-## 2. 처리 원칙
+## 2. 비공개 문의 및 GitHub 계정 없는 방문자 (Google Form)
+
+<PrivateInquiryCard lang="ko" />
+
+## 3. 처리 원칙
 
 접수된 모든 공학적 오류 제보는 1차 원리(First Principles) 재검산 및 규격 원문 대조를 거쳐 확인된 경우, 4개 국어 원고에 동시 반영하고 검증 게이트를 다시 통과시켜 라이브 사이트에 즉시 갱신합니다.

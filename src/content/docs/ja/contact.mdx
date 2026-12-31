@@ -5,14 +5,15 @@ status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
 tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app"]
-verification_date: "2026-12-28"
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://docs.google.com/forms"]
+verification_date: "2026-12-31"
 sidebar:
   hidden: true
 ---
 import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateInquiryCard from '../../../components/PrivateInquiryCard.astro';
 
-<strong>H-GEAR STUDIO Engineering</strong>に掲載している数式・数値・国際規格の参照に関する誤記報告および技術的なご質問を歓迎します。スパム対策と修正履歴の透明性確保のため、**公開ゲストブック（Giscus）**で受け付けています。
+<strong>H-GEAR STUDIO Engineering</strong>に掲載している数式・数値・国際規格の参照に関する誤記報告および技術的なご質問を歓迎します。公開質問・修正履歴は<strong>公開ゲストブック</strong>（Giscus）、非公開のご相談やGitHubアカウントをお持ちでない方からのご連絡は<strong>Google Form</strong>で受け付けています。
 
 ## 1. 公開ゲストブック・技術質問（Giscus）
 
@@ -25,6 +26,10 @@ import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
 
 <GiscusGuestbook lang="ja" />
 
-## 2. 修正対応の方針
+## 2. 非公開お問い合わせ（Google Form）
+
+<PrivateInquiryCard lang="ja" />
+
+## 3. 修正対応の方針
 
 確認された技術的誤りは第一原理から再検証したうえで、4言語すべての原稿へ同時反映し、検証ゲートを再通過させて本番サイトに反映します。

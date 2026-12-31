@@ -1,0 +1,104 @@
+---
+interface Props {
+  lang: 'ko' | 'en' | 'de' | 'ja';
+}
+
+const { lang } = Astro.props;
+
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSeNVv67GxuG0Vw6A9gxXJKVzQ14KUe-5JQUcRUEUpvOJJHeiw/viewform';
+
+const COPY = {
+  ko: {
+    badge: '비공개 · GitHub 계정 불필요',
+    desc: '협업 제안, 비공개 문의 또는 GitHub 계정이 없는 경우 아래 Google Form으로 접수해 주세요. 양식은 영문이나 본문은 한국어로 편하게 작성하실 수 있습니다.',
+    btn: '비공개 문의 작성하기 (Google Form)',
+    note: '새 탭에서 열립니다 · 회신용 이메일은 선택 입력이며 회신 목적으로만 사용됩니다.',
+  },
+  en: {
+    badge: 'Private · No GitHub account required',
+    desc: 'For collaboration requests, private inquiries, or if you do not have a GitHub account, please submit your message via Google Forms. You may write in EN, KO, DE, or JA.',
+    btn: 'Open Private Inquiry Form (Google Form)',
+    note: 'Opens in a new tab · Reply email is optional and used solely to respond.',
+  },
+  de: {
+    badge: 'Vertraulich · Kein GitHub-Konto nötig',
+    desc: 'Für Kooperationsanfragen, vertrauliche Nachrichten oder ohne GitHub-Konto nutzen Sie bitte Google Forms. Das Formular ist auf Englisch, Ihre Nachricht können Sie auf Deutsch verfassen.',
+    btn: 'Vertrauliches Formular öffnen (Google Form)',
+    note: 'Öffnet in einem neuen Tab · E-Mail ist optional und dient nur zur Antwort.',
+  },
+  ja: {
+    badge: '非公開 · GitHubアカウント不要',
+    desc: '協業のご相談、非公開のお問い合わせ、またはGitHubアカウントをお持ちでない場合はGoogle Formからご連絡ください。フォーム項目は英語ですが、本文は日本語でご記入いただけます。',
+    btn: '非公開お問い合わせフォームを開く (Google Form)',
+    note: '新しいタブで開きます · 返信先メールは任意入力で、返信目的のみに使用します。',
+  },
+} as const;
+
+const t = COPY[lang] ?? COPY.en;
+---
+
+<div class="hgear-inquiry-card not-content">
+  <div class="hgear-inquiry-badge">{t.badge}</div>
+  <p class="hgear-inquiry-desc">{t.desc}</p>
+  <a
+    class="hgear-inquiry-btn"
+    href={FORM_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span>{t.btn}</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <p class="hgear-inquiry-note">{t.note}</p>
+</div>
+
+<style>
+  .hgear-inquiry-card {
+    margin: 1rem 0 1.5rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+  }
+  .hgear-inquiry-badge {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sl-color-accent-high);
+    border: 1px solid var(--sl-color-accent);
+    background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+  }
+  .hgear-inquiry-desc {
+    margin: 0 0 1rem;
+    line-height: 1.65;
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+  }
+  .hgear-inquiry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--sl-color-accent);
+    border: 1px solid var(--sl-color-accent-high);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .hgear-inquiry-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .hgear-inquiry-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.82rem;
+    color: var(--sl-color-gray-3);
+  }
+</style>

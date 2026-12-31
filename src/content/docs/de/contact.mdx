@@ -5,14 +5,15 @@ status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
 tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app"]
-verification_date: "2026-12-28"
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://docs.google.com/forms"]
+verification_date: "2026-12-31"
 sidebar:
   hidden: true
 ---
 import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateInquiryCard from '../../../components/PrivateInquiryCard.astro';
 
-Wir begrüßen Hinweise auf Fehler in Gleichungen, Zahlenwerten oder Normbezügen sowie Fachfragen für **H-GEAR STUDIO Engineering**. Um Spam zu vermeiden und Korrekturen nachvollziehbar zu halten, nutzen wir ein **öffentliches Gästebuch (Giscus)**.
+Wir begrüßen Hinweise auf Fehler in Gleichungen, Zahlenwerten oder Normbezügen sowie Fachfragen für **H-GEAR STUDIO Engineering**. Öffentliche Fragen und Korrekturen laufen über unser <strong>öffentliches Gästebuch</strong> (Giscus); vertrauliche Anfragen ohne GitHub-Konto nehmen wir über <strong>Google Forms</strong> entgegen.
 
 ## 1. Öffentliches Gästebuch & Fachfragen (Giscus)
 
@@ -25,6 +26,10 @@ Wir begrüßen Hinweise auf Fehler in Gleichungen, Zahlenwerten oder Normbezüge
 
 <GiscusGuestbook lang="de" />
 
-## 2. Prüfverfahren
+## 2. Vertrauliche Anfrage (Google Form)
+
+<PrivateInquiryCard lang="de" />
+
+## 3. Prüfverfahren
 
 Jede gemeldete Abweichung wird anhand erster Prinzipien geprüft, in allen vier Sprachversionen synchron korrigiert, erneut durch die Prüfpipeline geschleust und auf der Live-Seite aktualisiert.

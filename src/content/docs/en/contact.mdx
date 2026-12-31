@@ -5,14 +5,15 @@ status: PUBLISHED
 published_at: "2026-12-24 14:05:00"
 category: "H-GEAR STUDIO 지식 베이스"
 tags: ["contact", "errata", "feedback", "guestbook", "h-gear"]
-fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app"]
-verification_date: "2026-12-28"
+fact_check_sources: ["https://gear.ideaspot360.com", "https://giscus.app", "https://docs.google.com/forms"]
+verification_date: "2026-12-31"
 sidebar:
   hidden: true
 ---
 import GiscusGuestbook from '../../../components/GiscusGuestbook.astro';
+import PrivateInquiryCard from '../../../components/PrivateInquiryCard.astro';
 
-We welcome technical errata reports, updated international standard references, and engineering questions for **H-GEAR STUDIO Engineering**. To prevent spam while keeping corrections transparent, submissions are handled through our **public guestbook (Giscus)**.
+We welcome technical errata reports, updated international standard references, and engineering questions for **H-GEAR STUDIO Engineering**. Public discussions and errata are handled through our <strong>public guestbook</strong> (Giscus), while private inquiries or messages without a GitHub account are accepted via <strong>Google Forms</strong>.
 
 ## 1. Public Guestbook & Technical Q&A (Giscus)
 
@@ -25,6 +26,10 @@ Post public questions, errata reports, or standard update notes below. Entries a
 
 <GiscusGuestbook lang="en" />
 
-## 2. Review Principle
+## 2. Private Inquiry (Google Form)
+
+<PrivateInquiryCard lang="en" />
+
+## 3. Review Principle
 
 Every verified engineering correction is checked from first principles, synchronized across all four language editions, passed through the verification pipeline, and deployed to the live site.
